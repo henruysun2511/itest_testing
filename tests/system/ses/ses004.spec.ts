@@ -76,7 +76,7 @@ test('ST-SES004-04 - Đóng ca, tự động thu ba bài và giữ hai kết qu�
       }
     }
     for (const key of keys) expect(await ses.redis.exists(key)).toBe(0);
-    await expect.soft.poll(() => streamEnded, { timeout: 10000 }).toBe(true);
+    await expect.configure({ soft: true }).poll(() => streamEnded, { timeout: 10000 }).toBe(true);
     await expect.soft(page.getByText('Trực tuyến', { exact: true })).toHaveCount(0, { timeout: 10000 });
   });
   await test.step('Mở chức năng bảng điểm và xác minh đủ năm sinh viên', async () => {
