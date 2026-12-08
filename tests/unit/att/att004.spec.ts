@@ -67,7 +67,7 @@ describe('ATT004 - Unit Tests (FR-ATT-004: Khôi phục bài làm / thi lại)',
 
     const result: any = await service.joinExamSession('s1', joinContext);
 
-    expect(examAttemptService.update).toHaveBeenCalledWith('att-1', expect.objectContaining({ status: 'IN_PROGRESS', ip: '10.0.0.5' }));
+    expect(examAttemptService.update).toHaveBeenCalledWith('att-1', { status: 'IN_PROGRESS', ip: '10.0.0.5' });
     expect(examAttemptService.create).not.toHaveBeenCalled();
     expect(result.randomExamId).toBe('exam-A');
     expect(result.examDetail.examCode).toBe('102');
@@ -115,11 +115,11 @@ describe('ATT004 - Unit Tests (FR-ATT-004: Khôi phục bài làm / thi lại)',
       providers: [{ provide: ExamAttemptService, useValue: attemptService }],
     }).compile();
     try {
-  
+
       await moduleRef
         .get(ExamAttemptController)
         .getAttemptByExamSessionIdAndStudentId('s1', { accountId: 'acc-A', roleName: 'STUDENT', numberCode: 'stu-A' } as any);
-  
+
       expect(attemptService.findByStudentIdAndExamSessionId).toHaveBeenCalledWith('stu-A', 's1');
     } finally {
       await moduleRef.close();

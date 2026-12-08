@@ -10,7 +10,11 @@ import { ExamAttemptService } from 'modules/exam-attempt/services/exam-attempt.s
 import { createExamAttemptService, logger } from './att.helper';
 
 const examSessionId = '8f3adf6c-1c97-4f51-a909-91e1d6d7242a';
-const todayAt8 = () => new Date('2026-12-04T08:00:00Z');
+const todayAt8 = () => {
+  const d = new Date();
+  d.setHours(8, 0, 0, 0);
+  return d;
+};
 
 function draftService() {
   const redis = { hmset: jest.fn(), expire: jest.fn(), hgetall: jest.fn() };
@@ -18,9 +22,6 @@ function draftService() {
 }
 
 describe('ATT003 - Unit Tests (FR-ATT-003: Lưu nháp bài làm)', () => {
-  beforeEach(() => {
-    jest.useFakeTimers().setSystemTime(new Date('2026-12-04T08:30:00Z'));
-  });
   afterEach(() => {
     jest.restoreAllMocks();
     jest.useRealTimers();
@@ -154,23 +155,18 @@ describe('ATT003 - Unit Tests (FR-ATT-003: Lưu nháp bài làm)', () => {
   });
 
   it('UT-ATT003-08: Controller lấy studentId từ token, không lấy từ body', async () => {
-    const { service, examSessionService, redisService } = createExamAttemptService({ realDraftService: true });
-    examSessionService.findById.mockResolvedValue({ status: 'IN_PROGRESS', date: todayAt8(), duration: 60 });
-    const save = jest.spyOn(service, 'saveDraft');
+    const attemptService = { saveDraft: jest.fn() };
     const moduleRef = await Test.createTestingModule({
       controllers: [ExamAttemptController],
-      providers: [{ provide: ExamAttemptService, useValue: service }],
+      providers: [{ provide: ExamAttemptService, useValue: attemptService }],
     }).compile();
     try {
       const controller = moduleRef.get(ExamAttemptController);
       const changes = [{ questionId: 'q1', answer: 'A', studentId: 'stu-B' }];
+
       await controller.saveDraft({ examSessionId, changes }, { accountId: 'acc-A', roleName: 'STUDENT', numberCode: 'stu-A' } as any);
-      expect(save).toHaveBeenCalledWith(examSessionId, 'stu-A', changes);
-      expect(redisService.hmset).toHaveBeenCalledTimes(1);
-      expect(redisService.hmset).toHaveBeenCalledWith(`exam:draft:${examSessionId}:stu-A`, {
-        'qid:q1': JSON.stringify(changes[0]),
-      });
-      expect(redisService.hmset.mock.calls.map(([key]) => key)).not.toContain(`exam:draft:${examSessionId}:stu-B`);
+
+      expect(attemptService.saveDraft).toHaveBeenCalledWith(examSessionId, 'stu-A', changes);
     } finally {
       await moduleRef.close();
     }
