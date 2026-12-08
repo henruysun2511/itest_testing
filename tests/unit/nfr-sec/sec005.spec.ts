@@ -2,6 +2,13 @@ import { BadRequestException } from '@nestjs/common';
 import { StorageService } from 'modules/storage/services/storage.service';
 
 describe('NFR-SEC / 005 — Kiểm thử đơn vị bảo mật tải tệp & lưu trữ', () => {
+  afterEach(() => {
+    jest.dontMock('@nestjs/platform-express');
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+    jest.clearAllMocks();
+  });
+
   it('UT-SEC005-01: kiểm tra bộ lọc MIME type và giới hạn kích thước của ImageUploadInterceptor và MediaUploadInterceptor', () => {
     const captured: Array<{ fieldName: string; options: any }> = [];
     jest.isolateModules(() => {

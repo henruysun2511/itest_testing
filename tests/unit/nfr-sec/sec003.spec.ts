@@ -5,7 +5,11 @@ describe('NFR-SEC / 003 — Kiểm thử đơn vị cấu hình bí mật & kh�
 
   afterEach(() => {
     process.env = originalEnv;
+    jest.dontMock('dotenv');
     jest.resetModules();
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+    jest.clearAllMocks();
   });
 
   it('UT-SEC003-01: env.config ném lỗi khi thiếu các biến bí mật môi trường bắt buộc', () => {

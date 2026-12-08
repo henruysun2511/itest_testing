@@ -4,6 +4,12 @@ import { ExamAttemptService } from 'modules/exam-attempt/services/exam-attempt.s
 import { ExamSessionService } from 'modules/exam-session/services/exam-session.service';
 
 describe('NFR-SEC / 006 — Kiểm thử đơn vị bảo mật phòng thi & nộp bài', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+    jest.clearAllMocks();
+  });
+
   it('UT-SEC006-01: chặn nộp bài khi không có lượt làm bài, đã hoàn tất, ca FINISHED hoặc quá thời gian làm bài', async () => {
     const repo = { findByStudentIdAndExamSessionIdWithSessionStatus: jest.fn() };
     const redisService = { get: jest.fn().mockResolvedValue(null), delete: jest.fn().mockResolvedValue(1) };

@@ -7,6 +7,12 @@ import { UpdatePasswordDto } from 'modules/account/dtos/update-password.dto';
 import { comparePassword, hashPassword } from 'shared/utils/password.util';
 
 describe('NFR-SEC / 002 — Kiểm thử đơn vị bảo mật mật khẩu', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+    jest.clearAllMocks();
+  });
+
   it('UT-SEC002-01: hashPassword và comparePassword sử dụng bcrypt với salt ngẫu nhiên', async () => {
     const hash1 = await hashPassword('Abc12345');
     const hash2 = await hashPassword('Abc12345');
