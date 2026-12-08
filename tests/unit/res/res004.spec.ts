@@ -6,10 +6,17 @@ import { ResultService } from 'modules/result/services/result.service';
 import { ResultSearchDto } from 'modules/result/dtos/result-search.dto';
 
 function setup() {
-  const prisma = { result: { findMany: jest.fn().mockResolvedValue([]), count: jest.fn().mockResolvedValue(0), findUnique: jest.fn() } };
+  const prisma = {
+    $queryRaw: jest.fn().mockResolvedValue([{ result_id: 'r-1' }]),
+    result: { findMany: jest.fn().mockResolvedValue([]), count: jest.fn().mockResolvedValue(0), findUnique: jest.fn() }
+  };
   const repo = new ResultRepository(prisma as any);
   const service = new ResultService({} as any, repo);
   return { prisma, repo, service };
+}
+
+function sqlParts(call: unknown[]) {
+  return { sql: (call[0] as readonly string[]).join(' '), args: call.slice(1) };
 }
 
 describe('RES004 - Tìm kiếm và tra cứu kết quả', () => {
@@ -32,27 +39,34 @@ describe('RES004 - Tìm kiếm và tra cứu kết quả', () => {
       await repo.countBySearch(query);
       expect(prisma.result.count).toHaveBeenLastCalledWith({ where });
       await repo.findManyBySearch(query);
-      expect(prisma.result.findMany).toHaveBeenLastCalledWith(expect.objectContaining({ where }));
+      const call = prisma.$queryRaw.mock.calls.at(-1) as unknown[];
+      const rawQuery = sqlParts(call);
+      expect(rawQuery.sql).toContain('FROM results r');
+      if (input.studentCode) {
+        expect(JSON.stringify(rawQuery.args[0])).toContain('student_code ILIKE');
+        expect(JSON.stringify(rawQuery.args[0])).toContain(input.studentCode);
+      }
+      if (input.examSessionId) {
+        expect(JSON.stringify(rawQuery.args[0])).toContain('exam_session_id =');
+        expect(JSON.stringify(rawQuery.args[0])).toContain(input.examSessionId);
+      }
+      if (input.minTotalScore !== undefined) expect(JSON.stringify(rawQuery.args[0])).toContain(String(input.minTotalScore));
+      if (input.maxTotalScore !== undefined) expect(JSON.stringify(rawQuery.args[0])).toContain(String(input.maxTotalScore));
     }
   });
 
   it('UT-RES004-02: phân trang và sắp xếp theo điểm tổng', async () => {
     const { prisma, repo } = setup();
-    const calls = [];
+    const calls: Array<{ sql: string; values: unknown[] }> = [];
     for (const [page, limit, sortOrder, skip] of [[1,10,'asc',0],[3,20,'desc',40]] as const) {
       const query = plainToInstance(ResultSearchDto, { page, limit, sortOrder });
       await repo.findManyBySearch(query);
-      const call = prisma.result.findMany.mock.calls.slice(-1)[0][0];
-      expect(call).toMatchObject({ skip, take: limit });
-      calls.push(call.orderBy);
+      const call = prisma.$queryRaw.mock.calls.slice(-1)[0] as unknown[];
+      calls.push(sqlParts(call));
+      expect(calls.at(-1)?.args).toEqual([expect.anything(), sortOrder, sortOrder, limit, skip]);
     }
-    // Assert requested sorting semantics, not a specific invalid Prisma JSON orderBy syntax.
-    // Current implementation sorts resultId descending for both requests, which violates the requirement.
-    const orders = calls.map(order => JSON.stringify(order));
-    expect(orders[0]).toMatch(/totalScore|total_score/i);
-    expect(orders[0]).toMatch(/asc/i);
-    expect(orders[1]).toMatch(/totalScore|total_score/i);
-    expect(orders[1]).toMatch(/desc/i);
+    expect(calls[0].sql).toMatch(/totalScore[\s\S]*ASC NULLS LAST/i);
+    expect(calls[1].sql).toMatch(/totalScore[\s\S]*DESC NULLS LAST/i);
   });
 
   it('UT-RES004-03: kiểm tra DTO tìm kiếm và phân trang', async () => {
@@ -86,6 +100,7 @@ describe('RES004 - Tìm kiếm và tra cứu kết quả', () => {
     prisma.result.findUnique.mockResolvedValueOnce(record(detail));
     expect(await service.getResultById('r-1')).toMatchObject({ scoreDetail: detail, examSessionId: null, examSessionCode: null });
     prisma.result.findMany.mockResolvedValue([{totalScore:7},{totalScore:'6.5'},null].map((s,i)=>record(s,'r-'+i)));
+    prisma.$queryRaw.mockResolvedValueOnce([{result_id:'r-0'},{result_id:'r-1'},{result_id:'r-2'}]);
     prisma.result.count.mockResolvedValue(3);
     const result = await service.searchResults(plainToInstance(ResultSearchDto, { page: 1, limit: 10 }));
     expect(result.data.map(x=>x.totalScore)).toEqual([7,6.5,null]);
