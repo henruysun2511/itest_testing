@@ -30,6 +30,12 @@ function createAuthServiceForGoogle() {
 }
 
 describe('ACC / 004 — Kiểm thử đơn vị đăng nhập Google & cập nhật hồ sơ', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+    jest.clearAllMocks();
+  });
+
   it('UT-ACC004-01: tự động liên kết tài khoản Google vào tài khoản cục bộ cùng email', async () => {
     const { service, accountService, roleService, teacherService, jwtService } = createAuthServiceForGoogle();
     const existingTeacher = { accountId: 'acc-gv01', roleId: 'r-gv', password: '$2b$10$existing', status: 'ACTIVE' };

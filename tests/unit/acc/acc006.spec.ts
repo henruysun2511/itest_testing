@@ -37,6 +37,8 @@ function createPasswordAccountService() {
 describe('ACC / 006 — Kiểm thử đơn vị đổi mật khẩu & đặt mật khẩu', () => {
   afterEach(() => {
     jest.restoreAllMocks();
+    jest.useRealTimers();
+    jest.clearAllMocks();
   });
 
   it('UT-ACC006-01: changePassword đối chiếu mật khẩu cũ, băm mật khẩu mới và lưu giá trị băm mới', async () => {

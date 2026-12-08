@@ -57,6 +57,8 @@ function createBulkAccountService() {
 describe('ACC / 007 — Kiểm thử đơn vị tạo tài khoản hàng loạt & giám thị tạo trong ca thi', () => {
   afterEach(() => {
     jest.restoreAllMocks();
+    jest.useRealTimers();
+    jest.clearAllMocks();
   });
 
   it('UT-ACC007-01: createManyByLocalSameRole chuẩn hóa vai trò, băm mật khẩu và tạo hàng loạt sinh viên trong transaction', async () => {

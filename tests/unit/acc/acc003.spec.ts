@@ -41,6 +41,12 @@ function createLocalAccountDeps() {
 }
 
 describe('ACC / 003 — Kiểm thử đơn vị tạo tài khoản cục bộ', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+    jest.clearAllMocks();
+  });
+
   const pipe = new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true });
 
   it('UT-ACC003-01: ADMIN tạo tài khoản LOCAL sinh đúng bản ghi tài khoản, hồ sơ và bản ghi chuyên biệt theo vai trò', async () => {

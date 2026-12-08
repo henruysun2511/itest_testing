@@ -34,6 +34,12 @@ function createAccountService() {
 }
 
 describe('ACC / 002 — Kiểm thử đơn vị quản lý trạng thái, xóa mềm & phân quyền', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+    jest.clearAllMocks();
+  });
+
   const pipe = new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true });
 
   it('UT-ACC002-01: changeStatus chuyển đổi INACTIVE và ACTIVE cho tài khoản khác hợp lệ', async () => {

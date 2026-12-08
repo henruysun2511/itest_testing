@@ -9,6 +9,12 @@ import { RolesGuard } from 'common/guards/role.guard';
 import { JwtAuthGuard } from 'modules/auth/guards/jwt-auth.guard';
 
 describe('ACC / 008 — Kiểm thử đơn vị quản lý vai trò & bảo vệ truy cập', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+    jest.clearAllMocks();
+  });
+
   it('UT-ACC008-01: CreateRoleDto kiểm tra bắt buộc, kiểu dữ liệu, trường tùy chọn và chuẩn hóa chữ hoa', async () => {
     const dto1 = plainToInstance(CreateRoleDto, { roleName: 'giam_sat', description: 'Giám sát' });
     expect(dto1.roleName).toBe('GIAM_SAT');

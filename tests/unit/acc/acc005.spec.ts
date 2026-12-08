@@ -24,6 +24,12 @@ function createAccountService() {
 }
 
 describe('ACC / 005 — Kiểm thử đơn vị khóa/mở khóa, xóa mềm & kiểm soát trạng thái', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+    jest.clearAllMocks();
+  });
+
   it('UT-ACC005-01: changeStatus cập nhật INACTIVE và ACTIVE cho tài khoản khác hợp lệ', async () => {
     const { service, accountRepo } = createAccountService();
     accountRepo.update.mockResolvedValueOnce({ accountId: 'acc-sv02', status: 'INACTIVE' });

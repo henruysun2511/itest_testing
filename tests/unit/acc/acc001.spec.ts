@@ -40,6 +40,12 @@ function createAuthService() {
 }
 
 describe('ACC / 001 — Kiểm thử đơn vị đăng nhập & phiên', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+    jest.clearAllMocks();
+  });
+
   it('UT-ACC001-01: validateUser trả về đúng thông tin tài khoản cho STUDENT, TEACHER và ADMIN', async () => {
     const { service, accountService, roleService, studentService, teacherService } = createAuthService();
     const passwordHash = await hashPassword('Student@123');
