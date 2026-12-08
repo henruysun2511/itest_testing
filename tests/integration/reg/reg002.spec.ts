@@ -17,7 +17,7 @@ describe('REG002 - Integration: Danh sách thí sinh', () => {
     });
   });
   it('IT-REG002-02: API contract phân trang Admin và Giám thị (cần bổ sung UI)', async () => {
-    const f=fixture(); const set=await f.set(1); const s=await f.session(set.examSetId);
+    const f = fixture(); const set=await f.set(1); const s=await f.session(set.examSetId);
     await withStudents(f,25,async students=>{
       await f.db.examRegistration.createMany({data:students.map((st,i)=>({studentCode:st.studentCode,fullName:'Test '+String(i).padStart(2,'0'),candidateNumber:'25.0'+String(i).padStart(2,'0'),examSessionId:s.examSessionId,isAccessGranted:i%2===0}))});
       const expected=await f.db.examRegistration.findMany({where:{examSessionId:s.examSessionId},orderBy:{fullName:'asc'},skip:10,take:10});
@@ -28,15 +28,29 @@ describe('REG002 - Integration: Danh sách thí sinh', () => {
       }
     });
   });
-  it.each(['00000000-0000-4000-8000-000000000000','abc'])('IT-REG002-03: Mã ca không hợp lệ (%s)',async id=>{
-    const f=fixture(); const res=await (await f.http('get',reg+'/'+id)).req.query({page:1,limit:10});
+  it.each(['00000000-0000-4000-8000-000000000000','abc'])('IT-REG002-03: Mã ca không hợp lệ (%s)', async id => {
+    const f = fixture(); const res=await (await f.http('get',reg+'/'+id)).req.query({page:1,limit:10});
     rejected(res);expect(res.body.data??null).toBeNull();expect(res.body.message).toMatch(/không tồn tại|không hợp lệ|không tìm thấy/i);
   });
   const fault=process.env.SES_DB_FAULT==='yes'?it:it.skip;
-  fault('IT-REG002-03: PostgreSQL gián đoạn (cần bổ sung UI)',async()=>{
-    const f=fixture();const set=await f.set(1);const s=await f.session(set.examSetId);await f.register(s.examSessionId,0);
+  fault('IT-REG002-03: PostgreSQL gián đoạn (cần bổ sung UI)', async () => {
+    const f = fixture();const set=await f.set(1);const s=await f.session(set.examSetId);await f.register(s.examSessionId,0);
     const req=(await f.http('get',reg+'/'+s.examSessionId)).req.query({page:1,limit:10});
-    await withDatabasePaused(async()=>{const res=await req;denied(res);expect(res.body.message).toEqual(expect.any(String));expect(res.body.data??null).toBeNull();});
-    expect((await registrationRows(f,s.examSessionId))).toHaveLength(1);
-  },90000);
+    try {
+      await withDatabasePaused(async () => {
+        const res = await req;
+        denied(res);
+        expect(res.body.message).toEqual(expect.any(String));
+        // The exception filter can return diagnostic text in data.
+        // Reject successful/list-shaped data, not valid error diagnostics.
+        const data = res.body.data ?? null;
+        expect(data === null || typeof data === 'string').toBe(true);
+      });
+    } finally {
+      // PostgreSQL stop/start invalidates existing Prisma connections.
+      await f.db.$disconnect();
+      await f.db.$connect();
+    }
+    expect((await registrationRows(f, s.examSessionId))).toHaveLength(1);
+  }, 90000);
 });

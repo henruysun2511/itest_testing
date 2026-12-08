@@ -2,10 +2,10 @@ import { randomUUID } from 'node:crypto';
 import { reg, sessions, teachers, ok, rejected, listData, registrationRows, useRegFixture, withStudents, payload, unknownCode } from './reg.helper';
 import { SEED_ACCOUNTS } from '@helpers/database/seed.constants';
 
-describe('REG004 - Integration: Quyền vào thi và giám sát',()=>{
-  const fixture=useRegFixture();
-  it('IT-REG004-01: Cấp/thu hồi quyền và join thật',async()=>{
-    const f=fixture();const set=await f.set(1);const s=await f.session(set.examSetId,undefined,{status:'IN_PROGRESS',isCameraRequired:false});const id=s.examSessionId;
+describe('REG004 - Integration: Quyền vào thi và giám sát', () => {
+  const fixture = useRegFixture();
+  it('IT-REG004-01: Cấp/thu hồi quyền và join thật', async () => {
+    const f = fixture();const set=await f.set(1);const s=await f.session(set.examSetId,undefined,{status:'IN_PROGRESS',isCameraRequired:false});const id=s.examSessionId;
     await f.register(id,0);await f.register(id,1);
     const route=reg+'/'+id+'/student/state';const a=f.students[0],b=f.students[1];
     await f.db.examRegistration.update({where:{studentCode_examSessionId:{studentCode:a.studentCode,examSessionId:id}},data:{isAccessGranted:false}});
@@ -20,8 +20,8 @@ describe('REG004 - Integration: Quyền vào thi và giám sát',()=>{
   });
   // BR-REG-004-04 is explicitly proposed in the source workbook; run only after approval.
   const proposed=process.env.REG_REGISTERED_ONLY_CONFIRMED==='yes'?it:it.skip;
-  proposed('IT-REG004-02: Cấp/thu hồi hàng loạt chỉ REGISTERED (BR đề xuất)',async()=>{
-    const f=fixture();const set=await f.set(1);const s=await f.session(set.examSetId);const id=s.examSessionId;
+  proposed('IT-REG004-02: Cấp/thu hồi hàng loạt chỉ REGISTERED (BR đề xuất)', async () => {
+    const f = fixture();const set=await f.set(1);const s=await f.session(set.examSetId);const id=s.examSessionId;
     await withStudents(f,5,async students=>{
       await f.db.examRegistration.createMany({data:students.map((st,i)=>({...payload(st.studentCode,i),dateOfBirth:new Date('2004-01-25'),examSessionId:id,status:i<3?'REGISTERED':i===3?'BLOCKED':'CANCELLED',isAccessGranted:i===3}))});
       const old=await registrationRows(f,id);
@@ -35,14 +35,14 @@ describe('REG004 - Integration: Quyền vào thi và giám sát',()=>{
       for(const o of observations){expect(o.after).toEqual(o.expected);expect(o.meta.total).toBe(5);expect(o.items).toHaveLength(5);for(const x of o.expected)expect(o.items).toEqual(expect.arrayContaining([expect.objectContaining({studentCode:x.studentCode,status:x.status,isAccessGranted:x.isAccessGranted})]));}
     });
   });
-  it.each(['unknown-student','unknown-session-student','unknown-session-all'])('IT-REG004-03: Định danh không tồn tại (%s)',async kind=>{
-    const f=fixture();const set=await f.set(1);const s=await f.session(set.examSetId);await f.register(s.examSessionId,0);const old=await registrationRows(f,s.examSessionId);
+  it.each(['unknown-student','unknown-session-student','unknown-session-all'])('IT-REG004-03: Định danh không tồn tại (%s)', async kind => {
+    const f = fixture();const set=await f.set(1);const s=await f.session(set.examSetId);await f.register(s.examSessionId,0);const old=await registrationRows(f,s.examSessionId);
     const id=kind==='unknown-student'?s.examSessionId:randomUUID();
     const res=await (await f.http('patch',reg+'/'+id+(kind==='unknown-session-all'?'/state':'/student/state'))).req.send(kind==='unknown-session-all'?{isAccessGranted:true}:{studentCode:kind==='unknown-student'?unknownCode():f.students[0].studentCode,isAccessGranted:true});
     expect(await registrationRows(f,s.examSessionId)).toEqual(old);rejected(res);
   });
-  it('IT-REG004-04: Thu hồi khi đang thi, giữ nháp và chặn resume',async()=>{
-    const f=fixture();const set=await f.set(1);const e=set.exams[0];const s=await f.session(set.examSetId,undefined,{status:'IN_PROGRESS'});const id=s.examSessionId;
+  it('IT-REG004-04: Thu hồi khi đang thi, giữ nháp và chặn resume', async () => {
+    const f = fixture();const set=await f.set(1);const e=set.exams[0];const s=await f.session(set.examSetId,undefined,{status:'IN_PROGRESS'});const id=s.examSessionId;
     await f.register(id,0);const a=await f.attempt(id,0,e.examId);
     const key=await f.draft(id,0,e.questionId);
     // Five entries, all actual question IDs in the isolated exam.
@@ -62,8 +62,8 @@ describe('REG004 - Integration: Quyền vào thi và giám sát',()=>{
       expect(await f.redis.hgetall(key)).toEqual(before);expect(await f.db.result.count({where:{examAttemptId:a.examAttemptId}})).toBe(0);rejected(res);
     }finally{await f.db.question.deleteMany({where:{questionId:{in:extraIds}}});}
   });
-  it('IT-REG004-05: Quyền giám sát trước và sau phân công (FR-REG-003)',async()=>{
-    const f=fixture();const set=await f.set(1);const s=await f.session(set.examSetId,undefined,{status:'IN_PROGRESS',date:new Date(Date.now()-300000)});const id=s.examSessionId;
+  it('IT-REG004-05: Quyền giám sát trước và sau phân công (FR-REG-003)', async () => {
+    const f = fixture();const set=await f.set(1);const s=await f.session(set.examSetId,undefined,{status:'IN_PROGRESS',date:new Date(Date.now()-300000)});const id=s.examSessionId;
     await f.register(id,0);const a=await f.attempt(id,0,set.exams[0].examId);
     const route='/exam-attempts/exam-sessions/'+id;const user=SEED_ACCOUNTS.TEACHER_2;
     const before=await (await f.http('get',route,user)).req.query({page:1,limit:10});

@@ -51,4 +51,6 @@ export async function withStudents<T>(f: SesFixture, count: number, run: (studen
     await f.db.account.deleteMany({ where: { accountId: { in: ids } } });
   }
 }
-export function useRegFixture() { return useFixture(); }
+export function useRegFixture() {
+  return useFixture('ITREG');
+}

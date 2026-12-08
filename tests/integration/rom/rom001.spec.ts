@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { api, denied, find, join, ok, pair, route, session, setup, sleep, stream, student, studentStream, teacher, useRomFixture } from './rom.helper';
 
-describe('ROM001 - Integration: Vào phòng thi và SSE',()=>{
-  const fixture=useRomFixture();
-  it('IT-ROM001-01: Vào thi lần đầu, DB và SSE',async()=>{
-    const f=fixture();const {s,e}=await setup(f);await f.register(s.examSessionId,0);
+describe('ROM001 - Integration: Vào phòng thi và SSE', () => {
+  const fixture = useRomFixture();
+  it('IT-ROM001-01: Vào thi lần đầu, DB và SSE', async () => {
+    const f = fixture();const {s,e}=await setup(f);await f.register(s.examSessionId,0);
     const events=await stream(f,s.examSessionId);
     try{
       const res=await join(f,s.examSessionId);const data=ok(res);
@@ -15,8 +15,8 @@ describe('ROM001 - Integration: Vào phòng thi và SSE',()=>{
       expect(await events.wait('STUDENT_JOINED')).toMatchObject({examSessionId:s.examSessionId,data:{studentCode:f.students[0].studentCode}});
     }finally{await events.close();}
   });
-  it('IT-ROM001-02: SSE chỉ nhận sự kiện đúng ca thi',async()=>{
-    const f=fixture();const {s,set}=await setup(f);const other=await f.session(set.examSetId,undefined,{status:'IN_PROGRESS'});
+  it('IT-ROM001-02: SSE chỉ nhận sự kiện đúng ca thi', async () => {
+    const f = fixture();const {s,set}=await setup(f);const other=await f.session(set.examSetId,undefined,{status:'IN_PROGRESS'});
     const events=await stream(f,s.examSessionId);
     try{
       ok(await (await f.http('patch',route(other.examSessionId)+'/pause-state')).req.send({isPaused:true}));
@@ -27,8 +27,8 @@ describe('ROM001 - Integration: Vào phòng thi và SSE',()=>{
       await sleep(2000);expect(events.events.every(x=>x.examSessionId===s.examSessionId)).toBe(true);
     }finally{await events.close();}
   });
-  it('IT-ROM001-03: Đóng ca, lưu kết quả và đóng cả hai luồng',async()=>{
-    const f=fixture();const {s,e}=await setup(f);const rows=await pair(f,s.examSessionId,e);
+  it('IT-ROM001-03: Đóng ca, lưu kết quả và đóng cả hai luồng', async () => {
+    const f = fixture();const {s,e}=await setup(f);const rows=await pair(f,s.examSessionId,e);
     const gv=await stream(f,s.examSessionId);
     try{const sv=await studentStream(f,s.examSessionId);try{
       const res=await (await f.http('post',route(s.examSessionId)+'/close',teacher)).req;ok(res);expect(res.body.message).toBe('Đóng ca thi thành công');
@@ -37,10 +37,10 @@ describe('ROM001 - Integration: Vào phòng thi và SSE',()=>{
       expect(await gv.wait('SESSION_STATUS_CHANGED')).toMatchObject({data:{status:'FINISHED'}});
       await gv.waitEnd();await sv.waitEnd();
     }finally{await sv.close();}}finally{await gv.close();}
-  },60000);
+  }, 60000);
   const face=process.env.ROM_AI_500==='yes'&&process.env.ROM_FACE_FILE&&process.env.ROM_FACE_EMBEDDING?it:it.skip;
-  face('IT-ROM001-04: AI HTTP 500 không tạo lượt hoặc SSE',async()=>{
-    const f=fixture();const {s}=await setup(f,1,{isCameraRequired:true});const reg=await f.register(s.examSessionId,0);
+  face('IT-ROM001-04: AI HTTP 500 không tạo lượt hoặc SSE', async () => {
+    const f = fixture();const {s}=await setup(f,1,{isCameraRequired:true});const reg=await f.register(s.examSessionId,0);
     const accountId=f.students[0].accountId;const profile=await f.db.profile.findUniqueOrThrow({where:{accountId}});
     const embedding=JSON.parse(readFileSync(process.env.ROM_FACE_EMBEDDING!,'utf8'));
     if(!Array.isArray(embedding)||embedding.length!==128||!embedding.every(Number.isFinite))throw new Error('Invalid synthetic embedding');
@@ -52,9 +52,9 @@ describe('ROM001 - Integration: Vào phòng thi và SSE',()=>{
       expect((await f.db.examRegistration.findUniqueOrThrow({where:{examRegistrationId:reg.examRegistrationId}})).faceVerificationResult).toBe(reg.faceVerificationResult);
       await sleep(2000);expect(events.events.filter(x=>x.type==='STUDENT_JOINED')).toHaveLength(0);
     }finally{await events.close();}}finally{await f.db.profile.update({where:{accountId},data:{faceEmbedding:profile.faceEmbedding}});}
-  },60000);
-  it('IT-ROM001-05: Multer giới hạn ảnh 5 MiB',async()=>{
-    const f=fixture();const {s}=await setup(f,1,{isCameraRequired:true});await f.register(s.examSessionId,0);
+  }, 60000);
+  it('IT-ROM001-05: Multer giới hạn ảnh 5 MiB', async () => {
+    const f = fixture();const {s}=await setup(f,1,{isCameraRequired:true});await f.register(s.examSessionId,0);
     const accountId=f.students[0].accountId;const profile=await f.db.profile.findUniqueOrThrow({where:{accountId}});
     // Empty embedding makes service rejection distinguishable from Multer rejection without contacting AI.
     await f.db.profile.update({where:{accountId},data:{faceEmbedding:[]}});
