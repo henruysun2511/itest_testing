@@ -57,7 +57,7 @@ body:
     attributes:
       label: "Môi trường, phiên bản và commit FE/BE"
     validations:
-      required: true
+      required: false
   - type: textarea
     id: preconditions
     attributes:
