@@ -22,7 +22,7 @@ describe('SES002 - Integration: Tra cứu ca thi', () => {
     const f=fixture(); const set=await f.set(1);
     const match=await f.session(set.examSetId,'KTPM');
     await f.session(set.examSetId,'OTHER');
-    const {items}=listData(await (await f.http('get',api)).req.query({examSessionCode:f.prefix+'-KTPM',page:1,limit:10,sortBy:'date',sortOrder:'desc'}));
+    const {items}=listData(await (await f.http('get',api+'/search')).req.query({examSessionCode:f.prefix+'-KTPM',page:1,limit:10}));
     expect(items.map((x:any)=>x.examSessionId)).toEqual([match.examSessionId]);
     // API contract only; browser evidence is separately required for this case.
   });
@@ -41,7 +41,7 @@ describe('SES002 - Integration: Tra cứu ca thi', () => {
     expect(filtered.items.map((x:any)=>x.examSessionId)).toEqual([rows[0].examSessionId]);
   });
   it('IT-SES002-04: Giảng viên lọc ca theo học phần', async () => {
-    const f=fixture(); const c1=await f.course(),c2=await f.course(),c3=await f.course([f.otherTeacher]);
+    const f=fixture(); const c1=await f.course(),c2=await f.course([f.otherTeacher]),c3=await f.course([f.otherTeacher]);
     const sets=await Promise.all([c1,c2,c3].map(c=>f.set(1,c)));
     const expected=[];
     for(let i=0;i<3;i++) for(let j=0;j<i+2;j++){const s=await f.session(sets[i].examSetId,'COURSE-'+i+'-'+j);if(i===0)expected.push(s.examSessionId);}
