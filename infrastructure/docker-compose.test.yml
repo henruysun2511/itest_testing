@@ -19,3 +19,18 @@ services:
       - "6380:6379"
     volumes:
       - ./redis/redis.conf:/usr/local/etc/redis/redis.conf:ro
+
+  face-recognition-api:
+    build:
+      context: ../../itest_ai
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../../itest_ai/data:/app/data
+      - ../../itest_ai/app:/app/app
+    environment:
+      DEBUG: "True"
+      TOLERANCE: "0.6"
+      MODEL: hog
+    command: python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000

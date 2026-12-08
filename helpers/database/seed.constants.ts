@@ -1,0 +1,57 @@
+export const SEED_PASSWORD = 'Passw0rd!';
+
+export const SEED_DEPARTMENTS = {
+  CNTT: 'CNTT',
+  OTHER: 'QTKD-SEED',
+} as const;
+
+export const SEED_COURSES = {
+  MAIN: 'ITEST-101',
+} as const;
+
+export const SEED_ACCOUNTS = {
+  ADMIN: 'admin',
+  TEACHER_1: 'gv01',
+  TEACHER_2: 'gv02',
+  TEACHER_UNASSIGNED: 'gv03',
+  STUDENT_1: 'sv01',
+  STUDENT_2: 'sv02',
+  STUDENT_3: 'sv03',
+  STUDENT_4: 'sv04',
+  STUDENT_OTHER_DEPT: 'sv05',
+  STUDENT_INACTIVE: 'sv_inactive',
+} as const;
+
+export const SEED_EXAM_SET_NAME = 'iTEST Seed Exam Set';
+
+export const SEED_EXAMS = {
+  ACCEPTED: 'iTEST Seed Exam',
+  PENDING: 'iTEST Seed Exam Pending',
+  REJECTED: 'iTEST Seed Exam Rejected',
+  SOFT_DELETED: 'iTEST Seed Exam Deleted',
+} as const;
+
+export const SEED_GROUP_IDS = {
+  PART_1: 'itest-seed-group-p1',
+  PART_2: 'itest-seed-group-p2',
+  PENDING: 'itest-seed-group-pending',
+} as const;
+
+export const SEED_SESSIONS = {
+  NOT_STARTED: 'ITEST-SEED-NOT-STARTED',
+  IN_PROGRESS: 'ITEST-SEED-IN-PROGRESS',
+  PAUSE: 'ITEST-SEED-PAUSE',
+  FINISHED: 'ITEST-SEED-FINISHED',
+  LOCKED: 'ITEST-SEED-LOCKED',
+  CAMERA_REQUIRED: 'ITEST-SEED-CAMERA',
+} as const;
+
+export const SEED_FIXED_IDS = {
+  AUDIT_SUCCESS: '11111111-1111-4111-8111-111111111101',
+  AUDIT_FAILED: '11111111-1111-4111-8111-111111111102',
+  FRAUD_TAB: '22222222-2222-4222-8222-222222222201',
+  FRAUD_NO_FACE: '22222222-2222-4222-8222-222222222202',
+  FRAUD_FACE_MISMATCH: '22222222-2222-4222-8222-222222222203',
+  HANDLING_WARNING: '33333333-3333-4333-8333-333333333301',
+  HANDLING_SUSPENSION: '33333333-3333-4333-8333-333333333302',
+} as const;

@@ -8,13 +8,18 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "typeRoots": ["./node_modules/@types", "../itest_be/node_modules/@types"],
     "baseUrl": ".",
     "paths": {
       "@config/*": ["config/*"],
       "@helpers/*": ["helpers/*"],
       "@mocks/*": ["mocks/*"],
       "@fixtures/*": ["fixtures/*"],
-      "@playwright-pom/*": ["playwright/*"]
+      "@playwright-pom/*": ["playwright/*"],
+      "@be/*": ["../itest_be/src/*"],
+      "*": ["*", "../itest_be/src/*", "../itest_be/node_modules/*"]
     }
   },
   "include": ["config/**/*.ts", "tests/**/*.ts", "playwright/**/*.ts", "helpers/**/*.ts", "mocks/**/*.ts", "scripts/**/*.ts"],
