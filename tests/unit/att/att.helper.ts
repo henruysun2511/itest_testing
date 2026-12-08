@@ -102,6 +102,8 @@ export function createExamAttemptService(opts: { realDraftService?: boolean; red
     findById: jest.fn(),
     findByIdWithStudent: jest.fn(),
     update: jest.fn(),
+    findManyByExamSessionId: jest.fn(),
+    countByExamSessionIdWithFilters: jest.fn(),
   };
   const examSessionService = { findById: jest.fn(), findDetailWithStudent: jest.fn() };
   const examService = { hasEssayByExamId: jest.fn() };
@@ -113,6 +115,8 @@ export function createExamAttemptService(opts: { realDraftService?: boolean; red
   };
   const studentAnswerService = { createMany: jest.fn() };
   const questionAnswerService = { getAnswersByExamId: jest.fn() };
+  const faceVerificationQueue = { faceVerification: jest.fn() };
+  const fraudDetailService = { create: jest.fn() };
   const tx = {
     result: { deleteMany: jest.fn(), upsert: jest.fn() },
     studentAnswer: { deleteMany: jest.fn() },
@@ -135,13 +139,13 @@ export function createExamAttemptService(opts: { realDraftService?: boolean; red
     examService as any,
     {} as any,
     {} as any,
-    {} as any,
+    fraudDetailService as any,
     log as any,
     examRegistrationService as any,
     redisService as any,
     studentAnswerService as any,
     questionAnswerService as any,
-    {} as any,
+    faceVerificationQueue as any,
     examDraftService,
     prisma as any,
     sse as any,
@@ -150,5 +154,6 @@ export function createExamAttemptService(opts: { realDraftService?: boolean; red
   return {
     service, examAttemptRepo, examSessionService, examService, examRegistrationService, redisService,
     studentAnswerService, questionAnswerService, examDraftService, prisma, tx, sse, logger: log,
+    faceVerificationQueue, fraudDetailService,
   };
 }
