@@ -15,7 +15,8 @@ MODULES = "ACC QST EXM SES REG ROM ATT MON RES NFR-SEC NFR-PERF".split()
 LEVELS = "Unit Integration System Security Performance Regression".split()
 SELECTS = {
     "Status": ["Todo", "In Progress", "In Review", "Retest", "Done"],
-    "Type": ["Testing Task", "Bug", "Environment"],
+    # GitHub reserves the field name "Type" for its built-in issue type support.
+    "Work Type": ["Testing Task", "Bug", "Environment"],
     "Module": MODULES,
     "Test Level": LEVELS,
     "Priority": ["Cao", "Trung bình", "Thấp"],
@@ -131,11 +132,11 @@ def issue_data(i):
     body = i.get("body") or ""
     m = re.search(r"<!-- itest-qa:([^:]+):([^ ]+) -->", body)
     if i["number"] == 1 and i["title"].startswith("[ENV]"):
-        return {"Type": "Environment"}, ["type:environment"]
+        return {"Work Type": "Environment"}, ["type:environment"]
     if not m:
         return None
     mod, level = m.groups()
-    data = {"Type": "Testing Task"}
+    data = {"Work Type": "Testing Task"}
     labels = ["type:test-task"]
     if mod in MODULES:
         data["Module"] = mod

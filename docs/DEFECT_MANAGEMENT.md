@@ -17,7 +17,7 @@ Severity (chỉ lỗi): S1 Blocker (chặn luồng chính), S2 Critical (ảnh h
 Ghi mã test case gốc, FR/NFR, môi trường, commit FE/BE, tiền điều kiện, bước tái hiện, expected/actual, bằng chứng và liên kết PR. Dùng Ref # thay cho từ khóa tự đóng lỗi. Xác minh cảnh báo ZAP trước khi tạo bug. Chỉ kiểm thử bảo mật/hiệu năng trên môi trường được phép. Không đăng secret, dữ liệu sinh viên hoặc bằng chứng nhạy cảm lên repo công khai.
 
 ## Project
-Project dùng chung iTEST – Testing & QA; Status, Type, Module, Test Level, Priority, Severity, Test Case IDs, Requirement ID và Assignees. Board nhóm theo Status; Table lọc Module, Assignee, Test Level. Iteration/Due date chỉ khi nhóm có lịch thực tế. Dùng script .github/scripts/setup-qa-project.py để tạo Project/fields/labels; sau đó cấu hình views và workflow trên giao diện. Các trường trong Issue Form không tự đồng bộ sang Project; cập nhật khi triage. Không tạo lỗi giả hoặc Issue cho từng ca.
+Project dùng chung iTEST – Testing & QA; Status, Work Type, Module, Test Level, Priority, Severity, Test Case IDs, Requirement ID và Assignees. Board nhóm theo Status; Table lọc Module, Assignee, Test Level. Iteration/Due date chỉ khi nhóm có lịch thực tế. Dùng script .github/scripts/setup-qa-project.py để tạo Project/fields/labels; sau đó cấu hình views và workflow trên giao diện. Các trường trong Issue Form không tự đồng bộ sang Project; cập nhật khi triage. Không tạo lỗi giả hoặc Issue cho từng ca.
 
 ## Khởi tạo Project và Labels bằng GitHub CLI
 
@@ -35,8 +35,8 @@ Lệnh không có --apply chỉ đọc và hiển thị dự kiến. Script tạ
 
 ### Cấu hình giao diện sau khi chạy script
 - Board: đặt layout Board, group by Status; kiểm tra Todo, In Progress, In Review, Retest, Done.
-- Table: bật Module, Test Level, Type, Priority, Severity, Assignees, Test Case IDs, Requirement ID; lọc theo nhu cầu.
-- Bug Tracking: table lọc Type = Bug; phân loại và cập nhật Severity/Priority khi triage.
+- Table: bật Module, Test Level, Work Type, Priority, Severity, Assignees, Test Case IDs, Requirement ID; lọc theo nhu cầu.
+- Bug Tracking: table lọc Work Type = Bug; phân loại và cập nhật Severity/Priority khi triage.
 - Roadmap tùy chọn: chỉ tạo khi nhóm thống nhất lịch thực tế.
 - Workflows: item added → Todo; issue reopened → Todo hoặc In Progress theo triage; issue closed → Done. Không bật cơ chế tự đóng bug khi merge PR. Chuyển Retest khi bản sửa sẵn sàng và QA xác nhận trước khi Done.
 - Mẫu Issue Form không tự đồng bộ field/label của Issue mới; gắn nhãn, thêm vào Project và điền field trong triage. Label ở FE/BE cần được tạo riêng nếu nhóm muốn thống nhất cả ba repo.
