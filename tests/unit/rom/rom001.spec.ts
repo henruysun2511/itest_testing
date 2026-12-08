@@ -1,9 +1,15 @@
 import { BadRequestException, NotFoundException } from '@nestjs/common';
-import * as platform from '@nestjs/platform-express';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { SAFE_MESSAGES } from 'common/constants';
 import { ImageUploadInterceptor } from 'common/interceptors/upload.interceptor';
 import { ExamSessionService } from 'modules/exam-session/services/exam-session.service';
 import { ExamSessionSseService } from 'modules/exam-session/services/exam-session-sse.service';
+
+// Mock the barrel export before the upload decorator imports it; its getter is not configurable.
+jest.mock('@nestjs/platform-express', () => {
+  const actual = jest.requireActual('@nestjs/platform-express');
+  return { ...actual, FileInterceptor: jest.fn(actual.FileInterceptor) };
+});
 
 const sessionId = '3a3b2c1d-4e5f-4789-aaaa-bbbbccccdddd';
 const studentId = 'f7d0b8ab-7403-4f8f-b2c4-e2e02ac4bd0a';
@@ -135,9 +141,12 @@ describe('ROM / 001 — Kiểm thử đơn vị', () => {
   });
 
   it('UT-ROM001-09: kiểm tra MIME và dung lượng ảnh', () => {
-    const spy = jest.spyOn(platform, 'FileInterceptor');
+    const interceptor = jest.mocked(FileInterceptor);
+    interceptor.mockClear();
     ImageUploadInterceptor();
-    const options = spy.mock.calls[0][1]!;
+    expect(interceptor).toHaveBeenCalledTimes(1);
+    expect(interceptor).toHaveBeenCalledWith('file', expect.any(Object));
+    const options = interceptor.mock.calls[0][1]!;
     expect(options.limits?.fileSize).toBe(5242880);
     for (const mimetype of ['image/jpeg', 'image/png', 'image/webp']) {
       const cb = jest.fn();
