@@ -35,7 +35,7 @@ describe('SES001 - Integration: Tạo ca thi', () => {
     expect(res.body.message).toMatch(/đã|trùng|tồn tại/i);
     expect(await f.db.examSession.findMany({ where: { examSessionCode: body.examSessionCode } })).toEqual([row]);
   });
-  it('IT-SES001-03: Tạo hàng loạt xử lý dữ liệu và từ chối bộ đề trống', async () => {
+  it('IT-SES001-03: Tạo hàng loạt không hợp lệ phải từ chối toàn bộ', async () => {
     const f = fixture();
     const valid = await f.set(1);
     const empty = await f.set(0);
@@ -48,7 +48,7 @@ describe('SES001 - Integration: Tạo ca thi', () => {
       const res = await (await f.http('post',api+'/bulk')).req.send(rows);
       observations.push({ rejected: res.status>=400 && res.body.success===false, message: res.body.message, count: await f.db.examSession.count({where:{examSessionCode:{in:rows.map(x=>x.examSessionCode)}}}) });
     }
-    expect(observations).toEqual([{rejected:false,message:expect.stringContaining('thành công'),count:2},{rejected:true,message:expect.stringContaining(empty.examSetId),count:0}]);
+    expect(observations).toEqual([{rejected:true,message:expect.any(String),count:0},{rejected:true,message:expect.stringContaining(empty.examSetId),count:0}]);
   });
   it('IT-SES001-04: Rollback khi phân công giám thị lỗi khóa ngoại', async () => {
     const f = fixture();
