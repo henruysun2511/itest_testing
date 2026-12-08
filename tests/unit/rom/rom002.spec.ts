@@ -44,9 +44,9 @@ describe('ROM / 002 — Kiểm thử đơn vị', () => {
   it('UT-ROM002-08: tính thời gian đã thi chính xác cho lượt thi đang chạy và đã ngắt', () => {
     jest.useFakeTimers().setSystemTime(new Date('2026-12-04T09:00:00Z'));
     const { service } = attemptService();
-    expect(service.calculateNextConsumedTime({ status: ExamAttemptStatus.IN_PROGRESS, startTime: new Date('2026-12-08T10:00:00Z'), consumedTime: 0 } as any)).toBe(3600);
-    expect(service.calculateNextConsumedTime({ status: ExamAttemptStatus.IN_PROGRESS, startTime: new Date('2026-12-08T10:00:00Z'), lastResumedAt: new Date('2026-12-04T08:55:00Z'), consumedTime: 120 } as any)).toBe(420);
+    expect(service.calculateNextConsumedTime({ status: ExamAttemptStatus.IN_PROGRESS, startTime: new Date('2026-12-04T08:00:00Z'), consumedTime: 0 } as any)).toBe(3600);
+    expect(service.calculateNextConsumedTime({ status: ExamAttemptStatus.IN_PROGRESS, startTime: new Date('2026-12-04T08:00:00Z'), lastResumedAt: new Date('2026-12-04T08:55:00Z'), consumedTime: 120 } as any)).toBe(420);
     expect(service.calculateNextConsumedTime({ status: ExamAttemptStatus.IN_PROGRESS, lastResumedAt: new Date('2026-12-04T09:00:05Z'), consumedTime: 0 } as any)).toBe(0);
-    expect(service.calculateNextConsumedTime({ status: ExamAttemptStatus.DISCONNECTED, startTime: new Date('2026-12-08T10:00:00Z'), consumedTime: 300 } as any)).toBe(300);
+    expect(service.calculateNextConsumedTime({ status: ExamAttemptStatus.DISCONNECTED, startTime: new Date('2026-12-04T08:00:00Z'), consumedTime: 300 } as any)).toBe(300);
   });
 });
