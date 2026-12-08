@@ -1,62 +1,111 @@
-name: Báo lỗi (Bug Report)
-description: Ghi nhận lỗi phát hiện trong quá trình kiểm thử iTEST
-title: "[BUG][PHAN_HE] Mô tả ngắn gọn lỗi"
+name: "Báo lỗi (Bug Report)"
+description: "Ghi nhận lỗi iTEST đã xác minh"
+title: "[BUG][MODULE] "
 labels: ["bug"]
 body:
-  - type: input
-    id: test_case_id
+  - type: dropdown
+    id: module
     attributes:
-      label: Mã test case / Requirement ID
-      placeholder: "Ví dụ: TC_QST_001 / FR-QST-01"
+      label: "Module"
+      options:
+        - "ACC"
+        - "QST"
+        - "EXM"
+        - "SES"
+        - "REG"
+        - "ROM"
+        - "ATT"
+        - "MON"
+        - "RES"
+        - "NFR-SEC"
+        - "NFR-PERF"
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: "Test Level"
+      options:
+        - "Unit"
+        - "Integration"
+        - "System"
+        - "Security"
+        - "Performance"
+        - "Regression"
+    validations:
+      required: true
+  - type: input
+    id: requirement
+    attributes:
+      label: "Requirement ID"
     validations:
       required: true
   - type: textarea
+    id: test_cases
+    attributes:
+      label: "Test Case IDs"
+    validations:
+      required: true
+  - type: input
+    id: drive
+    attributes:
+      label: "Link Excel / RTM trên Drive"
+    validations:
+      required: false
+  - type: textarea
     id: environment
     attributes:
-      label: Môi trường
-      placeholder: "Phiên bản, commit FE/BE, trình duyệt, cấu hình liên quan"
+      label: "Môi trường, phiên bản và commit FE/BE"
     validations:
       required: true
   - type: textarea
     id: preconditions
     attributes:
-      label: Tiền điều kiện và dữ liệu kiểm thử
-      placeholder: "Dữ liệu đủ tái hiện (đã loại bỏ thông tin nhạy cảm)"
+      label: "Tiền điều kiện và dữ liệu kiểm thử"
+    validations:
+      required: false
   - type: textarea
     id: steps
     attributes:
-      label: Các bước tái hiện
-      value: |
-        1.
-        2.
-        3.
+      label: "Các bước tái hiện"
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: Kết quả mong đợi
+      label: "Kết quả mong đợi"
     validations:
       required: true
   - type: textarea
     id: actual
     attributes:
-      label: Kết quả thực tế
+      label: "Kết quả thực tế"
     validations:
       required: true
   - type: dropdown
     id: severity
     attributes:
-      label: Severity / Priority
+      label: "Severity"
       options:
-        - "S1 - Blocker / High"
-        - "S2 - Critical / High"
-        - "S3 - Major / Medium"
-        - "S4 - Minor / Low"
+        - "S1 - Blocker"
+        - "S2 - Critical"
+        - "S3 - Major"
+        - "S4 - Minor"
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "Priority"
+      options:
+        - "Cao"
+        - "Trung bình"
+        - "Thấp"
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
-      label: Bằng chứng
-      placeholder: "Screenshot, log, trace, báo cáo hoặc URL workflow run"
+      label: "Bằng chứng đã loại bỏ dữ liệu nhạy cảm / link workflow run"
+    validations:
+      required: false
