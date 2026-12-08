@@ -2,10 +2,10 @@ import { randomUUID } from 'node:crypto';
 import { assignments, ok, rejected, remove, sessions, teachers, unassignedSession, useRegFixture, withStudents, payload, unknownCode, registrationRows } from './reg.helper';
 import { SEED_ACCOUNTS } from '@helpers/database/seed.constants';
 
-describe('REG003 - Integration: Phân công giám thị',()=>{
-  const fixture=useRegFixture();
-  it('IT-REG003-01: Phân công và truy vấn danh sách',async()=>{
-    const f=fixture();const set=await f.set(1);const s=await unassignedSession(f,set.examSetId);
+describe('REG003 - Integration: Phân công giám thị', () => {
+  const fixture = useRegFixture();
+  it('IT-REG003-01: Phân công và truy vấn danh sách', async () => {
+    const f = fixture();const set=await f.set(1);const s=await unassignedSession(f,set.examSetId);
     const teacherIds=[f.teacher,f.otherTeacher];
     const res=await (await f.http('post',teachers)).req.send({examSessionId:s.examSessionId,teacherIds});
     expect(ok(res)).toMatchObject({count:2,examSessionId:s.examSessionId});expect(res.body.message).toBe('Phân công giám thị thành công');
@@ -14,15 +14,15 @@ describe('REG003 - Integration: Phân công giám thị',()=>{
     expect(list).toHaveLength(2);
     for(const teacherId of teacherIds){const t=await f.db.teacher.findUniqueOrThrow({where:{teacherId},include:{account:{include:{profile:true}}}});expect(list).toEqual(expect.arrayContaining([expect.objectContaining({teacherId,teacher:expect.objectContaining({teacherCode:t.teacherCode,account:expect.objectContaining({profile:expect.objectContaining({fullName:t.account.profile?.fullName})})})})]));}
   });
-  it.each(['unknown-session','unknown-teacher','student-id'])('IT-REG003-02: Phân công sai và rollback (%s)',async kind=>{
-    const f=fixture();const set=await f.set(1);const s=await unassignedSession(f,set.examSetId);const old=await assignments(f,s.examSessionId);
+  it.each(['unknown-session','unknown-teacher','student-id'])('IT-REG003-02: Phân công sai và rollback (%s)', async kind => {
+    const f = fixture();const set=await f.set(1);const s=await unassignedSession(f,set.examSetId);const old=await assignments(f,s.examSessionId);
     const examSessionId=kind==='unknown-session'?randomUUID():s.examSessionId;
     const teacherIds=kind==='unknown-session'?[f.teacher]:kind==='unknown-teacher'?[f.otherTeacher,randomUUID()]:[f.students[0].studentId];
     const res=await (await f.http('post',teachers)).req.send({examSessionId,teacherIds});
     expect(await assignments(f,s.examSessionId)).toEqual(old);rejected(res);
   });
-  it.each(['same-start','overlap','create-session'])('IT-REG003-03: Từ chối trùng lịch (%s)',async kind=>{
-    const f=fixture();const set=await f.set(1);const start=new Date(Date.now()+2*86400000);
+  it.each(['same-start','overlap','create-session'])('IT-REG003-03: Từ chối trùng lịch (%s)', async kind => {
+    const f = fixture();const set=await f.set(1);const start=new Date(Date.now()+2*86400000);
     const existing=await f.session(set.examSetId,undefined,{date:start,duration:90});
     if(kind==='create-session'){
       const body=f.body(set.examSetId,'CONFLICT',{date:new Date(start.getTime()+30*60000).toISOString(),teacherIds:[f.teacher]});
@@ -35,13 +35,13 @@ describe('REG003 - Integration: Phân công giám thị',()=>{
     }
     expect((await assignments(f,existing.examSessionId)).map(x=>x.teacherId)).toEqual([f.teacher]);
   });
-  it('IT-REG003-04: Không được gỡ giám thị khi ca đang diễn ra',async()=>{
-    const f=fixture();const set=await f.set(1);const s=await f.session(set.examSetId,undefined,{status:'IN_PROGRESS'});const old=await assignments(f,s.examSessionId);
+  it('IT-REG003-04: Không được gỡ giám thị khi ca đang diễn ra', async () => {
+    const f = fixture();const set=await f.set(1);const s=await f.session(set.examSetId,undefined,{status:'IN_PROGRESS'});const old=await assignments(f,s.examSessionId);
     const res=await remove(f,teachers+'/'+old[0].examSessionTeacherId);
     expect(await assignments(f,s.examSessionId)).toEqual(old);rejected(res);
   });
-  it('IT-REG003-04: Gỡ trước giờ thi, sau đó từ chối 5 thao tác giám thị',async()=>{
-    const f=fixture();const set=await f.set(1);const s=await f.session(set.examSetId);const id=s.examSessionId;
+  it('IT-REG003-04: Gỡ trước giờ thi, sau đó từ chối 5 thao tác giám thị', async () => {
+    const f = fixture();const set=await f.set(1);const s=await f.session(set.examSetId);const id=s.examSessionId;
     const old=await assignments(f,id);const assignmentId=old[0].examSessionTeacherId;
     ok(await remove(f,teachers+'/'+assignmentId));expect(await assignments(f,id)).toEqual([]);
     await f.db.examSession.update({where:{examSessionId:id},data:{status:'IN_PROGRESS'}});
@@ -73,5 +73,5 @@ describe('REG003 - Integration: Phân công giám thị',()=>{
         const again=await remove(f,teachers+'/'+assignmentId);rejected(again);expect(again.body.message).toMatch(/Không tìm thấy dữ liệu/i);
       }finally{await f.db.account.deleteMany({where:{username}});}
     });
-  },90000);
+  }, 90000);
 });
