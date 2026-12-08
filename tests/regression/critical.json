@@ -1,0 +1,5 @@
+{
+  "suite": "critical",
+  "description": "Bộ kiểm thử các luồng trọng yếu (Critical Path)",
+  "cases": []
+}

@@ -1,0 +1,14 @@
+{
+  "frontend": {
+    "repo": "itest",
+    "commit": ""
+  },
+  "backend": {
+    "repo": "itest_backend",
+    "commit": ""
+  },
+  "aiFace": {
+    "repo": "Api_Face",
+    "commit": ""
+  }
+}

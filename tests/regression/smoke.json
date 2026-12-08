@@ -1,0 +1,5 @@
+{
+  "suite": "smoke",
+  "description": "Bộ kiểm thử khói (Smoke) chạy nhanh sau mỗi lần deploy",
+  "cases": []
+}

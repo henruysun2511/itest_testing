@@ -1,0 +1,25 @@
+name: System Tests (Playwright)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 18 * * *"
+
+jobs:
+  system-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: echo "Run Playwright tests (config/playwright/playwright.config.ts)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: system-test-allure
+          path: |
+            allure-results/
+            allure-report/
+            reports/system/
+          if-no-files-found: ignore

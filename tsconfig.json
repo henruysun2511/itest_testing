@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@config/*": ["config/*"],
+      "@helpers/*": ["helpers/*"],
+      "@mocks/*": ["mocks/*"],
+      "@fixtures/*": ["fixtures/*"],
+      "@playwright-pom/*": ["playwright/*"]
+    }
+  },
+  "include": ["config/**/*.ts", "tests/**/*.ts", "playwright/**/*.ts", "helpers/**/*.ts", "mocks/**/*.ts", "scripts/**/*.ts"],
+  "exclude": ["node_modules", "dist", "coverage", "allure-results", "allure-report"]
+}
