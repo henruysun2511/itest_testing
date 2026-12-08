@@ -1,0 +1,142 @@
+name: Set up iTEST test dependencies
+description: Check out the backend/frontend repositories and prepare the isolated test app when requested.
+inputs:
+  repository-token:
+    description: Token with read access to itest_backend and itest repositories when they are private.
+    required: true
+  backend-ref:
+    description: Backend branch, tag, or SHA to test.
+    required: false
+    default: main
+  frontend-ref:
+    description: Frontend branch, tag, or SHA to test.
+    required: false
+    default: main
+  include-frontend:
+    description: Check out and install the frontend repository.
+    required: false
+    default: 'false'
+  start-services:
+    description: Run Prisma migrations, seed test data, and start the backend/frontend.
+    required: false
+    default: 'false'
+  start-frontend:
+    description: Start the frontend after dependencies are installed.
+    required: false
+    default: 'true'
+runs:
+  using: composite
+  steps:
+    - name: Check out backend
+      uses: actions/checkout@v6
+      with:
+        repository: henruysun2511/itest_backend
+        ref: ${{ inputs.backend-ref }}
+        token: ${{ inputs.repository-token }}
+        path: itest_be
+        persist-credentials: false
+
+    - name: Check out frontend
+      if: ${{ inputs.include-frontend == 'true' }}
+      uses: actions/checkout@v6
+      with:
+        repository: henruysun2511/itest
+        ref: ${{ inputs.frontend-ref }}
+        token: ${{ inputs.repository-token }}
+        path: itest_fe
+        persist-credentials: false
+
+    - name: Link sibling paths used by the test configuration
+      shell: bash
+      run: |
+        ln -sfn "$GITHUB_WORKSPACE/itest_be" "$GITHUB_WORKSPACE/../itest_be"
+        if [[ "${{ inputs.include-frontend }}" == "true" ]]; then
+          ln -sfn "$GITHUB_WORKSPACE/itest_fe" "$GITHUB_WORKSPACE/../itest_fe"
+        fi
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: 22
+        cache: npm
+        cache-dependency-path: |
+          package-lock.json
+          itest_be/package-lock.json
+
+    - name: Install test dependencies
+      shell: bash
+      run: npm ci
+
+    - name: Install backend dependencies
+      shell: bash
+      working-directory: itest_be
+      env:
+        DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5433/itest_test
+      run: npm ci
+
+    - name: Install frontend dependencies
+      if: ${{ inputs.include-frontend == 'true' }}
+      shell: bash
+      working-directory: itest_fe
+      run: npm ci
+
+    - name: Generate Prisma client
+      shell: bash
+      working-directory: itest_be
+      env:
+        DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5433/itest_test
+      run: npx prisma generate
+
+    - name: Prepare isolated app environment
+      if: ${{ inputs.start-services == 'true' }}
+      shell: bash
+      run: bash .github/scripts/write-ci-env.sh
+
+    - name: Prepare isolated test database schema
+      if: ${{ inputs.start-services == 'true' }}
+      shell: bash
+      working-directory: itest_be
+      env:
+        DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5433/itest_test
+        DIRECT_URL: postgresql://postgres:postgres@127.0.0.1:5433/itest_test
+      run: npx prisma db push
+
+    - name: Seed isolated test database
+      if: ${{ inputs.start-services == 'true' }}
+      shell: bash
+      run: npm run db:seed
+
+    - name: Start backend and wait for readiness
+      if: ${{ inputs.start-services == 'true' }}
+      shell: bash
+      working-directory: itest_be
+      run: |
+        mkdir -p "$GITHUB_WORKSPACE/reports/setup"
+        nohup npm run start:dev > "$GITHUB_WORKSPACE/reports/setup/backend.log" 2>&1 &
+        echo $! > "$GITHUB_WORKSPACE/reports/setup/backend.pid"
+        for attempt in $(seq 1 90); do
+          if curl --fail --silent http://127.0.0.1:3000/api-docs > /dev/null; then
+            exit 0
+          fi
+          sleep 2
+        done
+        cat "$GITHUB_WORKSPACE/reports/setup/backend.log"
+        exit 1
+
+    - name: Start frontend and wait for readiness
+      if: ${{ inputs.start-services == 'true' && inputs.include-frontend == 'true' && inputs.start-frontend == 'true' }}
+      shell: bash
+      working-directory: itest_fe
+      env:
+        NEXT_PUBLIC_API_URL: http://127.0.0.1:3000/api/v1
+      run: |
+        nohup npm run dev -- --hostname 0.0.0.0 > "$GITHUB_WORKSPACE/reports/setup/frontend.log" 2>&1 &
+        echo $! > "$GITHUB_WORKSPACE/reports/setup/frontend.pid"
+        for attempt in $(seq 1 90); do
+          if curl --fail --silent http://127.0.0.1:3001/auth/login > /dev/null; then
+            exit 0
+          fi
+          sleep 2
+        done
+        cat "$GITHUB_WORKSPACE/reports/setup/frontend.log"
+        exit 1

@@ -1,22 +1,119 @@
 name: Security Tests
 
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: "0 19 * * 6"
+    - cron: '0 19 * * 6'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   security-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: itest_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d itest_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        command: redis-server --requirepass testpass
+        ports:
+          - 6380:6379
+        options: >-
+          --health-cmd "redis-cli -a testpass ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+
+      - uses: ./.github/actions/setup-test-app
         with:
-          node-version: 20
-      - run: echo "Run Security tests (config/jest/jest.security.config.ts) & OWASP ZAP"
-      - uses: actions/upload-artifact@v4
+          repository-token: ${{ secrets.ITEST_REPOSITORIES_TOKEN || github.token }}
+          backend-ref: ${{ vars.ITEST_BACKEND_REF || 'main' }}
+          frontend-ref: ${{ vars.ITEST_FRONTEND_REF || 'main' }}
+          include-frontend: 'true'
+          start-services: 'true'
+
+      - name: Run automated API security tests
+        id: api-security
+        continue-on-error: true
+        run: |
+          mkdir -p reports/security
+          npm run test:security -- --runInBand --passWithNoTests --json --outputFile=reports/security/jest-results.json
+
+      - name: Audit test-runner dependencies
+        id: audit-testing
+        continue-on-error: true
+        run: |
+          mkdir -p reports/security
+          npm audit --audit-level=high --json > reports/security/npm-audit-testing.json
+
+      - name: Audit backend dependencies
+        id: audit-backend
+        continue-on-error: true
+        working-directory: itest_be
+        run: npm audit --audit-level=high --json > "$GITHUB_WORKSPACE/reports/security/npm-audit-backend.json"
+
+      - name: Audit frontend dependencies
+        id: audit-frontend
+        continue-on-error: true
+        working-directory: itest_fe
+        run: npm audit --audit-level=high --json > "$GITHUB_WORKSPACE/reports/security/npm-audit-frontend.json"
+
+      - name: Run OWASP ZAP baseline against isolated local backend
+        id: zap
+        continue-on-error: true
+        uses: zaproxy/action-baseline@v0.15.0
+        with:
+          target: http://127.0.0.1:3000/api-docs
+          cmd_options: '-I -J reports/security/zap.json -r reports/security/zap.html'
+          allow_issue_writing: false
+          fail_action: true
+
+      - name: Upload security reports and service logs
         if: always()
+        uses: actions/upload-artifact@v5
         with:
-          name: security-test-reports
-          path: reports/security/
-          if-no-files-found: ignore
+          name: security-test-results-${{ github.run_number }}
+          path: |
+            reports/security/
+            reports/setup/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Fail if a security check failed
+        if: always()
+        env:
+          API_SECURITY_RESULT: ${{ steps.api-security.outcome }}
+          TESTING_AUDIT_RESULT: ${{ steps.audit-testing.outcome }}
+          BACKEND_AUDIT_RESULT: ${{ steps.audit-backend.outcome }}
+          FRONTEND_AUDIT_RESULT: ${{ steps.audit-frontend.outcome }}
+          ZAP_RESULT: ${{ steps.zap.outcome }}
+        run: |
+          failed=0
+          for result in "$API_SECURITY_RESULT" "$TESTING_AUDIT_RESULT" "$BACKEND_AUDIT_RESULT" "$FRONTEND_AUDIT_RESULT" "$ZAP_RESULT"; do
+            if [[ "$result" != "success" ]]; then
+              failed=1
+            fi
+          done
+          exit "$failed"

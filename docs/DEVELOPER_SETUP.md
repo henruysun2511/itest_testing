@@ -1,6 +1,6 @@
 # Hướng dẫn developer iTEST
 
-Tài liệu này hướng dẫn chuẩn bị workspace Windows/PowerShell, chạy các dịch vụ local, làm thay đổi code và đẩy code lên GitHub. Bốn thư mục `itest_fe`, `itest_be`, `itest_ai`, `itest_testing` là **bốn Git repository riêng**. Compose chung đặt trong `itest_testing/infrastructure` và cần đủ các thư mục cùng cấp.
+Đây là runbook thao tác dành cho thành viên làm việc trên repository **`itest_testing`**: từ chuẩn bị workspace, chạy môi trường kiểm thử, viết/chạy test đến commit và push thay đổi. Các repository `itest_fe`, `itest_be` và `itest_ai` chỉ được clone/chạy khi cần làm dịch vụ phụ trợ cho kiểm thử; phạm vi code của hướng dẫn này chỉ là `itest_testing`. Bốn thư mục là **bốn Git repository riêng**. Compose chung đặt trong `itest_testing/infrastructure` và cần đủ các thư mục cùng cấp.
 
 ## 1. Cài công cụ
 

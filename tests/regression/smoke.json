@@ -1,5 +1,9 @@
 {
   "suite": "smoke",
-  "description": "Bộ kiểm thử khói (Smoke) chạy nhanh sau mỗi lần deploy",
-  "cases": []
+  "description": "Fast smoke regression for the current SES coverage",
+  "cases": {
+    "unit": ["tests/unit/ses/ses004.spec.ts"],
+    "integration": [],
+    "system": []
+  }
 }

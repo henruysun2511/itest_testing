@@ -1,5 +1,9 @@
 {
   "suite": "critical",
-  "description": "Bộ kiểm thử các luồng trọng yếu (Critical Path)",
-  "cases": []
+  "description": "Critical SES unit and API integration regression",
+  "cases": {
+    "unit": ["tests/unit/ses/ses001.spec.ts", "tests/unit/ses/ses004.spec.ts"],
+    "integration": ["tests/integration/ses/ses001.spec.ts"],
+    "system": []
+  }
 }

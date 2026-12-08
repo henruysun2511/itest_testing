@@ -2,25 +2,44 @@ name: Unit Tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'unit-*']
   pull_request:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: unit-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   unit-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+
+      - uses: ./.github/actions/setup-test-app
         with:
-          node-version: 20
-      - run: echo "Run Jest unit tests (config/jest/jest.unit.config.ts)"
-      - uses: actions/upload-artifact@v4
+          repository-token: ${{ secrets.ITEST_REPOSITORIES_TOKEN || github.token }}
+          backend-ref: ${{ vars.ITEST_BACKEND_REF || 'main' }}
+          include-frontend: 'false'
+          start-services: 'false'
+
+      - name: Run Jest unit tests with coverage
+        run: |
+          mkdir -p reports/unit
+          npm run test:unit -- --runInBand --coverage --coverageDirectory=reports/unit/coverage --json --outputFile=reports/unit/jest-results.json
+
+      - name: Upload unit test results
         if: always()
+        uses: actions/upload-artifact@v5
         with:
-          name: unit-test-reports
+          name: unit-test-results-${{ github.run_number }}
           path: |
             reports/unit/
             coverage/
-          if-no-files-found: ignore
+          if-no-files-found: warn
+          retention-days: 14

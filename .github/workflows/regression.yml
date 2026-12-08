@@ -1,25 +1,94 @@
 name: Regression Suite
 
 on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       suite:
-        description: "Bộ hồi quy (smoke | critical | full)"
+        description: Regression suite to run
+        type: choice
+        options: [smoke, critical, full]
         required: true
-        default: "smoke"
+        default: smoke
+
+permissions:
+  contents: read
+
+concurrency:
+  group: regression-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   regression:
     runs-on: ubuntu-latest
+    timeout-minutes: 75
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: itest_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d itest_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        command: redis-server --requirepass testpass
+        ports:
+          - 6380:6379
+        options: >-
+          --health-cmd "redis-cli -a testpass ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+
+      - uses: ./.github/actions/setup-test-app
         with:
-          node-version: 20
-      - run: echo "Run regression runner (tests/regression/regression-runner.ts)"
-      - uses: actions/upload-artifact@v4
+          repository-token: ${{ secrets.ITEST_REPOSITORIES_TOKEN || github.token }}
+          backend-ref: ${{ vars.ITEST_BACKEND_REF || 'main' }}
+          frontend-ref: ${{ vars.ITEST_FRONTEND_REF || 'main' }}
+          include-frontend: 'true'
+          start-services: 'true'
+
+      - name: Install Playwright Chromium
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.suite == 'full' }}
+        run: npx playwright install --with-deps chromium
+
+      - name: Set up Java for Allure CLI
+        if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.suite == 'full' }}
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Run selected regression suite
+        run: npm run test:regression -- "${{ github.event.inputs.suite || 'smoke' }}"
+
+      - name: Generate Allure report for system tests
+        if: ${{ always() && hashFiles('allure-results/**') != '' }}
+        run: npm run allure:generate
+
+      - name: Upload regression, Allure, and service logs
         if: always()
+        uses: actions/upload-artifact@v5
         with:
-          name: regression-reports
-          path: reports/regression/
-          if-no-files-found: ignore
+          name: regression-results-${{ github.event.inputs.suite || 'smoke' }}-${{ github.run_number }}
+          path: |
+            reports/regression/
+            reports/system/
+            reports/setup/
+            allure-results/
+            allure-report/
+          if-no-files-found: warn
+          retention-days: 30

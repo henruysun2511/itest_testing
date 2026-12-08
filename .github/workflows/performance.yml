@@ -1,20 +1,105 @@
-name: Performance Tests (k6 & Lighthouse)
+name: Performance Tests (k6 & Lighthouse CI)
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 18 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: performance-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   performance-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: itest_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d itest_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        command: redis-server --requirepass testpass
+        ports:
+          - 6380:6379
+        options: >-
+          --health-cmd "redis-cli -a testpass ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+
+      - uses: ./.github/actions/setup-test-app
         with:
-          node-version: 20
-      - run: echo "Run k6 scenarios & Lighthouse CI (config/lighthouse/lighthouserc.cjs)"
-      - uses: actions/upload-artifact@v4
+          repository-token: ${{ secrets.ITEST_REPOSITORIES_TOKEN || github.token }}
+          backend-ref: ${{ vars.ITEST_BACKEND_REF || 'main' }}
+          frontend-ref: ${{ vars.ITEST_FRONTEND_REF || 'main' }}
+          include-frontend: 'true'
+          start-services: 'true'
+          start-frontend: 'false'
+
+      - name: Build frontend for production measurements
+        working-directory: itest_fe
+        env:
+          NEXT_PUBLIC_API_URL: http://127.0.0.1:3000/api/v1
+        run: npm run build
+
+      - name: Start production frontend
+        working-directory: itest_fe
+        env:
+          PORT: 3001
+        run: |
+          nohup npm run start > "$GITHUB_WORKSPACE/reports/setup/frontend.log" 2>&1 &
+          echo $! > "$GITHUB_WORKSPACE/reports/setup/frontend.pid"
+          for attempt in $(seq 1 90); do
+            if curl --fail --silent http://127.0.0.1:3001/auth/login > /dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat "$GITHUB_WORKSPACE/reports/setup/frontend.log"
+          exit 1
+
+      - name: Set up Grafana k6
+        uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: '1.8.3'
+
+      - name: Run k6 smoke load scenario
+        env:
+          BACKEND_URL: http://127.0.0.1:3000/api/v1
+        run: |
+          mkdir -p reports/performance
+          k6 run --summary-export=reports/performance/k6-summary.json tests/performance/k6/smoke/smoke.js
+
+      - name: Run Lighthouse CI
+        env:
+          FRONTEND_URL: http://127.0.0.1:3001/auth/login
+        run: |
+          npx --yes --package=@lhci/cli@0.16.1 lhci autorun --config=config/lighthouse/lighthouserc.cjs
+
+      - name: Upload performance reports and service logs
         if: always()
+        uses: actions/upload-artifact@v5
         with:
-          name: performance-test-reports
-          path: reports/performance/
-          if-no-files-found: ignore
+          name: performance-test-results-${{ github.run_number }}
+          path: |
+            reports/performance/
+            reports/setup/
+          if-no-files-found: warn
+          retention-days: 30

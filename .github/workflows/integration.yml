@@ -2,23 +2,69 @@ name: Integration Tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'unit-*']
   pull_request:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: integration-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   integration-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: itest_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d itest_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        command: redis-server --requirepass testpass
+        ports:
+          - 6380:6379
+        options: >-
+          --health-cmd "redis-cli -a testpass ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+
+      - uses: ./.github/actions/setup-test-app
         with:
-          node-version: 20
-      - run: echo "Run Jest + Supertest integration tests (config/jest/jest.integration.config.ts)"
-      - uses: actions/upload-artifact@v4
+          repository-token: ${{ secrets.ITEST_REPOSITORIES_TOKEN || github.token }}
+          backend-ref: ${{ vars.ITEST_BACKEND_REF || 'main' }}
+          include-frontend: 'false'
+          start-services: 'true'
+
+      - name: Run Jest integration tests
+        run: |
+          mkdir -p reports/integration
+          npm run test:integration -- --runInBand --json --outputFile=reports/integration/jest-results.json
+
+      - name: Upload integration reports and service logs
         if: always()
+        uses: actions/upload-artifact@v5
         with:
-          name: integration-test-reports
-          path: reports/integration/
-          if-no-files-found: ignore
+          name: integration-test-results-${{ github.run_number }}
+          path: |
+            reports/integration/
+            reports/setup/
+          if-no-files-found: warn
+          retention-days: 14

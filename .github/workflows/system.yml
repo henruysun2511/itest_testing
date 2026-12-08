@@ -1,25 +1,88 @@
 name: System Tests (Playwright)
 
 on:
+  push:
+    branches: [main, 'unit-*']
+  pull_request:
+    branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: "0 18 * * *"
+    - cron: '0 18 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: system-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   system-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: itest_test
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d itest_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        command: redis-server --requirepass testpass
+        ports:
+          - 6380:6379
+        options: >-
+          --health-cmd "redis-cli -a testpass ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+
+      - uses: ./.github/actions/setup-test-app
         with:
-          node-version: 20
-      - run: echo "Run Playwright tests (config/playwright/playwright.config.ts)"
-      - uses: actions/upload-artifact@v4
+          repository-token: ${{ secrets.ITEST_REPOSITORIES_TOKEN || github.token }}
+          backend-ref: ${{ vars.ITEST_BACKEND_REF || 'main' }}
+          frontend-ref: ${{ vars.ITEST_FRONTEND_REF || 'main' }}
+          include-frontend: 'true'
+          start-services: 'true'
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Set up Java for Allure CLI
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Run Playwright system tests
+        run: |
+          mkdir -p reports/system
+          npm run test:system
+
+      - name: Generate Allure HTML report
+        if: ${{ always() && hashFiles('allure-results/**') != '' }}
+        run: npm run allure:generate
+
+      - name: Upload Playwright and Allure reports
         if: always()
+        uses: actions/upload-artifact@v5
         with:
-          name: system-test-allure
+          name: system-test-allure-${{ github.run_number }}
           path: |
             allure-results/
             allure-report/
             reports/system/
-          if-no-files-found: ignore
+            reports/setup/
+          if-no-files-found: warn
+          retention-days: 14

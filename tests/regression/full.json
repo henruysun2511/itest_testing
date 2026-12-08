@@ -1,5 +1,14 @@
 {
   "suite": "full",
-  "description": "Toàn bộ bộ kiểm thử hồi quy tự động",
-  "cases": []
+  "description": "All currently implemented SES unit, integration, and system tests",
+  "cases": {
+    "unit": [
+      "tests/unit/ses/ses001.spec.ts",
+      "tests/unit/ses/ses002.spec.ts",
+      "tests/unit/ses/ses003.spec.ts",
+      "tests/unit/ses/ses004.spec.ts"
+    ],
+    "integration": ["tests/integration/ses/ses001.spec.ts"],
+    "system": ["tests/system/ses/ses001.spec.ts"]
+  }
 }
