@@ -11,7 +11,10 @@ const constraintsOf = async (plain: object, prop: string) => (await errorsOf(pla
 
 describe('MON001 - Unit Tests (FR-MON-001: Theo dõi danh sách lượt làm bài)', () => {
   beforeEach(() => jest.spyOn(console, 'log').mockImplementation(() => undefined));
-  afterEach(() => jest.restoreAllMocks());
+  afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+  });
 
   it('UT-MON001-01: Bộ lọc status / fraudLevel chỉ nhận đúng giá trị enum', async () => {
     for (const status of ['IN_PROGRESS', 'PAUSE', 'COMPLETED', 'DISCONNECTED', 'TRANSFERRED']) {
@@ -87,17 +90,22 @@ describe('MON001 - Unit Tests (FR-MON-001: Theo dõi danh sách lượt làm bà
     const received: any[] = [];
     const subscription = sse.subscribeToSession('A').subscribe((e) => received.push(e));
 
-    sse.notifyViolation('A', { studentId: 'stu-1', studentCode: 'SV20260001', violationType: 'TAB_SWITCHING' });
-    sse.notifyAttemptPaused('B', { status: 'PAUSE', updatedAttempts: [] });
-    expect(() => sse.emitEvent({ examSessionId: 'C', type: 'STUDENT_JOINED', data: {}, timestamp: new Date() } as any)).not.toThrow();
+    try {
+      sse.notifyViolation('A', { studentId: 'stu-1', studentCode: 'SV20260001', violationType: 'TAB_SWITCHING' });
+      sse.notifyAttemptPaused('B', { status: 'PAUSE', updatedAttempts: [] });
+      expect(() => sse.emitEvent({ examSessionId: 'C', type: 'STUDENT_JOINED', data: {}, timestamp: new Date() } as any)).not.toThrow();
 
-    expect(received).toHaveLength(1);
-    expect(received[0]).toMatchObject({ examSessionId: 'A', type: 'STUDENT_VIOLATION', timestamp: expect.any(Date) });
+      expect(received).toHaveLength(1);
+      expect(received[0]).toMatchObject({ examSessionId: 'A', type: 'STUDENT_VIOLATION', timestamp: expect.any(Date) });
 
-    const before = sse.getStats().totalSubscribers;
-    subscription.unsubscribe();
-    const after = sse.getStats();
-    expect(after.totalSubscribers).toBe(before - 1);
-    expect(after.activeSessions).toBe(1); // ghi nhận: ca A không bị xóa khỏi Map (rò rỉ bộ nhớ nhẹ)
+      const before = sse.getStats().totalSubscribers;
+      subscription.unsubscribe();
+      const after = sse.getStats();
+      expect(after.totalSubscribers).toBe(before - 1);
+      expect(after.activeSessions).toBe(1); // ghi nhận: ca A không bị xóa khỏi Map (rò rỉ bộ nhớ nhẹ)
+    } finally {
+      subscription.unsubscribe();
+      sse.closeSession('A');
+    }
   });
 });

@@ -34,6 +34,11 @@ function handlingService() {
 }
 
 describe('MON004 - Unit Tests (FR-MON-004: Xử lý vi phạm)', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+  });
+
   it('UT-MON004-01: Chỉ lập quyết định khi ca thi IN_PROGRESS', async () => {
     for (const status of ['NOT_STARTED', 'PAUSE', 'FINISHED', null]) {
       const { service, examSessionService, teacherService, attemptService, prisma } = handlingService();

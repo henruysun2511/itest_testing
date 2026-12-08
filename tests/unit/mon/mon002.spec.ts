@@ -24,7 +24,10 @@ function processor() {
 }
 
 describe('MON002 - Unit Tests (FR-MON-002: Xác thực khuôn mặt định kỳ)', () => {
-  afterEach(() => jest.restoreAllMocks());
+  afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+  });
 
   it('UT-MON002-01: Thiếu ảnh hoặc ảnh vượt 50 KB thì bỏ qua, không đưa vào hàng đợi', async () => {
     let ctx = createExamAttemptService();

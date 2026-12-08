@@ -24,7 +24,11 @@ function fraudService(warningCount = 0) {
 }
 
 describe('MON003 - Unit Tests (FR-MON-003: Ghi nhận hành vi vi phạm)', () => {
-  afterEach(() => jest.restoreAllMocks());
+  afterEach(() => {
+    jest.restoreAllMocks();
+    (requestIp.getClientIp as jest.Mock).mockReset();
+    jest.useRealTimers();
+  });
 
   it('UT-MON003-01: Tăng warningCount và ánh xạ fraudLevel theo ngưỡng', async () => {
     const levels = [null, 'LOW', 'MEDIUM', 'MEDIUM', 'HIGH', 'HIGH'];
