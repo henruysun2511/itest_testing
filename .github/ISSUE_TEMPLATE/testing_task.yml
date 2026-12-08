@@ -1,0 +1,75 @@
+name: "Nhiệm vụ kiểm thử"
+description: "Triển khai nhóm ca kiểm thử iTEST"
+title: "[MODULE][LEVEL] "
+body:
+  - type: dropdown
+    id: module
+    attributes:
+      label: "Module"
+      options:
+        - "ACC"
+        - "QST"
+        - "EXM"
+        - "SES"
+        - "REG"
+        - "ROM"
+        - "ATT"
+        - "MON"
+        - "RES"
+        - "NFR-SEC"
+        - "NFR-PERF"
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: "Test Level"
+      options:
+        - "Unit"
+        - "Integration"
+        - "System"
+        - "Security"
+        - "Performance"
+        - "Regression"
+    validations:
+      required: true
+  - type: input
+    id: requirement
+    attributes:
+      label: "Requirement ID"
+    validations:
+      required: true
+  - type: textarea
+    id: test_cases
+    attributes:
+      label: "Test Case IDs"
+    validations:
+      required: true
+  - type: input
+    id: drive
+    attributes:
+      label: "Link Excel / RTM trên Drive"
+    validations:
+      required: false
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "Priority"
+      options:
+        - "Cao"
+        - "Trung bình"
+        - "Thấp"
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Phạm vi, công cụ và phương thức kiểm thử"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Điều kiện hoàn thành: thực thi, bằng chứng, Excel/RTM, PR nếu có"
+    validations:
+      required: true
