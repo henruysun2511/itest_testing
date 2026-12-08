@@ -1,8 +1,17 @@
-## Mô tả thay đổi
-- Mã test case / Requirement liên quan:
-- Phạm vi kiểm thử: (Unit / Integration / System / Security / Performance / Regression)
+## Mục đích và phạm vi
+- Module / Test Level:
+- Requirement ID / Test Case IDs:
+- Issue liên quan (dùng Ref #, không dùng Fixes/Closes cho lỗi chưa retest):
+- Commit FE/BE và môi trường:
 
-## Checklist trước khi merge
-- [ ] Đã chạy kiểm thử liên quan và xác nhận đạt kết quả mong đợi
-- [ ] Không chứa thông tin nhạy cảm (token, mật khẩu, dữ liệu sinh viên thật)
-- [ ] Đã cập nhật tài liệu / RTM nếu có thay đổi mã ca kiểm thử
+## Cách chạy và kết quả
+- Lệnh / bước chạy:
+- Kết quả thực tế, báo cáo và artifact:
+- Ảnh hưởng / hồi quy cần chạy:
+
+## Checklist
+- [ ] Đã chạy kiểm thử liên quan và ghi nhận kết quả thực tế.
+- [ ] Đã cập nhật Excel trên Drive và RTM nếu cần.
+- [ ] Không commit token, mật khẩu, storage state hoặc dữ liệu cá nhân.
+- [ ] Đã liên kết Issue và bằng chứng phù hợp.
+- [ ] Nếu sửa lỗi: chuyển sang Retest; chỉ đóng Issue khi QA xác nhận.
