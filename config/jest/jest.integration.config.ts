@@ -5,4 +5,5 @@ export default {
   displayName: 'integration',
   testMatch: ['<rootDir>/tests/integration/**/*.spec.ts'],
   testTimeout: 30000,
+  moduleDirectories: ['node_modules', '<rootDir>/../itest_be/node_modules'],
 };
