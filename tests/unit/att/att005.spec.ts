@@ -5,9 +5,9 @@ import { SAFE_MESSAGES } from 'common/constants';
 import { SubmitExamDto } from 'modules/exam-attempt/dtos/submit-exam.dto';
 import { createExamAttemptService } from './att.helper';
 
-const qa = (questionId: string, correctAnswer: string[], points: number, partIndex = 1) => ({
+const qa = (questionId: string, correctAnswer: string[], points: number, partIndex = 1, questionType = 'SINGLE_CHOICE') => ({
   examId: 'exam-1',
-  question: { questionId, group: { part: { partIndex } } },
+  question: { questionId, questionType, group: { part: { partIndex } } },
   correctAnswer,
   points,
 });
@@ -173,9 +173,16 @@ describe('ATT005 - Unit Tests (FR-ATT-005: Nộp bài và chấm điểm)', () =
       questionAnswers: [qa('q1', ['A'], 1), qa('q2', ['B'], 1), qa('q3', ['C'], 1)] as any,
     });
 
-    await expect(result).rejects.toThrow();
-    expect(tx.examAttempt.update).not.toHaveBeenCalled();
-    expect(tx.result.upsert).not.toHaveBeenCalled();
+    const outcome = await result.then(
+      () => ({ rejected: false }),
+      (error: unknown) => ({ rejected: error instanceof Error }),
+    );
+    expect({
+      ...outcome,
+      answerWrites: studentAnswerService.createMany.mock.calls.length,
+      attemptWrites: tx.examAttempt.update.mock.calls.length,
+      resultWrites: tx.result.upsert.mock.calls.length,
+    }).toEqual({ rejected: true, answerWrites: 1, attemptWrites: 0, resultWrites: 0 });
   });
 
   it('UT-ATT005-09: Ràng buộc SubmitExamDto', async () => {
@@ -188,7 +195,7 @@ describe('ATT005 - Unit Tests (FR-ATT-005: Nộp bài và chấm điểm)', () =
 
   it('UT-ATT005-10: Câu tự luận có correctAnswer = [\'\'] không được tính vào maxScore / totalQuestions', async () => {
     const { service } = createExamAttemptService();
-    const preloaded: any[] = [qa('q1', ['A'], 2), qa('q5', [''], 3)];
+    const preloaded: any[] = [qa('q1', ['A'], 2), qa('q5', [''], 3, 1, 'ESSAY')];
 
     await expect(
       service.calculateScore('exam-1', [{ questionId: 'q1', answer: 'A' }, { questionId: 'q5', answer: 'Bài luận' }], preloaded),

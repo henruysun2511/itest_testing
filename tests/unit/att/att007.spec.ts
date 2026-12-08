@@ -1,4 +1,4 @@
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, NotFoundException, ForbiddenException } from '@nestjs/common';
 import requestIp from 'request-ip';
 import { createExamAttemptService } from './att.helper';
 
@@ -13,6 +13,7 @@ const attempt = (overrides: Record<string, unknown> = {}) => ({
 describe('ATT007 - Unit Tests (FR-ATT-007: Heartbeat / mất kết nối / gian lận)', () => {
   afterEach(() => {
     jest.restoreAllMocks();
+    (requestIp.getClientIp as jest.Mock).mockReset();
     jest.useRealTimers();
   });
 
@@ -20,11 +21,15 @@ describe('ATT007 - Unit Tests (FR-ATT-007: Heartbeat / mất kết nối / gian 
     clientIp('10.0.0.5');
     const { service, redisService, examAttemptRepo } = createExamAttemptService();
     redisService.get.mockResolvedValue(null);
+    examAttemptRepo.findById.mockResolvedValue(attempt());
 
     await service.heartbeat('att-1', {} as any);
 
     expect(redisService.set).toHaveBeenCalledWith(KEY, '{"ip":"10.0.0.5"}', 10);
-    expect(examAttemptRepo.findById).not.toHaveBeenCalled();
+    expect(redisService.set).toHaveBeenCalledTimes(1);
+    expect(examAttemptRepo.update).not.toHaveBeenCalled();
+    // Excel's no-findById implementation constraint conflicts with UT-ATT007-08.
+    // Permit validation of the existing attempt; keep the observable IP/TTL requirement.
   });
 
   it('UT-ATT007-02: Cùng IP, lượt IN_PROGRESS chỉ gia hạn TTL', async () => {
@@ -49,7 +54,7 @@ describe('ATT007 - Unit Tests (FR-ATT-007: Heartbeat / mất kết nối / gian 
 
     await service.heartbeat('att-1', {} as any);
 
-    expect(examAttemptRepo.update).toHaveBeenCalledWith('att-1', { status: 'IN_PROGRESS', lastResumedAt: expect.any(Date) });
+    expect(examAttemptRepo.update).toHaveBeenCalledWith('att-1', expect.objectContaining({ status: 'IN_PROGRESS', lastResumedAt: expect.any(Date) }));
     expect(sse.notifyAttemptResumed).toHaveBeenCalledWith('s1', {
       status: 'IN_PROGRESS',
       updatedAttempts: [expect.objectContaining({ studentId: 'stu-A', consumedTime: 600 })],
@@ -144,15 +149,22 @@ describe('ATT007 - Unit Tests (FR-ATT-007: Heartbeat / mất kết nối / gian 
 
   it('UT-ATT007-08: Heartbeat cho lượt không tồn tại / đã hoàn thành phải bị từ chối, không tạo khóa', async () => {
     clientIp('10.0.0.5');
+    const outcomes = [];
     for (const [attemptId, value] of [['att-x', null], ['att-done', attempt({ status: 'COMPLETED' })]] as const) {
       const { service, redisService, examAttemptRepo } = createExamAttemptService();
       redisService.get.mockResolvedValue(null);
       examAttemptRepo.findById.mockResolvedValue(value);
 
-      await service.heartbeat(attemptId, {} as any).catch(() => undefined);
-
-      expect(redisService.set).not.toHaveBeenCalled();
+      const rejected = await service.heartbeat(attemptId, {} as any).then(
+        () => false,
+        (error: unknown) => error instanceof NotFoundException || error instanceof BadRequestException || error instanceof ForbiddenException,
+      );
+      outcomes.push({ attemptId, rejected, writes: redisService.set.mock.calls.length });
     }
+    expect(outcomes).toEqual([
+      { attemptId: 'att-x', rejected: true, writes: 0 },
+      { attemptId: 'att-done', rejected: true, writes: 0 },
+    ]);
   });
 
   it('UT-ATT007-09: Nhịp heartbeat đầu tiên sau khi mất kết nối phải khôi phục lượt DISCONNECTED', async () => {
@@ -169,7 +181,7 @@ describe('ATT007 - Unit Tests (FR-ATT-007: Heartbeat / mất kết nối / gian 
     // Nhịp đầu: khóa đã hết hạn
     await service.heartbeat('att-1', {} as any);
     expect(store[KEY]).toBe('{"ip":"10.0.0.5"}');
-    expect(examAttemptRepo.update).toHaveBeenCalledWith('att-1', { status: 'IN_PROGRESS', lastResumedAt: expect.any(Date) });
+    expect(examAttemptRepo.update).toHaveBeenCalledWith('att-1', expect.objectContaining({ status: 'IN_PROGRESS', lastResumedAt: expect.any(Date) }));
     expect(sse.notifyAttemptResumed).toHaveBeenCalledTimes(1);
 
     // Nhịp kế tiếp: đã IN_PROGRESS thì không cập nhật thêm

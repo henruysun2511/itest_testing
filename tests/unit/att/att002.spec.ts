@@ -18,6 +18,11 @@ function draftService() {
 }
 
 describe('ATT002 - Unit Tests (FR-ATT-002: Hiển thị đề / lưu nháp)', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+  });
+
   it('UT-ATT002-01: toJoinExamSessionDetail chỉ trả về các trường được phép', () => {
     const { service } = createExamSessionService();
     const examDetail = { examId: 'exam-A', examCode: '101', parts: sampleParts(1, 1, 2) };
@@ -45,12 +50,22 @@ describe('ATT002 - Unit Tests (FR-ATT-002: Hiển thị đề / lưu nháp)', ()
     const groupArg = partsArg.select.questionGroup;
     const questionArg = groupArg.select.questions;
 
-    expect(partsArg.select.mediaUrls).toBe(true);
-    expect(groupArg.select.mediaUrls).toBe(true);
-    expect(questionArg.select).not.toHaveProperty('answers');
-    expect(partsArg.orderBy).toEqual({ partIndex: 'asc' });
-    expect(groupArg.orderBy).toEqual({ groupIndex: 'asc' });
-    expect(questionArg.orderBy).toEqual({ questionNumber: 'asc' });
+    // Compare independent requirements together so a missing media field does not hide the other checks.
+    expect({
+      partMedia: partsArg.select.mediaUrls,
+      groupMedia: groupArg.select.mediaUrls,
+      exposesAnswers: Object.prototype.hasOwnProperty.call(questionArg.select, 'answers'),
+      partOrder: partsArg.orderBy,
+      groupOrder: groupArg.orderBy,
+      questionOrder: questionArg.orderBy,
+    }).toEqual({
+      partMedia: true,
+      groupMedia: true,
+      exposesAnswers: false,
+      partOrder: { partIndex: 'asc' },
+      groupOrder: { groupIndex: 'asc' },
+      questionOrder: { questionNumber: 'asc' },
+    });
   });
 
   it('UT-ATT002-03: Đảo đề giữ nguyên phân cấp phần → nhóm → câu và thứ tự lựa chọn', () => {
