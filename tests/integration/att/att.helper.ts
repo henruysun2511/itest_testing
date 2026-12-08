@@ -196,7 +196,7 @@ export class AttFixture {
   }
 
   /** Trigger lỗi DB chỉ áp dụng cho đúng bản ghi test; tự gỡ khi cleanup. */
-  async failOn(table: 'results' | 'exam_sessions', op: 'INSERT' | 'UPDATE', column: string, value: string) {
+  async failOn(table: 'results' | 'exam_sessions' | 'exam_attempts', op: 'INSERT' | 'UPDATE', column: string, value: string) {
     const name = ('itatt_fail_' + randomUUID().replace(/-/g, '')).slice(0, 40);
     await this.db.$executeRawUnsafe(`CREATE FUNCTION ${name}() RETURNS trigger AS $$ BEGIN IF NEW.${column}::text = '${value}' THEN RAISE EXCEPTION 'ITATT injected failure'; END IF; RETURN NEW; END $$ LANGUAGE plpgsql`);
     await this.db.$executeRawUnsafe(`CREATE TRIGGER ${name} BEFORE ${op} ON ${table} FOR EACH ROW EXECUTE FUNCTION ${name}()`);
