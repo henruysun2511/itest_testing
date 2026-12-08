@@ -23,3 +23,7 @@ Thumbs.db
 __pycache__/
 *.pyc
 .lighthouseci/
+
+# Local biometric fixtures; keep face images and embeddings out of Git.
+fixtures/face/*
+!fixtures/face/.gitkeep

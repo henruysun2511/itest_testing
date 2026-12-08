@@ -69,6 +69,8 @@ describe('SES003 - Integration: Vào thi, khóa ca và cache', () => {
     const req=(await f.http('patch',url+'/lock-state')).req.send({isLocked:true});
     const {withDatabasePaused}=await import('./ses.fault');
     await withDatabasePaused(async()=>{const res=await req;denied(res);expect(res.body.message).toEqual(expect.any(String));});
+    await f.db.$disconnect();
+    await f.db.$connect();
     expect(ok(await (await f.http('get',url)).req).isLocked).toBe(false);
     expect((await f.db.examSession.findUniqueOrThrow({where:{examSessionId:s.examSessionId}})).isLocked).toBe(false);
   },90000);

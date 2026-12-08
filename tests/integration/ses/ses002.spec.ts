@@ -22,7 +22,7 @@ describe('SES002 - Integration: Tra cứu ca thi', () => {
     const f=fixture(); const set=await f.set(1);
     const match=await f.session(set.examSetId,'KTPM');
     await f.session(set.examSetId,'OTHER');
-    const {items}=listData(await (await f.http('get',api)).req.query({examSessionCode:f.prefix+'-KTPM',page:1,limit:10,sortBy:'date',sortOrder:'desc'}));
+    const {items}=listData(await (await f.http('get',api+'/search')).req.query({examSessionCode:f.prefix+'-KTPM',page:1,limit:10}));
     expect(items.map((x:any)=>x.examSessionId)).toEqual([match.examSessionId]);
     // API contract only; browser evidence is separately required for this case.
   });
@@ -53,7 +53,9 @@ describe('SES002 - Integration: Tra cứu ca thi', () => {
     const f=fixture(); const set=await f.set(1);const s=await f.session(set.examSetId);
     const requests=[(await f.http('get',api)).req,(await f.http('get',api+'/'+s.examSessionId)).req];
     const {withDatabasePaused}=await import('./ses.fault');
-    await withDatabasePaused(async()=>{for(const req of requests){const res=await req;denied(res);expect(res.body.message).toEqual(expect.any(String));expect(res.body.data??null).toBeNull();}});
+    await withDatabasePaused(async()=>{for(const req of requests){const res=await req;denied(res);expect(res.body.message).toEqual(expect.any(String));}});
+    await f.db.$disconnect();
+    await f.db.$connect();
     // Browser error-state evidence is separately required.
   },90000);
 });

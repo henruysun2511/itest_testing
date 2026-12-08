@@ -20,8 +20,8 @@ describe('SES001 - Integration: Tạo ca thi', () => {
       expect(JSON.parse(raw)).toEqual(expect.arrayContaining([expect.objectContaining({ questionId: exam.questionId, correctAnswer: ['A'], points: 2 })]));
       const ttl = await f.redis.ttl(answerKey(exam.examId));
       const expiry = Date.parse(body.date) + (body.duration + 120) * 60000;
-      expect(ttl).toBeGreaterThanOrEqual(Math.floor((expiry-Date.now())/1000)-2);
-      expect(ttl).toBeLessThanOrEqual(Math.floor((expiry-before)/1000)+2);
+      expect(ttl).toBeGreaterThanOrEqual(Math.floor((expiry - Date.now()) / 1000) - 2);
+      expect(ttl).toBeLessThanOrEqual(Math.floor((expiry - before) / 1000) + 2);
     }
   });
   it('IT-SES001-02: Từ chối mã ca thi trùng', async () => {
@@ -40,25 +40,25 @@ describe('SES001 - Integration: Tạo ca thi', () => {
     const valid = await f.set(1);
     const empty = await f.set(0);
     const cases = [
-      [f.body(valid.examSetId,'B1'),f.body(valid.examSetId,'B2',{duration:0,room:''})],
-      [f.body(valid.examSetId,'B3'),f.body(empty.examSetId,'B4')],
+      [f.body(valid.examSetId, 'B1'), f.body(valid.examSetId, 'B2', { duration: 0, room: '' })],
+      [f.body(valid.examSetId, 'B3'), f.body(empty.examSetId, 'B4')],
     ];
     const observations = [];
     for (const rows of cases) {
-      const res = await (await f.http('post',api+'/bulk')).req.send(rows);
-      observations.push({ rejected: res.status>=400 && res.body.success===false, message: res.body.message, count: await f.db.examSession.count({where:{examSessionCode:{in:rows.map(x=>x.examSessionCode)}}}) });
+      const res = await (await f.http('post', api + '/bulk')).req.send(rows);
+      observations.push({ rejected: res.status >= 400 && res.body.success === false, message: res.body.message, count: await f.db.examSession.count({ where: { examSessionCode: { in: rows.map(x => x.examSessionCode) } } }) });
     }
-    expect(observations).toEqual([{rejected:true,message:expect.any(String),count:0},{rejected:true,message:expect.stringContaining(empty.examSetId),count:0}]);
+    expect(observations).toEqual([{ rejected: true, message: expect.any(String), count: 0 }, { rejected: true, message: expect.stringContaining(empty.examSetId), count: 0 }]);
   });
   it('IT-SES001-04: Rollback khi phân công giám thị lỗi khóa ngoại', async () => {
     const f = fixture();
     const set = await f.set(1);
     const ghost = randomUUID();
-    const body = f.body(set.examSetId,'FK',{teacherIds:[ghost]});
-    const res = await (await f.http('post',api)).req.send(body);
+    const body = f.body(set.examSetId, 'FK', { teacherIds: [ghost] });
+    const res = await (await f.http('post', api)).req.send(body);
     denied(res);
     expect(res.body.message).toContain('Dữ liệu liên quan không tồn tại');
-    expect(await f.db.examSession.count({where:{examSessionCode:body.examSessionCode}})).toBe(0);
-    expect(await f.db.examSessionTeacher.count({where:{teacherId:ghost}})).toBe(0);
+    expect(await f.db.examSession.count({ where: { examSessionCode: body.examSessionCode } })).toBe(0);
+    expect(await f.db.examSessionTeacher.count({ where: { teacherId: ghost } })).toBe(0);
   });
 });

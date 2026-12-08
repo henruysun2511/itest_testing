@@ -601,6 +601,25 @@ npm run test:unit -- --runInBand tests/unit/ses/ses004.spec.ts
 
 **Chạy toàn bộ:** `npm run test:integration -- --runInBand` (4 file, 16 testcase).
 
+**Chạy toàn bộ integration SES và xuất kết quả JSON:**
+
+```powershell
+npx jest --config config/jest/jest.integration.config.ts --runInBand --verbose --json --outputFile=reports/integration/ses-results.json tests/integration/ses
+```
+
+File JSON được ghi tại `reports/integration/ses-results.json`, gồm trạng thái suite và testcase để lưu trữ hoặc dùng làm báo cáo.
+
+SES có 19 testcase trong 4 file: 16 ca chạy mặc định và 3 ca tùy điều kiện. Ba ca PostgreSQL và ca AI cần chạy riêng như dưới đây. Chạy từ thư mục `itest_testing`, bảo đảm môi trường test và backend đã sẵn sàng. Không chạy song song các ca này.
+
+| Mã | Tình huống | Lệnh chạy riêng |
+|---|---|---|
+| `IT-SES001-04` | PostgreSQL từ chối khóa ngoại, xác minh rollback; chạy mặc định, không cần biến bật lỗi | `npx jest --config config/jest/jest.integration.config.ts --runInBand --verbose --json --outputFile=reports/integration/it-ses001-04-postgres-fk.json tests/integration/ses/ses001.spec.ts -t "IT-SES001-04"` |
+| `IT-SES002-05` | Mô phỏng PostgreSQL dừng khi tra cứu; chỉ local `itest_test_postgres` | `$env:SES_DB_FAULT = "yes"; npx jest --config config/jest/jest.integration.config.ts --runInBand --verbose --json --outputFile=reports/integration/it-ses002-05-postgres.json tests/integration/ses/ses002.spec.ts -t "IT-SES002-05"; Remove-Item Env:SES_DB_FAULT` |
+| `IT-SES003-05` | Mô phỏng PostgreSQL dừng khi khóa ca; chỉ local `itest_test_postgres` | `$env:SES_DB_FAULT = "yes"; npx jest --config config/jest/jest.integration.config.ts --runInBand --verbose --json --outputFile=reports/integration/it-ses003-05-postgres.json tests/integration/ses/ses003.spec.ts -t "IT-SES003-05"; Remove-Item Env:SES_DB_FAULT` |
+| `IT-SES003-01` | Xác thực khuôn mặt qua AI thật; cần 2 ảnh và embedding JSON 128 số | Xem lệnh PowerShell đầy đủ trong [`SES_INTEGRATION_MANUAL.md`](SES_INTEGRATION_MANUAL.md#it-ses003-01--xác-thực-khuôn-mặt-qua-dịch-vụ-ai-thật). |
+
+Hai ca ngắt PostgreSQL tự kiểm tra container, tên database và cổng trước khi dừng DB, rồi luôn thử khởi động lại trong `finally`. Không bật `SES_DB_FAULT` trên CI hoặc DB dùng chung. Khi chạy lệnh có `;`, nếu Jest thất bại PowerShell vẫn thực thi bước xóa biến môi trường.
+
 #### `tests/integration/ses/ses001.spec.ts`
 
 **Chạy cả file:**
@@ -615,6 +634,8 @@ npm run test:integration -- --runInBand tests/integration/ses/ses001.spec.ts
 - `IT-SES001-03` — Tạo hàng loạt không hợp lệ phải từ chối toàn bộ
 - `IT-SES001-04` — Rollback khi phân công giám thị lỗi khóa ngoại
 
+Chạy riêng `IT-SES001-04` bằng lệnh trong bảng các ca PostgreSQL ở trên.
+
 #### `tests/integration/ses/ses002.spec.ts`
 
 **Chạy cả file:**
@@ -628,6 +649,7 @@ npm run test:integration -- --runInBand tests/integration/ses/ses002.spec.ts
 - `IT-SES002-02` — Hợp đồng tìm kiếm examSessionCode của Frontend
 - `IT-SES002-03` — Danh sách ca thi của sinh viên
 - `IT-SES002-04` — Giảng viên lọc ca theo học phần
+- `IT-SES002-05` — Lỗi PostgreSQL khi tra cứu (chỉ chạy bật `SES_DB_FAULT=yes`)
 
 #### `tests/integration/ses/ses003.spec.ts`
 
@@ -638,9 +660,11 @@ npm run test:integration -- --runInBand tests/integration/ses/ses003.spec.ts
 ```
 
 **Các test trong file:**
+- `IT-SES003-01` — Xác thực khuôn mặt qua AI thật (cần fixture và dịch vụ AI)
 - `IT-SES003-02` — Khóa, mở khóa, dữ liệu sai và mã ca không tồn tại
 - `IT-SES003-03` — Ca khóa từ chối người mới nhưng cho người đang thi lưu nháp
 - `IT-SES003-04` — TTL đáp án và chấm điểm khi cache miss
+- `IT-SES003-05` — Lỗi PostgreSQL khi khóa ca không làm đổi trạng thái (chỉ chạy bật `SES_DB_FAULT=yes`)
 
 #### `tests/integration/ses/ses004.spec.ts`
 
