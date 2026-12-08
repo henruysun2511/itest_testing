@@ -6,7 +6,7 @@ build/
 .env.local
 .env.*.local
 
-playwright/.auth/*.json
+playwright/.auth/*
 !playwright/.auth/.gitkeep
 
 allure-results/
@@ -20,3 +20,6 @@ reports/**/*
 *.log
 .DS_Store
 Thumbs.db
+__pycache__/
+*.pyc
+.lighthouseci/

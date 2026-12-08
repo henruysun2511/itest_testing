@@ -46,6 +46,7 @@ FRONTEND_URL=http://127.0.0.1:3001
 BACKEND_URL=http://127.0.0.1:3000/api/v1
 AI_FACE_URL=http://127.0.0.1:8000
 DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5433/itest_test
+DIRECT_URL=postgresql://postgres:postgres@127.0.0.1:5433/itest_test
 REDIS_URL=redis://:testpass@127.0.0.1:6380
 ADMIN_USERNAME=admin
 ADMIN_PASSWORD=Passw0rd!
@@ -62,5 +63,6 @@ FRONTEND_URL=http://127.0.0.1:3001
 BACKEND_URL=http://127.0.0.1:3000/api/v1
 AI_FACE_URL=http://127.0.0.1:8000
 DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5433/itest_test
+DIRECT_URL=postgresql://postgres:postgres@127.0.0.1:5433/itest_test
 REDIS_URL=redis://:testpass@127.0.0.1:6380
 EOF

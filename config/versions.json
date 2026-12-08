@@ -1,14 +1,17 @@
 {
   "frontend": {
     "repo": "itest",
-    "commit": ""
+    "commit": "",
+    "localPath": "../itest_fe"
   },
   "backend": {
     "repo": "itest_backend",
-    "commit": ""
+    "commit": "",
+    "localPath": "../itest_be"
   },
   "aiFace": {
     "repo": "Api_Face",
-    "commit": ""
+    "commit": "",
+    "localPath": "../itest_ai"
   }
 }

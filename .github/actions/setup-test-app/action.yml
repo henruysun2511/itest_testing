@@ -63,6 +63,12 @@ runs:
           package-lock.json
           itest_be/package-lock.json
 
+    - name: Record checked-out source revisions
+      shell: bash
+      run: |
+        mkdir -p reports/setup
+        node -e 'const cp=require("node:child_process"),fs=require("node:fs"); const result={testing:cp.execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim()}; for(const [key,dir] of [["backend","itest_be"],["frontend","itest_fe"]]) if(fs.existsSync(dir+"/.git")) result[key]=cp.execFileSync("git",["-C",dir,"rev-parse","HEAD"],{encoding:"utf8"}).trim(); fs.writeFileSync("reports/setup/source-versions.json",JSON.stringify(result,null,2)+"\n");'
+
     - name: Install test dependencies
       shell: bash
       run: npm ci
@@ -72,6 +78,7 @@ runs:
       working-directory: itest_be
       env:
         DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5433/itest_test
+        DIRECT_URL: postgresql://postgres:postgres@127.0.0.1:5433/itest_test
       run: npm ci
 
     - name: Install frontend dependencies
@@ -85,6 +92,7 @@ runs:
       working-directory: itest_be
       env:
         DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5433/itest_test
+        DIRECT_URL: postgresql://postgres:postgres@127.0.0.1:5433/itest_test
       run: npx prisma generate
 
     - name: Prepare isolated app environment

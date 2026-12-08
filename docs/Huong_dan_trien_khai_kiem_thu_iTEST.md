@@ -118,8 +118,9 @@ Nếu FE/BE đã clone, mở thư mục cha hiện tại thay vì clone lại. V
 ```powershell
 New-Item -ItemType Directory -Force C:\work\iTEST | Out-Null
 Set-Location C:\work\iTEST
-git clone https://github.com/henruysun2511/itest.git
-git clone https://github.com/henruysun2511/itest_backend.git
+git clone https://github.com/henruysun2511/itest.git itest_fe
+git clone https://github.com/henruysun2511/itest_backend.git itest_be
+# Clone AI Face Service theo URL đã thống nhất trong DEVELOPER_SETUP.md, đích itest_ai.
 $Owner = 'YOUR_GITHUB_OWNER'  # sửa thành owner đã tạo repo
 git clone "https://github.com/$Owner/itest_testing.git"
 Get-ChildItem -Directory
@@ -130,10 +131,10 @@ git status
 
 ```text
 iTEST/
-├── itest/                 # FE
-├── itest_backend/         # BE
+├── itest_fe/              # FE
+├── itest_be/              # BE
 ├── itest_testing/         # Testing
-└── ai-service/            # Nếu có; tên thực tế do nhóm xác nhận
+└── itest_ai/              # AI Face Service
 ```
 
 Không khởi tạo Git ở thư mục cha, không copy source FE/BE vào repo Testing. Repo FE/BE vẫn quản lý riêng. Nếu private, đăng nhập qua Git Credential Manager hoặc SSH đã cấu hình, không ghi PAT vào URL.
@@ -309,11 +310,11 @@ Phương án đã thống nhất: FE, BE, AI chạy riêng; PostgreSQL và Redis
 
 ```powershell
 # Tại itest_testing
-Get-Content ..\itest\package.json
-Get-Content ..\itest_backend\package.json
-Get-ChildItem ..\itest_backend -Force -Filter '.env*' | Select-Object Name
-Get-ChildItem ..\itest -Force -Filter '.env*' | Select-Object Name
-Get-ChildItem ..\itest_backend -Recurse -Filter schema.prisma | Select-Object -First 5 FullName
+Get-Content ..\itest_fe\package.json
+Get-Content ..\itest_be\package.json
+Get-ChildItem ..\itest_be -Force -Filter '.env*' | Select-Object Name
+Get-ChildItem ..\itest_fe -Force -Filter '.env*' | Select-Object Name
+Get-ChildItem ..\itest_be -Recurse -Filter schema.prisma | Select-Object -First 5 FullName
 ```
 
 Đọc README, `.env.example`, schema/migration, Docker Compose gốc, script start/seed và yêu cầu AI. Không in `.env` thật vào log. Ghi lại Node version, package manager, PostgreSQL/Redis major, FE URL, BE URL/API prefix, health endpoint (nếu có), biến kết nối AI, DB và Redis. Nếu npm không phải package manager của repo ứng dụng thì dùng đúng lockfile tương ứng.
@@ -323,8 +324,8 @@ Get-ChildItem ..\itest_backend -Recurse -Filter schema.prisma | Select-Object -F
 Các cổng là ví dụ, sửa sau khi đối chiếu. `POSTGRES_PASSWORD` phải được đặt cục bộ; file mẫu không chứa bí mật.
 
 ```dotenv
-FRONTEND_PATH=../itest
-BACKEND_PATH=../itest_backend
+FRONTEND_PATH=../itest_fe
+BACKEND_PATH=../itest_be
 NODE_ENV=test
 FRONTEND_URL=http://localhost:3000
 BACKEND_URL=http://localhost:8080
@@ -409,7 +410,7 @@ Không thêm `-v` trừ khi đã xác nhận đúng project test và chủ độ
 Mở terminal BE riêng. Thiết lập biến theo đúng config BE; không copy nguyên `.env.test` nếu tên biến khác. Kiểm tra database là `itest_test` và port test trước migration/seed.
 
 ```powershell
-Set-Location C:\work\iTEST\itest_backend
+Set-Location C:\work\iTEST\itest_be
 node --version
 npm ci
 npm run
@@ -466,14 +467,14 @@ Mở FE trên Chrome, kiểm tra Network, đăng nhập bằng tài khoản test
 ```powershell
 Set-Location C:\work\iTEST\itest_testing
 $versions = [ordered]@{
-  frontend = (git -C ../itest rev-parse HEAD).Trim()
-  backend = (git -C ../itest_backend rev-parse HEAD).Trim()
+  frontend = (git -C ../itest_fe rev-parse HEAD).Trim()
+  backend = (git -C ../itest_be rev-parse HEAD).Trim()
   node = (node --version).Trim()
   recordedAt = (Get-Date).ToUniversalTime().ToString('o')
 }
 $versions | ConvertTo-Json | Set-Content -Encoding utf8 config/versions.json
-git -C ../itest status --short
-git -C ../itest_backend status --short
+git -C ../itest_fe status --short
+git -C ../itest_be status --short
 Get-Content config/versions.json
 ```
 
@@ -508,8 +509,8 @@ module.exports = {
   clearMocks: true,
   restoreMocks: true,
   moduleNameMapper: {
-    '^@backend/(.*)$': '<rootDir>/../itest_backend/src/$1',
-    '^@frontend/(.*)$': '<rootDir>/../itest/src/$1',
+    '^@backend/(.*)$': '<rootDir>/../itest_be/src/$1',
+    '^@frontend/(.*)$': '<rootDir>/../itest_fe/src/$1',
   },
 };
 ```
@@ -563,11 +564,11 @@ Kỳ vọng một ca bootstrap Pass. Ca này chỉ chứng minh Jest chạy đư
 Kiểm tra source và cấu hình thật trước khi viết test:
 
 ```powershell
-Get-ChildItem ..\itest_backend\src -Directory
-Get-ChildItem ..\itest\src -Directory
-Get-Content ..\itest_backend\tsconfig.json
-Get-Content ..\itest\tsconfig.json
-Get-ChildItem ..\itest_backend\src -Recurse -Filter '*service.ts' | Select-Object -First 20 FullName
+Get-ChildItem ..\itest_be\src -Directory
+Get-ChildItem ..\itest_fe\src -Directory
+Get-Content ..\itest_be\tsconfig.json
+Get-Content ..\itest_fe\tsconfig.json
+Get-ChildItem ..\itest_be\src -Recurse -Filter '*service.ts' | Select-Object -First 20 FullName
 ```
 
 Alias Jest ở trên chỉ là ví dụ. Để TypeScript hiểu alias tương ứng, thêm `baseUrl: "."` và `paths` vào `compilerOptions` của `tsconfig.json`:
@@ -576,8 +577,8 @@ Alias Jest ở trên chỉ là ví dụ. Để TypeScript hiểu alias tương �
 {
   "baseUrl": ".",
   "paths": {
-    "@backend/*": ["../itest_backend/src/*"],
-    "@frontend/*": ["../itest/src/*"]
+    "@backend/*": ["../itest_be/src/*"],
+    "@frontend/*": ["../itest_fe/src/*"]
   }
 }
 ```
@@ -1068,14 +1069,14 @@ jobs:
           repository: henruysun2511/itest
           ref: ${{ vars.FRONTEND_SHA }}
           token: ${{ secrets.SOURCE_READ_TOKEN || github.token }}
-          path: itest
+          path: itest_fe
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: henruysun2511/itest_backend
           ref: ${{ vars.BACKEND_SHA }}
           token: ${{ secrets.SOURCE_READ_TOKEN || github.token }}
-          path: itest_backend
+          path: itest_be
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -1083,12 +1084,12 @@ jobs:
           cache: npm
           cache-dependency-path: |
             itest_testing/package-lock.json
-            itest/package-lock.json
-            itest_backend/package-lock.json
+            itest_fe/package-lock.json
+            itest_be/package-lock.json
       - run: npm ci
-        working-directory: itest
+        working-directory: itest_fe
       - run: npm ci
-        working-directory: itest_backend
+        working-directory: itest_be
       - run: npm ci
         working-directory: itest_testing
       # Nếu cần, thêm bước prisma generate theo cấu hình BE đã xác minh;
@@ -1298,7 +1299,7 @@ Mặc định terminal ở `itest_testing` trừ khi ghi khác. Các `npm run` c
 | Log PostgreSQL | `docker compose -p itest-test --env-file .env.test -f infrastructure/docker-compose.test.yml logs postgres-test` |
 | Ping Redis | `docker compose -p itest-test --env-file .env.test -f infrastructure/docker-compose.test.yml exec redis-test redis-cli ping` |
 | Dừng môi trường, giữ volume | `docker compose -p itest-test --env-file .env.test -f infrastructure/docker-compose.test.yml down` |
-| Xem script BE | `npm run` (tại `itest_backend`) |
+| Xem script BE | `npm run` (tại `itest_be`) |
 | Xem script FE | `npm run` (tại `itest`) |
 | Bootstrap Jest | `npm run test:bootstrap` |
 | Unit toàn bộ | `npm run test:unit` |
@@ -1324,7 +1325,7 @@ Mặc định terminal ở `itest_testing` trừ khi ghi khác. Các `npm run` c
 | Regression chức năng | `npm run test:regression` (sau khi cấu hình bước 12) |
 | Allure generate | `npm run report:allure` |
 | Allure open | `npm run report:allure:open` |
-| Xem commit nguồn | `git -C ../itest rev-parse HEAD`; `git -C ../itest_backend rev-parse HEAD` |
+| Xem commit nguồn | `git -C ../itest_fe rev-parse HEAD`; `git -C ../itest_be rev-parse HEAD` |
 | Xem thay đổi | `git status --short`; `git diff` |
 | Tạo nhánh | `git switch -c test/MODULE-TASK` |
 | Commit | `git add DUONG_DAN`; `git commit -m "test: describe change"` |

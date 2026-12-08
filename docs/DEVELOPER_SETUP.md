@@ -190,3 +190,14 @@ Chạy các kiểm tra phù hợp với phạm vi thay đổi; nếu lệnh th�
 - Không kết nối script reset/seed đến database production. Kiểm tra URL database trước khi thao tác dữ liệu.
 - Không đưa `.env`, secret, token, ảnh khuôn mặt thật hoặc dữ liệu cá nhân vào commit, issue hay Pull Request.
 - Nếu thay đổi nhiều repository, tạo commit/branch/PR riêng cho từng repository và liên kết các PR với nhau.
+
+### Kiểm tra workspace và phiên bản nguồn
+
+Từ thư mục itest_testing sau npm ci:
+
+```powershell
+npm run workspace:check
+npm run workspace:versions
+```
+
+Lệnh thứ nhất kiểm tra ba Git repo cùng cấp, không clone hoặc thay đổi repo nguồn. Lệnh thứ hai ghi HEAD và trạng thái dirty vào reports/setup/source-versions.json. Chỉ cập nhật commit trong config/versions.json khi nhóm xác nhận baseline cần kiểm thử. CI ghi SHA checkout thực tế riêng trong artifact.

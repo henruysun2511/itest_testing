@@ -71,8 +71,9 @@ Tách toàn bộ mã nguồn kiểm thử, cấu hình, dữ liệu mẫu và c�
 
 ```text
 iTEST/
-├── itest/                         # Frontend – Next.js
-├── itest_backend/                 # Backend – NestJS
+├── itest_fe/                      # Frontend – Next.js
+├── itest_be/                      # Backend – NestJS
+├── itest_ai/                      # AI Face Service
 └── itest_testing/                 # Repository kiểm thử độc lập
 ```
 
@@ -461,8 +462,9 @@ Ví dụ `.env.example` (cổng, tên database và thông tin kết nối là c�
 
 ```dotenv
 # Source code
-FRONTEND_PATH=../itest
-BACKEND_PATH=../itest_backend
+FRONTEND_PATH=../itest_fe
+BACKEND_PATH=../itest_be
+AI_FACE_PATH=../itest_ai
 
 # Application
 NODE_ENV=test
