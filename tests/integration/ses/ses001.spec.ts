@@ -1,68 +1,64 @@
-import request from 'supertest';
-import { environment } from '@config/environment';
-import { loginViaApi } from '@helpers/auth/login.helper';
-import { SEED_ACCOUNTS, SEED_PASSWORD, SEED_SESSIONS } from '@helpers/database/seed.constants';
+import { randomUUID } from 'node:crypto';
+import { api, answerKey, denied, ok, useFixture } from './ses.helper';
 
-describe('SES - Integration API (/exam-sessions)', () => {
-  let adminToken: string;
-  let studentToken: string;
-  let inProgressSessionId: string;
-
-  beforeAll(async () => {
-    adminToken = await loginViaApi(SEED_ACCOUNTS.ADMIN, SEED_PASSWORD);
-    studentToken = await loginViaApi(SEED_ACCOUNTS.STUDENT_1, SEED_PASSWORD);
+describe('SES001 - Integration: Tạo ca thi', () => {
+  const fixture = useFixture();
+  it('IT-SES001-01: Tạo ca thi, phân công giám thị và cache đáp án', async () => {
+    const f = fixture();
+    const set = await f.set();
+    const body = f.body(set.examSetId, 'CREATE', { teacherIds: [f.teacher, f.teacher, f.otherTeacher], isCameraRequired: true });
+    const before = Date.now();
+    const res = await (await f.http('post', api)).req.send(body);
+    const data = ok(res);
+    expect(res.body.message).toBe('Tạo ca thi thành công');
+    const row = await f.db.examSession.findUniqueOrThrow({ where: { examSessionCode: body.examSessionCode } });
+    expect(row).toMatchObject({ examSessionId: data.examSessionId, status: 'NOT_STARTED', isLocked: false, createdBy: f.admin });
+    const teachers = await f.db.examSessionTeacher.findMany({ where: { examSessionId: row.examSessionId } });
+    expect(teachers.map(t => t.teacherId).sort()).toEqual([f.teacher, f.otherTeacher].sort());
+    for (const exam of set.exams) {
+      const raw = await f.redis.get(answerKey(exam.examId));
+      expect(JSON.parse(raw)).toEqual(expect.arrayContaining([expect.objectContaining({ questionId: exam.questionId, correctAnswer: ['A'], points: 2 })]));
+      const ttl = await f.redis.ttl(answerKey(exam.examId));
+      const expiry = Date.parse(body.date) + (body.duration + 120) * 60000;
+      expect(ttl).toBeGreaterThanOrEqual(Math.floor((expiry-Date.now())/1000)-2);
+      expect(ttl).toBeLessThanOrEqual(Math.floor((expiry-before)/1000)+2);
+    }
   });
-
-  it('TC_SES_INT_001: Từ chối truy cập GET /exam-sessions khi chưa xác thực (401)', async () => {
-    const res = await request(environment.backendUrl).get('/exam-sessions');
-    expect(res.status).toBe(401);
+  it('IT-SES001-02: Từ chối mã ca thi trùng', async () => {
+    const f = fixture();
+    const set = await f.set();
+    const body = f.body(set.examSetId, 'DUP');
+    ok(await (await f.http('post', api)).req.send(body));
+    const row = await f.db.examSession.findUniqueOrThrow({ where: { examSessionCode: body.examSessionCode } });
+    const res = await (await f.http('post', api)).req.send({ ...body, room: 'P.B202' });
+    denied(res);
+    expect(res.body.message).toMatch(/đã|trùng|tồn tại/i);
+    expect(await f.db.examSession.findMany({ where: { examSessionCode: body.examSessionCode } })).toEqual([row]);
   });
-
-  it('TC_SES_INT_002: Admin lấy danh sách ca thi có ca thi đã seed', async () => {
-    const res = await request(environment.backendUrl)
-      .get('/exam-sessions')
-      .query({ search: SEED_SESSIONS.IN_PROGRESS })
-      .set('Authorization', `Bearer ${adminToken}`);
-
-    expect(res.status).toBe(200);
-    const items = res.body?.data?.data ?? res.body?.data ?? [];
-    expect(Array.isArray(items)).toBe(true);
-    expect(items.length).toBeGreaterThan(0);
-
-    const matched = items.find((s: { examSessionCode: string }) => s.examSessionCode === SEED_SESSIONS.IN_PROGRESS);
-    expect(matched).toBeDefined();
-    inProgressSessionId = matched.examSessionId;
+  it('IT-SES001-03: Tạo hàng loạt không hợp lệ phải từ chối toàn bộ', async () => {
+    const f = fixture();
+    const valid = await f.set(1);
+    const empty = await f.set(0);
+    const cases = [
+      [f.body(valid.examSetId,'B1'),f.body(valid.examSetId,'B2',{duration:0,room:''})],
+      [f.body(valid.examSetId,'B3'),f.body(empty.examSetId,'B4')],
+    ];
+    const observations = [];
+    for (const rows of cases) {
+      const res = await (await f.http('post',api+'/bulk')).req.send(rows);
+      observations.push({ rejected: res.status>=400 && res.body.success===false, message: res.body.message, count: await f.db.examSession.count({where:{examSessionCode:{in:rows.map(x=>x.examSessionCode)}}}) });
+    }
+    expect(observations).toEqual([{rejected:true,message:expect.any(String),count:0},{rejected:true,message:expect.stringContaining(empty.examSetId),count:0}]);
   });
-
-  it('TC_SES_INT_003: Lấy chi tiết ca thi theo examSessionId hợp lệ', async () => {
-    expect(inProgressSessionId).toBeTruthy();
-
-    const res = await request(environment.backendUrl)
-      .get(`/exam-sessions/${inProgressSessionId}`)
-      .set('Authorization', `Bearer ${adminToken}`);
-
-    expect(res.status).toBe(200);
-    expect(res.body?.data?.examSessionCode).toBe(SEED_SESSIONS.IN_PROGRESS);
-    expect(res.body?.data?.status).toBe('IN_PROGRESS');
-  });
-
-  it('TC_SES_INT_004: Student lấy danh sách ca thi của bản thân (/exam-sessions/my-sessions)', async () => {
-    const res = await request(environment.backendUrl)
-      .get('/exam-sessions/my-sessions')
-      .set('Authorization', `Bearer ${studentToken}`);
-
-    expect(res.status).toBe(200);
-    const items = res.body?.data?.data ?? res.body?.data ?? [];
-    expect(Array.isArray(items)).toBe(true);
-    expect(items.some((s: { examSessionCode: string }) => s.examSessionCode === SEED_SESSIONS.IN_PROGRESS)).toBe(true);
-  });
-
-  it('TC_SES_INT_005: Từ chối tạo ca thi khi thiếu trường bắt buộc (400)', async () => {
-    const res = await request(environment.backendUrl)
-      .post('/exam-sessions')
-      .set('Authorization', `Bearer ${adminToken}`)
-      .send({ examSessionCode: '' });
-
-    expect(res.status).toBe(400);
+  it('IT-SES001-04: Rollback khi phân công giám thị lỗi khóa ngoại', async () => {
+    const f = fixture();
+    const set = await f.set(1);
+    const ghost = randomUUID();
+    const body = f.body(set.examSetId,'FK',{teacherIds:[ghost]});
+    const res = await (await f.http('post',api)).req.send(body);
+    denied(res);
+    expect(res.body.message).toContain('Dữ liệu liên quan không tồn tại');
+    expect(await f.db.examSession.count({where:{examSessionCode:body.examSessionCode}})).toBe(0);
+    expect(await f.db.examSessionTeacher.count({where:{teacherId:ghost}})).toBe(0);
   });
 });
