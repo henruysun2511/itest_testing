@@ -67,10 +67,13 @@ describe('REG / 003 — Kiểm thử đơn vị', () => {
     expect(repo.createMany).not.toHaveBeenCalled();
   });
 
-  it('UT-REG003-05: không tạo phân công khi khóa ngoại của ca thi hoặc giám thị không hợp lệ', async () => {
-    const { service, repo } = teacherService(); repo.findExamSessionById.mockResolvedValue(null); repo.findByExamSessionIdAndTeacherIds.mockResolvedValue([]);
-    repo.createMany.mockRejectedValueOnce(Object.assign(new Error('foreign key'), { code: 'P2003' }));
-    await expect(service.create({ examSessionId: sessionId, teacherIds: ['missing-teacher'] } as any)).rejects.toMatchObject({ code: 'P2003' });
+  it('UT-REG003-05: từ chối ca thi hoặc giám thị không hợp lệ trước khi tạo phân công', async () => {
+    const { service, repo } = teacherService();
+    repo.findExamSessionById.mockResolvedValue(null);
+    repo.findByExamSessionIdAndTeacherIds.mockResolvedValue([]);
+    repo.createMany.mockRejectedValue(Object.assign(new Error('foreign key'), { code: 'P2003' }));
+    await expect(service.create({ examSessionId: sessionId, teacherIds: ['missing-teacher'] } as any)).rejects.toThrow();
+    expect(repo.createMany).not.toHaveBeenCalled();
   });
 
   it('UT-REG003-06: phân biệt ca không tồn tại, sai trạng thái, người dùng không phải giám thị và giám thị chưa được phân công', async () => {

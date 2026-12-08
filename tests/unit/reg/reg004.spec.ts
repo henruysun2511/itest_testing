@@ -48,4 +48,56 @@ describe('REG / 004 — Kiểm thử đơn vị', () => {
     expect(repo.updateByExamSessionId).toHaveBeenNthCalledWith(1, sessionId, { isAccessGranted: true });
     expect(repo.updateByExamSessionId).toHaveBeenNthCalledWith(2, sessionId, { isAccessGranted: false });
   });
+
+  it('UT-REG004-05: từ chối đăng ký bị khóa, hủy hoặc ca PAUSE', async () => {
+    const { ExamSessionService } = await import('modules/exam-session/services/exam-session.service');
+    const { SAFE_MESSAGES } = await import('common/constants');
+    const create = jest.fn();
+    const findDetailWithStudent = jest.fn();
+    const svc = Object.assign(Object.create(ExamSessionService.prototype), {
+      studentService: { getStudentCodeByStudentId: jest.fn().mockResolvedValue('SV001') },
+      examSessionRepo: { findDetailWithStudent }, examAttemptService: { create },
+    });
+    const context = { accountId: 'a1', numberCode: 'u1', ip: '10.0.0.15' };
+    for (const status of ['REGISTERED', 'BLOCKED', 'BANNED', 'CANCELLED']) {
+      findDetailWithStudent.mockResolvedValue({ status: 'IN_PROGRESS', examRegistrations: [{ studentCode: 'SV001', status, isAccessGranted: status !== 'REGISTERED' }] });
+      const err = status === 'REGISTERED' ? new BadRequestException(SAFE_MESSAGES.ACCESS_DENIED) : new NotFoundException(SAFE_MESSAGES.NOT_FOUND);
+      await expect(svc.joinExamSession('S1', context)).rejects.toThrow(err);
+    }
+    findDetailWithStudent.mockResolvedValue({ status: 'PAUSE' });
+    await expect(svc.joinExamSession('S1', context)).rejects.toThrow(new NotFoundException(SAFE_MESSAGES.ACCESS_DENIED));
+    expect(create).not.toHaveBeenCalled();
+  });
+
+  it('UT-REG004-06: kiểm tra ca đang diễn ra và đăng ký hợp lệ', async () => {
+    const { ExamSessionService } = await import('modules/exam-session/services/exam-session.service');
+    const findStatusById = jest.fn(), findByStudentCodeAndExamSessionId = jest.fn();
+    const svc = Object.assign(Object.create(ExamSessionService.prototype), {
+      examSessionRepo: { findStatusById }, examRegistrationservice: { findByStudentCodeAndExamSessionId },
+    });
+    await expect(svc.checkInProgressSessionAndStudentRegistration('', 'SV001')).rejects.toThrow('Mã ca thi không được để trống');
+    await expect(svc.checkInProgressSessionAndStudentRegistration('S1', '')).rejects.toThrow('Mã sinh viên không được để trống');
+    for (const [session, registration, expected] of [['IN_PROGRESS','REGISTERED',true],['IN_PROGRESS','CANCELLED',false],['NOT_STARTED','REGISTERED',false]]) {
+      findStatusById.mockResolvedValue(session);
+      findByStudentCodeAndExamSessionId.mockResolvedValue({ status: registration });
+      await expect(svc.checkInProgressSessionAndStudentRegistration('S1','SV001')).resolves.toEqual({
+        isExamSessionInProgress: session === 'IN_PROGRESS', isStudentInRegistrationList: registration === 'REGISTERED', isValid: expected,
+      });
+    }
+  });
+
+  it('UT-REG004-07: quyền truy cập không vượt qua trạng thái ca hoặc đăng ký', async () => {
+    const { ExamSessionService } = await import('modules/exam-session/services/exam-session.service');
+    const create = jest.fn(), emitEvent = jest.fn(), findDetailWithStudent = jest.fn();
+    const svc = Object.assign(Object.create(ExamSessionService.prototype), {
+      studentService: { getStudentCodeByStudentId: jest.fn().mockResolvedValue('SV001') },
+      examSessionRepo: { findDetailWithStudent }, examAttemptService: { create }, sseService: { emitEvent },
+    });
+    for (const [session, registration] of [['FINISHED','REGISTERED'],['IN_PROGRESS','CANCELLED']]) {
+      findDetailWithStudent.mockResolvedValue({ status: session, examRegistrations: [{ studentCode: 'SV001', status: registration, isAccessGranted: true }] });
+      await expect(svc.joinExamSession('S1',{accountId:'a1',numberCode:'u1',ip:'10.0.0.15'})).rejects.toThrow(NotFoundException);
+    }
+    expect(create).not.toHaveBeenCalled();
+    expect(emitEvent).not.toHaveBeenCalled();
+  });
 });

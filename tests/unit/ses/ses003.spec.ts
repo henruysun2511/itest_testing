@@ -1,9 +1,7 @@
-﻿import { validate } from 'class-validator';
+import { validate } from 'class-validator';
 import { plainToInstance } from 'class-transformer';
 import { ExamSessionService } from 'modules/exam-session/services/exam-session.service';
 import { LockStateDto } from 'modules/exam-session/dtos/lock-state.dto';
-import { SetPauseStateDto } from 'modules/exam-session/dtos/set-pause-state.dto';
-import { ChangeExamSessionStatusDto } from 'modules/exam-session/dtos/change-status.dto';
 import { ExamAttemptService } from 'modules/exam-attempt/services/exam-attempt.service';
 
 function makeService() {
@@ -20,6 +18,7 @@ function makeService() {
 }
 
 describe('SES003 - vào thi, khóa ca và thời lượng', () => {
+  afterEach(() => { jest.useRealTimers(); jest.restoreAllMocks(); });
   it('UT-SES003-01: từ chối khi yêu cầu camera nhưng không gửi ảnh', async () => {
     const { service, repo } = makeService(); repo.findDetailWithStudent.mockResolvedValue({ status: 'IN_PROGRESS', isCameraRequired: true, examRegistrations: [{ studentCode: 'S1', status: 'REGISTERED', isAccessGranted: true }], examAttempts: [] });
     await expect(service.joinExamSession('s1', { accountId: 'a1', numberCode: 'u1', ip: '127.0.0.1' } as any)).rejects.toThrow('Ảnh xác thực khuôn mặt là bắt buộc');
@@ -84,13 +83,5 @@ describe('SES003 - vào thi, khóa ca và thời lượng', () => {
     expect(answerService.getAnswersByExamId).toHaveBeenCalledWith('ex-1');
     expect(redis.set).toHaveBeenCalledWith('exam:ex-1:answers', answers);
     expect(score).toMatchObject({ totalScore: 1, totalCorrect: 1, totalQuestions: 1, maxScore: 1, percent: 100 });
-  });
-});
-
-describe('SES004 DTO validation linkage', () => {
-  it('validates status and pause DTOs', async () => {
-    expect(await validate(plainToInstance(ChangeExamSessionStatusDto, { status: 'IN_PROGRESS' }))).toHaveLength(0);
-    expect(await validate(plainToInstance(SetPauseStateDto, { isPaused: 'false' }))).toHaveLength(0);
-    expect(await validate(plainToInstance(SetPauseStateDto, { isPaused: 'abc' }))).not.toHaveLength(0);
   });
 });

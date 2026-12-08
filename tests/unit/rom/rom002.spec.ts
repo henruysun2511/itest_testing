@@ -11,14 +11,15 @@ function attemptService() {
   return { service, repo, sse };
 }
 describe('ROM / 002 — Kiểm thử đơn vị', () => {
+  afterEach(() => { jest.useRealTimers(); jest.restoreAllMocks(); });
   it('UT-ROM002-01: tạm dừng cộng dồn thời gian đã thi và lưu dữ liệu trước khi phát sự kiện', async () => {
-    jest.useFakeTimers().setSystemTime(new Date('2026-12-08T10:10:00Z'));
+    jest.useFakeTimers().setSystemTime(new Date('2026-12-04T08:30:00Z'));
     const { service, repo, sse } = attemptService();
-    repo.findByStudentIdAndExamSessionId.mockResolvedValue({ status: ExamAttemptStatus.IN_PROGRESS, startTime: new Date('2026-12-08T10:00:00Z'), lastResumedAt: new Date('2026-12-08T10:02:00Z'), consumedTime: 30 });
-    repo.updateByStudentIdAndExamSessionId.mockImplementation(async () => { expect(sse.notifyAttemptPaused).not.toHaveBeenCalled(); return { status: 'PAUSE', consumedTime: 510 }; });
+    repo.findByStudentIdAndExamSessionId.mockResolvedValue({ status: ExamAttemptStatus.IN_PROGRESS, startTime: new Date('2026-12-04T08:00:00Z'), lastResumedAt: new Date('2026-12-04T08:20:00Z'), consumedTime: 600 });
+    repo.updateByStudentIdAndExamSessionId.mockImplementation(async () => { expect(sse.notifyAttemptPaused).not.toHaveBeenCalled(); return { status: 'PAUSE', consumedTime: 1200 }; });
     await service.setPauseState('E1', 'S1', true);
-    expect(repo.updateByStudentIdAndExamSessionId).toHaveBeenCalledWith('S1', 'E1', { status: 'PAUSE', consumedTime: 510 });
-    expect(sse.notifyAttemptPaused).toHaveBeenCalledWith('E1', { status: 'PAUSE', updatedAttempts: [{ studentId: 'S1', consumedTime: 510 }] });
+    expect(repo.updateByStudentIdAndExamSessionId).toHaveBeenCalledWith('S1', 'E1', { status: 'PAUSE', consumedTime: 1200 });
+    expect(sse.notifyAttemptPaused).toHaveBeenCalledWith('E1', { status: 'PAUSE', updatedAttempts: [{ studentId: 'S1', consumedTime: 1200 }] });
   });
 
   it('UT-ROM002-02: từ chối lượt thi không tồn tại hoặc sai trạng thái mà không ghi dữ liệu', async () => {
@@ -41,10 +42,11 @@ describe('ROM / 002 — Kiểm thử đơn vị', () => {
   });
 
   it('UT-ROM002-08: tính thời gian đã thi chính xác cho lượt thi đang chạy và đã ngắt', () => {
-    jest.useFakeTimers().setSystemTime(new Date('2026-12-08T11:00:00Z'));
+    jest.useFakeTimers().setSystemTime(new Date('2026-12-04T09:00:00Z'));
     const { service } = attemptService();
     expect(service.calculateNextConsumedTime({ status: ExamAttemptStatus.IN_PROGRESS, startTime: new Date('2026-12-08T10:00:00Z'), consumedTime: 0 } as any)).toBe(3600);
-    expect(service.calculateNextConsumedTime({ status: ExamAttemptStatus.IN_PROGRESS, startTime: new Date('2026-12-08T10:00:00Z'), lastResumedAt: new Date('2026-12-08T10:55:00Z'), consumedTime: 120 } as any)).toBe(420);
+    expect(service.calculateNextConsumedTime({ status: ExamAttemptStatus.IN_PROGRESS, startTime: new Date('2026-12-08T10:00:00Z'), lastResumedAt: new Date('2026-12-04T08:55:00Z'), consumedTime: 120 } as any)).toBe(420);
+    expect(service.calculateNextConsumedTime({ status: ExamAttemptStatus.IN_PROGRESS, lastResumedAt: new Date('2026-12-04T09:00:05Z'), consumedTime: 0 } as any)).toBe(0);
     expect(service.calculateNextConsumedTime({ status: ExamAttemptStatus.DISCONNECTED, startTime: new Date('2026-12-08T10:00:00Z'), consumedTime: 300 } as any)).toBe(300);
   });
 });
