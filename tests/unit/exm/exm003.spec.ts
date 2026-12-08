@@ -76,6 +76,7 @@ function collectQuestionIds(parts: any[]): string[] {
 describe('EXM003 - Unit Tests (FR-EXM-003: Trộn mã đề, kiểm tra mã đề & chấm điểm)', () => {
   afterEach(() => {
     jest.restoreAllMocks();
+    jest.useRealTimers();
     jest.clearAllMocks();
   });
 

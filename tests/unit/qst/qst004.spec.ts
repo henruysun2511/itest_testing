@@ -40,6 +40,8 @@ describe('QST004 - Unit Tests (FR-QST-004: Upload & xóa tài nguyên media)', (
   });
 
   afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
     jest.clearAllMocks();
   });
 

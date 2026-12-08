@@ -77,6 +77,8 @@ function buildValidCreateExamDto(): CreateExamDto {
 
 describe('QST002 - Unit Tests (FR-QST-002: Tạo đề thi & câu hỏi, đáp án)', () => {
   afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
     jest.clearAllMocks();
   });
 

@@ -32,6 +32,8 @@ function createExamServiceHarness() {
 
 describe('QST003 - Unit Tests (FR-QST-003: Tạo phần thi, nhóm câu hỏi & quản lý câu hỏi)', () => {
   afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
     jest.clearAllMocks();
   });
 

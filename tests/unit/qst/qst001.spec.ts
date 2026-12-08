@@ -82,6 +82,7 @@ function buildSampleExamDetail(examId = '6f1c2a4e-1d2b-4c3a-9b8e-111111111111') 
 describe('QST001 - Unit Tests (FR-QST-001: Xem chi tiết đề thi)', () => {
   afterEach(() => {
     jest.restoreAllMocks();
+    jest.useRealTimers();
     jest.clearAllMocks();
   });
 

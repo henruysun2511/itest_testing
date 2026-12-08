@@ -24,6 +24,7 @@ function createExamSetServiceHarness() {
 
 describe('EXM001 - Unit Tests (FR-EXM-001: Quản lý bộ đề)', () => {
   afterEach(() => {
+    jest.restoreAllMocks();
     jest.useRealTimers();
     jest.clearAllMocks();
   });

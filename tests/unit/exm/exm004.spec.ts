@@ -46,6 +46,8 @@ describe('EXM004 - Unit Tests (FR-EXM-004: Trích xuất đề thi bằng AI Gem
 
   afterEach(() => {
     global.fetch = originalFetch;
+    jest.restoreAllMocks();
+    jest.useRealTimers();
     jest.clearAllMocks();
   });
 

@@ -45,6 +45,8 @@ function createStorageServiceHarness() {
 
 describe('EXM002 - Unit Tests (FR-EXM-002: Upload, lưu trữ & tìm kiếm đề thi)', () => {
   afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
     jest.clearAllMocks();
   });
 
