@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
-import { environment } from '../environment';
+import * as dotenv from 'dotenv';
+import * as path from 'node:path';
+dotenv.config({ path: path.resolve(__dirname, '../../.env.test') });
+const { environment } = require('../environment') as typeof import('../environment');
 
 export default defineConfig({
   testDir: '../../tests/system',
