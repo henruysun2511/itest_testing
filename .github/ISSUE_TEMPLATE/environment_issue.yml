@@ -1,0 +1,44 @@
+name: "Sự cố môi trường kiểm thử"
+description: "Theo dõi sự cố môi trường hoặc script kiểm thử"
+title: "[ENV] "
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Môi trường, phiên bản và commit FE/BE"
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "Priority"
+      options:
+        - "Cao"
+        - "Trung bình"
+        - "Thấp"
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: "Phạm vi ảnh hưởng và mã ca liên quan"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Triệu chứng và bước tái hiện"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Điều kiện khôi phục"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Bằng chứng đã loại bỏ dữ liệu nhạy cảm / link workflow run"
+    validations:
+      required: false
