@@ -75,7 +75,7 @@ body:
     attributes:
       label: "Kết quả mong đợi"
     validations:
-      required: true
+      required: false
   - type: textarea
     id: actual
     attributes:
