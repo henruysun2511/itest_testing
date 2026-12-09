@@ -3,7 +3,6 @@ import { randomUUID } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as dotenv from 'dotenv';
-import { assertLocal } from '../helpers/integration/environment.helper';
 
 const root = path.resolve(__dirname, '..');
 const reports = path.join(root, 'reports', 'security');
@@ -52,10 +51,11 @@ async function zap(module: string): Promise<boolean> {
   const name = 'itest-zap-'+randomUUID().slice(0,12), key = randomUUID().replace(/-/g,'');
   let launched = false, version: string | undefined;
   try {
+    const { assertLocal } = await import('../helpers/integration/environment.helper');
     assertLocal();
     // The container is unique to this run; API port is random and exposed only on loopback.
     const local = new URL(process.env.BACKEND_URL || 'http://localhost:3000/api/v1');
-    if(local.protocol!=='http:' || local.port!=='3000' || local.pathname.replace(/\/$/,'')!=='/api/v1' || local.username || local.password || local.search || local.hash)
+    if(!['localhost','127.0.0.1','[::1]'].includes(local.hostname) || local.protocol!=='http:' || local.port!=='3000' || local.pathname.replace(/\/$/,'')!=='/api/v1' || local.username || local.password || local.search || local.hash)
       throw new Error('Expected local HTTP backend on port 3000 with /api/v1');
     const check=await fetch(local.origin+'/api/v1/exam-sessions',{redirect:'manual',signal:AbortSignal.timeout(10000)});
     if(check.status>=500 || (check.status>=300&&check.status<400)) throw new Error('Backend not ready or redirects');

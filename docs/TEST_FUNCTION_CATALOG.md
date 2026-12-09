@@ -1,56 +1,190 @@
 # Cẩm nang danh mục test iTEST
 
-> Danh mục được đối chiếu với các file hiện có trong `itest_testing/tests` ngày 09-12-2026. Chạy lệnh từ thư mục gốc repository.
+> Đối chiếu file thực tế trên GitHub main và các npm script ngày 09-12-2026. Chạy từ thư mục gốc `itest_testing` bằng PowerShell. Đây là danh mục mã nguồn/lệnh, không phải kết quả thực thi.
+
+## 0. Chuẩn bị môi trường
+
+```powershell
+git switch main
+git pull origin main
+npm ci
+npx playwright install chromium
+npm run workspace:check
+npm run workspace:versions
+npm run env:check
+npm run typecheck
+```
+
+Nếu chưa có hạ tầng test, từ thư mục gốc:
+
+```powershell
+docker compose -f infrastructure/docker-compose.test.yml up --build -d
+# Docker Compose V1:
+docker-compose -f infrastructure/docker-compose.test.yml up --build -d
+docker compose -f infrastructure/docker-compose.test.yml ps
+npm run db:seed
+```
+
+Backend, frontend và Prisma generated client phải được chuẩn bị theo [DEVELOPER_SETUP.md](DEVELOPER_SETUP.md) và [ENVIRONMENT_SETUP.md](ENVIRONMENT_SETUP.md). Chỉ chạy với PostgreSQL localhost:5433/itest_test, Redis localhost:6380, BE localhost:3000/api/v1, FE localhost:3001. Không seed/reset môi trường dùng chung hoặc production. `npm run env:setup` và `npm run db:reset` là thao tác thiết lập/reset riêng; không chạy mặc định trước mỗi suite.
 
 ## Chạy nhanh toàn bộ
 
-Repository hiện chưa có một lệnh duy nhất chạy mọi cấp độ. Chạy từng bộ dưới đây; regression `full` hiện gộp các test SES ở unit, integration và system.
-
 | Bộ test | Lệnh |
 |---|---|
-| Toàn bộ unit | `npm run test:unit -- --runInBand` |
-| Toàn bộ integration | `npm run test:integration -- --runInBand` |
-| Toàn bộ system | `npm run test:system` |
-| Bảo mật (hiện chưa có file test) | `npm run test:security -- --runInBand --passWithNoTests` |
-| Hiệu năng k6 smoke | `k6 run tests/performance/k6/smoke/smoke.js` |
-| Regression đầy đủ đang cấu hình | `npm run test:regression -- full` |
+| Unit | `npm run test:unit -- --runInBand --verbose` |
+| Integration | `npm run test:integration -- --runInBand --verbose` |
+| System UI | `npm run test:system -- --workers=1` |
+| System API (Jest) | `npm run test:system:api -- --runInBand --verbose` |
+| Security | `npm run test:security -- --runInBand --verbose` |
+| Security SES + ZAP + Dashboard | `npm run security:report -- ses` |
+| Security ZAP riêng | `npm run security:zap -- ses` |
+| Security Dashboard riêng | `npm run security:dashboard` |
+| Performance k6 smoke | `k6 run tests/performance/k6/smoke/smoke.js` |
+| Regression smoke/critical/full | `npm run test:regression -- full` (thay full bằng smoke hoặc critical) |
 | Bootstrap unit | `npm run test:bootstrap:unit` |
 | Bootstrap system | `npm run test:bootstrap:system` |
+| Allure | `npm run allure:generate`, `npm run allure:open` |
+| Tổng hợp Jest JSON | `npm run reports:generate` |
 
-### Chạy một file hoặc một test case
+Không dùng `--passWithNoTests` để ghi nhận Đạt. Passed = Đạt; Failed = Không đạt; Skipped do thiếu điều kiện = Bị chặn; chưa thực hiện = Chưa chạy. Chạy suite tuần tự trên dữ liệu test.
 
-Jest lọc test bằng `-t` theo mã testcase hoặc đoạn tên trong `it(...)`; Playwright lọc bằng `-g`:
+### Kiểm tra danh sách và lọc
 
 ```powershell
-npm run test:unit -- --runInBand tests/unit/ses/ses001.spec.ts
+npm run test:unit -- --listTests --runInBand
+npm run test:integration -- --listTests --runInBand
+npm run test:system -- --list
+npm run test:system:api -- --listTests --runInBand
+npm run test:security -- --listTests --runInBand
 npm run test:unit -- --runInBand tests/unit/ses/ses001.spec.ts -t "UT-SES001-01"
-npm run test:integration -- --runInBand tests/integration/ses/ses001.spec.ts -t "TC_SES_INT_001"
-npm run test:system -- tests/system/ses/ses001.spec.ts -g "TC_SES_SYS_001"
+npm run test:integration -- --runInBand tests/integration/ses/ses001.spec.ts -t "IT-SES001-01"
+npm run test:system -- tests/system/ses/ses001.spec.ts -g "ST-SES001-01" --workers=1
+npm run test:system:api -- --runInBand tests/system/acc/acc001.jest.spec.ts -t "ST-ACC001-08a"
+npm run test:security -- --runInBand tests/security/ses/ses001.spec.ts -t "SEC-SES001-01"
 ```
 
-Lệnh lọc theo testcase vẫn chạy các hook `beforeEach`/`afterEach` liên quan trong file.
-
-Nếu Jest báo `spawn EPERM` hoặc môi trường không chuyển tiếp tham số sau `--`, chạy trực tiếp Jest ở chế độ tuần tự:
-
-```powershell
-npx jest --config config/jest/jest.unit.config.ts --runInBand tests/unit/ses/ses001.spec.ts -t "UT-SES001-01"
-```
+Nếu npm không chuyển tiếp tham số, dùng trực tiếp Jest: `npx jest --config config/jest/jest.integration.config.ts --runInBand --verbose tests/integration/ses`. Dùng `--detectOpenHandles` khi Jest chưa tự thoát, không ép exit để che lỗi cleanup.
 
 ## Tổng quan theo cấp độ
 
-| Cấp độ | Mã nguồn có test hiện tại | Số file | Số test |
-|---|---|---:|---:|
-| Unit | ATT, MON, NFR-PERF, REG, RES, ROM, SES | 29 | 227 |
-| Integration | SES | 4 | 16 |
-| System | SES | 1 | 1 |
-| Security | Chưa có file `*.spec.ts`; thư mục phân hệ mới là placeholder | 0 | 0 |
-| Performance | Một k6 smoke script; chưa có load/stress/soak/spike script | 1 script | 1 check |
-| Regression | Smoke, critical, full; dùng lại các file unit/integration/system | 3 cấu hình | — |
-| Bootstrap | Kiểm tra runner Jest/Playwright, tách khỏi test nghiệp vụ | 2 | 2 |
+| Cấp độ | Phân hệ có file spec | Số file |
+|---|---:|---:|
+| Unit | 11 | 54 |
+| Integration | 11 | 56 |
+| System | 9 | 40 (41 Playwright + 3 Jest test case) |
+| Security | 1 | 4 (4 ca SES) |
+| Performance | k6 smoke | 1 script |
+| Regression | smoke, critical, full | 3 cấu hình |
+
+Số file được lấy theo tree; số ca chạy thực tế phụ thuộc runner và điều kiện. Không tính placeholder.
 
 ## 1. Unit
 
-**Chạy toàn bộ:** `npm run test:unit -- --runInBand` (29 file, 227 testcase hiện có).
+| Phân hệ | Số file | Lệnh chạy phân hệ |
+|---|---:|---|
+| ACC | 8 | `npm run test:unit -- --runInBand tests/unit/acc` |
+| ATT | 7 | `npm run test:unit -- --runInBand tests/unit/att` |
+| EXM | 4 | `npm run test:unit -- --runInBand tests/unit/exm` |
+| MON | 4 | `npm run test:unit -- --runInBand tests/unit/mon` |
+| NFR-PERF | 2 | `npm run test:unit -- --runInBand tests/unit/nfr-perf` |
+| NFR-SEC | 9 | `npm run test:unit -- --runInBand tests/unit/nfr-sec` |
+| QST | 4 | `npm run test:unit -- --runInBand tests/unit/qst` |
+| REG | 4 | `npm run test:unit -- --runInBand tests/unit/reg` |
+| RES | 5 | `npm run test:unit -- --runInBand tests/unit/res` |
+| ROM | 3 | `npm run test:unit -- --runInBand tests/unit/rom` |
+| SES | 4 | `npm run test:unit -- --runInBand tests/unit/ses` |
+
+### ACC — Danh sách file và lệnh
+
+- `npm run test:unit -- --runInBand tests/unit/acc/acc001.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/acc/acc002.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/acc/acc003.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/acc/acc004.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/acc/acc005.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/acc/acc006.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/acc/acc007.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/acc/acc008.spec.ts`
+
+### ATT — Danh sách file và lệnh
+
+- `npm run test:unit -- --runInBand tests/unit/att/att001.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/att/att002.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/att/att003.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/att/att004.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/att/att005.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/att/att006.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/att/att007.spec.ts`
+
+### EXM — Danh sách file và lệnh
+
+- `npm run test:unit -- --runInBand tests/unit/exm/exm001.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/exm/exm002.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/exm/exm003.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/exm/exm004.spec.ts`
+
+### MON — Danh sách file và lệnh
+
+- `npm run test:unit -- --runInBand tests/unit/mon/mon001.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/mon/mon002.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/mon/mon003.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/mon/mon004.spec.ts`
+
+### NFR-PERF — Danh sách file và lệnh
+
+- `npm run test:unit -- --runInBand tests/unit/nfr-perf/perf003.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/nfr-perf/perf004.spec.ts`
+
+### NFR-SEC — Danh sách file và lệnh
+
+- `npm run test:unit -- --runInBand tests/unit/nfr-sec/sec001.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/nfr-sec/sec002.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/nfr-sec/sec003.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/nfr-sec/sec004.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/nfr-sec/sec005.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/nfr-sec/sec006.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/nfr-sec/sec007.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/nfr-sec/sec008.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/nfr-sec/sec009.spec.ts`
+
+### QST — Danh sách file và lệnh
+
+- `npm run test:unit -- --runInBand tests/unit/qst/qst001.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/qst/qst002.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/qst/qst003.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/qst/qst004.spec.ts`
+
+### REG — Danh sách file và lệnh
+
+- `npm run test:unit -- --runInBand tests/unit/reg/reg001.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/reg/reg002.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/reg/reg003.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/reg/reg004.spec.ts`
+
+### RES — Danh sách file và lệnh
+
+- `npm run test:unit -- --runInBand tests/unit/res/res001.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/res/res002.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/res/res003.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/res/res004.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/res/res005.spec.ts`
+
+### ROM — Danh sách file và lệnh
+
+- `npm run test:unit -- --runInBand tests/unit/rom/rom001.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/rom/rom002.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/rom/rom003.spec.ts`
+
+### SES — Danh sách file và lệnh
+
+- `npm run test:unit -- --runInBand tests/unit/ses/ses001.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/ses/ses002.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/ses/ses003.spec.ts`
+- `npm run test:unit -- --runInBand tests/unit/ses/ses004.spec.ts`
+
+
+### Danh mục chức năng Unit đã mô tả chi tiết trước đây
+
+Giữ các mô tả chức năng đã được lập trong cẩm nang cho ATT, MON, NFR-PERF, REG, RES, ROM, SES; danh sách lệnh ở trên là đầy đủ theo tree hiện tại.
 
 ### ATT — Lượt làm bài
 
@@ -597,9 +731,145 @@ npm run test:unit -- --runInBand tests/unit/ses/ses004.spec.ts
 - `UT-SES004-08` — không phát resumed event khi transaction lỗi
 - `UT-SES004-09` — từ chối chuyển ngược hoặc bỏ qua trạng thái
 
+
 ## 2. Integration
 
-**Chạy toàn bộ:** `npm run test:integration -- --runInBand` (4 file, 16 testcase).
+| Phân hệ | Số file | Lệnh chạy phân hệ |
+|---|---:|---|
+| ACC | 8 | `npm run test:integration -- --runInBand tests/integration/acc` |
+| ATT | 7 | `npm run test:integration -- --runInBand tests/integration/att` |
+| EXM | 4 | `npm run test:integration -- --runInBand tests/integration/exm` |
+| MON | 4 | `npm run test:integration -- --runInBand tests/integration/mon` |
+| NFR-PERF | 5 | `npm run test:integration -- --runInBand tests/integration/nfr-perf` |
+| NFR-SEC | 8 | `npm run test:integration -- --runInBand tests/integration/nfr-sec` |
+| QST | 4 | `npm run test:integration -- --runInBand tests/integration/qst` |
+| REG | 4 | `npm run test:integration -- --runInBand tests/integration/reg` |
+| RES | 5 | `npm run test:integration -- --runInBand tests/integration/res` |
+| ROM | 3 | `npm run test:integration -- --runInBand tests/integration/rom` |
+| SES | 4 | `npm run test:integration -- --runInBand tests/integration/ses` |
+
+### ACC — Danh sách file và lệnh
+
+- `npm run test:integration -- --runInBand tests/integration/acc/acc001.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/acc/acc002.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/acc/acc003.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/acc/acc004.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/acc/acc005.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/acc/acc006.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/acc/acc007.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/acc/acc008.spec.ts`
+
+### ATT — Danh sách file và lệnh
+
+- `npm run test:integration -- --runInBand tests/integration/att/att001.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/att/att002.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/att/att003.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/att/att004.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/att/att005.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/att/att006.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/att/att007.spec.ts`
+
+### EXM — Danh sách file và lệnh
+
+- `npm run test:integration -- --runInBand tests/integration/exm/exm001.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/exm/exm002.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/exm/exm003.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/exm/exm004.spec.ts`
+
+### MON — Danh sách file và lệnh
+
+- `npm run test:integration -- --runInBand tests/integration/mon/mon001.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/mon/mon002.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/mon/mon003.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/mon/mon004.spec.ts`
+
+### NFR-PERF — Danh sách file và lệnh
+
+- `npm run test:integration -- --runInBand tests/integration/nfr-perf/perf001.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/nfr-perf/perf002.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/nfr-perf/perf003.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/nfr-perf/perf004.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/nfr-perf/perf005.spec.ts`
+
+### NFR-SEC — Danh sách file và lệnh
+
+- `npm run test:integration -- --runInBand tests/integration/nfr-sec/sec001.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/nfr-sec/sec002.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/nfr-sec/sec004.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/nfr-sec/sec005.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/nfr-sec/sec006.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/nfr-sec/sec007.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/nfr-sec/sec008.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/nfr-sec/sec009.spec.ts`
+
+### QST — Danh sách file và lệnh
+
+- `npm run test:integration -- --runInBand tests/integration/qst/qst001.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/qst/qst002.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/qst/qst003.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/qst/qst004.spec.ts`
+
+### REG — Danh sách file và lệnh
+
+- `npm run test:integration -- --runInBand tests/integration/reg/reg001.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/reg/reg002.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/reg/reg003.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/reg/reg004.spec.ts`
+
+### RES — Danh sách file và lệnh
+
+- `npm run test:integration -- --runInBand tests/integration/res/res001.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/res/res002.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/res/res003.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/res/res004.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/res/res005.spec.ts`
+
+### ROM — Danh sách file và lệnh
+
+- `npm run test:integration -- --runInBand tests/integration/rom/rom001.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/rom/rom002.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/rom/rom003.spec.ts`
+
+### SES — Danh sách file và lệnh
+
+- `npm run test:integration -- --runInBand tests/integration/ses/ses001.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/ses/ses002.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/ses/ses003.spec.ts`
+- `npm run test:integration -- --runInBand tests/integration/ses/ses004.spec.ts`
+
+
+### Xuất JSON theo phân hệ
+
+```powershell
+New-Item -ItemType Directory -Force reports/integration
+$modules = @('acc','att','exm','mon','nfr-perf','nfr-sec','qst','reg','res','rom','ses')
+foreach ($module in $modules) {
+  npm run test:integration -- --runInBand --verbose "tests/integration/$module" --json "--outputFile=reports/integration/$module-results.json"
+  if ($LASTEXITCODE -ne 0) { Write-Warning "Integration $module: exit $LASTEXITCODE" }
+}
+```
+
+### Điều kiện thực thi đặc biệt
+
+- SES DB fault: chỉ local, `SES_DB_FAULT=yes`; AI khuôn mặt cần `SES_FACE_OK`, `SES_FACE_OTHER`, `SES_FACE_EMBEDDING`.
+- ATT infrastructure fault: `ATT_INFRA_FAULT=yes` chỉ container test được xác minh; không bật khi dùng chung dịch vụ.
+- RES rollback: `RES_DB_TRIGGER=yes`.
+- NFR-PERF: bulk 500 `PERF_BULK_500=yes`, đóng 200 lượt `PERF_CLOSE_200=yes`; đối chiếu tải ngoài cần `PERF_EXTERNAL_EVIDENCE=yes`, `PERF_EVIDENCE_SESSION_ID`, `PERF_DRAFT_OK_JSONL` hoặc `PERF_SUBMIT_OK_JSONL` theo ca. Không tự tạo bằng chứng k6 giả.
+- Các điều kiện khác xem `test.skip`/`it.skip` và biến môi trường trong spec tương ứng; chỉ bật khi tài nguyên test thật sẵn sàng.
+
+```powershell
+$env:RES_DB_TRIGGER="yes"
+npm run test:integration -- --runInBand --verbose tests/integration/res -t "IT-RES001-05|IT-RES003-04"
+Remove-Item Env:RES_DB_TRIGGER
+$env:PERF_BULK_500="yes"
+npm run test:integration -- --runInBand --verbose tests/integration/nfr-perf -t "IT-PERF001-02"
+Remove-Item Env:PERF_BULK_500
+$env:PERF_CLOSE_200="yes"
+npm run test:integration -- --runInBand --verbose tests/integration/nfr-perf -t "IT-PERF004-02"
+Remove-Item Env:PERF_CLOSE_200
+```
+
+### Chi tiết SES Integration (giữ hướng dẫn fault và từng mã ca)
 
 **Chạy toàn bộ integration SES và xuất kết quả JSON:**
 
@@ -609,7 +879,7 @@ npx jest --config config/jest/jest.integration.config.ts --runInBand --verbose -
 
 File JSON được ghi tại `reports/integration/ses-results.json`, gồm trạng thái suite và testcase để lưu trữ hoặc dùng làm báo cáo.
 
-SES có 19 testcase trong 4 file: 16 ca chạy mặc định và 3 ca tùy điều kiện. Ba ca PostgreSQL và ca AI cần chạy riêng như dưới đây. Chạy từ thư mục `itest_testing`, bảo đảm môi trường test và backend đã sẵn sàng. Không chạy song song các ca này.
+SES có 19 testcase trong 4 file: 16 ca chạy mặc định và 3 ca tùy điều kiện. Hai ca PostgreSQL fault và ca AI cần bật điều kiện riêng; ca FK chạy mặc định. Chạy từ thư mục `itest_testing`, bảo đảm môi trường test và backend đã sẵn sàng. Không chạy song song các ca này.
 
 | Mã | Tình huống | Lệnh chạy riêng |
 |---|---|---|
@@ -681,28 +951,176 @@ npm run test:integration -- --runInBand tests/integration/ses/ses004.spec.ts
 - `IT-SES004-05` — Từ chối chuyển trạng thái trái luồng
 - `IT-SES004-06` — Pause/resume đồng bộ lưu nháp, nộp bài và SSE
 
+
 ## 3. System
 
-**Chạy toàn bộ:** `npm run test:system` (1 file, 1 testcase).
+44 mã tự động: 41 Playwright + 3 Jest/Supertest; 40 file. Chạy cả hai runner. Không có README riêng từng phân hệ.
 
-#### `tests/system/ses/ses001.spec.ts`
+| Phân hệ | Số file | Lệnh chạy phân hệ |
+|---|---:|---|
+| ACC | 9 | `npm run test:system -- --workers=1 tests/system/acc` + `npm run test:system:api -- --runInBand tests/system/acc` |
+| ATT | 7 | `npm run test:system -- --workers=1 tests/system/att` |
+| EXM | 4 | `npm run test:system -- --workers=1 tests/system/exm` + `npm run test:system:api -- --runInBand tests/system/exm` |
+| MON | 3 | `npm run test:system -- --workers=1 tests/system/mon` |
+| QST | 3 | `npm run test:system -- --workers=1 tests/system/qst` |
+| REG | 3 | `npm run test:system -- --workers=1 tests/system/reg` |
+| RES | 4 | `npm run test:system -- --workers=1 tests/system/res` |
+| ROM | 3 | `npm run test:system -- --workers=1 tests/system/rom` |
+| SES | 4 | `npm run test:system -- --workers=1 tests/system/ses` |
 
-**Chạy cả file:**
+### ACC — Danh sách file và lệnh
+
+- `npm run test:system:api -- --runInBand tests/system/acc/acc001.jest.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/acc/acc001.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/acc/acc002.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/acc/acc003.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/acc/acc005.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/acc/acc006.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/acc/acc007.spec.ts`
+- `npm run test:system:api -- --runInBand tests/system/acc/acc008.jest.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/acc/acc008.spec.ts`
+
+### ATT — Danh sách file và lệnh
+
+- `npm run test:system -- --workers=1 tests/system/att/att001.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/att/att002.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/att/att003.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/att/att004.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/att/att005.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/att/att006.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/att/att007.spec.ts`
+
+### EXM — Danh sách file và lệnh
+
+- `npm run test:system -- --workers=1 tests/system/exm/exm001.spec.ts`
+- `npm run test:system:api -- --runInBand tests/system/exm/exm002.jest.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/exm/exm003.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/exm/exm004.spec.ts`
+
+### MON — Danh sách file và lệnh
+
+- `npm run test:system -- --workers=1 tests/system/mon/mon001.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/mon/mon003.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/mon/mon004.spec.ts`
+
+### QST — Danh sách file và lệnh
+
+- `npm run test:system -- --workers=1 tests/system/qst/qst002.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/qst/qst003.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/qst/qst004.spec.ts`
+
+### REG — Danh sách file và lệnh
+
+- `npm run test:system -- --workers=1 tests/system/reg/reg001.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/reg/reg002.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/reg/reg004.spec.ts`
+
+### RES — Danh sách file và lệnh
+
+- `npm run test:system -- --workers=1 tests/system/res/res002.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/res/res003.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/res/res004.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/res/res005.spec.ts`
+
+### ROM — Danh sách file và lệnh
+
+- `npm run test:system -- --workers=1 tests/system/rom/rom001.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/rom/rom002.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/rom/rom003.spec.ts`
+
+### SES — Danh sách file và lệnh
+
+- `npm run test:system -- --workers=1 tests/system/ses/ses001.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/ses/ses002.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/ses/ses003.spec.ts`
+- `npm run test:system -- --workers=1 tests/system/ses/ses004.spec.ts`
+
+
+### Chạy headed và ca phụ thuộc
 
 ```powershell
-npm run test:system -- tests/system/ses/ses001.spec.ts
+npm run test:system:headed -- tests/system/ses --workers=1
+$env:SYSTEM_REAL_FOCUS="yes"
+npm run test:system:headed -- tests/system/mon --workers=1
+Remove-Item Env:SYSTEM_REAL_FOCUS
 ```
 
-**Các test trong file:**
-- TC_SES_SYS_001: Admin đăng nhập và xem được danh sách ca thi đã seed
+MON001/003 cần desktop Chromium thật. QST002 cần AI và storage test, QST003 cần storage, QST004 cần media và storage; EXM002 Jest cần storage. Chỉ bật các biến sau khi cấu hình tài nguyên test riêng và PDF đã được duyệt:
+
+```powershell
+$env:SYSTEM_AI_INTEGRATION="yes"
+$env:SYSTEM_STORAGE_INTEGRATION="yes"
+$env:SYSTEM_MEDIA_INTEGRATION="yes"
+$env:SYSTEM_QST_EXAM_PDF="C:\path\to\approved-test.pdf"
+npm run test:system -- tests/system/qst --workers=1
+npm run test:system:api -- --runInBand tests/system/exm
+Remove-Item Env:SYSTEM_AI_INTEGRATION,Env:SYSTEM_STORAGE_INTEGRATION,Env:SYSTEM_MEDIA_INTEGRATION,Env:SYSTEM_QST_EXAM_PDF
+```
+
+### Báo cáo System
+
+```powershell
+New-Item -ItemType Directory -Force reports/system
+npm run test:system:api -- --runInBand --json --outputFile=reports/system/api-results.json
+npm run allure:generate
+npm run allure:open
+```
 
 ## 4. Security
 
-Chưa có file `*.spec.ts` trong `tests/security/`; các thư mục ACC, ATT, EXM, MON, NFR-SEC, QST, REG, RES, ROM, SES và ZAP mới là placeholder. Lệnh dưới đây cho phép Jest kết thúc thành công khi chưa có test; điều đó không có nghĩa là security test đã chạy.
+| Phân hệ | Số file | Lệnh chạy phân hệ |
+|---|---:|---|
+| SES | 4 | `npm run test:security -- --runInBand tests/security/ses` |
+
+### SES — Danh sách file và lệnh
+
+- `npm run test:security -- --runInBand tests/security/ses/ses001.spec.ts`
+- `npm run test:security -- --runInBand tests/security/ses/ses002.spec.ts`
+- `npm run test:security -- --runInBand tests/security/ses/ses003.spec.ts`
+- `npm run test:security -- --runInBand tests/security/ses/ses004.spec.ts`
+
+
+| Mã SES | Nội dung |
+|---|---|
+| SEC-SES001-01 | Quyền tạo ca đơn/lô |
+| SEC-SES002-01 | Bảo vệ danh sách/tìm kiếm quản trị |
+| SEC-SES003-02 | Chặn tham gia ca khóa; đối chứng mở khóa |
+| SEC-SES004-01 | Quyền điều khiển ca thi |
+
+10 nhóm Postman thủ công: `tests/security/ses/ses.manual.postman_collection.json`. Ca SEC-SES004-02 kiểm tra SSE bằng Chrome/DevTools. Không chạy collection hàng loạt; dùng dữ liệu được phép, token riêng, proxy ZAP và đối chiếu Sheet.
+
+### Chạy một lệnh tạo toàn bộ báo cáo SES
 
 ```powershell
-npm run test:security -- --runInBand --passWithNoTests
+npm run security:report -- ses
+Start-Process reports/security/dashboard.html
 ```
+
+Điều kiện: Node.js hỗ trợ fetch (Node 20+ khuyến nghị), npm dependencies, backend/DB/Redis test hoạt động, Docker Desktop chạy và tải được image `ghcr.io/zaproxy/zaproxy:stable`. Script ZAP tạo container riêng, API key ngẫu nhiên, port loopback, chỉ gửi GET không xác thực tới 4 endpoint SES đã khai báo, không active scan/spider/redirect. Không phải quét xác thực hoặc toàn hệ thống. Khi Jest lỗi hoặc ZAP bị chặn, pipeline vẫn tạo dashboard nếu có thể và trả exit code khác 0; không tự đánh Pass. Các báo cáo cũ được chuyển vào archive khi chạy lệnh kết hợp.
+
+### Chạy riêng từng bước
+
+```powershell
+New-Item -ItemType Directory -Force reports/security/ses
+npm run test:security -- --runInBand --verbose tests/security/ses --json --outputFile=reports/security/ses/jest-results.json
+npm run security:zap -- ses
+npm run security:dashboard
+Start-Process reports/security/dashboard.html
+```
+
+```text
+reports/security/
+├── ses/
+│   ├── jest-results.json
+│   ├── zap-report.json
+│   ├── run-status.json      # lệnh kết hợp
+│   ├── evidence/
+│   │   └── SEC-SES*.json
+│   └── archive/             # nếu đã có báo cáo cũ
+└── dashboard.html
+```
+
+ZAP JSON là bản tóm tắt cảnh báo thụ động đã lọc trường; nếu thiếu điều kiện, status=blocked và alerts=null (không phải 0 cảnh báo). Evidence không lưu raw body, token, cookie hoặc dữ liệu cá nhân. Dashboard hiển thị 15 mã theo kế hoạch, kết quả Jest thật, số evidence và cảnh báo theo risk; 11 ca manual chưa có nguồn kết quả tự động. Các phân hệ Security khác chưa có spec/ZAP scope nên lệnh report hiện chỉ nhận ses. Không cập nhật Google Sheets tự động.
 
 ## 5. Performance
 
@@ -726,9 +1144,8 @@ k6 run tests/performance/k6/smoke/smoke.js
 
 Load, stress, soak, spike và Lighthouse hiện chỉ có thư mục placeholder, chưa có script thực thi.
 
-## 6. Regression
 
-Regression runner nhận `smoke`, `critical` hoặc `full`:
+## 6. Regression
 
 ```powershell
 npm run test:regression -- smoke
@@ -736,23 +1153,22 @@ npm run test:regression -- critical
 npm run test:regression -- full
 ```
 
-| Suite | Unit | Integration | System |
-|---|---|---|---|
-| smoke | `ses004.spec.ts` | — | — |
-| critical | `ses001.spec.ts`, `ses004.spec.ts` | `ses001.spec.ts` | — |
-| full | `ses001`–`ses004.spec.ts` | `ses001.spec.ts` | `ses001.spec.ts` |
+`full` hiện gồm unit SES, integration SES001 và toàn bộ 40 file System Test; không phải mọi unit/integration/security/performance. Runner tách System UI/API, dừng khi nhóm lỗi. Xem `tests/regression/{smoke,critical,full}.json` để biết phạm vi chính xác.
 
-Danh sách file chuẩn xem trong `tests/regression/{smoke,critical,full}.json`. Regression hiện chỉ bao phủ SES.
+## 7. Bootstrap và báo cáo chung
 
-## 7. Bootstrap runner
+```powershell
+npm run test:bootstrap:unit
+npm run test:bootstrap:system
+New-Item -ItemType Directory -Force reports/unit
+npm run test:unit -- --runInBand --verbose --json --outputFile=reports/unit/jest-results.json
+npm run reports:generate
+npm run allure:generate
+npm run allure:open
+```
 
-Hai test kiểm tra cấu hình runner, không phải testcase nghiệp vụ:
+`reports:generate` tạo `reports/summary/jest-summary.json` theo từng file kết quả; có thể trùng ca giữa các lần chạy và archive. Không phải RTM hay tỷ lệ unique case. Báo cáo phát sinh nằm trong .gitignore; chỉ chia sẻ bản đã loại thông tin nhạy cảm.
 
-| File | Lệnh | Test |
-|---|---|---|
-| `tests/bootstrap/bootstrap.unit.spec.ts` | `npm run test:bootstrap:unit` | đọc cấu hình môi trường và path aliases |
-| `tests/bootstrap/bootstrap.system.spec.ts` | `npm run test:bootstrap:system` | Bootstrap Playwright Runner |
+## Quy ước cập nhật
 
-## Quy ước cập nhật cẩm nang
-
-Khi thêm hoặc đổi test, cập nhật danh mục cùng thay đổi mã nguồn: giữ mã testcase trong tên `it(...)`, kiểm tra lại lệnh chạy file và chỉ ghi các suite có file thực thi. Thư mục placeholder không được tính là test đã triển khai.
+Giữ mã testcase trong tên test, cập nhật lệnh khi thêm file, không tính placeholder, không coi skip là Pass. Chỉ thực thi trên môi trường được cấp phép. Danh mục lệnh không thay thế Sheet chính thức và log thực tế.
