@@ -87,6 +87,7 @@ describe('MON002 - Integration: Xác thực khuôn mặt định kỳ', () => {
       }
       await sleep(3000);
       const row = await f.db.examAttempt.findUniqueOrThrow({ where: { examAttemptId: att.examAttemptId } });
+      expect(row.warningCount).toBe(att.warningCount);
       expect({
         verifyFaceResponded: verify.status !== 'TIMEOUT',
         meStatus: me.status,
