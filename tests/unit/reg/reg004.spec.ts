@@ -41,12 +41,12 @@ describe('REG / 004 — Kiểm thử đơn vị', () => {
     expect(repo.updateByStudentCodeAndExamSessionId).toHaveBeenNthCalledWith(2, sessionId, studentCode, { isAccessGranted: false });
   });
 
-  it('UT-REG004-04: cấp và thu hồi quyền hàng loạt cho toàn bộ ca thi', async () => {
+  it('UT-REG004-04: cấp và thu hồi quyền hàng loạt cho thí sinh REGISTERED', async () => {
     const { service, repo } = registrationService();
     await service.setExamAccessState(sessionId, true);
     await service.setExamAccessState(sessionId, false);
-    expect(repo.updateByExamSessionId).toHaveBeenNthCalledWith(1, sessionId, { isAccessGranted: true });
-    expect(repo.updateByExamSessionId).toHaveBeenNthCalledWith(2, sessionId, { isAccessGranted: false });
+    expect(repo.updateByExamSessionId).toHaveBeenNthCalledWith(1, sessionId, { isAccessGranted: true }, 'REGISTERED');
+    expect(repo.updateByExamSessionId).toHaveBeenNthCalledWith(2, sessionId, { isAccessGranted: false }, 'REGISTERED');
   });
 
   it('UT-REG004-05: từ chối đăng ký bị khóa, hủy hoặc ca PAUSE', async () => {
