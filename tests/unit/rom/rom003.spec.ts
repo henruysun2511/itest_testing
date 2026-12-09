@@ -9,7 +9,7 @@ function sessionSetup() {
   const repo = { findById: jest.fn(), findStatusById: jest.fn(), updateById: jest.fn() };
   const tx = { $queryRaw: jest.fn().mockResolvedValue([{ studentId, consumedTime: 900 }]), examSession: { update: jest.fn() } };
   const prisma = { $transaction: jest.fn(async cb => cb(tx)) };
-  const sse = { notifySessionStatusChanged: jest.fn(), notifyAttemptPaused: jest.fn(), notifyAttemptResumed: jest.fn(), closeSession: jest.fn(), closeAllStudentChannels: jest.fn() };
+  const sse = { notifySessionStatusChanged: jest.fn(), notifyAttemptPaused: jest.fn(), notifyAttemptResumed: jest.fn(), closeSession: jest.fn() };
   const attempt = { findSubmittableByExamSessionId: jest.fn().mockResolvedValue([]) };
   const service = new ExamSessionService(repo as any, {} as any, {} as any, {} as any, {} as any, {} as any, sse as any, attempt as any, prisma as any, {} as any, {} as any, {} as any, {} as any, { setContext: jest.fn() } as any);
   return { service, repo, tx, prisma, sse };

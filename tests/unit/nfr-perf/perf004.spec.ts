@@ -16,7 +16,7 @@ function createCloseSessionService() {
     updateById: jest.fn().mockResolvedValue({ examSessionId: sessionId, status: 'FINISHED' }),
   };
   const attempt = { findSubmittableByExamSessionId: jest.fn(), closeOneAttempt: jest.fn() };
-  const sse = { notifySessionStatusChanged: jest.fn(), closeSession: jest.fn(), closeAllStudentChannels: jest.fn() };
+  const sse = { notifySessionStatusChanged: jest.fn(), closeSession: jest.fn() };
   const log = logger();
   const service = new ExamSessionService(
     repo as any, {} as any, {} as any, {} as any, {} as any, {} as any,

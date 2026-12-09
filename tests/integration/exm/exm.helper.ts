@@ -154,7 +154,7 @@ export class ExmFixture {
   }
 
   async set(name = `${this.namespace}-set`) {
-    const row = await this.db.examSet.create({ data: { name, courseId: this.courseId, createdBy: this.adminId } });
+    const row = await this.db.examSet.create({ data: { name, courseId: this.courseId, createdBy: this.adminId, status: 'APPROVED' } });
     this.setIds.push(row.examSetId);
     return row;
   }

@@ -14,8 +14,6 @@ function registrationService() {
     createMany: jest.fn(), findByStudentCodeAndExamSessionId: jest.fn(),
     updateByStudentCodeAndExamSessionId: jest.fn(), updateByExamSessionId: jest.fn(),
     findManyWithSearch: jest.fn(), countWithSearch: jest.fn(),
-    // Kiểm tra mã đã đăng ký trước khi ghi cả danh sách
-    findManyByExamSessionIdAndStudentCodes: jest.fn().mockResolvedValue([]),
   };
   const session = { ensureExamSessionValid: jest.fn() };
   const students = { getExistingStudentCodes: jest.fn() };

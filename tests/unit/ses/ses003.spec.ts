@@ -13,7 +13,7 @@ function makeService() {
   const attempt: any = { create: jest.fn().mockResolvedValue({ examAttemptId: 'attempt-1' }), update: jest.fn() };
   const sse: any = { emitEvent: jest.fn() };
   const logger: any = { setContext: jest.fn(), warn: jest.fn() };
-  const service = new ExamSessionService(repo, {} as any, {} as any, registration, {} as any, { setIfAbsent: jest.fn().mockResolvedValue(true), delete: jest.fn() } as any, sse, attempt, {} as any, profile, face, student, {} as any, logger);
+  const service = new ExamSessionService(repo, {} as any, {} as any, registration, {} as any, {} as any, sse, attempt, {} as any, profile, face, student, {} as any, logger);
   return { service, repo, student, profile, face, registration, attempt, sse };
 }
 

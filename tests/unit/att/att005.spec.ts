@@ -138,8 +138,7 @@ describe('ATT005 - Unit Tests (FR-ATT-005: Nộp bài và chấm điểm)', () =
   it('UT-ATT005-07: finalize cập nhật COMPLETED (+consumedTime nếu có) và upsert kết quả đúng trạng thái', async () => {
     const score = { totalScore: 1, totalCorrect: 1, totalQuestions: 1, maxScore: 1, percent: 100, parts: [] };
     const input = { examSessionId: 's1', studentId: 'stu-A', examId: 'exam-1', examAttemptId: 'att-1', answers, questionAnswers: [] as any[] };
-    // Chỉ chốt lượt chưa kết thúc (chặn nộp trùng/đồng thời)
-    const where = { examAttemptId: 'att-1', status: { notIn: ['COMPLETED', 'TRANSFERRED'] } };
+    const where = { studentId_examSessionId: { studentId: 'stu-A', examSessionId: 's1' } };
 
     for (const [hasEssay, consumedTime, status] of [[true, 1800, 'NOT_GRADED'], [false, undefined, 'PUBLISHED']] as const) {
       const { service, examService, tx } = createExamAttemptService();
@@ -153,8 +152,8 @@ describe('ATT005 - Unit Tests (FR-ATT-005: Nộp bài và chấm điểm)', () =
       const data = consumedTime === undefined
         ? { status: 'COMPLETED', endTime: expect.any(Date) }
         : { status: 'COMPLETED', endTime: expect.any(Date), consumedTime };
-      expect(tx.examAttempt.updateMany).toHaveBeenCalledWith({ where, data });
-      if (consumedTime === undefined) expect(tx.examAttempt.updateMany.mock.calls[0][0].data).not.toHaveProperty('consumedTime');
+      expect(tx.examAttempt.update).toHaveBeenCalledWith({ where, data });
+      if (consumedTime === undefined) expect(tx.examAttempt.update.mock.calls[0][0].data).not.toHaveProperty('consumedTime');
       expect(tx.result.upsert).toHaveBeenCalledWith({
         where: { examAttemptId: 'att-1' },
         create: { examAttemptId: 'att-1', scoreDetail: score, status },

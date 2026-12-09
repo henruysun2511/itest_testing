@@ -29,7 +29,7 @@ describe('EXM001 - Unit Tests (FR-EXM-001: Quản lý bộ đề)', () => {
     jest.clearAllMocks();
   });
 
-  it('UT-EXM001-01: ExamSetService.create lưu bộ đề với người tạo (schema không còn cột status)', async () => {
+  it('UT-EXM001-01: ExamSetService.create gán trạng thái PENDING cho TEACHER và APPROVED cho ADMIN/khác', async () => {
     const { service, repo } = createExamSetServiceHarness();
     const dto: CreateExamSetDto = {
       name: 'KT2_NLSUD_K26_1',
@@ -45,7 +45,7 @@ describe('EXM001 - Unit Tests (FR-EXM-001: Quản lý bộ đề)', () => {
     ).resolves.toEqual({ examSetId: 'es-1', status: ExamSetStatus.APPROVED });
     expect(repo.create).toHaveBeenNthCalledWith(
       1,
-      dto, // ExamSetStatus đã bị bỏ khỏi schema → không truyền status
+      { ...dto, status: ExamSetStatus.APPROVED },
       'acc-admin',
     );
 
@@ -54,7 +54,7 @@ describe('EXM001 - Unit Tests (FR-EXM-001: Quản lý bộ đề)', () => {
     ).resolves.toEqual({ examSetId: 'es-2', status: ExamSetStatus.PENDING });
     expect(repo.create).toHaveBeenNthCalledWith(
       2,
-      dto,
+      { ...dto, status: ExamSetStatus.PENDING },
       'acc-gv',
     );
   });

@@ -57,7 +57,6 @@ describe('REG / 004 — Kiểm thử đơn vị', () => {
     const svc = Object.assign(Object.create(ExamSessionService.prototype), {
       studentService: { getStudentCodeByStudentId: jest.fn().mockResolvedValue('SV001') },
       examSessionRepo: { findDetailWithStudent }, examAttemptService: { create },
-      redisService: { setIfAbsent: jest.fn().mockResolvedValue(true), delete: jest.fn() },
     });
     const context = { accountId: 'a1', numberCode: 'u1', ip: '10.0.0.15' };
     for (const status of ['REGISTERED', 'BLOCKED', 'BANNED', 'CANCELLED']) {
@@ -92,8 +91,7 @@ describe('REG / 004 — Kiểm thử đơn vị', () => {
     const create = jest.fn(), emitEvent = jest.fn(), findDetailWithStudent = jest.fn();
     const svc = Object.assign(Object.create(ExamSessionService.prototype), {
       studentService: { getStudentCodeByStudentId: jest.fn().mockResolvedValue('SV001') },
-      examSessionRepo: { findDetailWithStudent }, examAttemptService: { create },
-      redisService: { setIfAbsent: jest.fn().mockResolvedValue(true), delete: jest.fn() }, sseService: { emitEvent },
+      examSessionRepo: { findDetailWithStudent }, examAttemptService: { create }, sseService: { emitEvent },
     });
     for (const [session, registration] of [['FINISHED','REGISTERED'],['IN_PROGRESS','CANCELLED']]) {
       findDetailWithStudent.mockResolvedValue({ status: session, examRegistrations: [{ studentCode: 'SV001', status: registration, isAccessGranted: true }] });
