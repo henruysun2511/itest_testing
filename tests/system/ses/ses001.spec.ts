@@ -26,7 +26,7 @@ test('ST-SES001-01 - Quản trị viên tạo ca thi hợp lệ', async ({ page,
     const response = await ui.create({ code, setName, dateLabel, room: 'P.A101', duration: 90, camera: true });
     expect(response.ok()).toBe(true);
     expect((await response.json()).success).toBe(true);
-    await expect.soft(page.getByText('Tạo ca thi thành công', { exact: true })).toBeVisible({ timeout: 5000 });
+    await expect.soft(page.getByText('Tạo ca thi mới thành công!', { exact: true })).toBeVisible({ timeout: 5000 });
   });
   await test.step('Tìm ca mới và đối chiếu thông tin hiển thị', async () => {
     await ui.search(code);
