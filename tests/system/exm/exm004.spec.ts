@@ -12,10 +12,10 @@ test('ST-EXM004-07a - Đóng bản nháp chưa lưu không tạo đề thi', asy
   await loginInBrowser(page, SEED_ACCOUNTS.TEACHER_1, SEED_PASSWORD, 'teacher');
   await page.goto('/teacher/examSet');
   await page.getByRole('tab', { name: 'Tạo đề thi', exact: true }).click();
-  await page.getByRole('listitem').filter({ hasText: 'Câu hỏi 1: 1 + 1 = ?' }).getByRole('button').click();
+  await page.getByRole('button',{name:'Thêm Câu hỏi 1: 1 + 1 = ?',exact:true}).click();
   await page.getByPlaceholder('Nhập tên đề thi').fill(draftTitle);
-  await expect(page.getByText('Câu hỏi 1: 1 + 1 = ?', { exact: true })).toBeVisible();
   const edit = page.getByPlaceholder('Nhập nội dung câu hỏi...').first();
+  await expect(edit).toHaveValue('Câu hỏi 1: 1 + 1 = ?');
   await edit.fill(draftTitle + ' - edited question');
   await expect(edit).toHaveValue(draftTitle + ' - edited question');
   await page.close();
