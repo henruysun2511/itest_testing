@@ -17,8 +17,23 @@ const sesCases: PlanCase[] = [
   ['SEC-SES003-01','Manual','Phân quyền'], ['SEC-SES003-02','Auto','Phân quyền'], ['SEC-SES003-03','Manual','Kiểm soát đầu vào'], ['SEC-SES003-04','Manual','Xác thực'],
   ['SEC-SES004-01','Auto','Phân quyền'], ['SEC-SES004-02','Manual','Bảo vệ dữ liệu'], ['SEC-SES004-03','Manual','Kiểm soát đầu vào'],
 ].map(([id,mode,objective]) => ({id,mode:mode as PlanCase['mode'],objective}));
-const scopes: Record<string, string[]> = { ses: ['/exam-sessions','/exam-sessions/search','/exam-sessions/my-sessions','/exam-sessions/teacher-sessions'] };
-const planned: Record<string, PlanCase[]> = { ses: sesCases };
+const regCases: PlanCase[] = [
+  ['SEC-REG001-01','Auto','Phân quyền'], ['SEC-REG001-02','Manual','Xác thực'], ['SEC-REG001-03','Manual','Kiểm soát đầu vào'],
+  ['SEC-REG002-01','Auto','Phân quyền'], ['SEC-REG002-02','Manual','Phân quyền'], ['SEC-REG002-03','Manual','Kiểm soát đầu vào'],
+  ['SEC-REG003-01','Auto','Phân quyền'], ['SEC-REG003-02','Manual','Phân quyền'], ['SEC-REG003-03','Manual','Kiểm soát đầu vào'],
+  ['SEC-REG004-01','Auto','Phân quyền'], ['SEC-REG004-02','Manual','Phân quyền'], ['SEC-REG004-03','Manual','Kiểm soát đầu vào'],
+].map(([id,mode,objective]) => ({id,mode:mode as PlanCase['mode'],objective}));
+const romCases: PlanCase[] = [
+  ['SEC-ROM001-01','Manual','Phân quyền'], ['SEC-ROM001-02','Auto','Phân quyền'], ['SEC-ROM001-03','Manual','Xác thực'], ['SEC-ROM001-04','Manual','Kiểm soát đầu vào'],
+  ['SEC-ROM002-01','Auto','Phân quyền'], ['SEC-ROM002-02','Manual','Bảo vệ dữ liệu'], ['SEC-ROM002-03','Manual','Kiểm soát đầu vào'],
+  ['SEC-ROM003-01','Manual','Bảo vệ dữ liệu'], ['SEC-ROM003-02','Auto','Phân quyền'], ['SEC-ROM003-03','Manual','Phân quyền'],
+].map(([id,mode,objective]) => ({id,mode:mode as PlanCase['mode'],objective}));
+const scopes: Record<string, string[]> = {
+  ses: ['/exam-sessions','/exam-sessions/search','/exam-sessions/my-sessions','/exam-sessions/teacher-sessions'],
+  reg: ['/exam-registrations/:id','/exam-session-teachers/:id'],
+  rom: ['/exam-attempts/exam-sessions/:id'],
+};
+const planned: Record<string, PlanCase[]> = { ses: sesCases, reg: regCases, rom: romCases };
 const moduleName = (v: string | undefined) => {
   if (!v || !Object.hasOwn(scopes,v)) throw new Error('Supported security report modules: ' + Object.keys(scopes).join(', '));
   return v;
@@ -46,7 +61,7 @@ async function jsonApi(base: string, key: string, endpoint: string, params: Reco
 }
 async function zap(module: string): Promise<boolean> {
   const startedAt = new Date().toISOString(), file = path.join(reports,module,'zap-report.json');
-  const scope = 'Passive-only unauthenticated GET requests to explicitly listed local API routes; no spider, active scan or authenticated coverage.';
+  const scope = 'Passive-only unauthenticated GET requests to explicitly listed local API routes; generated nonexistent resource ID for parameterized routes; no SSE streams, spider, active scan or authenticated coverage.';
   const requests: ZapReport['requests'] = [];
   const name = 'itest-zap-'+randomUUID().slice(0,12), key = randomUUID().replace(/-/g,'');
   let launched = false, version: string | undefined;
@@ -79,7 +94,9 @@ async function zap(module: string): Promise<boolean> {
       await delay(1000);
     }
     if(!version) throw new Error('ZAP daemon did not become ready');
-    for(const route of scopes[module]){
+    const probeId=randomUUID();
+    const routes=scopes[module].map(template=>({template,path:template.replace(':id',probeId)}));
+    for(const {template,path:route} of routes){
       // Do not follow redirects or explore any additional URLs.
       const url=target+route;
       await jsonApi(base,key,'core/action/accessUrl',{url,followRedirects:'false'});
@@ -89,7 +106,7 @@ async function zap(module: string): Promise<boolean> {
         (m.requestHeader.split(/\r?\n/,1)[0].split(' ')[1]===url || m.requestHeader.split(/\r?\n/,1)[0].split(' ')[1]==='/api/v1'+route));
       const status=Number(typeof match?.responseHeader==='string'?match.responseHeader.match(/^HTTP\/[\d.]+\s+(\d{3})/)?.[1]:NaN);
       if(!Number.isInteger(status)||status>=500||status<200||(status>=300&&status<400)) throw new Error('No valid local backend response through ZAP for '+route);
-      requests.push({route,status});
+      requests.push({route:template,status});
     }
     const until=Date.now()+90000;
     let empty=0;
@@ -102,12 +119,12 @@ async function zap(module: string): Promise<boolean> {
     if(empty<3)throw new Error('Passive scan queue did not finish');
     const alerts: Alert[]=[];
     for(let start=0;;start+=100){
-      const page=(await jsonApi(base,key,'core/view/alerts',{baseurl:target+'/exam-sessions',start:String(start),count:'100'})).alerts;
+      const page=(await jsonApi(base,key,'core/view/alerts',{baseurl:target+'/',start:String(start),count:'100'})).alerts;
       if(!Array.isArray(page))throw new Error('Invalid ZAP alerts response');
       for(const a of page){
         let url: URL; try { url=new URL(String(a.url)); } catch {continue;}
-        const route=url.pathname.replace(/^\/api\/v1/,'');
-        if(url.origin!=='http://host.docker.internal:3000'||!scopes[module].includes(route))continue;
+        const route=routes.find(r=>r.path===url.pathname.replace(/^\/api\/v1/,''))?.template;
+        if(url.origin!=='http://host.docker.internal:3000'||!route)continue;
         const risk=['High','Medium','Low','Informational'].includes(a.risk)?a.risk:'Unknown';
         // Avoid evidence snippets, raw headers, query strings and credentials.
         alerts.push({pluginId:String(a.pluginId??''),name:String(a.name??a.alert??'Unnamed alert'),risk,confidence:String(a.confidence??''),method:String(a.method??'GET'),route});
@@ -165,7 +182,7 @@ function dashboard(){
   const cards=[['Phạm vi',rows.length],['Đạt',count('Đạt')],['Không đạt',count('Không đạt')],['Bị chặn',count('Bị chặn')],['Chưa có kết quả',rows.length-count('Đạt')-count('Không đạt')-count('Bị chặn')]].map(([a,b])=>'<div class="metric"><span>'+esc(a)+'</span><strong>'+esc(b)+'</strong></div>').join('');
   const html='<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>iTEST Security Dashboard</title><style>'
     +'body{font:15px system-ui,sans-serif;margin:0;background:#f5f7fa;color:#172033}main{max-width:1250px;margin:auto;padding:28px}h1{margin:0 0 8px;font-size:30px}h2{font-size:19px}section,.metric{background:white;border:1px solid #dbe1ea;border-radius:10px;padding:16px;margin:16px 0}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.metric{margin:0}.metric span{display:block;color:#536174}.metric strong{display:block;font-size:30px;margin-top:8px}.muted{color:#5b687a}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{border-bottom:1px solid #e1e6ee;padding:10px;vertical-align:top}th{background:#f1f4f8}label{display:inline-flex;flex-direction:column;gap:5px;margin:0 12px 10px 0}select,input{padding:8px;border:1px solid #c6cfdb;border-radius:5px;background:white}tr[hidden]{display:none}footer{color:#596577;margin-top:22px}</style></head><body><main>'
-    +'<h1>iTEST Security Dashboard</h1><p class="muted">Tạo lúc '+esc(new Date().toISOString())+' · Phạm vi kế hoạch SES: 15 ca (4 tự động, 11 thủ công). Không suy diễn Pass từ cảnh báo ZAP hoặc ca chưa có bằng chứng.</p><div class="metrics">'+cards+'</div>'
+    +'<h1>iTEST Security Dashboard</h1><p class="muted">Tạo lúc '+esc(new Date().toISOString())+' · Phạm vi kế hoạch SES, REG, ROM: 37 ca (11 tự động, 26 thủ công). Không suy diễn Pass từ cảnh báo ZAP hoặc ca chưa có bằng chứng.</p><div class="metrics">'+cards+'</div>'
     +'<section><h2>Kết quả theo Test Case</h2><label>Phân hệ<select id="module">'+options(rows.map(r=>r.module))+'</select></label><label>Trạng thái<select id="status">'+options(rows.map(r=>r.status))+'</select></label><label>Phương thức<select id="mode">'+options(rows.map(r=>r.mode))+'</select></label><label>Mục tiêu<select id="objective">'+options(rows.map(r=>r.objective))+'</select></label><label>Mã ca<input id="search" placeholder="SEC-SES"></label><div class="scroll"><table><thead><tr><th>Phân hệ</th><th>Mã ca</th><th>Phương thức</th><th>Mục tiêu</th><th>Trạng thái</th><th>Thời gian</th><th>Evidence JSON</th></tr></thead><tbody id="cases">'+table+'</tbody></table></div><p id="visible"></p></section>'
     +summaries.join('')+'<section><h2>Cảnh báo ZAP quan sát được</h2><label>Mức rủi ro<select id="risk">'+options(['High','Medium','Low','Informational','Unknown'])+'</select></label><div class="scroll"><table><thead><tr><th>Phân hệ</th><th>Risk</th><th>Cảnh báo</th><th>Confidence</th><th>Method</th><th>Route</th></tr></thead><tbody id="alerts">'+(alertRows.join('')||'<tr><td colspan="6">Không có dòng cảnh báo để hiển thị; kiểm tra trạng thái quét ở trên.</td></tr>')+'</tbody></table></div></section>'
     +'<footer>Jest và ZAP là hai nguồn độc lập. Chưa có kết quả manual không đồng nghĩa với Chưa chạy trên Google Sheets. ZAP alert cần xác minh trước khi lập defect. Không lưu JWT hoặc response body trong dashboard.</footer></main><script>const ids=["module","status","mode","objective"];function filter(){let n=0;for(const r of document.querySelectorAll("#cases tr")){r.hidden=ids.some(k=>document.getElementById(k).value&&r.dataset[k]!==document.getElementById(k).value)||!r.cells[1].textContent.toLowerCase().includes(document.getElementById("search").value.toLowerCase());if(!r.hidden)n++;}document.getElementById("visible").textContent="Hiển thị "+n+" ca";}for(const id of [...ids,"search"])document.getElementById(id).addEventListener("input",filter);document.getElementById("risk").addEventListener("change",e=>{for(const r of document.querySelectorAll("#alerts tr"))r.hidden=r.cells.length>1&&e.target.value&&r.cells[1].textContent!==e.target.value;});filter();</script></body></html>';
@@ -196,6 +213,6 @@ async function main(){
   if(command==='dashboard'){dashboard();return;}
   if(command==='zap'){if(!await zap(moduleName(module)))process.exitCode=1;return;}
   if(command==='report'){await combined(moduleName(module));return;}
-  throw new Error('Usage: security:zap -- ses | security:report -- ses | security:dashboard');
+  throw new Error('Usage: security:zap -- <ses|reg|rom> | security:report -- <ses|reg|rom> | security:dashboard');
 }
 main().catch(e=>{console.error(e instanceof Error?e.message:'Security report failed');process.exitCode=1;});

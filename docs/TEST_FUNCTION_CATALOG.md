@@ -36,8 +36,8 @@ Backend, frontend và Prisma generated client phải được chuẩn bị theo 
 | System UI | `npm run test:system -- --workers=1` |
 | System API (Jest) | `npm run test:system:api -- --runInBand --verbose` |
 | Security | `npm run test:security -- --runInBand --verbose` |
-| Security SES + ZAP + Dashboard | `npm run security:report -- ses` |
-| Security ZAP riêng | `npm run security:zap -- ses` |
+| Security SES/REG/ROM + ZAP + Dashboard | `npm run security:report -- ses` (thay `ses` bằng `reg` hoặc `rom`) |
+| Security ZAP riêng | `npm run security:zap -- ses` (hoặc `reg`, `rom`) |
 | Security Dashboard riêng | `npm run security:dashboard` |
 | Performance k6 smoke | `k6 run tests/performance/k6/smoke/smoke.js` |
 | Regression smoke/critical/full | `npm run test:regression -- full` (thay full bằng smoke hoặc critical) |
@@ -72,7 +72,7 @@ Nếu npm không chuyển tiếp tham số, dùng trực tiếp Jest: `npx jest 
 | Unit | 11 | 54 |
 | Integration | 11 | 56 |
 | System | 9 | 40 (41 Playwright + 3 Jest test case) |
-| Security | 1 | 4 (4 ca SES) |
+| Security | 3 | 11 (4 SES, 4 REG, 3 ROM) |
 | Performance | k6 smoke | 1 script |
 | Regression | smoke, critical, full | 3 cấu hình |
 
@@ -1070,6 +1070,8 @@ npm run allure:open
 
 | Phân hệ | Số file | Lệnh chạy phân hệ |
 |---|---:|---|
+| REG | 4 | `npm run test:security -- --runInBand tests/security/reg` |
+| ROM | 3 | `npm run test:security -- --runInBand tests/security/rom` |
 | SES | 4 | `npm run test:security -- --runInBand tests/security/ses` |
 
 ### SES — Danh sách file và lệnh
@@ -1080,6 +1082,31 @@ npm run allure:open
 - `npm run test:security -- --runInBand tests/security/ses/ses004.spec.ts`
 
 
+### REG — Danh sách file và lệnh
+
+- `npm run test:security -- --runInBand tests/security/reg/reg001.spec.ts`
+- `npm run test:security -- --runInBand tests/security/reg/reg002.spec.ts`
+- `npm run test:security -- --runInBand tests/security/reg/reg003.spec.ts`
+- `npm run test:security -- --runInBand tests/security/reg/reg004.spec.ts`
+
+### ROM — Danh sách file và lệnh
+
+- `npm run test:security -- --runInBand tests/security/rom/rom001.spec.ts`
+- `npm run test:security -- --runInBand tests/security/rom/rom002.spec.ts`
+- `npm run test:security -- --runInBand tests/security/rom/rom003.spec.ts`
+
+| Mã REG/ROM | Nội dung |
+|---|---|
+| SEC-REG001-01 | Chặn thêm/hủy đăng ký trái quyền |
+| SEC-REG002-01 | Chặn sinh viên truy xuất danh sách thí sinh |
+| SEC-REG003-01 | Chặn phân công/gỡ giám thị trái quyền |
+| SEC-REG004-01 | Chặn tự cấp quyền vào thi |
+| SEC-ROM001-02 | Cô lập SSE cá nhân; đối chứng RETAKE_GRANTED |
+| SEC-ROM002-01 | Chặn pause/force-submit của sinh viên khác |
+| SEC-ROM003-02 | Chặn heartbeat trái chủ, xác minh Redis expiry và DISCONNECTED |
+
+REG/ROM còn 15 ca thủ công theo Sheet, không được tính là ca tự động. ROM003-02 cần Redis keyspace notification Ex/Ax và backend listener đang chạy; không sửa cấu hình Redis để che lỗi.
+
 | Mã SES | Nội dung |
 |---|---|
 | SEC-SES001-01 | Quyền tạo ca đơn/lô |
@@ -1089,14 +1116,16 @@ npm run allure:open
 
 10 nhóm Postman thủ công: `tests/security/ses/ses.manual.postman_collection.json`. Ca SEC-SES004-02 kiểm tra SSE bằng Chrome/DevTools. Không chạy collection hàng loạt; dùng dữ liệu được phép, token riêng, proxy ZAP và đối chiếu Sheet.
 
-### Chạy một lệnh tạo toàn bộ báo cáo SES
+### Chạy một lệnh tạo báo cáo cho từng phân hệ Security
 
 ```powershell
 npm run security:report -- ses
+npm run security:report -- reg
+npm run security:report -- rom
 Start-Process reports/security/dashboard.html
 ```
 
-Điều kiện: Node.js hỗ trợ fetch (Node 20+ khuyến nghị), npm dependencies, backend/DB/Redis test hoạt động, Docker Desktop chạy và tải được image `ghcr.io/zaproxy/zaproxy:stable`. Script ZAP tạo container riêng, API key ngẫu nhiên, port loopback, chỉ gửi GET không xác thực tới 4 endpoint SES đã khai báo, không active scan/spider/redirect. Không phải quét xác thực hoặc toàn hệ thống. Khi Jest lỗi hoặc ZAP bị chặn, pipeline vẫn tạo dashboard nếu có thể và trả exit code khác 0; không tự đánh Pass. Các báo cáo cũ được chuyển vào archive khi chạy lệnh kết hợp.
+Điều kiện: Node.js hỗ trợ fetch (Node 20+ khuyến nghị), npm dependencies, backend/DB/Redis test hoạt động, Docker Desktop chạy và tải được image `ghcr.io/zaproxy/zaproxy:stable`. Script ZAP tạo container riêng, API key ngẫu nhiên, port loopback, chỉ gửi GET không xác thực tới 4 endpoint SES, 2 endpoint REG, 1 endpoint ROM đã khai báo; route có ID dùng UUID mới không tồn tại. Không mở SSE, không active scan/spider/redirect. Không phải quét xác thực hoặc toàn hệ thống. Khi Jest lỗi hoặc ZAP bị chặn, pipeline vẫn tạo dashboard nếu có thể và trả exit code khác 0; không tự đánh Pass. Các báo cáo cũ được chuyển vào archive khi chạy lệnh kết hợp.
 
 ### Chạy riêng từng bước
 
@@ -1120,7 +1149,7 @@ reports/security/
 └── dashboard.html
 ```
 
-ZAP JSON là bản tóm tắt cảnh báo thụ động đã lọc trường; nếu thiếu điều kiện, status=blocked và alerts=null (không phải 0 cảnh báo). Evidence không lưu raw body, token, cookie hoặc dữ liệu cá nhân. Dashboard hiển thị 15 mã theo kế hoạch, kết quả Jest thật, số evidence và cảnh báo theo risk; 11 ca manual chưa có nguồn kết quả tự động. Các phân hệ Security khác chưa có spec/ZAP scope nên lệnh report hiện chỉ nhận ses. Không cập nhật Google Sheets tự động.
+ZAP JSON là bản tóm tắt cảnh báo thụ động đã lọc trường; nếu thiếu điều kiện, status=blocked và alerts=null (không phải 0 cảnh báo). Evidence không lưu raw body, token, cookie hoặc dữ liệu cá nhân. Dashboard hiển thị 37 mã theo kế hoạch SES/REG/ROM, 11 tự động và 26 thủ công; kết quả Jest thật, số evidence và cảnh báo theo risk. Các ca manual chưa có nguồn kết quả tự động. Các phân hệ Security khác chưa có spec/ZAP scope nên lệnh report hiện chỉ nhận ses, reg, rom. Không cập nhật Google Sheets tự động.
 
 ## 5. Performance
 
