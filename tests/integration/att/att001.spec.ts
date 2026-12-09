@@ -1,3 +1,7 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import request from 'supertest';
+import { environment } from '@config/environment';
 import { MSG, denied, ok, useAttFixture, sleep } from './att.helper';
 
 const near = (d: Date | string | null | undefined, ms: number, tol = 5000) => Math.abs(new Date(d as any).getTime() - ms) <= tol;
@@ -52,9 +56,55 @@ describe('ATT001 - Integration: Vào ca thi / bắt đầu lượt làm bài', (
     }
   });
 
-  // Bị chặn: AppConfig.DOMAIN.API_PY hard-code 'https://api-face-fbv5.onrender.com' (app-config.constant.ts),
-  // không cấu hình được qua biến môi trường → không thể thay bằng dịch vụ AI giả lập trong docker.
-  it.skip('IT-ATT001-03: Vào thi có xác thực khuôn mặt qua API_PY giả lập [Bị chặn: API_PY hard-code]', () => undefined);
+  it('IT-ATT001-03: Vào thi xác thực khuôn mặt qua dịch vụ AI thật', async () => {
+    const f = fixture();
+    const set = await f.set([{ codes: ['101', '102'] }]);
+    const s = await f.session(set.examSetId, { isCameraRequired: true });
+    const sv = f.students[0];
+    await f.register(s.examSessionId, sv);
+
+    const referencePath = path.resolve(process.cwd(), 'fixtures/face/face_register.jpg');
+    const form = new FormData();
+    form.append('image', new Blob([new Uint8Array(readFileSync(referencePath))], { type: 'image/jpeg' }), 'face_register.jpg');
+    const response = await fetch(`${environment.aiFaceUrl}/api/embedding/extract`, { method: 'POST', body: form });
+    if (!response.ok) throw new Error(`AI embedding extraction failed: HTTP ${response.status}`);
+    const extracted = await response.json() as { success?: boolean; dimensions?: number; embedding?: number[] };
+    const embedding = extracted.embedding;
+    if (!extracted.success || extracted.dimensions !== 128 || !Array.isArray(embedding) || embedding.length !== 128 || !embedding.every(Number.isFinite)) {
+      throw new Error('AI service did not return a valid 128-value face embedding');
+    }
+
+    const profile = await f.db.profile.findUniqueOrThrow({ where: { accountId: sv.accountId } });
+    await f.db.profile.update({ where: { accountId: sv.accountId }, data: { faceEmbedding: embedding } });
+    try {
+      const joinUrl = `/exam-sessions/${s.examSessionId}/join`;
+      const token = await f.token(sv.username);
+      const registration = () => f.db.examRegistration.findUniqueOrThrow({
+        where: { studentCode_examSessionId: { studentCode: sv.studentCode, examSessionId: s.examSessionId } },
+      });
+      const otherFace = await request(environment.backendUrl).post(joinUrl)
+        .set('Authorization', `Bearer ${token}`)
+        .timeout({ response: 15000, deadline: 20000 })
+        .attach('face', path.resolve(process.cwd(), 'fixtures/face/face_other.jpg'));
+      denied(otherFace);
+      expect(otherFace.body.message).toContain('Khuôn mặt không hợp lệ');
+      expect((await registration()).faceVerificationResult).toBe('FAILED');
+      expect(await f.db.examAttempt.count({ where: { examSessionId: s.examSessionId } })).toBe(0);
+
+      const matchingFace = await request(environment.backendUrl).post(joinUrl)
+        .set('Authorization', `Bearer ${token}`)
+        .timeout({ response: 15000, deadline: 20000 })
+        .attach('face', path.resolve(process.cwd(), 'fixtures/face/face_ok.jpg'));
+      ok(matchingFace);
+      expect(matchingFace.body.message).toBe(MSG.JOINED);
+      expect((await registration()).faceVerificationResult).toBe('PASSED');
+      const attempts = await f.db.examAttempt.findMany({ where: { examSessionId: s.examSessionId } });
+      expect(attempts).toHaveLength(1);
+      expect(attempts[0]).toMatchObject({ studentId: sv.studentId, status: 'IN_PROGRESS', ip: expect.any(String) });
+    } finally {
+      await f.db.profile.update({ where: { accountId: sv.accountId }, data: { faceEmbedding: profile.faceEmbedding } });
+    }
+  }, 60000);
 
   it('IT-ATT001-04: Hai yêu cầu vào thi đồng thời chỉ tạo 1 lượt, yêu cầu còn lại 409', async () => {
     const f = fixture();
