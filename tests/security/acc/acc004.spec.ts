@@ -25,7 +25,7 @@ describe('ACC004 - Security: Ngﾄハ ch蘯ｷn leo thang ﾄ黛ｺｷc quy盻］ qua s盻ｭa ﾄ黛
         await f.http('put', `/roles/${adminRole.roleId}`, SEED_ACCOUNTS.STUDENT_1)
       ).req.send({ roleName: 'OLD_ADMIN' });
       const adminAfter = await f.db.role.findUniqueOrThrow({ where: { roleId: adminRole.roleId } });
-      log.observeHttp('STUDENT', 'PATCH', '/roles/:roleid', putAdminRes.status, putAdminRes.body?.success ?? null, putAdminRes.body?.data != null, {
+      log.observeHttp('STUDENT', 'PUT', '/roles/:roleid', putAdminRes.status, putAdminRes.body?.success ?? null, putAdminRes.body?.data != null, {
         unchanged: adminAfter.roleName === 'ADMIN',
       });
       authorizationDenied(putAdminRes);
@@ -35,7 +35,7 @@ describe('ACC004 - Security: Ngﾄハ ch蘯ｷn leo thang ﾄ黛ｺｷc quy盻］ qua s盻ｭa ﾄ黛
         await f.http('put', `/roles/${studentRole.roleId}`, SEED_ACCOUNTS.STUDENT_1)
       ).req.send({ roleName: 'ADMIN' });
       const studentAfter = await f.db.role.findUniqueOrThrow({ where: { roleId: studentRole.roleId } });
-      log.observeHttp('STUDENT', 'PATCH', '/roles/:roleid', putStudentRes.status, putStudentRes.body?.success ?? null, putStudentRes.body?.data != null, {
+      log.observeHttp('STUDENT', 'PUT', '/roles/:roleid', putStudentRes.status, putStudentRes.body?.success ?? null, putStudentRes.body?.data != null, {
         unchanged: studentAfter.roleName === 'STUDENT',
       });
       authorizationDenied(putStudentRes);
