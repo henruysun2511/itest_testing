@@ -7,6 +7,12 @@ import { ExamSessionTeacherService } from 'modules/exam-session-teacher/services
 import { ResultService } from 'modules/result/services/result.service';
 
 describe('NFR-SEC / 009 — Kiểm thử đơn vị kiểm soát đặc quyền, giám thị & chống IDOR', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+    jest.clearAllMocks();
+  });
+
   it('UT-SEC009-01: chặn tự khóa tài khoản (INACTIVE) và từ chối trạng thái ngoài ACTIVE/INACTIVE', async () => {
     const accountRepo = { update: jest.fn().mockResolvedValue({ status: 'ACTIVE' }) };
     const service = new AccountService(accountRepo as any, {} as any, {} as any, {} as any, {} as any, {} as any, {} as any);

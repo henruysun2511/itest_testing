@@ -32,6 +32,7 @@
     "allure-playwright": "^3.2.0",
     "dotenv": "^16.4.7",
     "jest": "^29.7.0",
+    "reflect-metadata": "^0.2.2",
     "supertest": "^7.0.0",
     "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",

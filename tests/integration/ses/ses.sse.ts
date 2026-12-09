@@ -1,7 +1,7 @@
 import { environment } from '@config/environment';
-export async function openSse(route:string,token:string){
+export async function openSse(route: string, token: string, lifetimeMs = 25000) {
   const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),25000);
+  const timer = setTimeout(() => controller.abort(), lifetimeMs);
   const events:Array<any>=[];let ended=false;let failure:unknown;
   try{
     const res=await fetch(environment.backendUrl+route,{headers:{Authorization:'Bearer '+token,Accept:'text/event-stream'},signal:controller.signal});

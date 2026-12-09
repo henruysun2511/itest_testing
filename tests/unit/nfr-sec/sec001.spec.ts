@@ -37,6 +37,8 @@ function createAuthService() {
 describe('NFR-SEC / 001 — Kiểm thử đơn vị xác thực JWT, Google OAuth & phiên', () => {
   afterEach(() => {
     jest.restoreAllMocks();
+    jest.useRealTimers();
+    jest.clearAllMocks();
   });
 
   it('UT-SEC001-01: JwtAuthGuard.handleRequest phân loại đúng 4 nhánh lỗi và trả về user khi hợp lệ', () => {

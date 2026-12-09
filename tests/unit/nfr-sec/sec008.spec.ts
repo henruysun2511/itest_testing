@@ -4,6 +4,12 @@ import { GlobalExceptionFilter } from 'common/exceptions/global-exception.filter
 import { RolesGuard } from 'common/guards/role.guard';
 
 describe('NFR-SEC / 008 — Kiểm thử đơn vị phân quyền RBAC & xử lý ngoại lệ toàn cục', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+    jest.clearAllMocks();
+  });
+
   it('UT-SEC008-01: RolesGuard bao phủ các nhánh metadata vai trò, vai trò hợp lệ/không hợp lệ và thiếu user', () => {
     const reflector = { getAllAndOverride: jest.fn() };
     const guard = new RolesGuard(reflector as any);

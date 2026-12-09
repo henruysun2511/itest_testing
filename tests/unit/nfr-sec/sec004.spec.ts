@@ -6,6 +6,12 @@ import { AuthLegacyController } from 'modules/auth/controllers/auth-legacy.contr
 import { PaginationDto } from 'shared/base/base-pagination.dto';
 
 describe('NFR-SEC / 004 — Kiểm thử đơn vị Validation đầu vào & chống XSS', () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+    jest.useRealTimers();
+    jest.clearAllMocks();
+  });
+
   it('UT-SEC004-01: ValidationPipe toàn cục loại bỏ/từ chối trường lạ, sai định dạng, sai kiểu và mảng DTO', async () => {
     const pipe = new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true });
     const meta = { type: 'body' as const, metatype: LoginLocalDto };
