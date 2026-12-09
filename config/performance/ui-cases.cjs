@@ -1,4 +1,7 @@
 module.exports={
+ 'PT-PERF001-07':{kind:'lighthouse'},
+ 'PT-PERF002-07':{kind:'lighthouse'},
+ 'PT-PERF005-05':{kind:'lighthouse'},
  'PT-PERF002-02':{kind:'join'},
  'PT-PERF002-03':{kind:'join'},
  'PT-PERF002-04':{kind:'join',models:true},
