@@ -12,6 +12,31 @@ export class MonitorExamPage {
     await expect(this.page.getByText('Trực tuyến', { exact: true })).toBeVisible({ timeout: 20000 });
     return response;
   }
+  studentCard(code: string) {
+    return this.page.locator('.ant-card').filter({ has: this.page.getByText(code, { exact: true }) });
+  }
+  async fraudLog() {
+    await this.page.getByRole('tab', { name: /Nhật ký vi phạm/ }).click();
+    await expect(this.page.getByPlaceholder('Tìm kiếm theo MSSV...')).toBeVisible();
+  }
+  fraudCards(code: string, label: string) {
+    return this.page.locator('.ant-card').filter({ has: this.page.getByText(code, { exact: true }) }).filter({ hasText: label });
+  }
+  async warningDecision(code: string, attemptId: string, reason: string) {
+    const card = this.studentCard(code);
+    await expect(card).toHaveCount(1);
+    await card.getByRole('img', { name: 'alert', exact: true }).click();
+    const modal = this.page.getByRole('dialog', { name: /Xử lý vi phạm:/ });
+    await expect(modal).toBeVisible();
+    await modal.getByRole('combobox').click();
+    await this.page.getByRole('option', { name: 'Cảnh báo', exact: true }).click();
+    await modal.getByPlaceholder('Ví dụ: Sinh viên sử dụng tài liệu, trao đổi trong giờ thi...').fill(reason);
+    const [response] = await Promise.all([
+      this.page.waitForResponse(r => r.request().method() === 'POST' && new URL(r.url()).pathname.endsWith('/exam-session-handlings/' + attemptId)),
+      modal.getByRole('button', { name: 'Xác nhận xử lý', exact: true }).click(),
+    ]);
+    return response;
+  }
   async detailTable() {
     await this.page.getByRole('tab',{name:/Danh sách chi tiết/}).click();
     await expect(this.page.getByRole('columnheader',{name:'IP',exact:true})).toBeVisible();
