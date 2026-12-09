@@ -5,7 +5,7 @@ import { environment } from '../../config/environment';
 import { SEED_ACCOUNTS } from '../../helpers/database/seed.constants';
 
 // Reuse real database/Redis lifecycle only; do not invoke Jest hooks or assertions.
-export function createSessionSystemTest(namespace: 'STSES'|'STREG'|'STROM') {
+export function createSessionSystemTest(namespace: 'STSES'|'STREG'|'STROM'|'STRES') {
 return base.extend<{ ses: SesFixture; actorPage: () => Promise<Page> }>({
   ses: async ({ context }, use) => {
     const frontend = new URL(environment.frontendUrl);
