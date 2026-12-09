@@ -22,7 +22,10 @@
     "workspace:versions": "tsx scripts/setup-workspace.ts --record",
     "test:bootstrap:unit": "jest --config config/jest/jest.unit.config.ts --testMatch '**/tests/bootstrap/*.unit.spec.ts' --runInBand",
     "test:bootstrap:system": "playwright test --config config/playwright/bootstrap.config.ts",
-    "reports:generate": "tsx scripts/generate-report.ts"
+    "reports:generate": "tsx scripts/generate-report.ts",
+    "security:zap": "tsx scripts/security-report.ts zap",
+    "security:dashboard": "tsx scripts/security-report.ts dashboard",
+    "security:report": "tsx scripts/security-report.ts report"
   },
   "devDependencies": {
     "@playwright/test": "^1.50.1",
