@@ -7,5 +7,5 @@ export default defineConfig({
   outputDir: '../../reports/security/browser-results',
   retries: 0,
   workers: 1,
-  reporter: [['list']],
+  reporter: [['list'], ['json', { outputFile: '../../reports/security/browser-results.json' }]],
 });
