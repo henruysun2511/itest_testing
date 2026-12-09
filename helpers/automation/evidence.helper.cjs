@@ -1,12 +1,12 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
-const securityDir=root=>path.join(root,'reports/security/ses/evidence');
-function securitySnapshot(root){try{return new Set(fs.readdirSync(securityDir(root)));}catch{return new Set();}}
-function attachSecurity(root,before,sourceId,dir){
+const securityDir=(root,moduleName='ses')=>{if(!/^[a-z-]+$/.test(moduleName))throw Error('Invalid evidence module');return path.join(root,'reports/security',moduleName,'evidence');};
+function securitySnapshot(root,moduleName='ses'){try{return new Set(fs.readdirSync(securityDir(root,moduleName)));}catch{return new Set();}}
+function attachSecurity(root,before,sourceId,dir,moduleName='ses'){
  const result=[];
- for(const file of securitySnapshot(root)){
+ for(const file of securitySnapshot(root,moduleName)){
   if(before.has(file)||!file.startsWith(sourceId+'-')||!file.endsWith('.json'))continue;
-  const from=path.join(securityDir(root),file);
+  const from=path.join(securityDir(root,moduleName),file);
   try{
    const stat=fs.lstatSync(from);if(!stat.isFile()||stat.size>512*1024)continue;
    const e=JSON.parse(fs.readFileSync(from,'utf8'));if(e.caseId!==sourceId||!Array.isArray(e.checks))continue;
