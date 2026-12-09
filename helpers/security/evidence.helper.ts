@@ -32,7 +32,7 @@ export class SecurityEvidence {
   ) {
     if (
       !/^SEC-[A-Z]+\d{3}-\d{2}[a-z]?$/.test(caseId) ||
-      !/^[a-z]+$/.test(module)
+      !/^(?:acc|qst|exm|ses|reg|rom|att|mon|res|nfr-sec)$/.test(module)
     )
       throw new Error("Invalid security evidence identity");
   }
@@ -67,7 +67,7 @@ export class SecurityEvidence {
     } = {},
   ) {
     // Route is a static template, not a URL from the actual request.
-    if (!/^\/[a-z\-/:]+$/.test(route))
+    if (!/^\/[A-Za-z\-/:]+$/.test(route))
       throw new Error("Use a static route template without query or IDs");
     this.checks.push({
       role,
