@@ -12,6 +12,7 @@
     "test:integration": "jest --config config/jest/jest.integration.config.ts",
     "test:security": "jest --config config/jest/jest.security.config.ts",
     "test:system": "playwright test --config config/playwright/playwright.config.ts",
+    "test:system:api": "jest --config config/jest/jest.system.config.ts",
     "test:system:headed": "playwright test --config config/playwright/playwright.config.ts --headed",
     "test:regression": "tsx scripts/run-regression.ts",
     "allure:generate": "allure generate allure-results --clean -o allure-report",

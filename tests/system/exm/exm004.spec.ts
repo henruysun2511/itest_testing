@@ -1,0 +1,26 @@
+import { loginInBrowser } from '../../../helpers/browser/login.helper';
+import { SEED_ACCOUNTS, SEED_PASSWORD } from '../../../helpers/database/seed.constants';
+import { test, expect } from './exm.system.fixture';
+
+test('ST-EXM004-07a - Đóng bản nháp chưa lưu không tạo đề thi', async ({ page, context, exm }) => {
+  test.setTimeout(60000);
+  const set = await exm.set();
+  const draftTitle = `${exm.namespace}-AI-draft`;
+  const before = await exm.db.exam.count({ where: { title: draftTitle } });
+  expect(before).toBe(0);
+
+  await loginInBrowser(page, SEED_ACCOUNTS.TEACHER_1, SEED_PASSWORD, 'teacher');
+  await page.goto('/teacher/examSet');
+  await page.getByRole('tab', { name: 'Tạo đề thi', exact: true }).click();
+  await page.getByRole('button', { name: 'Thêm', exact: true }).click();
+  await page.getByPlaceholder('Nhập tên đề thi').fill(draftTitle);
+  await expect(page.getByText('Câu hỏi 1: 1 + 1 = ?', { exact: true })).toBeVisible();
+  await page.close();
+
+  const adminPage = await context.newPage();
+  await loginInBrowser(adminPage, SEED_ACCOUNTS.ADMIN, SEED_PASSWORD, 'admin');
+  await adminPage.goto('/admin/exam/list');
+  await expect.poll(() => exm.db.exam.count({ where: { title: draftTitle } })).toBe(0);
+  await expect(adminPage.getByPlaceholder('Tìm kiếm đề thi...')).toBeVisible();
+  expect(await exm.db.examSet.findUniqueOrThrow({ where: { examSetId: set.examSetId } })).toBeTruthy();
+});
