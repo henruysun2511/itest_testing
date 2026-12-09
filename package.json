@@ -25,7 +25,10 @@
     "reports:generate": "tsx scripts/generate-report.ts",
     "security:zap": "tsx scripts/security-report.ts zap",
     "security:dashboard": "tsx scripts/security-report.ts dashboard",
-    "security:report": "tsx scripts/security-report.ts report"
+    "security:report": "tsx scripts/security-report.ts report",
+    "performance:seed": "tsx scripts/performance/seed.ts seed",
+    "performance:cleanup": "tsx scripts/performance/seed.ts cleanup",
+    "test:performance": "node scripts/performance/run.cjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.50.1",

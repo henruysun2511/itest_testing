@@ -28,3 +28,7 @@ __pycache__/
 # Local biometric fixtures; keep face images and embeddings out of Git.
 fixtures/face/*
 !fixtures/face/.gitkeep
+
+# Private test credentials and performance seed state
+.env.test
+fixtures/performance/.local/
