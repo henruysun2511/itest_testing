@@ -160,25 +160,28 @@ function parseReport(report,j,exit) {
   const mismatch=j && passed+failed!==j.ids.length;
   return {status:exit!==0||failed||report.success===false?'FAILED':missing.length||mismatch||!passed?'BLOCKED':'PASSED',passed,failed,skipped,missing:missing.map(id=>'IT-'+id),tests};
 }
+function suitePaths(j) {
+  return [...new Set(j.ids.map(id=>{
+    const module=id.slice(0,3).toLowerCase();
+    const folder=module==='sec'?'nfr-sec':module==='per'?'nfr-perf':module;
+    const suite=id.split('-')[0].toLowerCase();
+    return 'tests/integration/'+folder+'/'+suite+'.spec.ts';
+  }))];
+}
 function runJest(env,j,dir) {
   const name=j?.name||'default';
   const output=path.join(dir,name+'.jest.json');
   const args=[path.join(root,'node_modules/jest/bin/jest.js'),'--config','config/jest/jest.integration.config.ts','--runInBand','--json','--outputFile',output];
   if(j) {
     // Load only suites containing selected cases; other test files are not imported.
-    const files=[...new Set(j.ids.map(id=>{
-      const module=id.slice(0,3).toLowerCase();
-      const folder=module==='sec'?'nfr-sec':module==='per'?'nfr-perf':module;
-      const suite=id.split('-')[0].toLowerCase();
-      return 'tests/integration/'+folder+'/'+suite+'.spec.ts';
-    }))];
+    const files=suitePaths(j);
     for(const file of files) if(!fs.existsSync(path.join(root,file))) return {name,status:'FAILED',reason:'Missing suite '+file,ids:fullIds(j)};
     args.push('--testNamePattern',pattern(j),'--runTestsByPath',...files);
   }
   console.log('\n[integration] '+name);
   const result=spawnSync(process.execPath,args,{cwd:root,env,stdio:'inherit'});
   if(result.error || !fs.existsSync(output)) return {name,status:'FAILED',exitCode:result.status,reason:'Jest did not produce a report',ids:j?fullIds(j):[]};
-  try { return {name,ids:j?fullIds(j):[],exitCode:result.status,report:path.basename(output),...parseReport(JSON.parse(fs.readFileSync(output,'utf8')),j,result.status)}; }
+  try { return {name,ids:j?fullIds(j):[],...(j?.name==='face-retention'?{variant:env.SEC_FACE_OUTCOME,coverage:'ONE_OF_TWO_REQUIRED_OUTCOMES'}:{}),exitCode:result.status,report:path.basename(output),...parseReport(JSON.parse(fs.readFileSync(output,'utf8')),j,result.status)}; }
   catch { return {name,status:'FAILED',reason:'Cannot parse Jest JSON',ids:j?fullIds(j):[]}; }
 }
 async function main() {
@@ -226,5 +229,5 @@ async function main() {
   console.log('\n[integration] '+summary.status+' | reports: '+path.relative(root,dir));
   process.exitCode=summary.status==='FAILED'?1:summary.status==='BLOCKED'?2:0;
 }
-module.exports={jobs,hardBlocked,selected,pattern,cleanEnv,childEnv,parseReport,local,checks};
+module.exports={jobs,hardBlocked,selected,pattern,suitePaths,cleanEnv,childEnv,parseReport,local,checks};
 if(require.main===module) main().catch(e=>{console.error('[integration] '+(e instanceof URIError||e instanceof TypeError?'Invalid environment or runner input':e.message));process.exitCode=2;});
