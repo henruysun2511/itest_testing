@@ -106,7 +106,7 @@ describe('MON004 - Unit Tests (FR-MON-004: Xử lý vi phạm)', () => {
     });
     expect(tx.examAttempt.update).not.toHaveBeenCalled();
     expect(sse.notifySessionHandlingEvent).toHaveBeenCalledTimes(1);
-    expect(sse.notifySessionHandlingEvent).toHaveBeenCalledWith('ses-01', 'stu-01', 'WARNING');
+    expect(sse.notifySessionHandlingEvent).toHaveBeenCalledWith('ses-01', 'stu-01', 'WARNING', { reason: 'Sử dụng điện thoại', examAttemptId: '550e8400-e29b-41d4-a716-446655440010' });
     expect(result).toEqual({
       examSessionHandlingId: 'h-01', reason: 'Sử dụng điện thoại', studentId: 'stu-01', examSessionId: 'ses-01', createdBy: 'acc-gv01', type: 'WARNING',
     });
