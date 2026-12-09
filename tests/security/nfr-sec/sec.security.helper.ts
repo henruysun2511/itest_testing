@@ -25,5 +25,5 @@ export function useSecuritySec() {
 }
 
 export function evidence(caseId: string) {
-  return new SecurityEvidence(caseId, 'sec');
+  return new SecurityEvidence(caseId, 'nfr-sec');
 }
