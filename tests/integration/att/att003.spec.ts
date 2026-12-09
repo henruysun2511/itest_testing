@@ -58,9 +58,9 @@ describe('ATT003 - Integration: Ghi nhận và lưu câu trả lời (bản nhá
   infraFault('IT-ATT003-04: Redis mất kết nối khi lưu nháp trả 5xx, ứng dụng vẫn sống và phục hồi khi Redis chạy lại', async () => {
     const { f, s, sv, q, key } = await setup(1);
     const body = { examSessionId: s.examSessionId, changes: [{ questionId: q[0], answer: 'A' }] };
+    await f.token(sv.username);
     redisContainer('stop');
     try {
-      await f.token(sv.username);
       const whileDown = await settle(() => f.send('post', '/exam-attempts/draft', sv.username, body));
       const alive = await settle(() => f.http('get', `/exam-attempts/exam-sessions/${s.examSessionId}/me`, sv.username));
       expect({ draft: whileDown.status, me: alive.status }).toEqual({ draft: expect.any(Number), me: 200 });

@@ -1,12 +1,13 @@
+import { useMonFixture } from './mon.helper';
 import { openSse } from '../ses/ses.sse';
 import { listData } from '../ses/ses.helper';
-import { MSG, draftKey, ok, sleep, useAttFixture } from '../att/att.helper';
+import { MSG, draftKey, ok, sleep } from '../att/att.helper';
 
 const handlingUrl = (attemptId: string) => `/exam-session-handlings/${attemptId}`;
 const minutesAgo = (m: number) => new Date(Date.now() - m * 60000);
 
 describe('MON004 - Integration: Quản lý vi phạm và quyết định xử lý', () => {
-  const fixture = useAttFixture();
+  const fixture = useMonFixture();
 
   async function base() {
     const f = fixture();
@@ -108,7 +109,7 @@ describe('MON004 - Integration: Quản lý vi phạm và quyết định xử l�
     const [a, b, c] = f.students;
     const other = await f.session(set.examSetId);
     const mk = (sessionId: string, studentId: string, type: string) =>
-      f.db.examSessionHandling.create({ data: { examSessionId: sessionId, studentId, type: type as any, reason: 'ITATT ' + type, createdBy: gv01 } });
+      f.db.examSessionHandling.create({ data: { examSessionId: sessionId, studentId, type: type as any, reason: 'ITMON ' + type, createdBy: gv01 } });
     for (const [st, type] of [[a, 'WARNING'], [b, 'WARNING'], [c, 'WARNING'], [a, 'REPRIMAND'], [b, 'SUSPENSION'], [c, 'STOP_FOR_SESSION_TRANSFER']] as const) await mk(s.examSessionId, st.studentId, type);
     await mk(other.examSessionId, a.studentId, 'WARNING');
     await mk(other.examSessionId, b.studentId, 'REPRIMAND');

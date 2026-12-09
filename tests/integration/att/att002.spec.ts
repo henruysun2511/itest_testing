@@ -114,7 +114,7 @@ describe('ATT002 - Integration: Hiển thị nội dung đề', () => {
     expect(part.mediaUrls).toEqual([MEDIA.jpg]);
     expect(groupMedia).toEqual({ 1: [MEDIA.mp3], 2: [MEDIA.mp4] });
     for (const [url, type] of [[MEDIA.jpg, 'image/jpeg'], [MEDIA.mp3, 'audio/mpeg'], [MEDIA.mp4, 'video/mp4']]) {
-      const head = await request(url).head('');
+      const head = await request(url).head('').timeout({ response: 10000, deadline: 15000 });
       expect(head.status).toBe(200);
       expect(String(head.headers['content-type'])).toMatch(new RegExp('^' + type));
     }

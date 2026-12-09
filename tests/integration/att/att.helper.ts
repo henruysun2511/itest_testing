@@ -40,7 +40,12 @@ export type BuiltExam = { examId: string; codes: string[]; questionIds: string[]
 export class AttFixture {
   db!: PrismaClient;
   redis!: any;
-  prefix = 'ITATT-' + randomUUID().slice(0, 8);
+  readonly prefix: string;
+  private readonly redisConfig = new Map<string, string>();
+
+  constructor(private readonly namespace: 'ITATT' | 'ITMON' = 'ITATT') {
+    this.prefix = namespace + '-' + randomUUID().slice(0, 8);
+  }
   admin!: string;
   teacher!: string;
   students: Student[] = [];
@@ -82,7 +87,7 @@ export class AttFixture {
       const username = `${this.prefix}-sv${i + 1}`.toLowerCase();
       const account = await this.db.account.create({ data: { username, password, type: 'LOCAL', email: `${username}@itest.local`, status: 'ACTIVE', roleId: this.studentRoleId } });
       this.accountIds.push(account.accountId);
-      await this.db.profile.create({ data: { accountId: account.accountId, fullName: `ITATT Student ${i + 1}` } });
+      await this.db.profile.create({ data: { accountId: account.accountId, fullName: `${this.namespace} Student ${i + 1}` } });
       const st = await this.db.student.create({ data: { accountId: account.accountId, studentCode: username.toUpperCase(), departmentId: this.departmentId, enrollmentYear: 2025 } });
       created.push({ username, studentId: st.studentId, studentCode: st.studentCode, accountId: account.accountId });
     }
@@ -172,7 +177,7 @@ export class AttFixture {
 
   async register(sessionId: string, st: Student, extra: Record<string, any> = {}) {
     return this.db.examRegistration.create({
-      data: { examSessionId: sessionId, studentCode: st.studentCode, fullName: 'ITATT', candidateNumber: 'C-' + randomUUID().slice(0, 6), status: 'REGISTERED', isAccessGranted: true, ...extra },
+      data: { examSessionId: sessionId, studentCode: st.studentCode, fullName: this.namespace, candidateNumber: 'C-' + randomUUID().slice(0, 6), status: 'REGISTERED', isAccessGranted: true, ...extra },
     });
   }
 
@@ -199,37 +204,83 @@ export class AttFixture {
   async failOn(table: 'results' | 'exam_sessions' | 'exam_attempts', op: 'INSERT' | 'UPDATE', column: string, value: string) {
     const name = ('itatt_fail_' + randomUUID().replace(/-/g, '')).slice(0, 40);
     await this.db.$executeRawUnsafe(`CREATE FUNCTION ${name}() RETURNS trigger AS $$ BEGIN IF NEW.${column}::text = '${value}' THEN RAISE EXCEPTION 'ITATT injected failure'; END IF; RETURN NEW; END $$ LANGUAGE plpgsql`);
-    await this.db.$executeRawUnsafe(`CREATE TRIGGER ${name} BEFORE ${op} ON ${table} FOR EACH ROW EXECUTE FUNCTION ${name}()`);
     const drop = `DROP TRIGGER IF EXISTS ${name} ON ${table}; DROP FUNCTION IF EXISTS ${name}();`;
     this.sqlCleanups.push(drop);
+    await this.db.$executeRawUnsafe(`CREATE TRIGGER ${name} BEFORE ${op} ON ${table} FOR EACH ROW EXECUTE FUNCTION ${name}()`);
     return async () => {
       for (const stmt of drop.split(';').map((s) => s.trim()).filter(Boolean)) await this.db.$executeRawUnsafe(stmt);
       this.sqlCleanups = this.sqlCleanups.filter((s) => s !== drop);
     };
   }
 
+  /** Save the original runtime value once, even if a test changes it repeatedly. */
+  async setRedisConfig(key: 'notify-keyspace-events' | 'appendonly' | 'save', value: string) {
+    if (!this.redisConfig.has(key)) {
+      const current: string[] = await this.redis.config('GET', key);
+      if (current.length !== 2 || current[0] !== key) throw new Error('Cannot read Redis config: ' + key);
+      this.redisConfig.set(key, current[1]);
+    }
+    await this.redis.config('SET', key, value);
+  }
+
   async cleanup() {
+    const failures: string[] = [];
+    const run = async (label: string, action: () => Promise<unknown>) => {
+      try { await action(); } catch (error) { failures.push(label + ': ' + String(error)); }
+    };
     try {
-      for (const drop of this.sqlCleanups) for (const stmt of drop.split(';').map((s) => s.trim()).filter(Boolean)) await this.db.$executeRawUnsafe(stmt);
-      if (this.redis?.status === 'ready' && this.keys.size) await this.redis.del(...this.keys);
       if (this.db) {
-        await this.db.examSession.deleteMany({ where: { examSessionCode: { startsWith: this.prefix + '-' } } });
-        await this.db.examSet.deleteMany({ where: { examSetId: { in: this.setIds } } });
-        await this.db.question.deleteMany({ where: { questionId: { in: this.questionIds } } });
-        await this.db.course.deleteMany({ where: { courseId: { in: this.courseIds } } });
-        await this.db.account.deleteMany({ where: { accountId: { in: this.accountIds } } });
+        for (const drop of this.sqlCleanups) {
+          for (const stmt of drop.split(';').map((s) => s.trim()).filter(Boolean)) {
+            await run('Remove SQL fault', () => this.db.$executeRawUnsafe(stmt));
+          }
+        }
+        // API join can create attempts outside the explicit fixture methods.
+        await run('Discover Redis keys', async () => {
+          const attempts = await this.db.examAttempt.findMany({
+            where: { examSession: { examSessionCode: { startsWith: this.prefix + '-' } } },
+            select: { examAttemptId: true, examSessionId: true, studentId: true },
+          });
+          for (const attempt of attempts) {
+            this.keys.add(presenceKey(attempt.examAttemptId));
+            this.keys.add(draftKey(attempt.examSessionId, attempt.studentId));
+          }
+        });
+      }
+      if (this.redis) {
+        if (this.keys.size) {
+          await run('Delete fixture Redis keys', async () => {
+            if (this.redis.status !== 'ready') throw new Error('Redis is not ready');
+            await this.redis.del(...this.keys);
+          });
+        }
+        for (const [key, value] of this.redisConfig) {
+          await run('Restore Redis config ' + key, async () => {
+            if (this.redis.status !== 'ready') throw new Error('Redis is not ready');
+            await this.redis.config('SET', key, value);
+          });
+        }
+      }
+      // Attempt PostgreSQL cleanup independently of Redis and SQL fault cleanup.
+      if (this.db) {
+        await run('Delete sessions', () => this.db.examSession.deleteMany({ where: { examSessionCode: { startsWith: this.prefix + '-' } } }));
+        await run('Delete exam sets', () => this.db.examSet.deleteMany({ where: { examSetId: { in: this.setIds } } }));
+        await run('Delete questions', () => this.db.question.deleteMany({ where: { questionId: { in: this.questionIds } } }));
+        await run('Delete courses', () => this.db.course.deleteMany({ where: { courseId: { in: this.courseIds } } }));
+        await run('Delete temporary accounts', () => this.db.account.deleteMany({ where: { accountId: { in: this.accountIds } } }));
       }
     } finally {
-      this.redis?.disconnect();
-      await this.db?.$disconnect();
+      await run('Disconnect Redis', async () => { this.redis?.disconnect(); });
+      await run('Disconnect PostgreSQL', async () => { await this.db?.$disconnect(); });
     }
+    if (failures.length) throw new Error('Fixture cleanup failed:\n' + failures.join('\n'));
   }
 }
 
-export function useAttFixture() {
+export function useAttFixture(namespace: 'ITATT' | 'ITMON' = 'ITATT') {
   let f: AttFixture;
   beforeEach(async () => {
-    f = new AttFixture();
+    f = new AttFixture(namespace);
     await f.init();
   });
   afterEach(async () => {

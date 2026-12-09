@@ -1,13 +1,13 @@
 import request from 'supertest';
 import { environment } from '@config/environment';
-import { infraFault, ok, redisContainer, settle, sleep, useAttFixture, waitRedisReady } from '../att/att.helper';
-import { fakeJpeg, faceQueue } from './mon.helper';
+import { infraFault, ok, redisContainer, settle, sleep, waitRedisReady } from '../att/att.helper';
+import { fakeJpeg, faceQueue, useMonFixture } from './mon.helper';
 
 const VERIFY = '/exam-attempts/exam-sessions/verify-face';
 const OCCURRED = '2026-03-14T01:30:00.000Z';
 
 describe('MON002 - Integration: Xác thực khuôn mặt định kỳ', () => {
-  const fixture = useAttFixture();
+  const fixture = useMonFixture();
 
   async function base(status = 'IN_PROGRESS') {
     const f = fixture();
@@ -26,7 +26,8 @@ describe('MON002 - Integration: Xác thực khuôn mặt định kỳ', () => {
   }
 
   it('IT-MON002-01: API xác thực định kỳ phản hồi ngay và tạo đúng job trong hàng đợi BullMQ', async () => {
-    const { sv, att, upload } = await base();
+    const { f, sv, att, upload } = await base();
+    await f.token(sv.username);
     const q = await faceQueue();
     try {
       const file = fakeJpeg(30 * 1024);
@@ -64,11 +65,12 @@ describe('MON002 - Integration: Xác thực khuôn mặt định kỳ', () => {
   infraFault('IT-MON002-03 (trường hợp b – Redis/hàng đợi lỗi): bài thi không gián đoạn, giám thị được thông báo', async () => {
     const { f, s, sv, att, upload } = await base();
     const q = await faceQueue(); // tạm dừng để không gửi ảnh tới AI thật khi Redis chạy lại
-    await f.token(sv.username);
-    const sse = await f.sse(s.examSessionId);
+    let sse: Awaited<ReturnType<typeof f.sse>> | undefined;
     let verify: any;
     let me: any;
     try {
+      await f.token(sv.username);
+      sse = await f.sse(s.examSessionId);
       redisContainer('stop');
       try {
         verify = await settle(() => upload({ file: fakeJpeg(30 * 1024) }));
@@ -86,7 +88,7 @@ describe('MON002 - Integration: Xác thực khuôn mặt định kỳ', () => {
         proctorNotified: sse.events.length > 0,
       }).toEqual({ verifyFaceResponded: true, meStatus: 200, attemptStatus: 'IN_PROGRESS', proctorNotified: true });
     } finally {
-      await sse.close().catch(() => undefined);
+      await sse?.close().catch(() => undefined);
       await q.close([att.examAttemptId]);
     }
   }, 90000);
