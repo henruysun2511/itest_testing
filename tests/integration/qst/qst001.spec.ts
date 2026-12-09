@@ -53,7 +53,6 @@ describe('QST001 - Integration: Đọc ngân hàng câu hỏi', () => {
   fault('IT-QST001-05: PostgreSQL lỗi khi đọc chi tiết trả lỗi API', async () => {
     const f = fixture(); const set = await f.set(); const seeded = await f.exam(set.examSetId);
     const pending = f.http('get', `${examApi}/${seeded.exam.examId}/detail`);
-    const { withDatabasePaused } = await import('../ses/ses.fault');
-    await withDatabasePaused(async () => denied(await pending));
+    await f.databaseFault(async () => denied(await pending));
   }, 90000);
 });
