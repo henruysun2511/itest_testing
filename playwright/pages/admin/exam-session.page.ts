@@ -12,9 +12,10 @@ export class AdminExamSessionPage {
     const dialog = this.page.getByRole('dialog', { name: 'Tạo ca thi mới' });
     await dialog.getByPlaceholder('Ví dụ: SESSION_01').fill(values.code);
     const date = dialog.getByLabel('Ngày thi', { exact: true });
-    await date.fill(values.dateLabel);
+    const dateTimeLabel = values.dateLabel + ' 07:00';
+    await date.fill(dateTimeLabel);
     await date.press('Enter');
-    await expect(date).toHaveValue(values.dateLabel);
+    await expect(date).toHaveValue(dateTimeLabel);
     const set = dialog.getByRole('combobox');
     await set.click();
     await set.fill(values.setName);
