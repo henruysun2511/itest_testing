@@ -23,16 +23,16 @@ describe('REG / 002 — Kiểm thử đơn vị', () => {
   it('UT-REG002-01: ánh xạ mã sinh viên đã chuẩn hóa và trả về thông tin phân trang chính xác', async () => {
     const { service, repo, students } = registrationService();
     repo.findManyWithSearch.mockResolvedValue([
-      { candidateNumber: '01', studentCode: ' SV001 ', fullName: 'Nguyen An', status: 'REGISTERED', isAccessGranted: true },
-      { candidateNumber: '02', studentCode: 'SV002', fullName: 'Tran Binh', status: 'REGISTERED', isAccessGranted: false },
+      { registrationId: 'registration-1', candidateNumber: '01', studentCode: ' SV001 ', fullName: 'Nguyen An', status: 'REGISTERED', isAccessGranted: true },
+      { registrationId: 'registration-2', candidateNumber: '02', studentCode: 'SV002', fullName: 'Tran Binh', status: 'REGISTERED', isAccessGranted: false },
     ]);
     repo.countWithSearch.mockResolvedValue(2);
     students.getExistingStudentCodes.mockResolvedValue([{ studentCode: 'sv001', studentId: 'student-1' }]);
     const result = await service.findAll(sessionId, { page: 1, limit: 10 } as any);
     expect(result).toEqual({
       data: [
-        { candidateNumber: '01', studentCode: ' SV001 ', fullName: 'Nguyen An', status: 'REGISTERED', isAccessGranted: true, studentId: 'student-1' },
-        { candidateNumber: '02', studentCode: 'SV002', fullName: 'Tran Binh', status: 'REGISTERED', isAccessGranted: false, studentId: null },
+        { registrationId: 'registration-1', candidateNumber: '01', studentCode: ' SV001 ', fullName: 'Nguyen An', status: 'REGISTERED', isAccessGranted: true, studentId: 'student-1' },
+        { registrationId: 'registration-2', candidateNumber: '02', studentCode: 'SV002', fullName: 'Tran Binh', status: 'REGISTERED', isAccessGranted: false, studentId: null },
       ], meta: { total: 2, page: 1, limit: 10, totalPages: 1, hasNextPage: false, hasPrevPage: false },
     });
     expect(students.getExistingStudentCodes).toHaveBeenCalledWith([' SV001 ', 'SV002']);
