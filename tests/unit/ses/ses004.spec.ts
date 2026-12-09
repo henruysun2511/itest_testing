@@ -9,7 +9,7 @@ function setup() {
   const tx: any = { $queryRaw: jest.fn(), examSession: { update: jest.fn() } };
   const prisma: any = { $transaction: jest.fn((cb: any) => cb(tx)) };
   const attempt: any = { findSubmittableByExamSessionId: jest.fn(), closeOneAttempt: jest.fn() };
-  const sse: any = { notifySessionStatusChanged: jest.fn(), notifyAttemptPaused: jest.fn(), notifyAttemptResumed: jest.fn(), closeSession: jest.fn() };
+  const sse: any = { notifySessionStatusChanged: jest.fn(), notifyAttemptPaused: jest.fn(), notifyAttemptResumed: jest.fn(), closeSession: jest.fn(), closeAllStudentChannels: jest.fn() };
   const logger: any = { setContext: jest.fn(), error: jest.fn() };
   const svc = new ExamSessionService(repo, {} as any, {} as any, {} as any, {} as any, {} as any, sse, attempt, prisma, {} as any, {} as any, {} as any, {} as any, logger);
   return { svc, repo, tx, prisma, attempt, sse, logger };

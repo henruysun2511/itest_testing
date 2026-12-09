@@ -45,7 +45,7 @@ describe('MON001 - Unit Tests (FR-MON-001: Theo dõi danh sách lượt làm bà
 
     expect(plainToInstance(ExamAttemptBySessionSearchDto, { page: 2, limit: 10 }).skip).toBe(10);
     const defaults = plainToInstance(ExamAttemptBySessionSearchDto, {});
-    expect({ page: defaults.page, limit: defaults.limit, skip: defaults.skip }).toEqual({ page: 1, limit: 10, skip: 0 });
+    expect({ page: defaults.page, limit: defaults.limit, skip: defaults.skip }).toEqual({ page: 1, limit: 20, skip: 0 }); // mặc định 20 theo NFR-PERF-001
   });
 
   it('UT-MON001-03: findManyByExamSessionId trả dữ liệu và meta phân trang đúng', async () => {

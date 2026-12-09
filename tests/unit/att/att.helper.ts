@@ -55,7 +55,7 @@ export function createExamSessionService() {
     {} as any,
     examRegistrationService as any,
     examDraftService as any,
-    {} as any,
+    { setIfAbsent: jest.fn().mockResolvedValue(true), delete: jest.fn() } as any,
     sseService as any,
     examAttemptService as any,
     prisma as any,
@@ -118,9 +118,11 @@ export function createExamAttemptService(opts: { realDraftService?: boolean; red
   const faceVerificationQueue = { faceVerification: jest.fn() };
   const fraudDetailService = { create: jest.fn() };
   const tx = {
+    // Khóa dòng (SELECT ... FOR UPDATE) khi ghi vi phạm; mảng rỗng → dùng warningCount đã đọc trước đó
+    $queryRaw: jest.fn().mockResolvedValue([]),
     result: { deleteMany: jest.fn(), upsert: jest.fn() },
-    studentAnswer: { deleteMany: jest.fn() },
-    examAttempt: { update: jest.fn() },
+    studentAnswer: { deleteMany: jest.fn(), createMany: jest.fn() },
+    examAttempt: { update: jest.fn(), updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
     fraudDetail: { create: jest.fn() },
   };
   const prisma = { $transaction: jest.fn(async (cb: (client: typeof tx) => unknown) => cb(tx)) };

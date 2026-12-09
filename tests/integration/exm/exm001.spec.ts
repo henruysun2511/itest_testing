@@ -27,12 +27,13 @@ describe('EXM001 - Integration: Quản lý bộ đề', () => {
     const created = ok(await f.http('post', api).send({ name, courseId: f.courseId }));
     f.setIds.push(created.examSetId);
     const row = await f.db.examSet.findUniqueOrThrow({ where: { examSetId: created.examSetId } });
-    expect(row).toMatchObject({ name, courseId: f.courseId, createdBy: f.adminId, status: 'APPROVED', deletedAt: null });
+    // exam_sets không còn cột status (BE đã bỏ ExamSetStatus) nên chỉ đối chiếu các cột còn lại
+    expect(row).toMatchObject({ name, courseId: f.courseId, createdBy: f.adminId, deletedAt: null });
 
     const teacherName = `${f.namespace}-teacher-created`;
     const teacherCreated = ok(await f.http('post', api, SEED_ACCOUNTS.TEACHER_1).send({ name: teacherName, courseId: f.courseId }));
     f.setIds.push(teacherCreated.examSetId);
-    expect(await f.db.examSet.findUniqueOrThrow({ where: { examSetId: teacherCreated.examSetId } })).toMatchObject({ name: teacherName, status: 'PENDING' });
+    expect(await f.db.examSet.findUniqueOrThrow({ where: { examSetId: teacherCreated.examSetId } })).toMatchObject({ name: teacherName, createdBy: expect.any(String), deletedAt: null });
   });
 
   it('IT-EXM001-03: Unique name trong cùng course trả lỗi chuẩn và không tạo thêm row', async () => {

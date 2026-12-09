@@ -22,7 +22,7 @@ function setup() {
   const draft = { getCachedSubmission: jest.fn().mockResolvedValue({ answers: [{ questionId: 'q1', answer: 'A' }] }) };
   const face = { verifyFace: jest.fn() };
   const sse = { emitEvent: jest.fn() };
-  const service = new ExamSessionService(repo as any, {} as any, {} as any, {} as any, draft as any, {} as any, sse as any, attempt as any, {} as any, {} as any, face as any, { getStudentCodeByStudentId: jest.fn().mockResolvedValue(studentCode) } as any, {} as any, { setContext: jest.fn(), warn: jest.fn(), error: jest.fn() } as any);
+  const service = new ExamSessionService(repo as any, {} as any, {} as any, {} as any, draft as any, { setIfAbsent: jest.fn().mockResolvedValue(true), delete: jest.fn() } as any, sse as any, attempt as any, {} as any, {} as any, face as any, { getStudentCodeByStudentId: jest.fn().mockResolvedValue(studentCode) } as any, {} as any, { setContext: jest.fn(), warn: jest.fn(), error: jest.fn() } as any);
   const session = { examSessionId: sessionId, status: 'IN_PROGRESS', isCameraRequired: false, isLocked: false, randomExamId: 'exam-A', examDetail: { parts: [], examCodes: ['101', '102'] }, examRegistrations: [{ studentCode, status: 'REGISTERED', isAccessGranted: true }], examAttempts: [], examSet: { exams: [{ examId: 'exam-A', parts: [] }] } };
   repo.findDetailWithStudent.mockResolvedValue(session);
   return { service, repo, attempt, draft, face, sse, session };

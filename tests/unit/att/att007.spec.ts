@@ -66,7 +66,9 @@ describe('ATT007 - Unit Tests (FR-ATT-007: Heartbeat / mất kết nối / gian 
     ctx.redisService.get.mockResolvedValue('{"ip":"10.0.0.5"}');
     await ctx.service.heartbeat('att-1', {} as any);
     expect(reportFraud).toHaveBeenCalledWith('att-1', 'IP_CHANGED');
-    expect(ctx.examAttemptRepo.findById).not.toHaveBeenCalled();
+    // IP mới được ghi vào presence để mỗi lần đổi IP chỉ sinh một vi phạm; lượt đang làm không bị cập nhật trạng thái
+    expect(ctx.redisService.set).toHaveBeenCalledWith('exam:presence:att-1', JSON.stringify({ ip: '10.0.0.9' }), expect.any(Number));
+    expect(ctx.examAttemptRepo.update).not.toHaveBeenCalled();
 
     // b
     ctx = createExamAttemptService();

@@ -19,7 +19,19 @@ function fraudService(warningCount = 0) {
   const ctx = createExamAttemptService();
   ctx.examAttemptRepo.findByIdWithStudent.mockResolvedValue(attempt({ warningCount }));
   ctx.tx.fraudDetail.create.mockResolvedValue({ fraudDetailId: 'fd-1', occurredAt: new Date('2026-03-14T01:30:00Z') });
-  ctx.tx.examAttempt.update.mockImplementation(async ({ data }: any) => ({ warningCount: data.warningCount, fraudLevel: data.fraudLevel }));
+  // Mô phỏng dòng exam_attempts và khóa dòng (SELECT ... FOR UPDATE): các transaction chạy lần lượt
+  const row = { warning_count: warningCount };
+  let chain: Promise<unknown> = Promise.resolve();
+  ctx.prisma.$transaction.mockImplementation((cb: any) => {
+    const run = chain.then(() => cb(ctx.tx));
+    chain = run.catch(() => undefined);
+    return run;
+  });
+  ctx.tx.$queryRaw.mockImplementation(async () => [{ ...row }]);
+  ctx.tx.examAttempt.update.mockImplementation(async ({ data }: any) => {
+    row.warning_count = data.warningCount;
+    return { warningCount: data.warningCount, fraudLevel: data.fraudLevel };
+  });
   return ctx;
 }
 

@@ -13,8 +13,9 @@ describe('RES003 - Công bố kết quả',()=>{
       expect(score.totalScore).toBe(1);
       const status=hasEssay?'NOT_GRADED':'PUBLISHED';
       expect(tx.result.upsert).toHaveBeenCalledWith({where:{examAttemptId:'a-1'},create:{examAttemptId:'a-1',scoreDetail:score,status},update:{scoreDetail:score,status}});
-      expect(tx.examAttempt.update).toHaveBeenCalledWith({where:{studentId_examSessionId:{studentId:'st-1',examSessionId:'s-1'}},data:{status:'COMPLETED',endTime:expect.any(Date),consumedTime:1200}});
-      expect(studentAnswer.createMany).toHaveBeenCalledTimes(1);
+      expect(tx.examAttempt.updateMany).toHaveBeenCalledWith({where:{examAttemptId:'a-1',status:{notIn:['COMPLETED','TRANSFERRED']}},data:{status:'COMPLETED',endTime:expect.any(Date),consumedTime:1200}});
+      // Bài làm lưu trong cùng transaction với kết quả (lỗi thì hoàn tác toàn bộ)
+      expect(tx.studentAnswer.createMany).toHaveBeenCalledTimes(1);expect(studentAnswer.createMany).not.toHaveBeenCalled();
     }
   });
 

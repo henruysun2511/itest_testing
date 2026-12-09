@@ -24,7 +24,8 @@ function teacherService() {
   const repo = {
     findExamSessionById: jest.fn(),
     findByExamSessionIdAndTeacherIds: jest.fn(),
-    findTeacherConflictsAtSameDate: jest.fn(),
+    findActiveAssignmentsWithSchedule: jest.fn().mockResolvedValue([]),
+    findAssignmentWithSessionStatus: jest.fn(),
     createMany: jest.fn(),
     findInvigilatorAssignment: jest.fn(),
     findExamSessionStatusById: jest.fn(),
@@ -46,9 +47,8 @@ describe('REG / 003 — Kiểm thử đơn vị', () => {
 
   it('UT-REG003-02: loại mã giám thị trùng và trả về số phân công đã tạo', async () => {
     const { service, repo } = teacherService();
-    repo.findExamSessionById.mockResolvedValue({ date: new Date('2026-12-20') });
+    repo.findExamSessionById.mockResolvedValue({ date: new Date('2026-12-20'), duration: 60 });
     repo.findByExamSessionIdAndTeacherIds.mockResolvedValue([]);
-    repo.findTeacherConflictsAtSameDate.mockResolvedValue([]);
     repo.createMany.mockResolvedValue({ count: 2 });
     const ids = ['t1', 't1', 't2'];
     await expect(service.create({ examSessionId: sessionId, teacherIds: ids } as any)).resolves.toEqual({ count: 2, examSessionId: sessionId, teacherIds: ['t1', 't2'] });
@@ -62,7 +62,10 @@ describe('REG / 003 — Kiểm thử đơn vị', () => {
   });
 
   it('UT-REG003-04: từ chối giám thị bị trùng lịch và không tạo phân công', async () => {
-    const { service, repo } = teacherService(); repo.findExamSessionById.mockResolvedValue({ date: new Date() }); repo.findByExamSessionIdAndTeacherIds.mockResolvedValue([]); repo.findTeacherConflictsAtSameDate.mockResolvedValue([{ teacherId: 't1' }]);
+    const { service, repo } = teacherService(); const start = new Date('2026-12-20T07:00:00Z');
+    repo.findExamSessionById.mockResolvedValue({ date: start, duration: 90 }); repo.findByExamSessionIdAndTeacherIds.mockResolvedValue([]);
+    // Ca khác của giám thị bắt đầu 60 phút sau, khoảng thời gian giao nhau → trùng lịch
+    repo.findActiveAssignmentsWithSchedule.mockResolvedValue([{ examSession: { examSessionCode: 'CT-2', date: new Date(start.getTime() + 3600000), duration: 90 } }]);
     await expect(service.create({ examSessionId: sessionId, teacherIds: ['t1'] } as any)).rejects.toThrow(BadRequestException);
     expect(repo.createMany).not.toHaveBeenCalled();
   });
@@ -99,7 +102,16 @@ describe('REG / 003 — Kiểm thử đơn vị', () => {
   it('UT-REG003-08: xóa phân công theo quy tắc nghiệp vụ', async () => {
     const { service, repo } = teacherService();
     repo.deleteById.mockResolvedValue({ examSessionTeacherId: 'a1' });
+    // Chỉ gỡ được khi ca chưa bắt đầu; ca đã bắt đầu/kết thúc bị từ chối; phân công không tồn tại → 404
+    repo.findAssignmentWithSessionStatus.mockResolvedValue({ examSessionTeacherId: 'a1', examSession: { status: 'NOT_STARTED' } });
     await expect(service.deleteById('a1')).resolves.toEqual({ examSessionTeacherId: 'a1' });
     expect(repo.deleteById).toHaveBeenCalledWith('a1');
+    for (const status of ['IN_PROGRESS', 'PAUSE', 'FINISHED']) {
+      repo.findAssignmentWithSessionStatus.mockResolvedValue({ examSessionTeacherId: 'a1', examSession: { status } });
+      await expect(service.deleteById('a1')).rejects.toThrow(BadRequestException);
+    }
+    repo.findAssignmentWithSessionStatus.mockResolvedValue(null);
+    await expect(service.deleteById('a1')).rejects.toThrow(NotFoundException);
+    expect(repo.deleteById).toHaveBeenCalledTimes(1);
   });
 });

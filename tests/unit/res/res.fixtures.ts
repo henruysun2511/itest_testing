@@ -33,7 +33,8 @@ export function scoringSetup() {
   const answers = { getAnswersByExamId: jest.fn().mockResolvedValue([]) };
   const studentAnswer = { createMany: jest.fn() };
   const exam = { hasEssayByExamId: jest.fn() };
-  const tx = { examAttempt: { update: jest.fn() }, result: { upsert: jest.fn() } };
+  // Bài làm, trạng thái lượt và kết quả cùng một transaction; updateMany chỉ chốt lượt chưa kết thúc
+  const tx = { examAttempt: { update: jest.fn(), updateMany: jest.fn().mockResolvedValue({ count: 1 }) }, result: { upsert: jest.fn() }, studentAnswer: { createMany: jest.fn() } };
   const prisma = { $transaction: jest.fn(async (cb: (client: typeof tx) => unknown) => cb(tx)) };
   Object.assign(service, { redisService: redis, questionAnswerService: answers, studentAnswerService: studentAnswer, examService: exam, prisma, logger: { error: jest.fn() } });
   return { service, redis, answers, studentAnswer, exam, tx, prisma };
