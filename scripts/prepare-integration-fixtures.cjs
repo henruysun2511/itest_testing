@@ -66,7 +66,7 @@ async function main(){
     console.log('Prepared actual AI embedding and local image paths (matching/mismatch must still be tested).');
   }
   if(makePdf){
-    const req=createRequire(path.join(root,'../itest_be/package.json'));
+    const req=createRequire(path.join(root,'../itest_backend/package.json'));
     const { PDFDocument, StandardFonts }=req('pdf-lib');
     for(const [name,n] of [['small.pdf',1],['long.pdf',20]]){
       const doc=await PDFDocument.create(), font=await doc.embedFont(StandardFonts.Helvetica);

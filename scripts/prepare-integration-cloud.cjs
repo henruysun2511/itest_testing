@@ -8,9 +8,9 @@ const dotenv=require('dotenv');
 const generated=path.join(dir,'fixtures.env'), stateFile=path.join(dir,'cloud-state.json');
 const localEnv=dotenv.parse(fs.readFileSync(path.join(root,'.env.test')));
 const env={...localEnv,...process.env};
-const be=dotenv.parse(fs.readFileSync(path.join(root,'../itest_be/.env')));
+const be=dotenv.parse(fs.readFileSync(path.join(root,'../itest_backend/.env')));
 require('./run-integration.cjs').local(env);
-const requireBe=createRequire(path.join(root,'../itest_be/package.json'));
+const requireBe=createRequire(path.join(root,'../itest_backend/package.json'));
 const {createClient}=requireBe('@supabase/supabase-js');
 const bucket=env.EXM_TEST_STORAGE_BUCKET;
 if(env.INTEGRATION_ALLOW_EXTERNAL!=='yes'||!bucket||bucket!==be.SUPABASE_STORAGE_BUCKET_EXAM||be.PROJECT_STAGE!=='test')

@@ -2,10 +2,10 @@ import { randomUUID, randomBytes } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, unlinkSync } from 'node:fs';
 import path from 'node:path';
-import { Prisma } from '../../../itest_be/src/generated/prisma/client';
+import { Prisma } from '../../../itest_backend/src/generated/prisma/client';
 import { createPerformancePrisma } from './database';
 
-const requireBe=createRequire(path.resolve('../itest_be/package.json'));
+const requireBe=createRequire(path.resolve('../itest_backend/package.json'));
 type Actor={username:string;password:string;accountId:string;studentId:string;studentCode:string;role:'STUDENT';sessionId:string;attemptId:string|null;facePath?:string;cameraPath?:string};
 type FaceFixture={subjectId:string;embedding:number[];jpeg:string;camera?:string};
 type State={prefix:string;courseId:string;setId:string;examId:string;questionIds:string[];sessionIds:string[];adminId:string};

@@ -9,7 +9,7 @@ dotenv.config({path:path.resolve('.env.test')});
 const dir=path.resolve('fixtures/performance/.local');
 const manifest=path.join(dir,'data.json');
 const lock=path.join(dir,'seed-state.json');
-const requireBe=createRequire(path.resolve('../itest_be/package.json'));
+const requireBe=createRequire(path.resolve('../itest_backend/package.json'));
 type State={prefix:string;adminId:string;examSetId?:string;courseId?:string};
 const db=createPerformancePrisma();
 function persist(s:State, initial=false){writeFileSync(lock,JSON.stringify(s),{mode:0o600,flag:initial?'wx':'w'});}

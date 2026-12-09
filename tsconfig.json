@@ -10,7 +10,7 @@
     "resolveJsonModule": true,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
-    "typeRoots": ["./node_modules/@types", "../itest_be/node_modules/@types"],
+    "typeRoots": ["./node_modules/@types", "../itest_backend/node_modules/@types"],
     "baseUrl": ".",
     "paths": {
       "@config/*": ["config/*"],
@@ -18,8 +18,8 @@
       "@mocks/*": ["mocks/*"],
       "@fixtures/*": ["fixtures/*"],
       "@playwright-pom/*": ["playwright/*"],
-      "@be/*": ["../itest_be/src/*"],
-      "*": ["*", "../itest_be/src/*", "../itest_be/node_modules/*"]
+      "@be/*": ["../itest_backend/src/*"],
+      "*": ["*", "../itest_backend/src/*", "../itest_backend/node_modules/*"]
     }
   },
   "include": ["config/**/*.ts", "tests/**/*.ts", "playwright/**/*.ts", "helpers/**/*.ts", "mocks/**/*.ts", "scripts/**/*.ts"],

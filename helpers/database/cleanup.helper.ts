@@ -1,6 +1,6 @@
 import * as path from 'path';
 import * as dotenv from 'dotenv';
-import { Prisma, PrismaClient } from '../../../itest_be/src/generated/prisma/client';
+import { Prisma, PrismaClient } from '../../../itest_backend/src/generated/prisma/client';
 import {
   SEED_ACCOUNTS,
   SEED_COURSES,

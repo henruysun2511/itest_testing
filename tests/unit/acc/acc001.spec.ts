@@ -250,7 +250,8 @@ describe('ACC / 001 — Kiểm thử đơn vị đăng nhập & phiên', () => {
     expect(authRepo.deleteTokenByAccountIdAndToken).toHaveBeenCalledWith('acc-1', hashToken('rt-abc'));
     expect(res.clearCookie).toHaveBeenCalledWith(
       'refreshToken',
-      expect.objectContaining({ httpOnly: true, sameSite: 'none' })
+      // Ngoài production: SameSite=Lax + secure=false (SameSite=None bắt buộc Secure); production: None + Secure
+      expect.objectContaining({ httpOnly: true, sameSite: 'lax', secure: false })
     );
 
     authRepo.deleteTokenByAccountIdAndToken.mockClear();

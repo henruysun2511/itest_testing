@@ -3,7 +3,7 @@ import * as path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const root = path.resolve(__dirname, '..');
-const components = { frontend: '../itest_fe', backend: '../itest_be', aiFace: '../itest_ai', testing: '.' };
+const components = { frontend: '../itest_fe', backend: '../itest_backend', aiFace: '../itest_ai', testing: '.' };
 const result: Record<string, { commit: string; dirty: boolean }> = {};
 let failed = false;
 for (const [name, relative] of Object.entries(components)) {

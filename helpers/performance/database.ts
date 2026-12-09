@@ -1,4 +1,4 @@
-import { PrismaClient } from '../../../itest_be/src/generated/prisma/client';
+import { PrismaClient } from '../../../itest_backend/src/generated/prisma/client';
 const { validateDatabase } = require('../../config/performance/environment.cjs') as {
   validateDatabase(env?: NodeJS.ProcessEnv): string;
 };

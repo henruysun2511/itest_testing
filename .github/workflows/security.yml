@@ -79,7 +79,7 @@ jobs:
       - name: Audit backend dependencies
         id: audit-backend
         continue-on-error: true
-        working-directory: itest_be
+        working-directory: itest_backend
         run: npm audit --audit-level=high --json > "$GITHUB_WORKSPACE/reports/security/npm-audit-backend.json"
 
       - name: Audit frontend dependencies

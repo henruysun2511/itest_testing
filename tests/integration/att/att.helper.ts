@@ -7,7 +7,7 @@ import path from 'node:path';
 import { environment } from '@config/environment';
 import { loginViaApi } from '@helpers/integration/auth.helper';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '@helpers/database/seed.constants';
-import { Prisma, PrismaClient } from '../../../../itest_be/src/generated/prisma/client';
+import { Prisma, PrismaClient } from '../../../../itest_backend/src/generated/prisma/client';
 import { assertLocal, draftKey, answerKey } from '../ses/ses.helper';
 import { openSse } from '../ses/ses.sse';
 
@@ -21,7 +21,7 @@ export const MSG = {
   CANNOT_JOIN: 'Bạn không thể vào ca thi này',
 };
 
-const requireBe = createRequire(path.resolve(process.cwd(), '../itest_be/package.json'));
+const requireBe = createRequire(path.resolve(process.cwd(), '../itest_backend/package.json'));
 
 export type Student = { username: string; studentId: string; studentCode: string; accountId: string };
 export type ExamSpec = {

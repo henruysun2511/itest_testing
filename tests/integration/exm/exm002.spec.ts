@@ -4,7 +4,7 @@ import path from 'node:path';
 import { denied, examApi, ok, useFixture } from './exm.helper';
 
 const storageIt = process.env.EXM_STORAGE_INTEGRATION === 'yes' ? it : it.skip;
-const requireBe=createRequire(path.resolve(process.cwd(),'../itest_be/package.json'));
+const requireBe=createRequire(path.resolve(process.cwd(),'../itest_backend/package.json'));
 function testBucket(){
   if(process.env.EXM_STORAGE_INTEGRATION!=='yes'||!process.env.EXM_TEST_STORAGE_BUCKET||!process.env.SUPABASE_URL||!process.env.SUPABASE_SERVICE_ROLE_KEY)throw new Error('Set explicit dedicated EXM_TEST_STORAGE_BUCKET and test Supabase credentials');
   const {createClient}=requireBe('@supabase/supabase-js');

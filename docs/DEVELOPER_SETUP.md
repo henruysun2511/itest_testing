@@ -1,6 +1,6 @@
 # Hướng dẫn developer iTEST
 
-Đây là runbook thao tác dành cho thành viên làm việc trên repository **`itest_testing`**: từ chuẩn bị workspace, chạy môi trường kiểm thử, viết/chạy test đến commit và push thay đổi. Các repository `itest_fe`, `itest_be` và `itest_ai` chỉ được clone/chạy khi cần làm dịch vụ phụ trợ cho kiểm thử; phạm vi code của hướng dẫn này chỉ là `itest_testing`. Bốn thư mục là **bốn Git repository riêng**. Compose chung đặt trong `itest_testing/infrastructure` và cần đủ các thư mục cùng cấp.
+Đây là runbook thao tác dành cho thành viên làm việc trên repository **`itest_testing`**: từ chuẩn bị workspace, chạy môi trường kiểm thử, viết/chạy test đến commit và push thay đổi. Các repository `itest_fe`, `itest_backend` và `itest_ai` chỉ được clone/chạy khi cần làm dịch vụ phụ trợ cho kiểm thử; phạm vi code của hướng dẫn này chỉ là `itest_testing`. Bốn thư mục là **bốn Git repository riêng**. Compose chung đặt trong `itest_testing/infrastructure` và cần đủ các thư mục cùng cấp.
 
 ## 1. Cài công cụ
 
@@ -23,7 +23,7 @@ New-Item -ItemType Directory -Force C:\work\iTEST | Out-Null
 Set-Location C:\work\iTEST
 
 git clone https://github.com/henruysun2511/itest.git itest_fe
-git clone https://github.com/henruysun2511/itest_backend.git itest_be
+git clone https://github.com/henruysun2511/itest_backend.git itest_backend
 git clone https://github.com/DangTu05/Api_Face.git itest_ai
 git clone https://github.com/henruysun2511/itest_testing.git itest_testing
 ```
@@ -33,7 +33,7 @@ Bạn cần được cấp quyền GitHub với các repository private. Có th�
 ```text
 C:\work\iTEST\
 ├── itest_fe\
-├── itest_be\
+├── itest_backend\
 ├── itest_ai\
 └── itest_testing\
 ```
@@ -41,7 +41,7 @@ C:\work\iTEST\
 ## 3. Chuẩn bị cấu hình local
 
 - Không commit `.env`, token, mật khẩu cá nhân hoặc file backup môi trường. Xin các giá trị cần thiết từ người quản lý dự án qua kênh bảo mật.
-- Backend dùng `itest_be/.env`. Tạo/cập nhật cấu hình local để kết nối database test `postgresql://postgres:postgres@localhost:5433/itest_test` và Redis `localhost:6380` với mật khẩu theo `itest_testing/infrastructure/redis/redis.conf`. Giữ nguyên các biến bắt buộc khác theo cấu hình backend của nhóm.
+- Backend dùng `itest_backend/.env`. Tạo/cập nhật cấu hình local để kết nối database test `postgresql://postgres:postgres@localhost:5433/itest_test` và Redis `localhost:6380` với mật khẩu theo `itest_testing/infrastructure/redis/redis.conf`. Giữ nguyên các biến bắt buộc khác theo cấu hình backend của nhóm.
 - Frontend dùng `itest_fe/.env`; đặt `NEXT_PUBLIC_API_URL=http://localhost:3000/api/v1` khi backend chạy local.
 - Test runner dùng `itest_testing/.env.test`. Bắt đầu từ `.env.example`, sau đó điền thông tin tài khoản test theo hướng dẫn của nhóm. Không dùng thông tin production.
 - AI face service không cần PostgreSQL/Redis theo Compose hiện tại. URL local của API là `http://localhost:8000`.
@@ -80,7 +80,7 @@ Mỗi lệnh chạy trong terminal riêng để giữ server hoạt động.
 ### Backend
 
 ```powershell
-Set-Location C:\work\iTEST\itest_be
+Set-Location C:\work\iTEST\itest_backend
 npm install
 npx prisma migrate deploy
 npm run start:dev

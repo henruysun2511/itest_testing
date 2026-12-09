@@ -7,7 +7,7 @@
   "backend": {
     "repo": "itest_backend",
     "commit": "",
-    "localPath": "../itest_be"
+    "localPath": "../itest_backend"
   },
   "aiFace": {
     "repo": "Api_Face",

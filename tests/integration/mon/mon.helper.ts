@@ -8,7 +8,7 @@ export function useMonFixture() {
   return useAttFixture('ITMON');
 }
 
-const requireBe = createRequire(path.resolve(process.cwd(), '../itest_be/package.json'));
+const requireBe = createRequire(path.resolve(process.cwd(), '../itest_backend/package.json'));
 export const FACE_QUEUE = 'face-verification';
 
 /**

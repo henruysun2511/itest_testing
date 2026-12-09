@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { environment } from '@config/environment';
 import { assertLocal } from './environment.helper';
-const requireBe=createRequire(path.resolve(process.cwd(),'../itest_be/package.json'));
+const requireBe=createRequire(path.resolve(process.cwd(),'../itest_backend/package.json'));
 export async function observeFaceJob(attemptId:string,upload:()=>Promise<unknown>,outcome:'completed'|'failed'){
   assertLocal();
   if(process.env.FACE_WORKER_INTEGRATION!=='yes')throw new Error('FACE_WORKER_INTEGRATION=yes required');

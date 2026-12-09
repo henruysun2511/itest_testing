@@ -1,6 +1,6 @@
 import * as path from 'path';
 import * as dotenv from 'dotenv';
-import { Prisma, PrismaClient } from '../../../itest_be/src/generated/prisma/client';
+import { Prisma, PrismaClient } from '../../../itest_backend/src/generated/prisma/client';
 import {
   SEED_ACCOUNTS,
   SEED_COURSES,
@@ -15,7 +15,7 @@ import {
 
 dotenv.config({ path: path.resolve(__dirname, '../../.env.test') });
 
-const { hash } = require('../../../itest_be/node_modules/bcrypt') as {
+const { hash } = require('../../../itest_backend/node_modules/bcrypt') as {
   hash: (data: string | Buffer, saltOrRounds: string | number) => Promise<string>;
 };
 

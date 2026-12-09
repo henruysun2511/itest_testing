@@ -3,7 +3,7 @@
 Implementation is not equivalent to execution or acceptance. Run only against the dedicated iTEST test stack, never production. The registry covers PT-PERF001-01..07, PT-PERF002-01..07, PT-PERF003-01..04, PT-PERF004-01..05 and PT-PERF005-01..05.
 
 ## Setup
-- Install Node dependencies, k6, Chromium (Playwright), and generate the sibling itest_be Prisma client using the actual test database configuration.
+- Install Node dependencies, k6, Chromium (Playwright), and generate the sibling itest_backend Prisma client using the actual test database configuration.
 - Run npm run typecheck, npm run test:performance:config, npm run performance:check and npm run test:performance -- --list.
 - Set PERF_ALLOW_LOAD=YES only for the dedicated database/API/Redis. Test storage operations additionally require PERF_ALLOW_TEST_STORAGE=YES, with isolated Cloudinary/Supabase accounts. For remote test API use the exact private allowlist defined in the environment guard.
 - Local fixture manifests are private; never commit credentials, actual student data or biometric files.
