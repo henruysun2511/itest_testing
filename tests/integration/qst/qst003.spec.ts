@@ -53,7 +53,10 @@ describe('QST003 - Integration: Lưu và đọc cấu trúc đề', () => {
   fault('IT-QST003-05: Lỗi PostgreSQL khi lưu nhóm rollback toàn bộ đề', async () => {
     const f = fixture(); const set = await f.set(); const body = createExamBody(set.examSetId, `${f.namespace}-group-fault`, 1);
     const req = f.http('post', examApi);
-    await f.databaseFault(async () => denied(await req.send(body)));
+    const counts = async () => Promise.all([f.db.exam.count(), f.db.part.count(), f.db.questionGroup.count(), f.db.question.count(), f.db.questionAnswer.count()]);
+    const before = await counts();
+    await f.rejectExamWrite(set.examSetId, 'question_groups', async () => denied(await req.send(body)));
+    expect(await counts()).toEqual(before);
     expect(await f.db.exam.findFirst({ where: { title: body.title } })).toBeNull();
   }, 90000);
 });
