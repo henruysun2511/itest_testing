@@ -84,8 +84,9 @@ describe('ATT004 - Integration: Lưu và khôi phục bài làm', () => {
     expect(res.body.data.cachedSubmission).toBeNull();
     expect((await f.db.examAttempt.findUniqueOrThrow({ where: { examAttemptId: att.examAttemptId } })).status).toBe('IN_PROGRESS');
     if (logPath) {
-      const appended = fs.readFileSync(logPath, 'utf8').slice(logStart);
+      const appended = fs.readFileSync(logPath).subarray(logStart).toString('utf8');
       expect(appended).toContain('Failed to read draft');
+      expect(appended).toContain(draftKey(s.examSessionId, sv.studentId));
     }
   }, 90000);
 
