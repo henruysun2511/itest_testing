@@ -91,6 +91,8 @@ export class SesFixture {
     await this.db.examSessionTeacher.create({ data: { examSessionId: s.examSessionId, teacherId: this.teacher } });
     return s;
   }
+  /** Track additional questions created by a system fixture for cleanup. */
+  trackQuestion(questionId: string) { this.questionIds.push(questionId); }
   async register(sessionId: string, index: number, status: 'REGISTERED'|'CANCELLED' = 'REGISTERED') {
     return this.db.examRegistration.create({ data: { examSessionId: sessionId, studentCode: this.students[index].studentCode, fullName: 'Test student', candidateNumber: 'C'+index, status, isAccessGranted: true } });
   }
