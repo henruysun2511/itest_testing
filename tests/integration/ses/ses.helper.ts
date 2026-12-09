@@ -123,13 +123,28 @@ export class SesFixture {
   }
   async cleanup() {
     try {
-      if (this.redis && this.keys.size) await this.redis.del(...this.keys);
-      if (this.db) {
-        // Only the unique run namespace and tracked identifiers are removed.
-        await this.db.examSession.deleteMany({ where: { examSessionCode: { startsWith: this.prefix+'-' } } });
-        await this.db.question.deleteMany({ where: { questionId: { in: this.questionIds } } });
-        await this.db.examSet.deleteMany({ where: { examSetId: { in: this.setIds } } });
-        await this.db.course.deleteMany({ where: { courseId: { in: this.courseIds } } });
+      try {
+        // HTTP join may create attempts that were not registered in the fixture.
+        // Discover only attempts belonging to this fixture's unique namespace.
+        if (this.db && this.redis) {
+          const attempts = await this.db.examAttempt.findMany({
+            where: { examSession: { examSessionCode: { startsWith: this.prefix + '-' } } },
+            select: { examAttemptId: true, examSessionId: true, studentId: true },
+          });
+          for (const attempt of attempts) {
+            this.keys.add('exam:presence:' + attempt.examAttemptId);
+            this.keys.add(draftKey(attempt.examSessionId, attempt.studentId));
+          }
+        }
+        if (this.redis && this.keys.size) await this.redis.del(...this.keys);
+      } finally {
+        // A Redis cleanup failure must not prevent PostgreSQL cleanup.
+        if (this.db) {
+          await this.db.examSession.deleteMany({ where: { examSessionCode: { startsWith: this.prefix + '-' } } });
+          await this.db.question.deleteMany({ where: { questionId: { in: this.questionIds } } });
+          await this.db.examSet.deleteMany({ where: { examSetId: { in: this.setIds } } });
+          await this.db.course.deleteMany({ where: { courseId: { in: this.courseIds } } });
+        }
       }
     } finally {
       this.redis?.disconnect();
@@ -144,9 +159,13 @@ export function listData(res: request.Response) {
   expect(Array.isArray(items)).toBe(true);
   return { items, meta };
 }
-export function useFixture() {
+export function useFixture(namespace: 'ITSES' | 'ITREG' | 'ITROM' = 'ITSES') {
   let f: SesFixture;
-  beforeEach(async () => { f = new SesFixture(); await f.init(); });
+  beforeEach(async () => {
+    f = new SesFixture();
+    f.prefix = namespace + '-' + f.prefix.slice(6);
+    await f.init();
+  });
   afterEach(async () => { await f?.cleanup(); });
   return () => f;
 }

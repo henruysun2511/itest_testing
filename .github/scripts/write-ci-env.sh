@@ -22,6 +22,8 @@ RETENTION_DATE=2
 GOOGLE_CLIENT_SECRET=test-google-secret
 GOOGLE_CLIENT_ID=test-google-client
 GOOGLE_CALLBACK_URL=http://localhost:3000/api/v1/auth/google-redirect
+# Local CI only; never use this signing key in a deployed environment.
+JWT_ACCESS_TOKEN_SECRET=itest-ci-access-token-secret-not-for-production
 JWT_REFRESH_TOKEN_EXPIRE=6d
 JWT_REFRESH_TOKEN_SECRET=test-refresh-secret
 GEMINI_API_KEY=test-gemini-key
