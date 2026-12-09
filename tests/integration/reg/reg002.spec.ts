@@ -13,7 +13,7 @@ describe('REG002 - Integration: Danh sách thí sinh', () => {
       const expected = (await registrationRows(f,s1.examSessionId)).filter(r => (!query.status || r.status===query.status) && (!query.search || [r.fullName,r.studentCode,r.candidateNumber].some(x=>x.toLowerCase().includes(query.search!.toLowerCase()))));
       expect(meta.total).toBe(expected.length); expect(items).toHaveLength(Math.min(expected.length,10));
       expect(new Set(items.map((x:any)=>x.studentCode)).size).toBe(items.length);
-      for (const x of items) { const row=expected.find(r=>r.studentCode===x.studentCode); expect(row).toBeDefined(); expect(x).toMatchObject({studentCode:row!.studentCode,fullName:row!.fullName,candidateNumber:row!.candidateNumber,status:row!.status,isAccessGranted:row!.isAccessGranted,studentId:students.find(st=>st.studentCode===x.studentCode)!.studentId}); }
+      for (const x of items) { const row=expected.find(r=>r.studentCode===x.studentCode); expect(row).toBeDefined(); expect(x).toMatchObject({registrationId:row!.examRegistrationId,studentCode:row!.studentCode,fullName:row!.fullName,candidateNumber:row!.candidateNumber,status:row!.status,isAccessGranted:row!.isAccessGranted,studentId:students.find(st=>st.studentCode===x.studentCode)!.studentId}); }
     });
   });
   it('IT-REG002-02: API contract phân trang Admin và Giám thị (cần bổ sung UI)', async () => {
