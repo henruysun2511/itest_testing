@@ -48,7 +48,7 @@ export class AttFixture {
   readonly prefix: string;
   private readonly redisConfig = new Map<string, string>();
 
-  constructor(private readonly namespace: 'ITATT' | 'ITMON' | 'ITEXM' | 'STATT' | 'STMON' = 'ITATT') {
+  constructor(private readonly namespace: 'ITATT' | 'ITMON' | 'ITEXM' | 'STATT' | 'STMON' | 'SECATT' = 'ITATT') {
     this.prefix = namespace + '-' + randomUUID().slice(0, 8);
   }
   admin!: string;
@@ -285,7 +285,7 @@ export class AttFixture {
   }
 }
 
-export function useAttFixture(namespace: 'ITATT' | 'ITMON' | 'ITEXM' = 'ITATT') {
+export function useAttFixture(namespace: 'ITATT' | 'ITMON' | 'ITEXM' | 'SECATT' = 'ITATT') {
   let f: AttFixture;
   beforeEach(async () => {
     f = new AttFixture(namespace);
