@@ -1,3 +1,4 @@
+import { selectAntOption } from '../../../helpers/browser/antd-select.helper';
 import { expect, type Page } from '@playwright/test';
 
 export class MonitorExamPage {
@@ -29,7 +30,7 @@ export class MonitorExamPage {
     const modal = this.page.getByRole('dialog', { name: /Xử lý vi phạm:/ });
     await expect(modal).toBeVisible();
     await modal.getByRole('combobox').click();
-    await this.page.getByRole('option', { name: 'Cảnh báo', exact: true }).click();
+    await selectAntOption(this.page, 'Cảnh báo');
     await modal.getByPlaceholder('Ví dụ: Sinh viên sử dụng tài liệu, trao đổi trong giờ thi...').fill(reason);
     const [response] = await Promise.all([
       this.page.waitForResponse(r => r.request().method() === 'POST' && new URL(r.url()).pathname.endsWith('/exam-session-handlings/' + attemptId)),
