@@ -85,9 +85,9 @@ describe('REG / 002 — Kiểm thử đơn vị', () => {
     await repository.countWithSearch('S1', {} as any);
     const sql = (args: any[]) => args.map(a => Array.isArray(a) ? a.join(' ') : a?.sql ?? String(a)).join(' ').replace(/\s+/g, ' ').toLowerCase();
     const filtered = sql(raw.mock.calls[0]);
-    expect(filtered).toMatch(/er\.status\s*=/);
+    expect(filtered).toMatch(/er\.status::text\s*=/);
     for (const column of ['candidate_number', 'student_code', 'full_name']) expect(filtered).toContain('er.' + column + ' ilike');
     expect(raw.mock.calls[0].flatMap(a => a?.values ?? [a])).toEqual(expect.arrayContaining(['REGISTERED', '%25.0%']));
-    expect(sql(raw.mock.calls[1])).not.toMatch(/ilike|er\.status\s*=/);
+    expect(sql(raw.mock.calls[1])).not.toMatch(/ilike|er\.status::text\s*=/);
   });
 });
