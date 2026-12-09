@@ -25,7 +25,7 @@ describe('ATT007 - Unit Tests (FR-ATT-007: Heartbeat / mất kết nối / gian 
     await service.heartbeat('att-1', {} as any);
 
     expect(redisService.set).toHaveBeenCalledWith(KEY, '{"ip":"10.0.0.5"}', 10);
-    expect(examAttemptRepo.findById).not.toHaveBeenCalled();
+    expect(examAttemptRepo.findById).toHaveBeenCalledWith('att-1');
   });
 
   it('UT-ATT007-02: Cùng IP, lượt IN_PROGRESS chỉ gia hạn TTL', async () => {

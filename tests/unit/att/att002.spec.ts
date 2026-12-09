@@ -5,8 +5,9 @@ import { ExamService } from 'modules/exam/services/exam.service';
 import { ExamDraftService } from 'modules/exam-draft/services/exam-draft.service';
 import { createExamSessionService, logger, orderOf, sampleParts } from './att.helper';
 
-function examServiceWith(examData: () => unknown) {
+function examServiceWith(examData: () => unknown, examCode: string | null = null) {
   const examRepo = { findDetailById: jest.fn().mockImplementation(async () => examData()) };
+  examRepo.findExamCodeByAttemptId = jest.fn().mockResolvedValue(examCode);
   const service = new ExamService(examRepo as any, {} as any, {} as any, {} as any, {} as any, {} as any, {} as any);
   return { service, examRepo };
 }
@@ -120,10 +121,14 @@ describe('ATT002 - Unit Tests (FR-ATT-002: Hiển thị đề / lưu nháp)', ()
 
   it('UT-ATT002-07: Thứ tự đề sau F5 (getExamContent) giống thứ tự lúc vào thi (BR-ATT-002-01)', async () => {
     const atJoin = ExamShuffleHelper.generateExamVariants(sampleParts(), ['101', '102'])[1];
-    const { service } = examServiceWith(() => ({ examId: 'exam-A', parts: sampleParts() }));
+    const { service, examRepo } = examServiceWith(
+      () => ({ examId: 'exam-A', examCodes: ['101', '102'], parts: sampleParts() }),
+      '102',
+    );
 
     const afterReload = await service.getExamContent('att-1', 'exam-A');
 
     expect(orderOf(afterReload.parts)).toEqual(orderOf(atJoin.parts));
+    expect(examRepo.findExamCodeByAttemptId).toHaveBeenCalledWith('att-1');
   });
 });

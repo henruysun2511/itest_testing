@@ -122,7 +122,7 @@ describe('ATT006 - Unit Tests (FR-ATT-006: Tạm dừng / tiếp tục lượt t
     redisService.get.mockResolvedValue('{"ip":"10.0.0.5"}');
     examAttemptRepo.findById.mockResolvedValue({
       examAttemptId: 'att-1', examSessionId: 's1', studentId: 'stu-A', status: 'DISCONNECTED',
-      consumedTime: 0, lastResumedAt: at('09:00:00'), startTime: at('09:00:00'),
+      consumedTime: 0, lastResumedAt: at('09:10:00'), startTime: at('09:00:00'),
     });
 
     await service.heartbeat('att-1', {} as any);

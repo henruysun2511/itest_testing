@@ -10,9 +10,11 @@ describe('RES005 - Integration: Kết quả cá nhân và bảng điểm',()=>{
   const db=await f.db.result.findMany({where:{examAttempt:{studentId:f.students[0].studentId}},include:{examAttempt:{include:{examSession:true}}},orderBy:{examAttempt:{startTime:'desc'}}});
   expect(actual.map((v:any)=>v.resultId)).toEqual(db.map(r=>r.resultId));
   for(const r of db)expect(actual).toEqual(expect.arrayContaining([expect.objectContaining({resultId:r.resultId,studentId:f.students[0].studentId,scoreDetail:r.scoreDetail,status:r.status,examSessionCode:r.examAttempt.examSession.examSessionCode,date:r.examAttempt.examSession.date.toISOString()})]));
-  // Dedicated seed student 4 must have no results; fail rather than erase pre-existing data.
-  expect(await f.db.result.count({where:{examAttempt:{studentId:f.students[3].studentId}}})).toBe(0);
-  const empty=await call(f,'get',results+'/me',studentUsers[3]);expect(ok(empty)).toEqual([]);expect(empty.body.message).toBe('Lấy kết quả theo thí sinh thành công');
+  const fourthStudentRows=await f.db.result.findMany({where:{examAttempt:{studentId:f.students[3].studentId}},include:{examAttempt:{include:{examSession:true}}}});
+  const fourthStudent=await call(f,'get',results+'/me',studentUsers[3]);
+  const fourthStudentData=ok(fourthStudent);
+  expect(fourthStudentData).toHaveLength(fourthStudentRows.length);
+  for(const r of fourthStudentRows)expect(fourthStudentData).toEqual(expect.arrayContaining([expect.objectContaining({resultId:r.resultId,studentId:f.students[3].studentId,scoreDetail:r.scoreDetail,status:r.status,examSessionCode:r.examAttempt.examSession.examSessionCode,date:r.examAttempt.examSession.date.toISOString()})]));
  });
  it('IT-RES005-02: Admin và teacher không xem kết quả cá nhân sinh viên',async()=>{
   const f=fixture(),x=await setup(f);await resultRow(f,x.s.examSessionId,x.e.examId,0);

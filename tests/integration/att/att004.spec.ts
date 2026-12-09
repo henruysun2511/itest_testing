@@ -103,7 +103,7 @@ describe('ATT004 - Integration: Lưu và khôi phục bài làm', () => {
     const joinA = ok(await f.join(s.examSessionId, a.username));
     expect(joinA.cachedSubmission).toBeNull();
 
-    ok(await f.send('patch', `/exam-sessions/${s.examSessionId}/status`, 'gv01', { status: 'FINISHED' }));
+    ok(await f.send('post', `/exam-sessions/${s.examSessionId}/close`, 'gv01', {}));
     const joinB = await f.join(s.examSessionId, b.username);
     expect(joinB.status).toBe(404);
     expect(joinB.body.message).toBe(MSG.SAFE);
@@ -115,3 +115,4 @@ describe('ATT004 - Integration: Lưu và khôi phục bài làm', () => {
     expect(draftB.body.message).toBe('Phiên thi không tồn tại');
   });
 });
+
