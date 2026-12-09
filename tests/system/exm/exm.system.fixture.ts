@@ -1,7 +1,7 @@
 import { test as base } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
 import { environment } from '../../../config/environment';
-import { ExmFixture } from '../../integration/exm/exm.helper';
+import { ExmFixture } from './exm.fixture';
 
 type SystemFixtures = { exm: ExmFixture };
 
