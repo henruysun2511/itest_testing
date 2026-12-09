@@ -164,7 +164,17 @@ function runJest(env,j,dir) {
   const name=j?.name||'default';
   const output=path.join(dir,name+'.jest.json');
   const args=[path.join(root,'node_modules/jest/bin/jest.js'),'--config','config/jest/jest.integration.config.ts','--runInBand','--json','--outputFile',output];
-  if(j) args.push('--testNamePattern',pattern(j));
+  if(j) {
+    // Load only suites containing selected cases; other test files are not imported.
+    const files=[...new Set(j.ids.map(id=>{
+      const module=id.slice(0,3).toLowerCase();
+      const folder=module==='sec'?'nfr-sec':module==='per'?'nfr-perf':module;
+      const suite=id.split('-')[0].toLowerCase();
+      return 'tests/integration/'+folder+'/'+suite+'.spec.ts';
+    }))];
+    for(const file of files) if(!fs.existsSync(path.join(root,file))) return {name,status:'FAILED',reason:'Missing suite '+file,ids:fullIds(j)};
+    args.push('--testNamePattern',pattern(j),'--runTestsByPath',...files);
+  }
   console.log('\n[integration] '+name);
   const result=spawnSync(process.execPath,args,{cwd:root,env,stdio:'inherit'});
   if(result.error || !fs.existsSync(output)) return {name,status:'FAILED',exitCode:result.status,reason:'Jest did not produce a report',ids:j?fullIds(j):[]};
