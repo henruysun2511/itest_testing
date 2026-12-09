@@ -21,7 +21,8 @@ export class StudentExamSessionPage {
     return this.page.locator('.ant-card').filter({ has: this.page.getByRole('heading', { name: code, exact: true }) });
   }
   async join(code: string, sessionId: string) {
-    const button = this.card(code).getByRole('button', { name: 'Vào thi ngay', exact: true });
+    const button = this.card(code).getByRole('button', { name: /Vào thi ngay$/ });
+    await expect(button).toHaveText('Vào thi ngay');
     await expect(button).toBeEnabled();
     const [response] = await Promise.all([
       this.page.waitForResponse(res => res.request().method() === 'POST'
