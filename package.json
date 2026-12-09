@@ -33,6 +33,7 @@
     "integration:fixtures:cloud": "node scripts/prepare-integration-cloud.cjs",
     "integration:fixtures:cloud:cleanup": "node scripts/prepare-integration-cloud.cjs --cleanup",
     "integration:ai:stub": "node scripts/face-ai-stub.cjs",
+    "test:security:all": "node scripts/run-security.cjs",
     "test:security:sync": "node scripts/check-security-sync.cjs",
     "test:security:browser": "playwright test --config config/playwright/security.config.ts",
     "test:security": "jest --config config/jest/jest.security.config.ts",
