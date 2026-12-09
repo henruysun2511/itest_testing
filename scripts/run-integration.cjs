@@ -98,10 +98,35 @@ function socketReady(port) {
     s.setTimeout(2500); s.once('connect',()=>finish(true)); s.once('error',()=>finish(false)); s.once('timeout',()=>finish(false));
   });
 }
-async function readiness() {
+async function readiness(env) {
   const ports = [5433,6380,3000];
   const results = await Promise.all(ports.map(socketReady));
-  return ports.filter((_,i)=>!results[i]).map(p=>'Local service not reachable on port '+p);
+  const reasons = ports.filter((_,i)=>!results[i]).map(p=>'Local service not reachable on port '+p);
+  if (reasons.length) return reasons;
+  if (!env.ADMIN_USERNAME || !env.ADMIN_PASSWORD) return ['Configure the dedicated test admin credentials in .env.test.'];
+  try {
+    const response = await fetch(env.BACKEND_URL.replace(/\/$/,'')+'/auth/login',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({username:env.ADMIN_USERNAME,password:env.ADMIN_PASSWORD}),
+      redirect:'error',signal:AbortSignal.timeout(5000)
+    });
+    if (!response.ok) return ['Backend login readiness failed: HTTP '+response.status];
+    const payload=await response.json();
+    if (!(payload.data?.accessToken || payload.accessToken)) return ['Backend login readiness: missing access token'];
+    return [];
+  } catch { return ['Backend login readiness failed: service unavailable or timed out']; }
+}
+async function waitForRecovery(env, kind) {
+  const deadline=Date.now()+30000;
+  let reasons=[];
+  do {
+    reasons=[];
+    if(kind) { try { dockerCheck(kind); } catch(e) { reasons.push(e.message); } }
+    if(!reasons.length) reasons=await readiness(env);
+    if(!reasons.length) return [];
+    if(Date.now()<deadline) await new Promise(resolve=>setTimeout(resolve,1000));
+  } while(Date.now()<deadline);
+  return reasons;
 }
 function checks(j, env, be, group) {
   const reasons = [];
@@ -207,21 +232,19 @@ async function main() {
   fs.mkdirSync(dir,{recursive:true});
   const summary={group,only:only||null,startedAt:new Date().toISOString(),jobs:[],hardBlocked:group==='all'&&!only?hardBlocked.map(([id,reason])=>({id,status:'BLOCKED',reason})):[],notes:['Default skipped counts are not additive with targeted runs.','A passed Jest assertion is not proof of manual/UI coverage.','SEC007-01 needs both controlled outcomes in separate runs.']};
   const record=r=>{summary.jobs.push(r); console.log('[integration] '+r.name+': '+r.status+(r.reasons?' - '+r.reasons.join('; '):''));fs.writeFileSync(path.join(dir,'summary.json'),JSON.stringify(summary,null,2));};
-  let stop=false;
+  let recoveryFailure=[];
   if(group==='all'&&!only) {
-    const reasons=await readiness();
+    const reasons=await readiness(env);
     if((env.INTEGRATION_AI_MODE||'real')!=='real') reasons.push('Default suite requires normal AI, not fault stub.');
     if(reasons.length) record({name:'default',status:'BLOCKED',reasons});
     else record(runJest(cleanEnv(env),null,dir));
   }
   for(const j of list) {
-    const reasons=stop?['Previous fault run left infrastructure unavailable; restore services before continuing.']:[...checks(j,env,be,group),...await readiness()];
+    const reasons=recoveryFailure.length?['Previous fault run left infrastructure unavailable; restore services before continuing.',...recoveryFailure]:checks(j,env,be,group);
+    if(!reasons.length) reasons.push(...await readiness(env));
     if(reasons.length) { record({name:j.name,ids:fullIds(j),status:'BLOCKED',reasons}); continue; }
     record(runJest(childEnv(env,j),j,dir));
-    if(j.docker) {
-      try { dockerCheck(j.docker); } catch { stop=true; }
-      if((await readiness()).length) stop=true;
-    }
+    if(j.fault) recoveryFailure=await waitForRecovery(env,j.docker);
   }
   summary.finishedAt=new Date().toISOString();
   summary.status=summary.jobs.some(x=>x.status==='FAILED')?'FAILED':summary.hardBlocked.length||summary.jobs.some(x=>x.status==='BLOCKED')?'BLOCKED':'PASSED';
