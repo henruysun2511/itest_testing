@@ -60,8 +60,7 @@ describe('EXM001 - Integration: Quản lý bộ đề', () => {
     const f = fixture();
     const row = await f.set();
     const req = f.http('put', `${api}/${row.examSetId}`);
-    const { withDatabasePaused } = await import('../ses/ses.fault');
-    await withDatabasePaused(async () => denied(await req.send({ name: `${f.namespace}-changed` })));
+    await f.databaseFault(async () => denied(await req.send({ name: `${f.namespace}-changed` })));
     expect(await f.db.examSet.findUniqueOrThrow({ where: { examSetId: row.examSetId } })).toMatchObject({ name: row.name });
   }, 90000);
 });
