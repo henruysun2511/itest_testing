@@ -1,3 +1,4 @@
+import { selectAntOption } from '../../../helpers/browser/antd-select.helper';
 import { expect, type Page } from '@playwright/test';
 
 export class AdminExamSessionPage {
@@ -17,7 +18,7 @@ export class AdminExamSessionPage {
     const set = dialog.getByRole('combobox');
     await set.click();
     await set.fill(values.setName);
-    await this.page.getByRole('option', { name: values.setName, exact: true }).click();
+    await selectAntOption(this.page, values.setName);
     await dialog.getByPlaceholder('Ví dụ: P.402 - A1').fill(values.room);
     await dialog.getByRole('spinbutton').fill(String(values.duration));
     await dialog.getByRole('checkbox', { name: 'Yêu cầu bật Camera khi thi' }).setChecked(values.camera);
