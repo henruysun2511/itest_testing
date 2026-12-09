@@ -106,7 +106,8 @@ async function main(){
  const summary={module:moduleName,suite:only?'only':lastFailed?'last-failed':lastBlocked?'last-blocked':suite,runId,startedAt,finishedAt:new Date().toISOString(),planned:selected.length,counts:H.counts(ordered),status:H.verdict(ordered,groups.some(g=>g.abnormal)),groups,cases:ordered};
  write(path.join(dir,'summary.json'),summary);write(latest,summary);
  const historyFile=path.join(base,'history.json');let history=[];try{history=readJson(historyFile);}catch{}history.push({runId,startedAt,finishedAt:summary.finishedAt,suite:summary.suite,status:summary.status,counts:summary.counts});write(historyFile,history.slice(-100));
- fs.writeFileSync(path.join(base,'dashboard.html'),H.html(summary),{mode:0o600});
+ const csv=H.csv(summary);fs.writeFileSync(path.join(dir,'results.csv'),csv,{mode:0o600});fs.writeFileSync(path.join(base,'latest.csv'),csv,{mode:0o600});
+ fs.writeFileSync(path.join(base,'dashboard.html'),H.html(summary,history),{mode:0o600});
  console.log(JSON.stringify({status:summary.status,counts:summary.counts,report:path.relative(root,dir)},null,2));process.exitCode=summary.status==='PASSED'?0:summary.status==='BLOCKED'?2:1;
  }finally{fs.closeSync(fd);fs.rmSync(lock,{force:true});}
 }
