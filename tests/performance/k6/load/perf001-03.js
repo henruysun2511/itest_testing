@@ -1,14 +1,14 @@
 import exec from 'k6/execution';
-import { accounts,data,login,token,get,page,stages,phase,lookupMetrics,recordLookup,random,delay,summary } from '../../../../helpers/performance/k6/common.js';
-if(data.profile!=='large'||!data.searchPlanCapturedAt||!Array.isArray(data.filters)||data.filters.length!==10)
+import { performanceTrendStats } from '../../../../config/k6/thresholds.js';
+import { accounts,data,login,token,verifyTokenLifetime,get,page,stages,phase,lookupMetrics,recordLookup,random,delay,summary } from '../../../../helpers/performance/k6/common.js';
+if(data.profile!=='large-100000'||!data.searchPlanCapturedAt||!Array.isArray(data.filters)||data.filters.length!==10)
   throw new Error('Large profile and independent SQL counts/plans are required');
 const users=accounts('admins',50);
 const routes={accounts:'/accounts',results:'/results/search',sessions:'/exam-sessions'};
 const names=data.filters.map(f=>f.name.replace(/-/g,'_'));
-const {metrics,thresholds}=lookupMetrics(names);
-for(const name of names)thresholds['perf_'+name+'_duration']=['p(95)<=1500','p(99)<=2000'];
+const {metrics,thresholds}=lookupMetrics(names,1500);
 export const options={scenarios:{lookup:stages(50,60,600,30)},thresholds,setupTimeout:'10m',
-  summaryTrendStats:['avg','min','med','max','p(90)','p(95)','p(99)']};
+  summaryTrendStats:performanceTrendStats};
 const lower=v=>String(v??'').toLowerCase();
 const contains=(v,q)=>lower(v).includes(lower(q));
 function valid(f,p){
@@ -23,7 +23,7 @@ function valid(f,p){
   });
 }
 export function setup(){
-  const tokens=users.map(u=>token(login(u,{phase:'setup'}),['ADMIN','TEACHER']));
+  const tokens=users.map(u=>token(login(u,{phase:'setup'}),['ADMIN','TEACHER'],u));
   if(tokens.some(t=>!t))throw new Error('Invalid credentials');
   if(data.filters.some(f=>!Number.isInteger(f.total)||f.total<0))throw new Error('Invalid SQL reference totals');
   for(const f of data.filters){
@@ -31,6 +31,7 @@ export function setup(){
     if(f.name.endsWith('-few')&&!(f.total>0&&f.total<=100))throw new Error('Expected small reference set: '+f.name);
     if((f.name.endsWith('-many')||f.name==='email-role')&&f.total<=100)throw new Error('Expected large reference set: '+f.name);
   }
+  verifyTokenLifetime(tokens,690);
   return {tokens};
 }
 export default function(state){
