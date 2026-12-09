@@ -44,6 +44,16 @@ export function extractCookie(res: request.Response, name: string): { raw: strin
 
 export { assertLocal } from '@helpers/integration/environment.helper';
 
+const fixtureDatabases = new Set<PrismaClient>();
+
+export async function disconnectFixtureDatabases() {
+  await Promise.all([...fixtureDatabases].map((db) => db.$disconnect()));
+}
+
+export async function reconnectFixtureDatabases() {
+  await Promise.all([...fixtureDatabases].map((db) => db.$connect()));
+}
+
 export class AccFixture {
   db!: PrismaClient;
   prefix = 'ITACC-' + randomUUID().slice(0, 8);
@@ -62,6 +72,7 @@ export class AccFixture {
     assertLocal();
     this.db = new PrismaClient();
     await this.db.$connect();
+    fixtureDatabases.add(this.db);
     const admin = await this.db.account.findUniqueOrThrow({ where: { username: SEED_ACCOUNTS.ADMIN } });
     this.adminId = admin.accountId;
     const teacher = await this.db.teacher.findFirstOrThrow({
@@ -230,6 +241,7 @@ export class AccFixture {
         await this.db.role.deleteMany({ where: { roleId: { in: this.roleIds } } });
       }
     } finally {
+      if (this.db) fixtureDatabases.delete(this.db);
       await this.db?.$disconnect();
     }
   }
