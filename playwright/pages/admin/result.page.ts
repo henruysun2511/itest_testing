@@ -1,3 +1,4 @@
+import { selectAntOption } from '../../../helpers/browser/antd-select.helper';
 import { expect, type Page } from '@playwright/test';
 
 export class AdminResultPage {
@@ -21,7 +22,7 @@ export class AdminResultPage {
     const select=this.page.locator('.ant-select').filter({has:this.page.getByText('Tất cả ca thi',{exact:true})});
     const combo=select.getByRole('combobox');
     await combo.click();await combo.fill(sessionCode);
-    await this.page.getByRole('option',{name:sessionCode,exact:true}).click();
+    await selectAntOption(this.page, sessionCode);
     await this.page.getByPlaceholder('Từ',{exact:true}).fill('5');
     const pending=this.wait({studentCode,examSessionId:sessionId,minTotalScore:'5',maxTotalScore:'8'});
     await this.page.getByPlaceholder('Đến',{exact:true}).fill('8');
