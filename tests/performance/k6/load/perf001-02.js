@@ -9,7 +9,7 @@ const routes={
   exams:'/exams/exam-set/'+encodeURIComponent(data.examSetId)
 };
 const {metrics,thresholds}=lookupMetrics(Object.keys(routes));
-export const options={scenarios:{lookup:stages(200,120,900,60)},thresholds,setupTimeout:'15m'};
+export const options={scenarios:{lookup:stages(200,120,900,60)},thresholds,setupTimeout:'15m',summaryTrendStats:['avg','min','med','max','p(90)','p(95)','p(99)']};
 export function setup(){
   const tokens=[];
   const pages={};

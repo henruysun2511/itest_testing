@@ -10,6 +10,7 @@ const serverError=new Counter('perf_login_5xx');
 const count=new Counter('perf_login_requests');
 export const options={
   scenarios:{login:stages(100,60,300,30)},
+  summaryTrendStats:['avg','min','med','max','p(90)','p(95)','p(99)'],
   thresholds:{
     perf_login_duration:['p(95)<800'],
     perf_login_failed:['rate<0.01'],

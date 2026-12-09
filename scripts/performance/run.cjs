@@ -28,6 +28,7 @@ if(process.env.PERF_ALLOW_LOAD!=='YES'||!/^http:\/\/(?:localhost|127\.0\.0\.1):3
    !['localhost','127.0.0.1','[::1]'].includes(db.hostname)||db.port!=='5433'||db.pathname!=='/itest_test'){
   console.error('Explicit authorization and dedicated local test environment required.');process.exit(2);
 }
+if(process.env.DIRECT_URL && process.env.DIRECT_URL !== process.env.DATABASE_URL){console.error('DIRECT_URL mismatch');process.exit(2);}
 const dataFile=path.resolve('fixtures/performance/.local/data.json');
 if(!fs.existsSync(dataFile)){console.error('Run performance:seed first');process.exit(2);}
 const runId=new Date().toISOString().replace(/[:.]/g,'-')+'-'+id;

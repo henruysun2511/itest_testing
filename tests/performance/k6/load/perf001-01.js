@@ -11,7 +11,7 @@ const paginationSamples = new Counter('perf_pagination_samples');
 export const options = {
   scenarios:{lookup:stages(50,60,600,30)},
   thresholds:{...thresholds,perf_pagination_invalid:['rate==0'],perf_pagination_samples:['count==12']},
-  setupTimeout:'10m'
+  setupTimeout:'10m',summaryTrendStats:['avg','min','med','max','p(90)','p(95)','p(99)']
 };
 export function setup(){
   const tokens=users.map(u=>token(login(u,{phase:'setup'}),['ADMIN','TEACHER']));
@@ -23,7 +23,7 @@ export function setup(){
       if(!p || p.items.length!==20) throw new Error('Invalid lookup fixture or permission: '+name);
       const required={accounts:100000,sessions:5000,results:100000}[name];
       if(p.meta.total<required) throw new Error('Insufficient visible dataset for '+name);
-      const pages=Math.ceil(p.meta.total/20);
+      const pages=Math.floor(p.meta.total/20);
       maxPages[name]=Math.min(maxPages[name]||pages,pages,name==='accounts'?500:pages);
     }
   }

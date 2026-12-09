@@ -70,7 +70,7 @@ async function seed(){
       db.examRegistration.createMany({data:rows.map(x=>({examSessionId:x.sessionId,studentCode:x.studentCode,fullName:x.username,candidateNumber:x.studentCode,status:'REGISTERED',isAccessGranted:true}))}),
       db.examAttempt.createMany({data:rows.map(x=>({examAttemptId:x.attemptId,studentId:x.studentId,examSessionId:x.sessionId,examId:exam.examId,examCode:'101',ip:'127.0.0.1',status:'COMPLETED',endTime:new Date()}))}),
       db.result.createMany({data:rows.map((x,i)=>({examAttemptId:x.attemptId,status:'PUBLISHED',scoreDetail:{totalScore:(offset+i)%11,maxScore:10}}))})
-    ],{timeout:60000});
+    ]);
     if(offset===0)students.push(...rows.map(x=>({username:x.username,password})));
     if(offset%10000===0)console.log('Created '+(offset+500)+' performance students/results');
   }
