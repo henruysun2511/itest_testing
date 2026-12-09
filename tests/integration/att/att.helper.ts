@@ -1,10 +1,11 @@
+import { makeRequest } from '@helpers/integration/http.helper';
 import request from 'supertest';
 import { randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { environment } from '@config/environment';
-import { loginViaApi } from '@helpers/auth/login.helper';
+import { loginViaApi } from '@helpers/integration/auth.helper';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '@helpers/database/seed.constants';
 import { Prisma, PrismaClient } from '../../../../itest_be/src/generated/prisma/client';
 import { assertLocal, draftKey, answerKey } from '../ses/ses.helper';
@@ -100,14 +101,14 @@ export class AttFixture {
   }
 
   async http(method: 'get' | 'post' | 'patch' | 'head', url: string, user?: string, ip?: string) {
-    let req = request(environment.backendUrl)[method](url).set('Authorization', 'Bearer ' + (await this.token(user))).timeout({ response: 15000, deadline: 20000 });
+    let req = makeRequest(method, url, await this.token(user), 15000, 20000);
     if (ip) req = req.set('X-Forwarded-For', ip);
     return req;
   }
 
   /** Gửi request có body (POST/PATCH). */
   async send(method: 'post' | 'patch', url: string, user: string, body: unknown, ip?: string) {
-    let req = request(environment.backendUrl)[method](url).set('Authorization', 'Bearer ' + (await this.token(user))).timeout({ response: 15000, deadline: 20000 });
+    let req = makeRequest(method, url, await this.token(user), 15000, 20000);
     if (ip) req = req.set('X-Forwarded-For', ip);
     return req.send(body as object);
   }

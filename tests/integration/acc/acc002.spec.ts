@@ -2,7 +2,7 @@ import request from 'supertest';
 import { environment } from '@config/environment';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '@helpers/database/seed.constants';
 import { denied, extractCookie, listItems, ok, useFixture } from './acc.helper';
-import { withDatabasePaused } from './acc.fault';
+import { withDatabasePaused, dbFaultTest } from './acc.fault';
 
 describe('ACC002 - Integration: Đổi trạng thái, xóa mềm & nhật ký kiểm toán', () => {
   const fixture = useFixture();
@@ -89,7 +89,7 @@ describe('ACC002 - Integration: Đổi trạng thái, xóa mềm & nhật ký ki
     expect(adminAfter.deletedAt).toBeNull();
   });
 
-  it('IT-ACC002-05: Xử lý lỗi DB khi đổi trạng thái giữ nguyên status cũ', async () => {
+  dbFaultTest('IT-ACC002-05: Xử lý lỗi DB khi đổi trạng thái giữ nguyên status cũ', async () => {
     const f = fixture();
     const { account } = await f.createAccount({ suffix: 'dbfault', roleName: 'STUDENT' });
     const token = await f.token(SEED_ACCOUNTS.ADMIN);

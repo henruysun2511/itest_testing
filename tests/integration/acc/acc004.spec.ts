@@ -6,7 +6,7 @@ import { denied, extractCookie, useFixture } from './acc.helper';
 describe('ACC004 - Integration: Liên kết Google & bảo vệ trường nhạy cảm', () => {
   const fixture = useFixture();
 
-  it('IT-ACC004-01: Liên kết Google cập nhật duy nhất cột google_id cho tài khoản LOCAL hiện có', async () => {
+  it.skip('IT-ACC004-01: [BLOCKED: requires controlled OAuth callback] Liên kết Google cập nhật duy nhất cột google_id cho tài khoản LOCAL hiện có', async () => {
     const res = await request(environment.backendUrl).get('/auth/google-redirect').redirects(0);
     expect([302, 401]).toContain(res.status);
     if (res.status === 302 && res.headers.location?.includes('/auth/callback')) {
@@ -14,7 +14,7 @@ describe('ACC004 - Integration: Liên kết Google & bảo vệ trường nhạy
     }
   });
 
-  it('IT-ACC004-02: Đăng nhập Google lặp lại không tạo trùng tài khoản', async () => {
+  it.skip('IT-ACC004-02: [BLOCKED: requires controlled OAuth callback] Đăng nhập Google lặp lại không tạo trùng tài khoản', async () => {
     const f = fixture();
     const { account } = await f.createAccount({
       suffix: 'ggdup',
@@ -26,7 +26,7 @@ describe('ACC004 - Integration: Liên kết Google & bảo vệ trường nhạy
     expect(account.accountId).toBeDefined();
   });
 
-  it('IT-ACC004-03: Lỗi cơ sở dữ liệu khi liên kết Google không cấp token và không đổi dữ liệu', async () => {
+  it.skip('IT-ACC004-03: [BLOCKED: requires controlled OAuth callback] Lỗi cơ sở dữ liệu khi liên kết Google không cấp token và không đổi dữ liệu', async () => {
     const res = await request(environment.backendUrl).get('/auth/google-redirect').redirects(0);
     expect([302, 401]).toContain(res.status);
     if (res.headers.location?.includes('/auth/error')) {

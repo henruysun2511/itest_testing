@@ -1,14 +1,8 @@
-import { randomUUID } from 'node:crypto';
-import { SesFixture, ok, denied, listData, answerKey, studentUsers } from '../ses/ses.helper';
+import { useFixture, SesFixture, ok, denied, listData, answerKey, studentUsers } from '../ses/ses.helper';
 import { SEED_ACCOUNTS } from '@helpers/database/seed.constants';
 export { ok, denied, listData, answerKey, studentUsers };
 export const results='/results', grad='/result-gradings', teacher=SEED_ACCOUNTS.TEACHER_1, teacher2=SEED_ACCOUNTS.TEACHER_2;
-export function useResFixture(){
-  let f:SesFixture;
-  beforeEach(async()=>{f=new SesFixture();f.prefix='ITRES-'+randomUUID().slice(0,8);await f.init();});
-  afterEach(async()=>{await f?.cleanup();});
-  return ()=>f;
-}
+export const useResFixture=()=>useFixture('ITRES');
 export async function call(f:SesFixture,method:'get'|'post'|'patch',url:string,user?:string,body?:unknown){
   const {req}=await f.http(method,url,user);
   return body===undefined?await req:await req.send(body as object);

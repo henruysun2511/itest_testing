@@ -2,7 +2,7 @@ import request from 'supertest';
 import { environment } from '@config/environment';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '@helpers/database/seed.constants';
 import { denied, extractCookie, listItems, ok, useFixture } from './acc.helper';
-import { withDatabasePaused } from './acc.fault';
+import { withDatabasePaused, dbFaultTest } from './acc.fault';
 
 describe('ACC005 - Integration: Khóa/mở khóa, xóa mềm & xử lý lỗi tài khoản', () => {
   const fixture = useFixture();
@@ -106,7 +106,7 @@ describe('ACC005 - Integration: Khóa/mở khóa, xóa mềm & xử lý lỗi t�
     denied(await request(environment.backendUrl).post('/auth/login').send({ username, password: SEED_PASSWORD }));
   });
 
-  it('IT-ACC005-05: Lỗi tầng DB khi đổi trạng thái trả về lỗi chung và giữ nguyên trạng thái ACTIVE', async () => {
+  dbFaultTest('IT-ACC005-05: Lỗi tầng DB khi đổi trạng thái trả về lỗi chung và giữ nguyên trạng thái ACTIVE', async () => {
     const f = fixture();
     const { account } = await f.createAccount({ suffix: 'err5', roleName: 'STUDENT' });
     const token = await f.token(SEED_ACCOUNTS.ADMIN);

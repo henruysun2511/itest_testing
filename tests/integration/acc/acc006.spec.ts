@@ -2,7 +2,7 @@ import request from 'supertest';
 import { environment } from '@config/environment';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '@helpers/database/seed.constants';
 import { denied, ok, useFixture } from './acc.helper';
-import { withDatabasePaused } from './acc.fault';
+import { withDatabasePaused, dbFaultTest } from './acc.fault';
 
 describe('ACC006 - Integration: Đổi mật khẩu, đặt mật khẩu lần đầu & giám thị đặt lại mật khẩu', () => {
   const fixture = useFixture();
@@ -69,7 +69,7 @@ describe('ACC006 - Integration: Đổi mật khẩu, đặt mật khẩu lần �
     expect(ok(loginRes).accessToken).toEqual(expect.any(String));
   });
 
-  it('IT-ACC006-05: Lỗi DB lúc lưu mật khẩu giữ nguyên mật khẩu cũ để đăng nhập', async () => {
+  dbFaultTest('IT-ACC006-05: Lỗi DB lúc lưu mật khẩu giữ nguyên mật khẩu cũ để đăng nhập', async () => {
     const f = fixture();
     const { username } = await f.createAccount({ suffix: 'pwfault', roleName: 'STUDENT', password: SEED_PASSWORD });
     const token = await f.token(username, SEED_PASSWORD);

@@ -1,6 +1,5 @@
-import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { SesFixture, ok, denied, listData, draftKey, studentUsers } from '../ses/ses.helper';
+import { useFixture, SesFixture, ok, denied, listData, draftKey, studentUsers } from '../ses/ses.helper';
 import { openSse } from '../ses/ses.sse';
 import { SEED_ACCOUNTS } from '@helpers/database/seed.constants';
 import request from 'supertest';
@@ -8,12 +7,7 @@ import { environment } from '@config/environment';
 export { ok, denied, listData, draftKey, studentUsers, openSse };
 export const teacher=SEED_ACCOUNTS.TEACHER_1;
 export const sleep=(ms:number)=>new Promise<void>(resolve=>setTimeout(resolve,ms));
-export function usePerfFixture(){
- let f:SesFixture;
- beforeEach(async()=>{f=new SesFixture();f.prefix='ITPERF-'+randomUUID().slice(0,8);await f.init();});
- afterEach(async()=>{await f?.cleanup();});
- return ()=>f;
-}
+export const usePerfFixture=()=>useFixture('ITPERF');
 export async function setup(f:SesFixture){
  const set=await f.set(1),e=set.exams[0],s=await f.session(set.examSetId,undefined,{status:'IN_PROGRESS'});
  return {set,e,s};
