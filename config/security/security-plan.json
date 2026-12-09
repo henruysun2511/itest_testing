@@ -1186,5 +1186,13 @@
         "objective": "Bảo vệ dữ liệu"
       }
     ]
+  },
+  "variants": {
+    "SEC-QST003-02a": {
+      "parent": "SEC-QST003-02",
+      "module": "qst",
+      "mode": "Supplemental",
+      "condition": "QST_SECURITY_LARGE_PAYLOAD=yes"
+    }
   }
 }
