@@ -25,9 +25,12 @@ function select(cases,module,{suite='full',only,last}={}){
 }
 function parseJest(report){return (report?.testResults??[]).flatMap(f=>(f.assertionResults??[]).map(a=>({file:f.name,title:a.fullName||a.title,status:a.status==='passed'?'PASSED':a.status==='failed'?'FAILED':['pending','disabled','skipped','todo'].includes(a.status)?'SKIPPED':'ERROR',durationMs:a.duration??null})))}
 function parsePlaywright(report){const rows=[];function visit(s,inherited){const file=s.file||inherited;for(const spec of s.specs??[])for(const test of spec.tests??[]){const last=(test.results??[]).at(-1);rows.push({file:spec.file||file,title:spec.title,status:test.status==='expected'&&last?.status==='passed'?'PASSED':test.status==='skipped'||last?.status==='skipped'?'SKIPPED':'FAILED',durationMs:last?.duration??null,artifacts:(last?.attachments??[]).filter(a=>a.path).map(a=>({name:a.name,path:a.path}))});}for(const child of s.suites??[])visit(child,file);}for(const s of report?.suites??[])visit(s,'');return rows;}
-function summarizeCase(c,rows,runnerExit,root){
+function matchingRows(c,rows){
  const expectedFile=c.file.replace(/\\/g,'/');
- const match=rows.filter(r=>{const f=String(r.file||'').replace(/\\/g,'/');return new RegExp('\\b'+sourcePattern(c.sourceCaseId)).test(r.title||'')&&(f===expectedFile||f.endsWith('/'+expectedFile)||f===expectedFile.replace(/^tests\/system\//,''));});
+ return rows.filter(r=>{const f=String(r.file||'').replace(/\\/g,'/');return new RegExp('\\b'+sourcePattern(c.sourceCaseId)).test(r.title||'')&&(f===expectedFile||f.endsWith('/'+expectedFile)||f===expectedFile.replace(/^tests\/system\//,''));});
+}
+function summarizeCase(c,rows,runnerExit,root){
+ const match=matchingRows(c,rows);
  if(!match.length)return {id:c.id,sourceCaseId:c.sourceCaseId,level:c.level,status:'ERROR',reason:'Source case missing from report (runner exit '+runnerExit+')',durationMs:null,observations:0};
  const statuses=match.map(r=>r.status);
  const status=statuses.includes('FAILED')?'FAILED':statuses.includes('ERROR')?'ERROR':statuses.every(x=>x==='PASSED')?'PASSED':statuses.every(x=>x==='SKIPPED')?'SKIPPED':'BLOCKED';
@@ -36,4 +39,4 @@ function summarizeCase(c,rows,runnerExit,root){
 function counts(rows){return Object.fromEntries(['PASSED','FAILED','BLOCKED','SKIPPED','ERROR'].map(s=>[s,rows.filter(r=>r.status===s).length]));}
 function verdict(rows,runnerFailure=false){if(runnerFailure||rows.some(r=>r.status==='ERROR'||r.status==='FAILED'))return 'FAILED';if(!rows.length||rows.some(r=>r.status!=='PASSED'))return 'BLOCKED';return 'PASSED';}
 function html(summary){const esc=escapeHtml;return '<!doctype html><html lang="vi"><meta charset="utf-8"><title>iTEST Automation SES</title><style>body{font:15px system-ui;margin:32px;color:#243449}table{border-collapse:collapse;width:100%}th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left}th{background:#e8edf4}small{color:#666}.PASSED{color:#176c36}.FAILED,.ERROR{color:#a12323}.BLOCKED,.SKIPPED{color:#935800}</style><h1>iTEST Automation — '+esc(summary.module.toUpperCase())+'</h1><p>Run '+esc(summary.runId)+' · '+esc(summary.suite)+' · '+esc(summary.status)+'</p><p>'+Object.entries(summary.counts).map(([k,v])=>esc(k)+': '+esc(v)).join(' · ')+'</p><p><small>Chỉ kết quả thực thi lần chạy này; không suy diễn kết quả ca ngoài phạm vi. Raw evidence được giữ local.</small></p><table><thead><tr><th>Automation ID</th><th>Ca gốc</th><th>Mức</th><th>Trạng thái</th><th>ms</th><th>Ghi chú</th></tr></thead><tbody>'+summary.cases.map(c=>'<tr><td>'+esc(c.id)+'</td><td>'+esc(c.sourceCaseId)+'</td><td>'+esc(c.level)+'</td><td class="'+esc(c.status)+'">'+esc(c.status)+'</td><td>'+esc(c.durationMs??'—')+'</td><td>'+esc(c.reason||'')+'</td></tr>').join('')+'</tbody></table></html>';}
-module.exports={validate,select,sourcePattern,parseJest,parsePlaywright,summarizeCase,counts,verdict,html};
+module.exports={validate,select,sourcePattern,matchingRows,parseJest,parsePlaywright,summarizeCase,counts,verdict,html};

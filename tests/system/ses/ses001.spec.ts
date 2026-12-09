@@ -8,6 +8,7 @@ test.use({ timezoneId: 'Asia/Ho_Chi_Minh' });
 
 test('ST-SES001-01 - Quản trị viên tạo ca thi hợp lệ', async ({ page, ses }) => {
   test.setTimeout(120000);
+  if (process.env.AUTOMATION_RUN_DIR) ses.prefix = 'KTPM-AT-' + ses.prefix;
   const set = await ses.set(2);
   const code = ses.prefix + '-KTPM-2612-01';
   const setName = ses.prefix + ' Kiểm thử phần mềm – Cuối kỳ';

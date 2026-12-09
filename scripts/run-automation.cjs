@@ -2,6 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),net=require('node:net');
 const {spawnSync}=require('node:child_process');
 const H=require('../helpers/automation/runner.helper.cjs');
+const E=require('../helpers/automation/evidence.helper.cjs');
 const root=path.resolve(__dirname,'..'),plan=require('../config/automation/automation-plan.json');
 const readJson=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const write=(p,x)=>fs.writeFileSync(p,JSON.stringify(x,null,2)+'\n',{mode:0o600});
@@ -54,6 +55,7 @@ async function main(){
   const [first]=candidates,files=[...new Set(candidates.map(c=>c.file))],pattern=candidates.map(c=>H.sourcePattern(c.sourceCaseId)).join('|'),report=path.join(dir,level+'.json');
   const cli=first.runner==='jest'?'node_modules/jest/bin/jest.js':'node_modules/@playwright/test/cli.js';
   const argv=first.runner==='jest'?[cli,'--config',first.config,'--runInBand','--runTestsByPath',...files,'--testNamePattern',pattern,'--json','--outputFile',report]:[cli,'test','--config',first.config,'--workers=1','--retries=0','--reporter=list,json','--output',path.join(dir,'browser-artifacts'),'--grep',pattern,...files];
+  const beforeSecurity=level==='security'?E.securitySnapshot(root):new Set();
   const logFile=path.join(dir,level+'.log'),logFd=fs.openSync(logFile,'w',0o600);
   let result;try{console.log('[automation] '+level+' ('+candidates.length+' selected cases)');result=spawnSync(process.execPath,argv,{cwd:root,env:{...env,PLAYWRIGHT_JSON_OUTPUT_FILE:report,AUTOMATION_RUN_DIR:dir},stdio:['ignore',logFd,logFd],timeout:900000,windowsHide:true});}finally{fs.closeSync(logFd);}
   let raw=null;try{raw=readJson(report);}catch{}
@@ -61,12 +63,21 @@ async function main(){
   const groupCases=candidates.map(c=>H.summarizeCase(c,parsed,result.status,root));
   const abnormal=!!result.error||result.status===null||!raw||(result.status!==0&&!groupCases.some(c=>c.status==='FAILED'||c.status==='ERROR'));
   groups.push({level,exitCode:result.status,abnormal,report:level+'.json',log:level+'.log'});
-  for(const c of groupCases){results.push(c);console.log(c.id+' '+c.status);}
+  for(const c of groupCases){
+   const entry=candidates.find(x=>x.id===c.id),caseDir=path.join(dir,'evidence',c.id);fs.mkdirSync(caseDir,{recursive:true});
+   const securityFiles=level==='security'?E.attachSecurity(root,beforeSecurity,c.sourceCaseId,caseDir):[];
+   const browserFiles=E.localArtifacts(dir,H.matchingRows(entry,parsed));
+   const evidencePath='evidence/'+c.id+'/result.json';
+   write(path.join(caseDir,'result.json'),{...c,sourceFile:entry.file,rawReport:level+'.json',rawLog:level+'.log',securityFiles,browserFiles,note:'Local raw reports and browser artifacts may contain test data. Do not publish them.'});
+   c.evidence=evidencePath;
+   results.push(c);console.log(c.id+' '+c.status);
+  }
   // No follow-on stateful tests after an abnormal runner termination or failed cleanup.
   const cleanupUncertain=abnormal||groupCases.some(c=>c.status==='ERROR'||(c.status==='FAILED'&&level!=='unit'));
   if(cleanupUncertain&&level!=='unit'){for(const pending of selected.filter(c=>!results.some(r=>r.id===c.id)))results.push({id:pending.id,sourceCaseId:pending.sourceCaseId,level:pending.level,status:'BLOCKED',reason:'Previous stateful group failed; verify fixture cleanup and rerun',durationMs:null});break;}
  }
  const ordered=selected.map(c=>results.find(r=>r.id===c.id)||{id:c.id,sourceCaseId:c.sourceCaseId,level:c.level,status:'ERROR',reason:'Not accounted for'});
+ for(const c of ordered.filter(x=>!x.evidence)){const caseDir=path.join(dir,'evidence',c.id);fs.mkdirSync(caseDir,{recursive:true});c.evidence='evidence/'+c.id+'/result.json';write(path.join(caseDir,'result.json'),c);}
  const summary={module:moduleName,suite:only?'only':lastFailed?'last-failed':suite,runId,startedAt,finishedAt:new Date().toISOString(),planned:selected.length,counts:H.counts(ordered),status:H.verdict(ordered,groups.some(g=>g.abnormal)),groups,cases:ordered};
  write(path.join(dir,'summary.json'),summary);write(latest,summary);
  const historyFile=path.join(base,'history.json');let history=[];try{history=readJson(historyFile);}catch{}history.push({runId,startedAt,finishedAt:summary.finishedAt,suite:summary.suite,status:summary.status,counts:summary.counts});write(historyFile,history.slice(-100));
