@@ -19,7 +19,7 @@ Chạy từ thư mục gốc itest_testing, sau khi PostgreSQL test (5433), Redi
 | test:integration:load | 3 ca tạo tải/dữ liệu lớn |
 | test:integration:evidence | 2 ca đối chiếu bằng chứng k6 |
 | test:integration:business | 1 ca quy tắc nghiệp vụ đã được xác nhận |
-| test:integration:all | Bộ mặc định, sau đó từng nhóm đủ điều kiện; ghi riêng 7 ca hard-blocked |
+| test:integration:all | Bộ mặc định và 50 ca mở rộng đủ điều kiện |
 | test:integration:check | Kiểm tra logic bộ điều phối, không cần dịch vụ |
 
 Xem danh mục mà không chạy test:
@@ -55,8 +55,67 @@ Báo cáo local nằm trong reports/integration/runs/<timestamp-pid>/summary.jso
 
 - Exit 0: các job yêu cầu đã chạy đạt; chỉ đánh giá các assertion thực thi, không tự suy diễn đủ phạm vi thủ công/UI.
 - Exit 1: có lỗi test hoặc runner không thu được báo cáo Jest.
-- Exit 2: có job bị BLOCKED, thiếu điều kiện, hoặc cấu hình không hợp lệ. Lệnh all vẫn trả BLOCKED nếu còn 7 ca hard-coded it.skip, dù các job đã chạy đều đạt.
+- Exit 2: có job bị BLOCKED, thiếu điều kiện, hoặc cấu hình không hợp lệ. Lệnh all trả BLOCKED nếu còn ca thiếu môi trường/fixture hoặc chưa thực thi.
 - Không cộng số skipped do Jest lọc tên test trong nhiều lượt chạy. Default vẫn ghi kết quả skipped gốc; mỗi job đích chỉ đếm assertion có ID khớp. Trạng thái job là kết quả thực thi, không phải kết luận nghiệm thu toàn bộ case (SEC007-01 có thêm trường variant và coverage).
-- 43 ca mở rộng gồm một ca nghiệp vụ đã được xác nhận. 7 ca hard-blocked: ACC001-02, ACC004-01/02/03, MON001-04/05, RES004-04; cần triển khai harness hoặc kiểm thử UI riêng. Không bỏ it.skip hàng loạt.
+- 50 ca mở rộng gồm một ca nghiệp vụ đã xác nhận và bảy ca harness mới. Các ca harness chỉ chạy khi cờ tương ứng được bật bởi runner; không còn placeholder hard-coded. Runtime phải được xác minh.
 
 Số lượng dựa trên danh mục và baseline log 252 lượt (202 mặc định + 50 skipped); nếu suite thay đổi, cần đồng bộ danh mục trong scripts/run-integration.cjs và kiểm tra lại. Bộ điều phối không sửa assertion, không tự đánh dấu Pass lên Google Sheets/RTM.
+
+## Bổ sung: chuẩn bị fixture, harness và bằng chứng thực thi
+
+    npm run test:integration:check
+    npm run test:integration:all -- --list
+    npm run test:integration:preflight
+
+Preflight kiểm tra TCP, đăng nhập thật vào Backend, tên/container Docker, các tiền điều kiện theo nhóm; READY không có nghĩa là Pass. Chạy riêng nếu đang xác minh các bản sửa:
+
+    npm run test:integration:fault
+    npm run test:integration:business
+    npm run test:integration:harness
+
+Harness gồm OAuth (4 ca, chỉ thay biên giao tiếp Google, dùng service/repository/DB thật, có trigger lỗi DB), RES004-04 (Nest riêng với PrismaService thật và spy count), MON001-04/05 (Playwright Chromium thật, Frontend local đang chạy). Có thể chạy riêng test:integration:oauth hoặc test:integration:browser. Cài Chromium bằng npx playwright install chromium. Browser harness nằm ngoài System Test để không đếm trùng.
+
+### AI và PDF fixture
+
+Chỉ sử dụng ảnh synthetic hoặc đã được phép. Với AI thật trên 8000, đặt INTEGRATION_ALLOW_FACE_FIXTURES=yes trong .env.test rồi chạy:
+
+    npm run integration:fixtures
+
+Script dùng ba ảnh face_register.jpg, face_ok.jpg, face_other.jpg (nếu chưa có, tìm trong itest_face_fixtures.zip), yêu cầu JPEG phù hợp giới hạn 50 KiB, gọi AI thật trích embedding 128 phần tử; tạo PDF synthetic 1/20 trang bằng pdf-lib. Không tạo embedding ngẫu nhiên. Có thể dùng --face hoặc --pdf riêng. File cấu hình local fixtures/integration/.local/fixtures.env được runner đọc trước .env.test và terminal; các cấu hình rõ ràng của người dùng vẫn ưu tiên. Không commit ảnh, embedding, signed URL hay báo cáo có dữ liệu nhạy cảm.
+
+    npm run test:integration:ai
+
+Để kiểm thử lỗi AI, mở terminal riêng:
+
+    npm run integration:ai:stub
+
+Stub chỉ lắng nghe 127.0.0.1:8001, trả HTTP 500 cho endpoint compare và không lưu ảnh. Đổi API_PY=http://127.0.0.1:8001 trong Backend .env, restart Backend, rồi trong .env.test đặt INTEGRATION_AI_MODE=stub-500, INTEGRATION_AI_STUB_CONFIRMED=yes, SEC_FACE_OUTCOME=failed. Chạy:
+
+    npm run test:integration:ai -- --only=face-ai-500
+    npm run test:integration:ai -- --only=face-retention
+
+Sau đó khôi phục API_PY=http://localhost:8000, restart Backend, INTEGRATION_AI_MODE=real, INTEGRATION_AI_STUB_CONFIRMED=no, SEC_FACE_OUTCOME=completed. Không chạy default với stub.
+
+### Cloud fixture
+
+Trong .env.test xác nhận INTEGRATION_ALLOW_EXTERNAL=yes và EXM_TEST_STORAGE_BUCKET là bucket dành riêng cho kiểm thử, khớp Backend .env đang chạy PROJECT_STAGE=test. Không dùng cloud production. Script đọc credential local, không in ra hoặc commit; chỉ upload PDF synthetic dưới namespace riêng và theo dõi key để cleanup.
+
+    npm run integration:fixtures -- --pdf
+    npm run integration:fixtures:cloud
+    npm run test:integration:external
+
+Script tạo URL có chữ ký hợp lệ và hết hạn thật, gọi API Gemini thật để lấy parsed.json. EXM004-04 vẫn cần điều kiện lỗi AI có kiểm soát (không tự coi URL lỗi là đủ cho ba biến thể 503/timeout/non-JSON trong workbook). Storage expiry yêu cầu Backend và .env.test có SUPABASE_SIGNED_URL_EXPIRES_IN=60. Cloudinary phải trỏ tài nguyên/folder test riêng. Các ca đã chạy có thể phát hiện lỗi thật, không bảo đảm Pass.
+
+    npm run integration:fixtures:cloud:cleanup
+
+Cleanup chỉ xóa các object fixture được ghi trong manifest; kiểm tra thêm object do các test API tạo ra, không xóa toàn bộ bucket.
+
+### Bằng chứng k6
+
+Cài k6 local và xác nhận PERF_ALLOW_LOAD=YES, INTEGRATION_ALLOW_EVIDENCE=yes. Chạy:
+
+    npm run test:integration:evidence:generate
+
+Runner dùng đúng PT-PERF002-06 (750 thí sinh) và PT-PERF004-02 (500 thí sinh), chuyển các acknowledgment thật 2xx/success thành draft_ok.jsonl / submit_ok.jsonl; chạy IT-PERF002-02 / IT-PERF004-01 trước khi dọn fixture. Lưu journal, JSONL, Jest report và integration-evidence.json tại reports/performance. Không giả lập acknowledgment; exit code performance và integrity tách riêng. Đây là workload lớn và tốn thời gian; không chạy đồng thời bộ khác. Để all tự tạo bằng chứng, thêm INTEGRATION_GENERATE_K6_EVIDENCE=yes cùng hai cờ trên. Nếu không bật, runner dùng bằng chứng/session còn tồn tại do người dùng khai báo như trước.
+
+Không thể gộp hai chế độ AI thật và stub trong một lần chạy nếu chưa đổi endpoint Backend. Cần đối chiếu report từng lần và hai nhánh SEC007-01. Các cập nhật mã nguồn chưa xác minh trên Docker local.
