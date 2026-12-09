@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const X=require('./execution.helper.cjs');
+const perf=require('./performance.adapter.cjs');
 const ID=/^AT-[A-Z]+\d{3}-\d{2}$/;
 const SOURCE=/^(UT|IT|ST|SEC|PT)-[A-Z]+\d{3}-\d{2}[a-z]?$/;
 const sourcePattern=id=>id+'(?![A-Za-z0-9-])';
@@ -8,11 +9,16 @@ const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 function validate(cases,root,{checkSource=true}={}){
  if(!Array.isArray(cases)||new Set(cases.map(c=>c.id)).size!==cases.length)throw Error('Duplicate or invalid automation IDs');
  for(const c of cases){
-  if(!ID.test(c.id)||!SOURCE.test(c.sourceCaseId)||!['jest','playwright','performance'].includes(c.runner)||!['unit','integration','system','security','performance'].includes(c.level))throw Error('Invalid mapping: '+c.id);
+  if(!ID.test(c.id)||!SOURCE.test(c.sourceCaseId)||!['acc','qst','exm','ses','reg','rom','att','mon','res','nfr-sec','nfr-perf'].includes(c.module)||!['jest','playwright','performance'].includes(c.runner)||!['unit','integration','system','security','performance'].includes(c.level))throw Error('Invalid mapping: '+c.id);
   if(!/^(tests|scripts)\/[a-zA-Z0-9._/-]+$/.test(c.file)||c.file.split('/').includes('..')||!fs.existsSync(path.join(root,c.file)))throw Error('Missing source: '+c.id+' '+c.file);
   if(c.implementation==='runner'){
-   if(!X.supported(c)||!fs.existsSync(path.join(root,c.config)))throw Error('Invalid runner configuration: '+c.id);
-   if(checkSource&&!new RegExp('\\b'+sourcePattern(c.sourceCaseId)).test(fs.readFileSync(path.join(root,c.file),'utf8')))throw Error('Source test ID not present: '+c.id);
+   if(!X.supported(c))throw Error('Invalid runner configuration: '+c.id);
+   if(c.runner==='performance'){
+    if(!perf.registered(c.sourceCaseId))throw Error('Unregistered performance workload: '+c.id);
+   }else{
+    if(!fs.existsSync(path.join(root,c.config)))throw Error('Missing runner configuration: '+c.id);
+    if(checkSource&&!new RegExp('\\b'+sourcePattern(c.sourceCaseId)).test(fs.readFileSync(path.join(root,c.file),'utf8')))throw Error('Source test ID not present: '+c.id);
+   }
   }
  }
 }
