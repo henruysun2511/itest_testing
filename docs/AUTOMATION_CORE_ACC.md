@@ -1,3 +1,5 @@
+> Historical AUTO-01/AUTO-02 milestone. For current 139-case scope and commands, see [AUTOMATION_GUIDE.md](AUTOMATION_GUIDE.md).
+
 # Automation Core + ACC (AUTO-01 / AUTO-02)
 
 ## Scope
