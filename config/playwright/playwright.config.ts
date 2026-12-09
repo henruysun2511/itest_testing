@@ -7,6 +7,7 @@ const { environment } = require('../environment') as typeof import('../environme
 export default defineConfig({
   testDir: '../../tests/system',
   outputDir: '../../reports/system/test-results',
+  testIgnore: '**/*.jest.spec.ts',
   fullyParallel: false,
   retries: process.env.CI ? 1 : 0,
   reporter: [
