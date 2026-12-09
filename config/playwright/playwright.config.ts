@@ -9,6 +9,7 @@ export default defineConfig({
   outputDir: '../../reports/system/test-results',
   testIgnore: '**/*.jest.spec.ts',
   fullyParallel: false,
+  workers: 1, // shared seed users and Redis configuration
   retries: process.env.CI ? 1 : 0,
   reporter: [
     ['list'],
@@ -17,6 +18,7 @@ export default defineConfig({
   ],
   use: {
     baseURL: environment.frontendUrl,
+    timezoneId: 'Asia/Ho_Chi_Minh',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',

@@ -1,110 +1,22 @@
-import request from 'supertest';
-import { randomUUID } from 'node:crypto';
-import { environment } from '@config/environment';
-import { loginViaApi } from '@helpers/auth/login.helper';
-import { SEED_ACCOUNTS, SEED_PASSWORD } from '@helpers/database/seed.constants';
-import { PrismaClient } from '../../../../itest_be/src/generated/prisma/client';
+import { ExmFixture as IntegrationExamFixture } from '../../integration/exm/exm.helper';
 
-/** Shared EXM fixtures. All rows created here use an isolated namespace and are removed after each test. */
-export const api = '/exam-sets';
-export const examApi = '/exams';
-export const prefix = () => `ITEXM-${randomUUID().slice(0, 8)}`;
-
-export function ok(res: request.Response) {
-  expect(res.status).toBeGreaterThanOrEqual(200);
-  expect(res.status).toBeLessThan(300);
-  expect(res.body.success).toBe(true);
-  return res.body.data;
-}
-
-export function denied(res: request.Response) {
-  expect(res.status).toBeGreaterThanOrEqual(400);
-  expect(res.body.success).toBe(false);
-}
-
-function assertLocalTestEnvironment() {
-  const db = new URL(process.env.DATABASE_URL || '');
-  const backend = new URL(environment.backendUrl);
-  const local = (url: URL) => ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
-  if (!local(db) || db.port !== '5433' || db.pathname !== '/itest_test' || !local(backend) || backend.port !== '3000') {
-    throw new Error('EXM/QST integration requires dedicated local test DB and backend');
-  }
-  if (process.env.DIRECT_URL && new URL(process.env.DIRECT_URL).href !== db.href) {
-    throw new Error('DIRECT_URL must match DATABASE_URL');
-  }
-}
-
-export function useFixture(namespace: 'ITEXM' | 'ITQST' = 'ITEXM') {
-  let f: ExmFixture;
-  beforeEach(async () => { f = new ExmFixture(); if (namespace !== 'ITEXM') f.namespace = `${namespace}-${f.namespace.slice(6)}`; await f.init(); });
-  afterEach(async () => { await f?.cleanup(); });
-  return () => f;
-}
-
-export class ExmFixture {
-  db!: PrismaClient;
-  namespace = prefix();
-  adminId!: string;
-  teacherId!: string;
-  courseId!: string;
-  tokenCache = new Map<string, string>();
-  setIds: string[] = [];
-  examIds: string[] = [];
-  questionIds: string[] = [];
-  sessionIds: string[] = [];
-
-  async init() {
-    assertLocalTestEnvironment();
-    this.db = new PrismaClient();
-    await this.db.$connect();
-    this.adminId = (await this.db.account.findUniqueOrThrow({ where: { username: SEED_ACCOUNTS.ADMIN } })).accountId;
-    this.teacherId = (await this.db.teacher.findFirstOrThrow({ where: { account: { username: SEED_ACCOUNTS.TEACHER_1 } } })).teacherId;
-    const teacher = await this.db.teacher.findUniqueOrThrow({ where: { teacherId: this.teacherId } });
-    const course = await this.db.course.create({ data: { name: `${this.namespace}-course`, departmentId: teacher.departmentId! } });
-    this.courseId = course.courseId;
-    await this.db.teacherCourse.create({ data: { teacherId: this.teacherId, courseId: this.courseId } });
-  }
-
-  async token(user = SEED_ACCOUNTS.ADMIN as string) {
-    if (!this.tokenCache.has(user)) this.tokenCache.set(user, await loginViaApi(user, SEED_PASSWORD));
-    return this.tokenCache.get(user)!;
-  }
-
-  async http(method: 'get'|'post'|'put'|'patch'|'delete', route: string, user?: string) {
-    return request(environment.backendUrl)[method](route)
-      .set('Authorization', `Bearer ${await this.token(user)}`)
-      .timeout({ response: 10000, deadline: 15000 });
-  }
-
-  async set(name = `${this.namespace}-set`) {
-    const row = await this.db.examSet.create({ data: { name, courseId: this.courseId, createdBy: this.adminId, status: 'APPROVED' } });
-    this.setIds.push(row.examSetId);
-    return row;
-  }
-
-  async exam(examSetId: string, title = `${this.namespace}-exam`, options: { status?: 'ACCEPTED'|'PENDING'|'REJECTED'; questionType?: 'SINGLE_CHOICE'|'MULTIPLE_CHOICE'|'ESSAY'|'FILL_IN_THE_BLANK'; hasEssay?: boolean; code?: string } = {}) {
-    const exam = await this.db.exam.create({ data: { examSetId, title, createdBy: this.adminId, status: options.status ?? 'ACCEPTED', examCodes: [options.code ?? '101'], objectKey: `${this.namespace}/fixture.pdf`, hasEssay: options.hasEssay ?? false } });
-    this.examIds.push(exam.examId);
-    const part = await this.db.part.create({ data: { examId: exam.examId, partIndex: 1, content: `${this.namespace}-part`, mediaUrls: [] } });
-    const group = await this.db.questionGroup.create({ data: { partId: part.partId, groupIndex: 1, instruction: `${this.namespace}-group`, mediaUrls: [] } });
-    const question = await this.db.question.create({ data: { groupId: group.groupId, questionNumber: 1, content: `${this.namespace}-question`, questionType: options.questionType ?? 'SINGLE_CHOICE', options: [{ label: 'A', content: 'Answer A' }, { label: 'B', content: 'Answer B' }] } });
-    this.questionIds.push(question.questionId);
-    await this.db.questionAnswer.create({ data: { examId: exam.examId, questionId: question.questionId, correctAnswer: ['A'], points: 2 } });
-    return { exam, part, group, question };
-  }
-
+/** Discover children of owned sets before cleanup, even after a failed UI assertion. */
+export class ExmFixture extends IntegrationExamFixture {
   async cleanup() {
     if (!this.db) return;
     try {
-      if (this.sessionIds.length) await this.db.examSession.deleteMany({ where: { examSessionId: { in: this.sessionIds } } });
-      await this.db.questionAnswer.deleteMany({ where: { examId: { in: this.examIds } } });
-      await this.db.question.deleteMany({ where: { questionId: { in: this.questionIds } } });
-      if (this.examIds.length) await this.db.exam.deleteMany({ where: { examId: { in: this.examIds } } });
-      await this.db.examSet.deleteMany({ where: { examSetId: { in: this.setIds } } });
-      if (this.courseId) {
-        await this.db.teacherCourse.deleteMany({ where: { courseId: this.courseId } });
-        await this.db.course.deleteMany({ where: { courseId: this.courseId } });
+      if (this.setIds.length) {
+        const exams = await this.db.exam.findMany({
+          where: { examSetId: { in: this.setIds } },
+          select: { examId: true, parts: { select: { questionGroup: { select: { questions: { select: { questionId: true } } } } } } },
+        });
+        this.examIds = [...new Set([...this.examIds, ...exams.map(e => e.examId)])];
+        this.questionIds = [...new Set([...this.questionIds, ...exams.flatMap(e => e.parts.flatMap(p => p.questionGroup.flatMap(g => g.questions.map(q => q.questionId))))])];
+        const sessions = await this.db.examSession.findMany({ where: { examSetId: { in: this.setIds } }, select: { examSessionId: true } });
+        this.sessionIds = [...new Set([...this.sessionIds, ...sessions.map(s => s.examSessionId)])];
       }
-    } finally { await this.db.$disconnect(); }
+    } finally {
+      await super.cleanup();
+    }
   }
 }

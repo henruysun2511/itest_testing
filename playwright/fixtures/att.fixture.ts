@@ -1,41 +1,24 @@
 import { test as base, expect, type Page } from '@playwright/test';
-import { randomUUID } from 'node:crypto';
-import { environment } from '../../config/environment';
+import { useSystemFixture, useActorPages } from './base-system.fixture';
 import { AttFixture } from '../../tests/integration/att/att.helper';
 import { loginInBrowser } from '../../helpers/browser/login.helper';
 import { SEED_PASSWORD } from '../../helpers/database/seed.constants';
 import { TakeExamPage } from '../pages/student/take-exam.page';
 
 /** Fixture System ATT: dữ liệu thật trên DB/Redis test (tiền tố STATT-), dọn sau khi đóng trình duyệt. */
-export const test = base.extend<{ att: AttFixture }>({
-  att: async ({ context }, use) => {
-    const frontend = new URL(environment.frontendUrl);
-    if (!['localhost', '127.0.0.1', '[::1]'].includes(frontend.hostname) || frontend.port !== '3001') {
-      throw new Error('System ATT requires the isolated local frontend on port 3001');
-    }
-    const fixture = new AttFixture();
-    fixture.prefix = 'STATT-' + randomUUID().slice(0, 8);
-    try {
-      await fixture.init();
-      await use(fixture);
-    } finally {
-      try {
-        await context.close(); // dừng heartbeat / SSE trước khi xóa dữ liệu
-      } finally {
-        await fixture.cleanup();
-      }
-    }
-  },
-});
+export function createAttemptSystemTest(namespace: 'STATT' | 'STMON') {
+  return base.extend<{ att: AttFixture; actorPage: () => Promise<Page> }>({
+    att: async ({ context }, use) => {
+      await useSystemFixture(context, new AttFixture(namespace), use);
+    },
+    actorPage: async ({ browser, att }, use) => { await useActorPages(browser, use); },
+  });
+}
+export const test = createAttemptSystemTest('STATT');
 export { expect };
 
 /** Đồng hồ "Thời gian còn lại" (HH:mm:ss) → số giây. */
-export async function remainingSeconds(page: Page) {
-  const text = (await page.locator('.ant-statistic-content').first().innerText()).trim();
-  const m = text.match(/(\d{2}):(\d{2}):(\d{2})/);
-  if (!m) throw new Error('Không đọc được đồng hồ: ' + text);
-  return Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]);
-}
+export const remainingSeconds = (page: Page) => new TakeExamPage(page).remainingSeconds();
 
 /** Đăng nhập sinh viên và vào thi ca `session` qua giao diện; trả về trang làm bài đã hiển thị đề. */
 export async function enterExam(page: Page, att: AttFixture, session: { examSessionId: string; examSessionCode: string }, username: string) {

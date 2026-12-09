@@ -33,16 +33,21 @@ for (const level of ['unit', 'integration', 'system'] as const) {
     }
   }
 
-  const runner = runners[level];
-  const args = level === 'system'
-    ? [runner.cli, 'test', '--config', runner.config, ...files]
-    : [runner.cli, '--config', runner.config, '--runInBand', '--json', `--outputFile=${path.join(reportsDir, `${level}.json`)}`, ...files];
-
-  console.log(`[run-regression] ${level}: ${files.join(', ')}`);
-  const result = spawnSync(process.execPath, args, { cwd: repoRoot, stdio: 'inherit' });
-  if (result.error) throw result.error;
-  if (result.status !== 0) {
-    process.exit(result.status ?? 1);
+  const groups = level === 'system'
+    ? [
+        { runner: runners.system, files: files.filter(f => !f.endsWith('.jest.spec.ts')), browser: true, label: 'system-ui' },
+        { runner: { cli: runners.unit.cli, config: 'config/jest/jest.system.config.ts' }, files: files.filter(f => f.endsWith('.jest.spec.ts')), browser: false, label: 'system-api' },
+      ]
+    : [{ runner: runners[level], files, browser: false, label: level }];
+  for (const group of groups) {
+    if (!group.files.length) continue;
+    const args = group.browser
+      ? [group.runner.cli, 'test', '--config', group.runner.config, '--workers=1', ...group.files]
+      : [group.runner.cli, '--config', group.runner.config, '--runInBand', '--json', '--outputFile='+path.join(reportsDir, group.label+'.json'), ...group.files];
+    console.log('[run-regression] '+group.label+': '+group.files.join(', '));
+    const result = spawnSync(process.execPath, args, { cwd: repoRoot, stdio: 'inherit' });
+    if (result.error) throw result.error;
+    if (result.status !== 0) process.exit(result.status ?? 1);
   }
 }
 

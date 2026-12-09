@@ -48,7 +48,7 @@ export class AttFixture {
   readonly prefix: string;
   private readonly redisConfig = new Map<string, string>();
 
-  constructor(private readonly namespace: 'ITATT' | 'ITMON' | 'ITEXM' = 'ITATT') {
+  constructor(private readonly namespace: 'ITATT' | 'ITMON' | 'ITEXM' | 'STATT' | 'STMON' = 'ITATT') {
     this.prefix = namespace + '-' + randomUUID().slice(0, 8);
   }
   admin!: string;
