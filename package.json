@@ -62,7 +62,10 @@
     "performance:check": "node scripts/performance/check.cjs",
     "test:performance:config": "node --test tests/performance/config/environment.test.cjs tests/performance/config/coverage.test.cjs",
     "test:performance:exam": "tsx scripts/performance/exam-run.ts",
-    "performance:exam-cleanup": "tsx scripts/performance/exam-run.ts cleanup"
+    "performance:exam-cleanup": "tsx scripts/performance/exam-run.ts cleanup",
+    "test:automation": "node scripts/run-automation.cjs",
+    "test:automation:check": "node --test tests/automation-runner/*.test.cjs",
+    "automation:report": "node scripts/automation-report.cjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.50.1",
