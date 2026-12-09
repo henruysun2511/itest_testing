@@ -272,6 +272,13 @@ export class AttFixture {
       // Attempt PostgreSQL cleanup independently of Redis and SQL fault cleanup.
       if (this.db) {
         await run('Delete sessions', () => this.db.examSession.deleteMany({ where: { examSessionCode: { startsWith: this.prefix + '-' } } }));
+        // Include API-created exams/questions under fixture-owned sets (e.g. stored XSS case).
+        await run('Discover fixture questions and answer keys', async () => {
+          const exams = await this.db.exam.findMany({ where: { examSetId: { in: this.setIds } }, select: { examId: true } });
+          const questions = await this.db.question.findMany({ where: { group: { part: { examId: { in: exams.map(e => e.examId) } } } }, select: { questionId: true } });
+          this.questionIds.push(...questions.map(q => q.questionId));
+          if (this.redis && exams.length) await this.redis.del(...exams.map(e => answerKey(e.examId)));
+        });
         await run('Delete exam sets', () => this.db.examSet.deleteMany({ where: { examSetId: { in: this.setIds } } }));
         await run('Delete questions', () => this.db.question.deleteMany({ where: { questionId: { in: this.questionIds } } }));
         await run('Delete courses', () => this.db.course.deleteMany({ where: { courseId: { in: this.courseIds } } }));
