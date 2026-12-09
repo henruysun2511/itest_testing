@@ -1,8 +1,11 @@
 import baseConfig from "./jest.base.config";
+import unitConfig from "./jest.unit.config";
 
 export default {
   ...baseConfig,
   displayName: "security",
+  moduleDirectories: unitConfig.moduleDirectories,
+  transform: unitConfig.transform,
   moduleNameMapper: {
     ...baseConfig.moduleNameMapper,
     "^@be/(.*)$": "<rootDir>/../itest_be/src/$1",
