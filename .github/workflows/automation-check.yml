@@ -1,0 +1,44 @@
+name: Automation framework checks
+
+on:
+  pull_request:
+    paths:
+      - 'config/automation/**'
+      - 'config/performance/**'
+      - 'helpers/automation/**'
+      - 'scripts/run-automation.cjs'
+      - 'scripts/automation-report.cjs'
+      - 'tests/**'
+      - '.github/workflows/automation-check.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'config/automation/**'
+      - 'config/performance/**'
+      - 'helpers/automation/**'
+      - 'scripts/run-automation.cjs'
+      - 'scripts/automation-report.cjs'
+      - 'tests/**'
+      - '.github/workflows/automation-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  framework:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate source mappings and framework
+        run: npm run test:automation:check
+      - name: Syntax check entry points
+        run: |
+          node --check scripts/run-automation.cjs
+          node --check scripts/automation-report.cjs
