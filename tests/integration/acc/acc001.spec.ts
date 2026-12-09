@@ -36,16 +36,25 @@ describe('ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất', () =
     expect(dbToken!.expiresAt.getTime()).toBeGreaterThan(before);
   });
 
-  it.skip('IT-ACC001-02: [BLOCKED: requires controlled OAuth callback] Google OAuth callback tạo mới hoặc liên kết tài khoản Google và chuyển hướng an toàn', async () => {
-    const res = await request(environment.backendUrl).get('/auth/google-redirect').redirects(0);
-    // Khi chạy với server thật chưa gắn mock GoogleStrategy, guard chuyển hướng về Google/error;
-    // khi chạy với môi trường mock OAuth, kiểm tra 302 hợp lệ không lộ token trên query.
-    expect([302, 401]).toContain(res.status);
-    if (res.status === 302 && res.headers.location?.includes('/auth/callback')) {
-      expect(res.headers.location).not.toMatch(/accessToken=|refreshToken=/);
-      expect(extractCookie(res, 'refreshToken')?.raw).toMatch(/HttpOnly/i);
+  const oauth = process.env.INTEGRATION_OAUTH_HARNESS === 'yes' ? it : it.skip;
+  oauth('IT-ACC001-02: Google OAuth callback tạo mới tài khoản và chuyển hướng an toàn', async () => {
+    const f=fixture();
+    const {oauthHarness,profileFor,assertOAuthSuccess}=await import('./oauth.harness');
+    const profile=profileFor(f,'new');
+    try {
+      await oauthHarness(f,profile,async(callback,refresh)=>{
+        const res=await callback();
+        const account=await f.db.account.findUniqueOrThrow({where:{googleId:profile.id}});
+        expect(account).toMatchObject({type:'GOOGLE',email:profile.emails[0].value,password:null});
+        expect(await f.db.profile.count({where:{accountId:account.accountId}})).toBe(1);
+        expect(await f.db.student.count({where:{accountId:account.accountId}})).toBe(1);
+        await assertOAuthSuccess(f,res,refresh,account.accountId,'STUDENT',true);
+      });
+    } finally {
+      const account=await f.db.account.findUnique({where:{googleId:profile.id}});
+      if(account) f.trackAccount(account.accountId);
     }
-  });
+  },60000);
 
   it('IT-ACC001-03: Làm mới phiên phối hợp cookie refreshToken, JWT và bảng tokens', async () => {
     const f = fixture();
