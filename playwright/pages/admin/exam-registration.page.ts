@@ -17,6 +17,7 @@ export class AdminExamRegistrationPage {
     const response=await pending;
     await expect(this.page).toHaveURL(url=>url.pathname==='/admin/examRegistration'&&url.searchParams.get('examSessionId')===sessionId);
     await expect(this.page.getByText('Đang quản lý thí sinh',{exact:true})).toBeVisible();
+    await expect(this.page.getByRole('button',{name:'Đăng ký từ Excel',exact:true})).toBeEnabled({timeout:20000});
     expect(response.ok()).toBe(true);
     expect((await response.json()).success).toBe(true);
     return response;
