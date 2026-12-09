@@ -3,9 +3,8 @@ import { SEED_ACCOUNTS } from "@helpers/database/seed.constants";
 import { makeRequest } from "@helpers/integration/http.helper";
 import {
   createOtherStudentAttempt,
-  evidence,
 } from "../exm/exm.security.helper";
-import { useSecurityQst } from "./qst.security.helper";
+import { evidence, useSecurityQst } from "./qst.security.helper";
 
 describe("QST001 - Security: exam and question data access", () => {
   const fixture = useSecurityQst();
