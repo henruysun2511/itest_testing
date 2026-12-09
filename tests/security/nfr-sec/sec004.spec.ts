@@ -41,7 +41,7 @@ describe('NFR-SEC004 - Security: Chống Mass Assignment & Reflected XSS', () =>
       });
       const profAfter = await f.db.profile.findUniqueOrThrow({ where: { accountId: otherAcc.accountId } });
       const profUnchanged = profAfter.fullName === profBefore.fullName;
-      log.observeHttp('STUDENT', 'PATCH', '/profiles', putRes.status, putRes.body?.success ?? null, putRes.body?.data != null, {
+      log.observeHttp('STUDENT', 'PUT', '/profiles', putRes.status, putRes.body?.success ?? null, putRes.body?.data != null, {
         unchanged: profUnchanged,
       });
       expect(putRes.status).toBe(400);
