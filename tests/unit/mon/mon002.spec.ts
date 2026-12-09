@@ -38,7 +38,7 @@ describe('MON002 - Unit Tests (FR-MON-002: Xác thực khuôn mặt định kỳ
 
     for (const size of [51199, 51200]) {
       ctx = createExamAttemptService();
-      ctx.examAttemptRepo.findById.mockResolvedValue({ status: 'IN_PROGRESS' });
+      ctx.examAttemptRepo.findById.mockResolvedValue({ status: 'IN_PROGRESS', studentId: user.numberCode, examSessionId: 'session-1' });
       await expect(ctx.service.verifyFacePeriodically(fileOf(size), user, dto)).resolves.toBeUndefined();
       expect(ctx.faceVerificationQueue.faceVerification).toHaveBeenCalledTimes(1);
     }
@@ -64,7 +64,7 @@ describe('MON002 - Unit Tests (FR-MON-002: Xác thực khuôn mặt định kỳ
 
   it('UT-MON002-03: Ảnh hợp lệ được đưa vào hàng đợi đúng payload và trả về ngay', async () => {
     const { service, examAttemptRepo, faceVerificationQueue, logger: log } = createExamAttemptService();
-    examAttemptRepo.findById.mockResolvedValue({ status: 'IN_PROGRESS' });
+    examAttemptRepo.findById.mockResolvedValue({ status: 'IN_PROGRESS', studentId: user.numberCode, examSessionId: 'session-1' });
     const file = fileOf(20480, 'fake-jpeg');
 
     await expect(service.verifyFacePeriodically(file, user, dto)).resolves.toBeUndefined();
@@ -80,8 +80,8 @@ describe('MON002 - Unit Tests (FR-MON-002: Xác thực khuôn mặt định kỳ
   });
 
   it('UT-MON002-04: Lỗi hàng đợi không làm gián đoạn bài thi và không tạo vi phạm', async () => {
-    const { service, examAttemptRepo, faceVerificationQueue, fraudDetailService, prisma, logger: log } = createExamAttemptService();
-    examAttemptRepo.findById.mockResolvedValue({ status: 'IN_PROGRESS' });
+    const { service, examAttemptRepo, faceVerificationQueue, fraudDetailService, prisma, sse, logger: log } = createExamAttemptService();
+    examAttemptRepo.findById.mockResolvedValue({ status: 'IN_PROGRESS', studentId: user.numberCode, examSessionId: 'session-1' });
     const error = new Error('Redis connection refused');
     faceVerificationQueue.faceVerification.mockRejectedValue(error);
 
@@ -90,6 +90,7 @@ describe('MON002 - Unit Tests (FR-MON-002: Xác thực khuôn mặt định kỳ
     expect(log.error).toHaveBeenCalledWith('Failed to queue face verification — accountId: acc-sv01', error);
     expect(fraudDetailService.create).not.toHaveBeenCalled();
     expect(prisma.$transaction).not.toHaveBeenCalled();
+    expect(sse.notifyFaceVerificationUnavailable).toHaveBeenCalledWith('session-1', { studentId: user.numberCode, examAttemptId: dto.examAttemptId });
   });
 
   it('UT-MON002-05: Kết quả CONFIRMED / NEEDS_REVIEW không ghi vi phạm', async () => {
@@ -193,7 +194,7 @@ describe('MON002 - Unit Tests (FR-MON-002: Xác thực khuôn mặt định kỳ
   });
 
   it('UT-MON002-10: Producer đẩy job face-verification với cấu hình thử lại', async () => {
-    const queue = { add: jest.fn() };
+    const queue = { client: Promise.resolve({status:'ready'}), add: jest.fn().mockResolvedValue(undefined) };
     const payload = { examAttemptId: 'att-1', accountId: 'acc-sv01', occurredAt: '2026-03-14T01:30:00Z', imageBuffer: 'aW1n' } as any;
 
     await new FaceVerificationProducer(queue as any).faceVerification(payload);
@@ -202,6 +203,20 @@ describe('MON002 - Unit Tests (FR-MON-002: Xác thực khuôn mặt định kỳ
     expect(queue.add).toHaveBeenCalledWith('face-verification', payload, {
       attempts: 2, backoff: { type: 'fixed', delay: 3000 }, removeOnComplete: true, removeOnFail: true,
     });
+  });
+
+  it('UT-MON002-12: Không ghi ảnh khi Redis chưa sẵn sàng', async () => {
+    const queue = { client: Promise.resolve({status:'reconnecting'}), add: jest.fn() };
+    await expect(new FaceVerificationProducer(queue as any).faceVerification({} as any)).rejects.toThrow('Face verification queue unavailable');
+    expect(queue.add).not.toHaveBeenCalled();
+  });
+
+  it('UT-MON002-13: Không gửi ảnh vào lượt thi của tài khoản khác', async () => {
+    const {service, examAttemptRepo, faceVerificationQueue, sse} = createExamAttemptService();
+    examAttemptRepo.findById.mockResolvedValue({status:'IN_PROGRESS',studentId:'other-student',examSessionId:'session-1'});
+    await service.verifyFacePeriodically(fileOf(20480),user,dto);
+    expect(faceVerificationQueue.faceVerification).not.toHaveBeenCalled();
+    expect(sse.notifyFaceVerificationUnavailable).not.toHaveBeenCalled();
   });
 
   it('UT-MON002-11: Lượt thi đã kết thúc khi ghi vi phạm thì job kết thúc êm, không thử lại', async () => {
