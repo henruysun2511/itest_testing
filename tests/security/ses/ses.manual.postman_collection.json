@@ -1,0 +1,1174 @@
+{
+  "info": {
+    "name": "iTEST SES Security - Manual",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Manual requests mapped to the official SES Security sheet. Use only dedicated local iTEST test data. Run individual requests, not a collection runner. Prepare independent session codes and valid role tokens in a private local environment. Capture traffic through OWASP ZAP proxy if required; verify database and UI per Sheet. Never export or commit real tokens, raw ZAP traffic, images or passwords. SEC-SES004-02 is a separate Chrome/DevTools SSE case, not a Postman execution."
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const base = pm.variables.replaceIn('{{base_url}}');",
+          "if (!/^http:\\/\\/(localhost|127\\.0\\.0\\.1):3000\\/api\\/v1\\/?$/.test(base)) {",
+          "  pm.execution.skipRequest();",
+          "  throw new Error('Only the dedicated local iTEST backend is allowed');",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api/v1"
+    },
+    {
+      "key": "admin_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "student_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "teacher_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tampered_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "expired_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "exam_set_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "future_date",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "assigned_teacher_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "session_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "unregistered_session_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "other_course_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "camera_session_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "test_search",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "invalid_sort_by",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "invalid_sort_order",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "case_prefix",
+      "value": "SECSES-MANUAL-REPLACE"
+    },
+    {
+      "key": "test_room",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "SEC-SES001-02 - Xác thực không hợp lệ",
+      "description": "Chuẩn bị payload hợp lệ và mã ca riêng. Từng yêu cầu phải bị từ chối, không có ca được tạo.",
+      "item": [
+        {
+          "name": "A - Không Authorization",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"examSessionCode\": \"{{case_prefix}}-AUTH-A\",\n  \"examSetId\": \"{{exam_set_id}}\",\n  \"date\": \"{{future_date}}\",\n  \"room\": \"P.A101\",\n  \"duration\": 90,\n  \"isCameraRequired\": false,\n  \"teacherIds\": [\n    \"{{assigned_teacher_id}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B - JWT đã bị sửa (fixture test)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tampered_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"examSessionCode\": \"{{case_prefix}}-AUTH-B\",\n  \"examSetId\": \"{{exam_set_id}}\",\n  \"date\": \"{{future_date}}\",\n  \"room\": \"P.A101\",\n  \"duration\": 90,\n  \"isCameraRequired\": false,\n  \"teacherIds\": [\n    \"{{assigned_teacher_id}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C - JWT hết hạn",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{expired_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"examSessionCode\": \"{{case_prefix}}-AUTH-C\",\n  \"examSetId\": \"{{exam_set_id}}\",\n  \"date\": \"{{future_date}}\",\n  \"room\": \"P.A101\",\n  \"duration\": 90,\n  \"isCameraRequired\": false,\n  \"teacherIds\": [\n    \"{{assigned_teacher_id}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SEC-SES001-03 - Trường ngoài DTO",
+      "description": "Kiểm tra phản hồi và không tạo ca với trường do client tự gán.",
+      "item": [
+        {
+          "name": "Đơn lẻ",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"examSessionCode\": \"{{case_prefix}}-DTO-SINGLE\",\n  \"examSetId\": \"{{exam_set_id}}\",\n  \"date\": \"{{future_date}}\",\n  \"room\": \"P.A101\",\n  \"duration\": 90,\n  \"isCameraRequired\": false,\n  \"teacherIds\": [\n    \"{{assigned_teacher_id}}\"\n  ],\n  \"status\": \"IN_PROGRESS\",\n  \"isLocked\": true,\n  \"createdBy\": \"x\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Hàng loạt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions/bulk",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions",
+                "bulk"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"examSessionCode\": \"{{case_prefix}}-DTO-BULK\",\n    \"examSetId\": \"{{exam_set_id}}\",\n    \"date\": \"{{future_date}}\",\n    \"room\": \"P.A101\",\n    \"duration\": 90,\n    \"isCameraRequired\": false,\n    \"teacherIds\": [\n      \"{{assigned_teacher_id}}\"\n    ],\n    \"status\": \"FINISHED\",\n    \"isLocked\": true,\n    \"examSessionId\": \"11111111-1111-4111-8111-111111111111\"\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SEC-SES001-04 - Kiểm soát đầu vào",
+      "description": "Điền giá trị kiểm thử chính xác theo Sheet vào trường examSessionCode và room trước khi gửi. Xác minh DB, danh sách quản trị và giám sát; dọn đúng bản ghi thử nghiệm.",
+      "item": [
+        {
+          "name": "Kiểm tra dữ liệu dạng văn bản",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"examSessionCode\": \"{{test_search}}\",\n  \"examSetId\": \"{{exam_set_id}}\",\n  \"date\": \"{{future_date}}\",\n  \"room\": \"{{test_room}}\",\n  \"duration\": 90,\n  \"isCameraRequired\": false,\n  \"teacherIds\": [\n    \"{{assigned_teacher_id}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SEC-SES002-02 - Chi tiết ca ngoài đăng ký",
+      "description": "Sinh viên chưa đăng ký ca mục tiêu; không được lộ thông tin.",
+      "item": [
+        {
+          "name": "Sinh viên truy xuất ca khác",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions/{{unregistered_session_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions",
+                "{{unregistered_session_id}}"
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SEC-SES002-03 - Tìm kiếm và sắp xếp",
+      "description": "Điền test_search, invalid_sort_by và invalid_sort_order theo dữ liệu đã duyệt trên Sheet. Thực hiện từng tham số riêng biệt; chỉ trên DB test, đối chiếu dữ liệu và không chạy collection hàng loạt.",
+      "item": [
+        {
+          "name": "admin_token - search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions?search={{test_search}}&limit=100",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "{{test_search}}"
+                },
+                {
+                  "key": "limit",
+                  "value": "100"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "admin_token - sortBy",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions?sortBy={{invalid_sort_by}}&limit=100",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions"
+              ],
+              "query": [
+                {
+                  "key": "sortBy",
+                  "value": "{{invalid_sort_by}}"
+                },
+                {
+                  "key": "limit",
+                  "value": "100"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "admin_token - sortOrder",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions?sortOrder={{invalid_sort_order}}&limit=100",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions"
+              ],
+              "query": [
+                {
+                  "key": "sortOrder",
+                  "value": "{{invalid_sort_order}}"
+                },
+                {
+                  "key": "limit",
+                  "value": "100"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "student_token - search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions/my-sessions?search={{test_search}}&limit=100",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions",
+                "my-sessions"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "{{test_search}}"
+                },
+                {
+                  "key": "limit",
+                  "value": "100"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "student_token - sortBy",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions/my-sessions?sortBy={{invalid_sort_by}}&limit=100",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions",
+                "my-sessions"
+              ],
+              "query": [
+                {
+                  "key": "sortBy",
+                  "value": "{{invalid_sort_by}}"
+                },
+                {
+                  "key": "limit",
+                  "value": "100"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "student_token - sortOrder",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions/my-sessions?sortOrder={{invalid_sort_order}}&limit=100",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions",
+                "my-sessions"
+              ],
+              "query": [
+                {
+                  "key": "sortOrder",
+                  "value": "{{invalid_sort_order}}"
+                },
+                {
+                  "key": "limit",
+                  "value": "100"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SEC-SES002-04 - Giới hạn học phần",
+      "description": "Giảng viên không phụ trách học phần other_course_id; sinh viên không có quyền API teacher-sessions.",
+      "item": [
+        {
+          "name": "Sinh viên",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions/teacher-sessions?courseId={{other_course_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions",
+                "teacher-sessions"
+              ],
+              "query": [
+                {
+                  "key": "courseId",
+                  "value": "{{other_course_id}}"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        },
+        {
+          "name": "Giảng viên ngoài học phần",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacher_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions/teacher-sessions?courseId={{other_course_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions",
+                "teacher-sessions"
+              ],
+              "query": [
+                {
+                  "key": "courseId",
+                  "value": "{{other_course_id}}"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SEC-SES003-01 - Quyền khóa ca",
+      "description": "Ca chưa khóa; teacher_token thuộc giảng viên không được phân công. Kiểm tra isLocked vẫn false sau từng yêu cầu.",
+      "item": [
+        {
+          "name": "Sinh viên",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions/{{session_id}}/lock-state",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions",
+                "{{session_id}}",
+                "lock-state"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isLocked\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Giảng viên ngoài ca",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacher_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions/{{session_id}}/lock-state",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions",
+                "{{session_id}}",
+                "lock-state"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isLocked\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SEC-SES003-03 - Tệp ảnh không hợp lệ",
+      "description": "Chọn tệp test được phép sử dụng theo từng mục. Kiểm tra thông báo, giới hạn 5 MB, không tạo lượt thi.",
+      "item": [
+        {
+          "name": "A - Tệp đổi đuôi MIME không hợp lệ",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions/{{camera_session_id}}/join",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions",
+                "{{camera_session_id}}",
+                "join"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "face",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B - JPG 6 MB",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions/{{camera_session_id}}/join",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions",
+                "{{camera_session_id}}",
+                "join"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "face",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C - JPG hỏng 0 byte",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions/{{camera_session_id}}/join",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions",
+                "{{camera_session_id}}",
+                "join"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "face",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SEC-SES003-04 - Khuôn mặt không khớp",
+      "description": "Chọn ảnh test được phép của sinh viên B; dùng phiên sinh viên A. Kiểm tra FAILED và không tạo attempt.",
+      "item": [
+        {
+          "name": "Ảnh không thuộc tài khoản đăng nhập",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions/{{camera_session_id}}/join",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions",
+                "{{camera_session_id}}",
+                "join"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "face",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SEC-SES004-03 - DTO trạng thái",
+      "description": "Ca IN_PROGRESS riêng, kiểm tra dữ liệu không đổi sau mỗi yêu cầu và không trả HTTP 500.",
+      "item": [
+        {
+          "name": "Dữ liệu sai 1",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions/{{session_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions",
+                "{{session_id}}",
+                "status"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Dữ liệu sai 2",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions/{{session_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions",
+                "{{session_id}}",
+                "status"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": [\n    \"FINISHED\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Dữ liệu sai 3",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions/{{session_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions",
+                "{{session_id}}",
+                "status"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"FINISHED\",\n  \"isLocked\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Dữ liệu sai 4",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/exam-sessions/{{session_id}}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "exam-sessions",
+                "{{session_id}}",
+                "status"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": {\n    \"$ne\": null\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
