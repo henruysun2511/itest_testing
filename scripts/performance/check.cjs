@@ -12,5 +12,10 @@ try{
   if(!fs.existsSync(path.resolve('../itest_be/src/generated/prisma/client.ts')))console.warn('Verify generated Prisma client in ../itest_be');
   if(env.remote)console.warn('Collect Node.js and Docker metrics on test server separately; synchronize clocks.');
   else if(!process.env.PERF_BE_CONTAINER&&!process.env.PERF_BE_PID)console.warn('Configure PERF_BE_CONTAINER or PERF_BE_PID for Backend CPU/RAM evidence.');
-  console.log('Configuration check only; not a network or runtime test.');
+  if(process.argv.includes('--config-only')){
+    console.log('Configuration check only; not a network or runtime test.');
+  }else{
+    const r=spawnSync(process.execPath,['--import','tsx','scripts/performance/preflight.ts'],{stdio:'inherit',windowsHide:true,env:{...process.env,PERF_API_URL:env.url,PERF_DATA_FILE:''}});
+    if(r.status!==0)throw new Error('Test services preflight failed');
+  }
 }catch(e){console.error(e.message);process.exitCode=2;}

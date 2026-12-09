@@ -10,7 +10,7 @@ export function lookupThresholds(prefix, p95=1000) {
     [prefix+'_5xx']:['rate<0.005'],
     [prefix+'_invalid']:['rate==0'],
     [prefix+'_auth_error']:['rate==0'],
-    [prefix+'_unexpected_4xx']:['rate==0'],
+    [prefix+'_unexpected_status']:['rate==0'],
     [prefix+'_requests']:['count>0'],
     [prefix+'_success']:['count>0']
   };

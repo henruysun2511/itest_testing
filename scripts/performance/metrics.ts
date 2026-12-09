@@ -27,6 +27,7 @@ mkdirSync(path.dirname(output),{recursive:true});
 const started=new Date();
 type Proc={cpuSeconds:number;rssBytes:number;name:string};
 let previous:{time:number;cpu:number}|undefined;
+let previousHostCpu:{total:number;idle:number}|undefined;
 let samples=0,backendSamples=0,pgSamples=0;
 const sleep=(ms:number)=>new Promise(r=>setTimeout(r,ms));
 function command(program:string,args:string[],maxBuffer=1024*1024){
@@ -60,6 +61,11 @@ function backend(){
   }
   return {status:'NOT_CONFIGURED'};
 }
+function hostCpu(){
+  const current=os.cpus().reduce((a,c)=>({idle:a.idle+c.times.idle,total:a.total+Object.values(c.times).reduce((n,v)=>n+v,0)}),{idle:0,total:0});
+  const last=previousHostCpu;previousHostCpu=current;
+  return last&&current.total>last.total?100*(1-(current.idle-last.idle)/(current.total-last.total)):null;
+}
 function write(value:unknown){appendFileSync(output,JSON.stringify(value,(_,v)=>typeof v==='bigint'?Number(v):v)+'\n',{mode:0o600});}
 function collectSlowLog(){
   if(!pgContainer||env.remote)return {status:'NOT_COLLECTED'};
@@ -88,7 +94,7 @@ async function run(){
       postgres={status:'COLLECTED',connections:rows.reduce((n,r)=>n+Number(r.count),0),states:rows};pgSamples++;
     }catch{postgres={status:'ERROR'};}
     write({type:'sample',at,epochMs:Date.parse(at),backend:be,postgres,
-      collectorHost:{loadAverage:os.loadavg(),freeMemoryBytes:os.freemem(),totalMemoryBytes:os.totalmem()}});
+      collectorHost:{cpuPercentWholeHost:hostCpu(),loadAverage:os.loadavg(),freeMemoryBytes:os.freemem(),totalMemoryBytes:os.totalmem()}});
     samples++;
     await sleep(interval);
   }

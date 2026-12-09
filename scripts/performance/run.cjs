@@ -60,6 +60,8 @@ async function main(){
     resourceSource:remote?'external':process.env.PERF_BE_CONTAINER?'docker':process.env.PERF_BE_PID?'pid':'not configured',
     limitations:['Local Git checkout versions do not prove running service image revisions','Review separate-generator topology, clock synchronization and resource evidence']});
   try{
+    const preflight=await execute(process.execPath,['--import','tsx','scripts/performance/preflight.ts'],env);
+    if(preflight.code!==0)throw new Error('Test environment or fixture preflight failed');
     if(id==='PT-PERF001-03'){
       const prep=await execute(process.execPath,['--import','tsx','scripts/performance/search-plans.ts'],env);
       if(prep.code!==0)throw new Error('Search reference/plan preparation failed');

@@ -84,7 +84,7 @@ export function lookupMetrics(names,p95=1000) {
     metrics[name] = {
       time:new Trend(prefix+'_duration',true), errors:new Rate(prefix+'_5xx'),
       bad:new Rate(prefix+'_invalid'), auth:new Rate(prefix+'_auth_error'),
-      client:new Rate(prefix+'_unexpected_4xx'), count:new Counter(prefix+'_requests'),
+      client:new Rate(prefix+'_unexpected_status'), count:new Counter(prefix+'_requests'),
       success:new Counter(prefix+'_success'), timeout:new Counter(prefix+'_timeouts')
     };
     Object.assign(thresholds,lookupThresholds(prefix,p95));
@@ -97,7 +97,7 @@ export function recordLookup(m, r, valid, name, stage) {
     m.time.add(r.timings.duration); m.errors.add(r.status>=500&&r.status<600);
     m.bad.add(r.status>=200&&r.status<300&&!valid);
     m.auth.add(r.status===401||r.status===403);
-    m.client.add(r.status>=400&&r.status<500&&r.status!==401&&r.status!==403);
+    m.client.add((r.status>=300&&r.status<400)||(r.status>=400&&r.status<500&&r.status!==401&&r.status!==403));
     m.count.add(1); m.success.add(valid?1:0); m.timeout.add(r.error_code===1050?1:0);
   }
 }
