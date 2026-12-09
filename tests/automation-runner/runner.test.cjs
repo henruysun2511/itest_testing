@@ -6,7 +6,7 @@ const root=path.resolve(__dirname,'../..');
 test('139 selected mappings; SES 14 and exactly 3 unit, 3 integration, 4 system, 4 security',()=>{H.validate(P.cases,root);assert.equal(P.cases.length,139);const s=H.select(P.cases,'ses');assert.equal(s.length,14);assert.deepEqual(Object.fromEntries(['unit','integration','system','security'].map(l=>[l,s.filter(c=>c.level===l).length])),{unit:3,integration:3,system:4,security:4});assert.equal(H.select(P.cases,'ses',{suite:'smoke'}).length,5);assert.equal(H.select(P.cases,'acc').length,16);assert.equal(H.select(P.cases,'all').length,139);assert.equal(H.select(P.cases,'ses,acc').length,30);assert.equal(H.select(P.cases,'acc',{suite:'smoke'}).length,4);assert.equal(H.select(P.cases,'all',{suite:'smoke'}).length,28);assert.equal(H.select(P.cases,'all',{suite:'critical'}).length,112);assert.equal(H.select(P.cases,'all',{suite:'regression'}).length,138);assert.equal(H.select(P.cases,'qst').length,9);assert.throws(()=>H.select(P.cases,'unknown'));assert.throws(()=>H.select(P.cases,'acc,acc'));});
 test('strict source ID boundary and report path, skipped and missing are not passes',()=>{const c=H.select(P.cases,'ses')[0];const r={file:c.file,title:c.sourceCaseId+': actual',status:'PASSED',durationMs:3};assert.equal(H.summarizeCase(c,[r],0,root).status,'PASSED');assert.equal(H.summarizeCase(c,[{...r,title:c.sourceCaseId+'a: other'}],0,root).status,'ERROR');assert.equal(H.summarizeCase(c,[{...r,file:'wrong.spec.ts'}],0,root).status,'ERROR');assert.equal(H.summarizeCase(c,[r,{...r,status:'SKIPPED'}],0,root).status,'BLOCKED');assert.equal(H.summarizeCase(c,[r,{...r,status:'FAILED'}],1,root).status,'FAILED');assert.equal(H.verdict([{status:'SKIPPED'}]),'BLOCKED');});
 test('Jest and Playwright parsers retain actual statuses; no missing report success',()=>{assert.equal(H.parseJest({testResults:[{name:'x',assertionResults:[{title:'a',status:'pending'}]}]})[0].status,'SKIPPED');assert.equal(H.parsePlaywright({suites:[{file:'x',specs:[{title:'a',tests:[{status:'unexpected',results:[{status:'failed'}]}]}]}]})[0].status,'FAILED');assert.equal(H.verdict([]),'BLOCKED');assert.equal(H.verdict([{status:'PASSED'}],true),'FAILED');});
-test('dashboard escapes untrusted content',()=>{const html=H.html({module:'ses',runId:'<script>',suite:'full',status:'BLOCKED',counts:{BLOCKED:1},cases:[{id:'<img>',sourceCaseId:'x',level:'unit',status:'BLOCKED',reason:'<script>'}]});assert.ok(html.includes('&lt;script&gt;'));assert.ok(!html.includes('<script>'));});
+test('dashboard escapes untrusted content',()=>{const html=H.html({module:'ses',runId:'<script>',suite:'full',status:'BLOCKED',counts:{BLOCKED:1},cases:[{id:'<img>',sourceCaseId:'x',level:'unit',status:'BLOCKED',reason:'<script>'}]});assert.ok(html.includes('&lt;script&gt;'));assert.equal((html.match(/<script>/g)||[]).length,1);assert.ok(!html.includes('<img>'));});
 
 test('source IDs and conditional cases are selected without changing scope',()=>{
  const c=H.select(P.cases,'acc',{only:['AT-ACC004-03']})[0];
@@ -74,4 +74,14 @@ test('explicit performance permission never selects a batch',()=>{
  assert.deepEqual(X.caseBlockers(c,{PERF_ALLOW_LOAD:'YES'},{allowLoad:true,single:true}),[]);
  const g=X.groupsFor([c])[0];
  assert.deepEqual(X.argvFor(g,'reports','perf',H.sourcePattern).argv,['scripts/performance/run.cjs','--case',c.sourceCaseId]);
+});
+
+test('dashboard and CSV expose results by module without unsafe evidence links or spreadsheet formulas',()=>{
+ const row={id:'AT-ACC001-01',sourceCaseId:'UT-ACC001-07',module:'acc',level:'unit',status:'ERROR',reason:'=2+2',evidence:'../../secret'};
+ const summary={module:'all',runId:'2026-12-10T00-00-00-000Z-123',suite:'full',status:'FAILED',counts:{ERROR:1},cases:[row]};
+ const report=H.html(summary,[{runId:'prior-run',suite:'smoke',status:'PASSED',counts:{PASSED:1}}]);
+ assert.ok(report.includes('Module overview'));assert.ok(report.includes('prior-run'));assert.ok(!report.includes('href="../../secret"'));
+ assert.ok(H.csv(summary).includes("=\"")===false);
+ assert.ok(H.csv(summary).includes("\"'=2+2\""));
+ assert.ok(H.csv(summary).includes('Cần rà soát'));
 });
