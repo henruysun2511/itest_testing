@@ -76,6 +76,7 @@ class ExmHttpRequest implements PromiseLike<request.Response> {
 
 export class ExmFixture {
   db!: PrismaClient;
+  private connected = false;
   namespace = prefix();
   adminId!: string;
   teacherId!: string;
@@ -90,6 +91,7 @@ export class ExmFixture {
     assertLocalTestEnvironment();
     this.db = new PrismaClient();
     await this.db.$connect();
+    this.connected = true;
     this.adminId = (await this.db.account.findUniqueOrThrow({ where: { username: SEED_ACCOUNTS.ADMIN } })).accountId;
     this.teacherId = (await this.db.teacher.findFirstOrThrow({ where: { account: { username: SEED_ACCOUNTS.TEACHER_1 } } })).teacherId;
     const teacher = await this.db.teacher.findUniqueOrThrow({ where: { teacherId: this.teacherId } });
@@ -126,6 +128,10 @@ export class ExmFixture {
 
   async cleanup() {
     if (!this.db) return;
+    if (!this.connected) {
+      await this.db.$disconnect().catch(() => undefined);
+      return;
+    }
     try {
       if (this.sessionIds.length) await this.db.examSession.deleteMany({ where: { examSessionId: { in: this.sessionIds } } });
       await this.db.questionAnswer.deleteMany({ where: { examId: { in: this.examIds } } });
@@ -136,6 +142,9 @@ export class ExmFixture {
         await this.db.teacherCourse.deleteMany({ where: { courseId: this.courseId } });
         await this.db.course.deleteMany({ where: { courseId: this.courseId } });
       }
-    } finally { await this.db.$disconnect(); }
+    } finally {
+      this.connected = false;
+      await this.db.$disconnect();
+    }
   }
 }
