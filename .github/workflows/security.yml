@@ -54,6 +54,9 @@ jobs:
           include-frontend: 'true'
           start-services: 'true'
 
+      - name: Validate security test plan synchronization
+        run: npm run test:security:sync
+
       - name: Run automated API security tests
         id: api-security
         continue-on-error: true
