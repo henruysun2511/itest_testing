@@ -48,8 +48,7 @@ describe('QST002 - Integration: Tạo và duyệt đề', () => {
   fault('IT-QST002-05: PostgreSQL lỗi giữa giao dịch không để lại exam dở dang', async () => {
     const f = fixture(); const set = await f.set(); const body = createExamBody(set.examSetId, `${f.namespace}-db-fault`, 1);
     const req = f.http('post', examApi);
-    const { withDatabasePaused } = await import('../ses/ses.fault');
-    await withDatabasePaused(async () => denied(await req.send(body)));
+    await f.databaseFault(async () => denied(await req.send(body)));
     expect(await f.db.exam.findFirst({ where: { title: body.title } })).toBeNull();
   }, 90000);
 
