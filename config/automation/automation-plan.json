@@ -450,7 +450,7 @@
       "implementation": "source-reference",
       "command": "npm run test:security -- --runInBand --runTestsByPath tests/security/qst/qst004.spec.ts --testNamePattern=\"SEC-QST004-01(?![A-Za-z0-9-])\"",
       "sourceCommand": "npm run test:security -- --runInBand --runTestsByPath tests/security/qst/qst004.spec.ts --testNamePattern=\"SEC-QST004-01(?![A-Za-z0-9-])\"",
-      "condition": ""
+      "condition": "QST_CLOUDINARY_SECURITY=yes; dedicated approved Cloudinary namespace and credentials"
     },
     {
       "id": "AT-EXM001-01",
@@ -1260,7 +1260,7 @@
       "implementation": "source-reference",
       "command": "npm run test:integration -- --runInBand --runTestsByPath tests/integration/att/att001.spec.ts --testNamePattern=\"IT-ATT001-03(?![A-Za-z0-9-])\"",
       "sourceCommand": "npm run test:integration -- --runInBand --runTestsByPath tests/integration/att/att001.spec.ts --testNamePattern=\"IT-ATT001-03(?![A-Za-z0-9-])\"",
-      "condition": ""
+      "condition": "Use source fixture/harness for face comparison; distinguish stub from real AI"
     },
     {
       "id": "AT-ATT001-05",
@@ -2034,7 +2034,7 @@
       "implementation": "source-reference",
       "command": "npm run test:security -- --runInBand --runTestsByPath tests/security/nfr-sec/sec002.spec.ts --testNamePattern=\"SEC-SEC002-05(?![A-Za-z0-9-])\"",
       "sourceCommand": "npm run test:security -- --runInBand --runTestsByPath tests/security/nfr-sec/sec002.spec.ts --testNamePattern=\"SEC-SEC002-05(?![A-Za-z0-9-])\"",
-      "condition": ""
+      "condition": "Backend rate limit configuration; isolated environment; do not run alongside login tests"
     },
     {
       "id": "AT-SEC002-04",
