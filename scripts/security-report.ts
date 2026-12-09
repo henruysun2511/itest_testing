@@ -11,29 +11,19 @@ dotenv.config({ path: path.join(root, '.env.test') });
 type Alert = { pluginId: string; name: string; risk: string; confidence: string; method: string; route: string };
 type ZapReport = { module: string; status: 'completed' | 'blocked'; scope: string; startedAt: string; endedAt: string; version?: string; requests: { route: string; status: number }[]; alerts: Alert[] | null; reason?: string };
 type PlanCase = { id: string; mode: 'Auto' | 'Manual'; objective: string };
-const sesCases: PlanCase[] = [
-  ['SEC-SES001-01','Auto','Phân quyền'], ['SEC-SES001-02','Manual','Xác thực'], ['SEC-SES001-03','Manual','Kiểm soát đầu vào'], ['SEC-SES001-04','Manual','Kiểm soát đầu vào'],
-  ['SEC-SES002-01','Auto','Phân quyền'], ['SEC-SES002-02','Manual','Bảo vệ dữ liệu'], ['SEC-SES002-03','Manual','Kiểm soát đầu vào'], ['SEC-SES002-04','Manual','Phân quyền'],
-  ['SEC-SES003-01','Manual','Phân quyền'], ['SEC-SES003-02','Auto','Phân quyền'], ['SEC-SES003-03','Manual','Kiểm soát đầu vào'], ['SEC-SES003-04','Manual','Xác thực'],
-  ['SEC-SES004-01','Auto','Phân quyền'], ['SEC-SES004-02','Manual','Bảo vệ dữ liệu'], ['SEC-SES004-03','Manual','Kiểm soát đầu vào'],
-].map(([id,mode,objective]) => ({id,mode:mode as PlanCase['mode'],objective}));
-const regCases: PlanCase[] = [
-  ['SEC-REG001-01','Auto','Phân quyền'], ['SEC-REG001-02','Manual','Xác thực'], ['SEC-REG001-03','Manual','Kiểm soát đầu vào'],
-  ['SEC-REG002-01','Auto','Phân quyền'], ['SEC-REG002-02','Manual','Phân quyền'], ['SEC-REG002-03','Manual','Kiểm soát đầu vào'],
-  ['SEC-REG003-01','Auto','Phân quyền'], ['SEC-REG003-02','Manual','Phân quyền'], ['SEC-REG003-03','Manual','Kiểm soát đầu vào'],
-  ['SEC-REG004-01','Auto','Phân quyền'], ['SEC-REG004-02','Manual','Phân quyền'], ['SEC-REG004-03','Manual','Kiểm soát đầu vào'],
-].map(([id,mode,objective]) => ({id,mode:mode as PlanCase['mode'],objective}));
-const romCases: PlanCase[] = [
-  ['SEC-ROM001-01','Manual','Phân quyền'], ['SEC-ROM001-02','Auto','Phân quyền'], ['SEC-ROM001-03','Manual','Xác thực'], ['SEC-ROM001-04','Manual','Kiểm soát đầu vào'],
-  ['SEC-ROM002-01','Auto','Phân quyền'], ['SEC-ROM002-02','Manual','Bảo vệ dữ liệu'], ['SEC-ROM002-03','Manual','Kiểm soát đầu vào'],
-  ['SEC-ROM003-01','Manual','Bảo vệ dữ liệu'], ['SEC-ROM003-02','Auto','Phân quyền'], ['SEC-ROM003-03','Manual','Phân quyền'],
-].map(([id,mode,objective]) => ({id,mode:mode as PlanCase['mode'],objective}));
+const planned: Record<string, PlanCase[]> = JSON.parse(fs.readFileSync(path.join(root,'config/security/security-plan.json'),'utf8')).modules;
 const scopes: Record<string, string[]> = {
+  acc: ['/accounts','/roles','/profiles'],
+  qst: ['/exams/:id/detail'],
+  exm: ['/exam-sets','/exams/:id/detail'],
   ses: ['/exam-sessions','/exam-sessions/search','/exam-sessions/my-sessions','/exam-sessions/teacher-sessions'],
   reg: ['/exam-registrations/:id','/exam-session-teachers/:id'],
   rom: ['/exam-attempts/exam-sessions/:id'],
+  att: ['/exam-attempts/exam-sessions/:id'],
+  mon: ['/fraud-details','/fraud-details/:id','/exam-session-handlings'],
+  res: ['/results/search','/results/:id','/results/me','/result-gradings'],
+  'nfr-sec': ['/profiles','/accounts','/results/search'],
 };
-const planned: Record<string, PlanCase[]> = { ses: sesCases, reg: regCases, rom: romCases };
 const moduleName = (v: string | undefined) => {
   if (!v || !Object.hasOwn(scopes,v)) throw new Error('Supported security report modules: ' + Object.keys(scopes).join(', '));
   return v;
@@ -152,21 +142,39 @@ function dashboard(){
   const alertRows: string[]=[];
   for(const [module,plan] of Object.entries(planned)){
     const dir=path.join(reports,module);
-    const jest=readJson(path.join(dir,'jest-results.json'));
+    const moduleReport=path.join(dir,'jest-results.json'), globalReport=path.join(reports,'jest-results.json');
+    const latest=fs.existsSync(globalReport)&&(!fs.existsSync(moduleReport)||fs.statSync(globalReport).mtimeMs>fs.statSync(moduleReport).mtimeMs)?globalReport:moduleReport;
+    const jest=readJson(latest);
+    const browserPath=path.join(dir,'browser-results.json');
+    const globalBrowser=path.join(reports,'browser-results.json');
+    const browser=readJson(fs.existsSync(globalBrowser)&&(!fs.existsSync(browserPath)||fs.statSync(globalBrowser).mtimeMs>fs.statSync(browserPath).mtimeMs)?globalBrowser:browserPath);
     const report=readJson(path.join(dir,'zap-report.json')) as ZapReport|null;
     const run=readJson(path.join(dir,'run-status.json'));
     const actual=new Map<string,any[]>();
     for(const suite of Array.isArray(jest?.testResults)?jest.testResults:[]){
       for(const test of Array.isArray(suite.assertionResults)?suite.assertionResults:[]){
-        const id=String(test.fullName??test.title??'').match(/\bSEC-[A-Z]+\d{3}-\d{2}[a-z]?\b/)?.[0];
-        if(id)actual.set(id,[...(actual.get(id)??[]),test]);
+        const id=String(test.fullName??test.title??'').match(/\bSEC-[A-Z]+\d{3}-\d{2}[a-z]?(?:-[a-z]+)?\b/)?.[0];
+        if(id&&plan.some(p=>p.id===id))actual.set(id,[...(actual.get(id)??[]),test]);
       }
     }
+    function addBrowser(suite: any){
+      for(const spec of suite.specs??[]){
+        const id=String(spec.title??'').match(/\bSEC-[A-Z]+\d{3}-\d{2}[a-z]?\b/)?.[0];
+        if(!id||!plan.some(p=>p.id===id)) continue;
+        for(const test of spec.tests??[]){
+          const results=test.results??[], last=results[results.length-1];
+          const status=test.status==='expected'&&last?.status==='passed'?'passed':test.status==='skipped'||last?.status==='skipped'?'skipped':'failed';
+          actual.set(id,[...(actual.get(id)??[]),{status,duration:last?.duration}]);
+        }
+      }
+      for(const child of suite.suites??[])addBrowser(child);
+    }
+    for(const suite of browser?.suites??[])addBrowser(suite);
     const evidenceDir=path.join(dir,'evidence');
     const evidence=fs.existsSync(evidenceDir)?fs.readdirSync(evidenceDir).filter(x=>x.endsWith('.json')).map(x=>readJson(path.join(evidenceDir,x))).filter(Boolean):[];
     for(const p of plan){
       const tests=actual.get(p.id)??[], t=tests[0];
-      const status=p.mode==='Manual'?'Chưa có bằng chứng thủ công':tests.length>1?'Cần đối chiếu (trùng mã)':t?.status==='passed'?'Đạt':t?.status==='failed'?'Không đạt':['pending','skipped','todo','disabled'].includes(t?.status)?'Bị chặn':run?.jestExitCode!==undefined&&run?.jestExitCode!==0?'Bị chặn (runner)': 'Chưa chạy';
+      const status=p.mode==='Manual'?(tests.length?'Có test bổ trợ; cần đối chiếu thủ công':'Chưa có bằng chứng thủ công'):tests.length>1?'Cần đối chiếu (trùng mã)':t?.status==='passed'?'Đạt':t?.status==='failed'?'Không đạt':['pending','skipped','todo','disabled'].includes(t?.status)?'Bị chặn':run?.jestExitCode!==undefined&&run?.jestExitCode!==0?'Bị chặn (runner)': 'Chưa chạy';
       rows.push({module,id:p.id,mode:p.mode,objective:p.objective,status,duration:typeof t?.duration==='number'?t.duration+' ms':'—',
         evidence:evidence.filter(e=>e.caseId===p.id&&(!jest?.startTime||Date.parse(e.startedAt)>=jest.startTime)).length});
     }
@@ -182,7 +190,7 @@ function dashboard(){
   const cards=[['Phạm vi',rows.length],['Đạt',count('Đạt')],['Không đạt',count('Không đạt')],['Bị chặn',count('Bị chặn')],['Chưa có kết quả',rows.length-count('Đạt')-count('Không đạt')-count('Bị chặn')]].map(([a,b])=>'<div class="metric"><span>'+esc(a)+'</span><strong>'+esc(b)+'</strong></div>').join('');
   const html='<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>iTEST Security Dashboard</title><style>'
     +'body{font:15px system-ui,sans-serif;margin:0;background:#f5f7fa;color:#172033}main{max-width:1250px;margin:auto;padding:28px}h1{margin:0 0 8px;font-size:30px}h2{font-size:19px}section,.metric{background:white;border:1px solid #dbe1ea;border-radius:10px;padding:16px;margin:16px 0}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.metric{margin:0}.metric span{display:block;color:#536174}.metric strong{display:block;font-size:30px;margin-top:8px}.muted{color:#5b687a}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{border-bottom:1px solid #e1e6ee;padding:10px;vertical-align:top}th{background:#f1f4f8}label{display:inline-flex;flex-direction:column;gap:5px;margin:0 12px 10px 0}select,input{padding:8px;border:1px solid #c6cfdb;border-radius:5px;background:white}tr[hidden]{display:none}footer{color:#596577;margin-top:22px}</style></head><body><main>'
-    +'<h1>iTEST Security Dashboard</h1><p class="muted">Tạo lúc '+esc(new Date().toISOString())+' · Phạm vi kế hoạch SES, REG, ROM: 37 ca (11 tự động, 26 thủ công). Không suy diễn Pass từ cảnh báo ZAP hoặc ca chưa có bằng chứng.</p><div class="metrics">'+cards+'</div>'
+    +'<h1>iTEST Security Dashboard</h1><p class="muted">Tạo lúc '+esc(new Date().toISOString())+' · Phạm vi kế hoạch 10 phân hệ: 233 ca (51 tự động, 182 thủ công). Không suy diễn Pass từ cảnh báo ZAP hoặc ca chưa có bằng chứng.</p><div class="metrics">'+cards+'</div>'
     +'<section><h2>Kết quả theo Test Case</h2><label>Phân hệ<select id="module">'+options(rows.map(r=>r.module))+'</select></label><label>Trạng thái<select id="status">'+options(rows.map(r=>r.status))+'</select></label><label>Phương thức<select id="mode">'+options(rows.map(r=>r.mode))+'</select></label><label>Mục tiêu<select id="objective">'+options(rows.map(r=>r.objective))+'</select></label><label>Mã ca<input id="search" placeholder="SEC-SES"></label><div class="scroll"><table><thead><tr><th>Phân hệ</th><th>Mã ca</th><th>Phương thức</th><th>Mục tiêu</th><th>Trạng thái</th><th>Thời gian</th><th>Evidence JSON</th></tr></thead><tbody id="cases">'+table+'</tbody></table></div><p id="visible"></p></section>'
     +summaries.join('')+'<section><h2>Cảnh báo ZAP quan sát được</h2><label>Mức rủi ro<select id="risk">'+options(['High','Medium','Low','Informational','Unknown'])+'</select></label><div class="scroll"><table><thead><tr><th>Phân hệ</th><th>Risk</th><th>Cảnh báo</th><th>Confidence</th><th>Method</th><th>Route</th></tr></thead><tbody id="alerts">'+(alertRows.join('')||'<tr><td colspan="6">Không có dòng cảnh báo để hiển thị; kiểm tra trạng thái quét ở trên.</td></tr>')+'</tbody></table></div></section>'
     +'<footer>Jest và ZAP là hai nguồn độc lập. Chưa có kết quả manual không đồng nghĩa với Chưa chạy trên Google Sheets. ZAP alert cần xác minh trước khi lập defect. Không lưu JWT hoặc response body trong dashboard.</footer></main><script>const ids=["module","status","mode","objective"];function filter(){let n=0;for(const r of document.querySelectorAll("#cases tr")){r.hidden=ids.some(k=>document.getElementById(k).value&&r.dataset[k]!==document.getElementById(k).value)||!r.cells[1].textContent.toLowerCase().includes(document.getElementById("search").value.toLowerCase());if(!r.hidden)n++;}document.getElementById("visible").textContent="Hiển thị "+n+" ca";}for(const id of [...ids,"search"])document.getElementById(id).addEventListener("input",filter);document.getElementById("risk").addEventListener("change",e=>{for(const r of document.querySelectorAll("#alerts tr"))r.hidden=r.cells.length>1&&e.target.value&&r.cells[1].textContent!==e.target.value;});filter();</script></body></html>';
@@ -191,7 +199,7 @@ function dashboard(){
 async function combined(module:string){
   const dir=path.join(reports,module);fs.mkdirSync(dir,{recursive:true});
   // Keep previous outputs separate; never show stale reports as the latest run.
-  const previous=['jest-results.json','zap-report.json','run-status.json','evidence'].filter(n=>fs.existsSync(path.join(dir,n)));
+  const previous=['jest-results.json','browser-results.json','zap-report.json','run-status.json','evidence'].filter(n=>fs.existsSync(path.join(dir,n)));
   if(previous.length){const archive=path.join(dir,'archive',new Date().toISOString().replace(/[:.]/g,'-')+'-'+randomUUID().slice(0,6));fs.mkdirSync(archive,{recursive:true});for(const n of previous)fs.renameSync(path.join(dir,n),path.join(archive,n));}
   const startedAt=new Date().toISOString();
   let jestExitCode=1, zapOk=false;
@@ -199,6 +207,11 @@ async function combined(module:string){
     const r=spawnSync(process.execPath,[path.join(root,'node_modules/jest/bin/jest.js'),'--config','config/jest/jest.security.config.ts','--runInBand','--verbose','--json','--outputFile='+path.join(dir,'jest-results.json'),'tests/security/'+module],{cwd:root,stdio:'inherit',timeout:600000});
     jestExitCode=r.status??1;
     if(r.error)console.error('Jest runner did not finish: '+r.error.message);
+    const browserDir=path.join(root,'tests/security-browser',module);
+    if(fs.existsSync(browserDir)){
+      const b=spawnSync(process.execPath,[path.join(root,'node_modules/@playwright/test/cli.js'),'test','--config','config/playwright/security.config.ts','--reporter=json','tests/security-browser/'+module],{cwd:root,stdio:'inherit',env:{...process.env,PLAYWRIGHT_JSON_OUTPUT_FILE:path.join(dir,'browser-results.json')},timeout:600000});
+      if(b.status!==0)jestExitCode=1;
+    }
   } finally {
     try{zapOk=await zap(module);}
     finally{
@@ -213,6 +226,6 @@ async function main(){
   if(command==='dashboard'){dashboard();return;}
   if(command==='zap'){if(!await zap(moduleName(module)))process.exitCode=1;return;}
   if(command==='report'){await combined(moduleName(module));return;}
-  throw new Error('Usage: security:zap -- <ses|reg|rom> | security:report -- <ses|reg|rom> | security:dashboard');
+  throw new Error('Usage: security:zap -- <module> | security:report -- <module> | security:dashboard; modules: '+Object.keys(scopes).join(', '));
 }
 main().catch(e=>{console.error(e instanceof Error?e.message:'Security report failed');process.exitCode=1;});
