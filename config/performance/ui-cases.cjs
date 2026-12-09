@@ -2,5 +2,9 @@ module.exports={
  'PT-PERF002-02':{kind:'join'},
  'PT-PERF002-03':{kind:'join'},
  'PT-PERF002-04':{kind:'join',models:true},
- 'PT-PERF003-04':{kind:'draft'}
+ 'PT-PERF003-04':{kind:'draft'},
+ 'PT-PERF005-01':{kind:'monitor'},
+ 'PT-PERF005-02':{kind:'monitor'},
+ 'PT-PERF005-03':{kind:'monitor',repeat:3},
+ 'PT-PERF005-04':{kind:'monitor'}
 };

@@ -17,10 +17,10 @@ async function main(){
  mkdirSync(out,{recursive:true});writeFileSync(active,JSON.stringify({id,pid:process.pid}),{flag:'wx',mode:0o600});
  let code=0;
  try{
-  for(const m of modes){
-   const dest=path.join(out,m);mkdirSync(dest,{recursive:true});
+  for(const m of modes)for(let repeat=1;repeat<=(cfg.repeat??1);repeat++){
+   const dest=path.join(out,m+'-'+repeat);mkdirSync(dest,{recursive:true});
    try{
-    const r=cfg.kind==='join'?await (await import('./join-ui')).joinUi(id,dest,env.url,m):await (await import('./draft-ui')).draftUi(dest,env.url);
+    const r=cfg.kind==='join'?await (await import('./join-ui')).joinUi(id,dest,env.url,m):cfg.kind==='monitor'?await (await import('./monitor-ui')).monitorUi(id,dest,env.url):await (await import('./draft-ui')).draftUi(dest,env.url);
     writeFileSync(path.join(dest,'execution.json'),JSON.stringify({caseId:id,model:m,exitCode:r,assessment:'REVIEW_REQUIRED'},null,2));code=Math.max(code,r);
    }catch(e){writeFileSync(path.join(dest,'execution.json'),JSON.stringify({caseId:id,model:m,assessment:'BLOCKED',error:e instanceof Error?e.message:'unknown'},null,2));code=Math.max(code,2);}
    if(existsSync(path.join(dir,'exam-state.json')))throw Error('Fixture cleanup required before next run');
