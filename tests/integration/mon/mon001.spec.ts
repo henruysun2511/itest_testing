@@ -88,10 +88,15 @@ describe('MON001 - Integration: Theo dõi danh sách lượt làm bài', () => {
     expect(items.every((x: any) => x.status === 'DISCONNECTED')).toBe(true);
   }, 60000);
 
-  // Bị chặn: cần giao diện giám sát (FE useExamSSE/fetchEventSource) + DevTools chặn mạng; FE không chạy trong môi trường này.
-  it.skip('IT-MON001-04: Giao diện tự kết nối lại SSE và tải lại trạng thái [Bị chặn: cần FE]', () => undefined);
-  // Bị chặn: cần trang giám sát FE và route giả lập lỗi /events trên trình duyệt.
-  it.skip('IT-MON001-05: Giao diện giám sát vẫn đúng số liệu khi SSE lỗi [Bị chặn: cần FE]', () => undefined);
+  const browser = process.env.INTEGRATION_BROWSER_HARNESS === 'yes' ? it : it.skip;
+  browser('IT-MON001-04: Giao diện tự kết nối lại SSE và tải lại trạng thái', async () => {
+    const {runBrowserIntegration}=await import('./mon.browser.helper');
+    runBrowserIntegration('IT-MON001-04');
+  },210000);
+  browser('IT-MON001-05: Giao diện giám sát vẫn đúng số liệu khi SSE lỗi', async () => {
+    const {runBrowserIntegration}=await import('./mon.browser.helper');
+    runBrowserIntegration('IT-MON001-05');
+  },210000);
 
   it('IT-MON001-06: Mã ca thi không tồn tại / sai định dạng bị từ chối, không trả danh sách rỗng', async () => {
     const f = fixture();
