@@ -4,6 +4,7 @@ import { spawn } from 'node:child_process';
 import { mkdirSync,writeFileSync,readFileSync,existsSync,rmSync,createReadStream } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { PerformanceExamFixture } from '../../helpers/performance/exam-fixture';
+import { verifyIntegrationEvidence } from './integration-evidence';
 
 dotenv.config({path:path.resolve('.env.test')});
 const {validateEnvironment}=require('../../config/performance/environment.cjs');
@@ -114,6 +115,8 @@ async function main(){
     const f=new PerformanceExamFixture();try{await f.init();await f.cleanup();}finally{await f.disconnect();}return;
   }
   const cfg=cases[id];if(!cfg)throw Error('Unsupported exam case '+id);
+  const integrationEvidence=process.argv.includes('--integration-evidence');
+  if(integrationEvidence&&!['PT-PERF002-06','PT-PERF004-02'].includes(id))throw Error('Integration evidence requires the prescribed 750/500 student workloads');
   if(existsSync(path.join(root,'seed-state.json')))throw Error('Cleanup previous lookup/login seed first');
   const modeArg=process.argv.indexOf('--model');
   const mode=modeArg>=0?process.argv[modeArg+1]:null;
@@ -140,8 +143,9 @@ async function main(){
         collector=execute(process.execPath,['--import','tsx','scripts/performance/metrics.ts'],e);
         const code=await execute('k6',['run','--log-format','raw','--console-output',journal,'tests/performance/k6/load/exam-workload.js'],e);
         const result=await evaluate(f,fixture,journal,out,cfg.kind);
-        write(path.join(out,'execution.json'),{k6ExitCode:code,integrityExitCode:result,assessment:'REVIEW_REQUIRED'});
-        exit=Math.max(exit,code?1:0,result);
+        const integrationExit=integrationEvidence?await verifyIntegrationEvidence(id,fixture,journal,out):undefined;
+        write(path.join(out,'execution.json'),{k6ExitCode:code,integrityExitCode:result,integrationEvidenceExitCode:integrationExit,assessment:'REVIEW_REQUIRED'});
+        exit=Math.max(exit,code?1:0,result,integrationExit??0);
       }catch(err){write(path.join(out,'execution.json'),{assessment:'BLOCKED',error:err instanceof Error?err.message:'unknown'});exit=Math.max(exit,2);}
       finally{
         writeFileSync(stop,'stop');if(collector)await collector;
