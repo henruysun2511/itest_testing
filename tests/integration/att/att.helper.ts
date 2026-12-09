@@ -31,6 +31,10 @@ export type ExamSpec = {
   hasEssay?: boolean;
   partMedia?: string[][];
   groupMedia?: string[][][];
+  /** Lựa chọn dạng {label, text} như giao diện FE hiển thị (mặc định: chuỗi 'A'..'D'). */
+  richOptions?: boolean;
+  /** Đáp án đúng theo số thứ tự câu (mặc định ['A']). */
+  answers?: Record<number, string[]>;
   /** loại câu theo số thứ tự câu (1-based) */
   types?: Record<number, 'ESSAY' | 'FILL_IN_THE_BLANK' | 'MULTIPLE_CHOICE' | 'TRUE_FALSE'>;
 };
@@ -147,11 +151,14 @@ export class AttFixture {
           const type = spec.types?.[qn] ?? 'SINGLE_CHOICE';
           const open = type === 'ESSAY' || type === 'FILL_IN_THE_BLANK';
           const q = await this.db.question.create({
-            data: { groupId: g.groupId, questionNumber: qn, content: `Câu ${qn}`, questionType: type, options: open ? Prisma.JsonNull : ['A', 'B', 'C', 'D'] },
+            data: {
+              groupId: g.groupId, questionNumber: qn, content: `Câu ${qn}`, questionType: type,
+              options: open ? Prisma.JsonNull : spec.richOptions ? ['A', 'B', 'C', 'D'].map((label) => ({ label, text: `Lựa chọn ${label} câu ${qn}` })) : ['A', 'B', 'C', 'D'],
+            },
           });
           questionIds.push(q.questionId);
           this.questionIds.push(q.questionId);
-          await this.db.questionAnswer.create({ data: { examId: e.examId, questionId: q.questionId, correctAnswer: type === 'ESSAY' ? [] : ['A'], points: 1 } });
+          await this.db.questionAnswer.create({ data: { examId: e.examId, questionId: q.questionId, correctAnswer: type === 'ESSAY' ? [] : spec.answers?.[qn] ?? ['A'], points: 1 } });
         }
       }
     }
@@ -290,7 +297,8 @@ export async function settle(run: () => Promise<any>): Promise<{ status: number 
     throw e;
   }
 }
-export const infraFault = process.env.ATT_INFRA_FAULT === 'yes' ? it : it.skip;
+// Đánh giá lười: Playwright cũng import helper này nhưng không có biến toàn cục `it` của Jest.
+export const infraFault = ((...args: any[]) => ((process.env.ATT_INFRA_FAULT === 'yes' ? it : it.skip) as any)(...args)) as jest.It;
 
 /** Chờ điều kiện trong DB (polling). */
 export async function until<T>(read: () => Promise<T>, check: (v: T) => boolean, timeoutMs = 20000, stepMs = 500): Promise<T> {
