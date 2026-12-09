@@ -62,7 +62,7 @@ describe('ACC004 - Integration: Liên kết Google & bảo vệ trường nhạy
           await oauthHarness(f,profile,async(callback)=>{
             const res=await callback();
             expect(res.status).toBe(302);
-            const url=new URL(res.headers.location);
+            const url=new URL(res.headers.location,process.env.FRONTEND_URL||'http://localhost:3001');
             expect(url.pathname).toContain('/auth/error');
             expect(url.searchParams.get('error')).toBe('LOGIN_FAILED');
             expect(extractCookie(res,'refreshToken')).toBeNull();
