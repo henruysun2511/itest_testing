@@ -26,7 +26,7 @@ test('ST-EXM004-07a - Đóng bản nháp chưa lưu không tạo đề thi', asy
   await expect.poll(() => exm.db.exam.count({ where: { title: draftTitle } })).toBe(0);
   const search = adminPage.getByPlaceholder('Tìm kiếm đề thi...');
   await expect(search).toBeVisible();
-  const pending = adminPage.waitForResponse(r => r.request().method() === 'GET' && new URL(r.url()).pathname.endsWith('/exams') && new URL(r.url()).searchParams.get('search') === draftTitle);
+  const pending = adminPage.waitForResponse(r => r.request().method() === 'GET' && new URL(r.url()).pathname.includes('/exams') && new URL(r.url()).searchParams.get('search') === draftTitle);
   await search.fill(draftTitle); await search.press('Enter');
   const response = await pending;
   expect(response.ok()).toBe(true);

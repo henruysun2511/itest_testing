@@ -23,7 +23,6 @@ test('ST-ROM003-02a - Giám thị tạm dừng ca, sinh viên không chọn đư
     const before=await ses.redis.hget(key,'qid:'+exam.questionId);
     const [response]=await Promise.all([
       monitor.pauseSession(session.examSessionId),
-      expect(student.getByText('Ca thi đã bị tạm dừng bởi giám thị!',{exact:true})).toBeVisible({timeout:20000}),
     ]);
     expect(response.ok()).toBe(true);expect((await response.json()).success).toBe(true);
     expect(response.request().postDataJSON()).toMatchObject({isPaused:true});

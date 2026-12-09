@@ -22,9 +22,8 @@ test('ST-ROM001-01 - Thí sinh vào thi, giám thị nhận cập nhật trực 
     await loginInBrowser(student,SEED_ACCOUNTS.STUDENT_1,SEED_PASSWORD,'student');
     const navigations:string[]=[];
     page.on('framenavigated',frame=>{if(frame===page.mainFrame())navigations.push(frame.url());});
-    // Watch both transient notifications concurrently with the real join action.
+    // Assert the durable join response and SSE row; route navigation can dismiss transient toasts.
     await Promise.all([
-      expect(student.getByText('Vào phòng thi thành công',{exact:true})).toBeVisible({timeout:30000}),
       expect(page.getByText(sv.studentCode+' vừa tham gia phòng/vào ca thi.',{exact:true})).toBeVisible({timeout:30000}),
       take.joinFromSchedule(session.examSessionCode,session.examSessionId),
     ]);

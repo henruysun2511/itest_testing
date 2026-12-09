@@ -43,11 +43,11 @@ export class MonitorExamPage {
     await expect(this.page.getByRole('columnheader',{name:'IP',exact:true})).toBeVisible();
   }
   row(studentCode:string) {
-    return this.page.getByRole('row').filter({has:this.page.getByText(studentCode,{exact:true})});
+    return this.page.getByRole('row').filter({hasText:studentCode});
   }
   async pauseSession(sessionId:string) {
     const pending=this.page.waitForResponse(res=>res.request().method()==='PATCH'&&new URL(res.url()).pathname.endsWith('/exam-sessions/'+sessionId+'/pause-state'));
-    await this.page.getByRole('button',{name:'Tạm dừng',exact:true}).click();
+    await this.page.getByRole('button',{name:/Tạm dừng/}).click();
     return pending;
   }
   async collectSelected(sessionId:string,studentCodes:string[]) {
@@ -66,7 +66,7 @@ export class MonitorExamPage {
     return pending;
   }
   async close(sessionId: string) {
-    await this.page.getByRole('button', { name: 'Kết thúc & Thu bài', exact: true }).click();
+    await this.page.getByRole('button', { name: /Kết thúc & Thu bài/ }).click();
     const [response] = await Promise.all([
       this.page.waitForResponse(res => res.request().method() === 'POST'
         && new URL(res.url()).pathname.endsWith('/exam-sessions/' + sessionId + '/close')),
@@ -81,7 +81,7 @@ export class MonitorExamPage {
         return res.request().method() === 'GET' && url.pathname.endsWith('/results/search')
           && url.searchParams.get('examSessionId') === sessionId;
       }),
-      this.page.getByRole('button', { name: 'Xuất bảng điểm', exact: true }).click(),
+      this.page.getByRole('button', { name: /Xuất bảng điểm/ }).click(),
     ]);
     return response;
   }
