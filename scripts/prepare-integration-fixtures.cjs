@@ -80,6 +80,32 @@ async function main(){
       }
       fs.writeFileSync(path.join(output,name),await doc.save());
     }
+    const systemDoc=await PDFDocument.create();
+    const systemFont=await systemDoc.embedFont(StandardFonts.Helvetica);
+    const sheet=systemDoc.addPage([595,842]);
+    const line=(s,y,size=12)=>sheet.drawText(s,{x:45,y,size,font:systemFont});
+    line('PART 1: READING COMPREHENSION',790,16);
+    line('Group 1: Read the passage and answer Questions 1-3.',755,13);
+    line('Lan has two red books and one blue book. She studies at home.',730);
+    const questions=[
+      ['How many red books does Lan have?','Two','One','Three','Four'],
+      ['What color is her other book?','Blue','Green','White','Yellow'],
+      ['Where does Lan study?','At home','At school','At a cafe','On a bus'],
+      ['What does Minh ride?','A bicycle','A train','A bus','A car'],
+      ['When does Minh visit the library?','Monday','Tuesday','Friday','Sunday']
+    ];
+    for(let i=0;i<questions.length;i++){
+      if(i===3){
+        line('Group 2: Read the passage and answer Questions 4-5.',430,13);
+        line('Minh rides a bicycle and visits the library on Monday.',405);
+      }
+      const y=i<3?690-i*80:365-(i-3)*80;
+      const q=questions[i];
+      line('Question '+(i+1)+'. '+q[0],y);
+      line('A. '+q[1]+'    B. '+q[2]+'    C. '+q[3]+'    D. '+q[4],y-25,11);
+    }
+    fs.writeFileSync(path.join(output,'system-five.pdf'),await systemDoc.save());
+    settings.SYSTEM_QST_EXAM_PDF='fixtures/integration/.local/system-five.pdf';
     Object.assign(settings,{EXM_PDF_FIXTURE:'fixtures/integration/.local/small.pdf',EXM_SMALL_PDF:'fixtures/integration/.local/small.pdf'});
     console.log('Generated one-page and 20-page synthetic PDFs. Cloud signed URLs and real Gemini output still require dedicated cloud execution.');
   }
