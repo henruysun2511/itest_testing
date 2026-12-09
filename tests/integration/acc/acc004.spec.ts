@@ -11,13 +11,19 @@ describe('ACC004 - Integration: Liên kết Google & bảo vệ trường nhạy
     const f=fixture();
     const {oauthHarness,profileFor,assertOAuthSuccess}=await import('./oauth.harness');
     const profile=profileFor(f,'link');
-    const {account}=await f.createAccount({suffix:'link',roleName:'TEACHER',email:profile.emails[0].value});
+    const {account,teacherId}=await f.createAccount({suffix:'link',roleName:'TEACHER',email:profile.emails[0].value});
+    const teacherBefore=await f.db.teacher.findUniqueOrThrow({where:{teacherId:teacherId!}});
+    const coursesBefore=await f.db.teacherCourse.findMany({where:{teacherId:teacherId!}});
+    const sessionsBefore=await f.db.examSessionTeacher.findMany({where:{teacherId:teacherId!}});
     const beforeProfile=await f.db.profile.findUnique({where:{accountId:account.accountId}});
     await oauthHarness(f,profile,async(callback,refresh)=>{
       await assertOAuthSuccess(f,await callback(),refresh,account.accountId,'TEACHER',false);
       const after=await f.db.account.findUniqueOrThrow({where:{accountId:account.accountId}});
       expect(after).toEqual({...account,googleId:profile.id,updatedAt:after.updatedAt});
       expect(await f.db.profile.findUnique({where:{accountId:account.accountId}})).toEqual(beforeProfile);
+      expect(await f.db.teacher.findUniqueOrThrow({where:{teacherId:teacherId!}})).toEqual(teacherBefore);
+      expect(await f.db.teacherCourse.findMany({where:{teacherId:teacherId!}})).toEqual(coursesBefore);
+      expect(await f.db.examSessionTeacher.findMany({where:{teacherId:teacherId!}})).toEqual(sessionsBefore);
       expect(await f.db.account.count({where:{email:profile.emails[0].value}})).toBe(1);
     });
   },60000);
@@ -26,21 +32,16 @@ describe('ACC004 - Integration: Liên kết Google & bảo vệ trường nhạy
     const f=fixture();
     const {oauthHarness,profileFor,assertOAuthSuccess}=await import('./oauth.harness');
     const profile=profileFor(f,'repeat');
-    try {
-      await oauthHarness(f,profile,async(callback,refresh)=>{
-        const first=await callback();
-        const account=await f.db.account.findUniqueOrThrow({where:{googleId:profile.id}});
-        await assertOAuthSuccess(f,first,refresh,account.accountId,'STUDENT',true);
-        const second=await callback();
-        await assertOAuthSuccess(f,second,refresh,account.accountId,'STUDENT',true);
-        expect(await f.db.account.count({where:{OR:[{googleId:profile.id},{email:profile.emails[0].value}]}})).toBe(1);
-        expect(await f.db.student.count({where:{accountId:account.accountId}})).toBe(1);
-        expect(await f.db.profile.count({where:{accountId:account.accountId}})).toBe(1);
-      });
-    } finally {
-      const account=await f.db.account.findUnique({where:{googleId:profile.id}});
-      if(account) f.trackAccount(account.accountId);
-    }
+    const {account}=await f.createAccount({suffix:'repeat',roleName:'TEACHER',email:profile.emails[0].value,googleId:profile.id});
+    await oauthHarness(f,profile,async(callback,refresh)=>{
+      for(let i=1;i<=3;i++){
+        await assertOAuthSuccess(f,await callback(),refresh,account.accountId,'TEACHER',false);
+        expect(await f.db.account.count({where:{googleId:profile.id}})).toBe(1);
+        expect(await f.db.account.count({where:{email:profile.emails[0].value}})).toBe(1);
+        expect(await f.db.account.findUniqueOrThrow({where:{accountId:account.accountId}})).toEqual(account);
+        expect(await f.db.token.count({where:{accountId:account.accountId}})).toBe(i);
+      }
+    });
   },60000);
 
   oauth('IT-ACC004-03: Lỗi DB khi liên kết Google không cấp token và không đổi dữ liệu', async () => {
