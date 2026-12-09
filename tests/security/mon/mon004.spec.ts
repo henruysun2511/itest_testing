@@ -13,12 +13,12 @@ describe('MON004 - Security: Bảo mật dữ liệu vi phạm',()=>{
    const h=await f.db.examSessionHandling.create({data:{examSessionId:x.s.examSessionId,studentId:x.b.studentId,type:'WARNING',reason,createdBy:teacherAccount.accountId}});
    const profile=await f.db.profile.findUniqueOrThrow({where:{accountId:x.b.accountId}});
    const routes=[['/fraud-details?limit=100','/fraud-details'],['/fraud-details/'+victim.fraudDetailId,'/fraud-details/:id'],['/exam-session-handlings?limit=100','/exam-session-handlings']] as const;
-   const controls=[['/fraud-details?examSessionId='+x.s.examSessionId,'/fraud-details',victim.fraudDetailId,'fraudDetailId'],['/exam-session-handlings?examSessionId='+x.s.examSessionId,'/exam-session-handlings',h.studentId,'studentId']] as const;
+   const handlingRoute='/exam-session-handlings?examSessionId='+x.s.examSessionId;
    // API DTO may expose studentCode rather than studentId for handling list.
    const fraud=await f.http('get',routes[1][0],SEED_ACCOUNTS.TEACHER_1);
    log.observe('TEACHER','GET',routes[1][1],fraud);expect(authorized(fraud)).toMatchObject({fraudDetailId:victim.fraudDetailId,studentCode:x.b.studentCode});
-   const handling=await f.http('get',controls[1][0],SEED_ACCOUNTS.TEACHER_1);
-   log.observe('TEACHER','GET',controls[1][1],handling);expect(listData(handling).items).toEqual(expect.arrayContaining([expect.objectContaining({studentCode:x.b.studentCode,reason})]));
+   const handling=await f.http('get',handlingRoute,SEED_ACCOUNTS.TEACHER_1);
+   log.observe('TEACHER','GET','/exam-session-handlings',handling);expect(listData(handling).items).toEqual(expect.arrayContaining([expect.objectContaining({studentCode:x.b.studentCode,reason})]));
    const responses=[];
    for(const [url,template] of routes){const res=await f.http('get',url,x.a.username);log.observe('STUDENT','GET',template,res);responses.push(res);}
    for(const [i,res] of responses.entries()){
