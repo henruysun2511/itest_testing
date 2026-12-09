@@ -1,0 +1,9 @@
+# Browser-assisted performance workloads
+
+PT-PERF002-02: 490 k6 actors + 10 real Playwright browser actors = 500. PT-PERF002-03: 190 k6 + 10 browser actors = 200. PT-PERF002-04: 990 k6 + 10 real browser actors = 1,000 in two sessions; technical load uses k6, so document the tool deviation from the Playwright-only workbook cell. A/B technical load is separate; the browser always uses actual FE behavior, not a patched timer. PT-PERF003-04: 200 k6 background actors and one browser actor, 20 answer changes; stale saved labels do not count. Current FE hook does not expose a clear saved state; preserve failure evidence rather than injecting a fake label. All scripts need actual runtime and evidence review.
+
+Frontend production origin defaults to localhost:3001 per repository. Use a dedicated local tunnel if separate generator; never hit production. Install Chromium with npx playwright install chromium. Start services and set PERF_ALLOW_LOAD=YES before running. No UI routes are mocked.
+
+For face spike, provide PERF_FACE_FIXTURES_FILE (local JSON array of 200 unique authorized synthetic/consented subjects). Each row: subjectId, embedding (actual model vector), jpeg (200–400 KB actual JPEG path relative to manifest), camera (matching Y4M video containing the real liveness sequence, required for the 10 browser indices floor((i+0.5)*200/10)). The file is private; keep it and biometric media under fixtures/performance/.local. This code does not invent embeddings or bypass face verification. Without fixtures the case is blocked. AI server timing must be provided by confirmed instrumentation. Server timing headers are not HTTP timers.
+
+Reports record browser schedule and measured display latency separate from API timing, sample counts and database state. Full-flow integrity across every acknowledged draft and final submission and exact AI/server metrics require further verification. Review each sample, not only p95. No automatic Sheet update.

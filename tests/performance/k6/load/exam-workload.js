@@ -11,7 +11,7 @@ const base=__ENV.PERF_API_URL;
 const actors=data.actors;
 const n=actors.length;
 if(data.profile!=='exam'||!Array.isArray(actors)||!n||data.questions.length!==40)throw Error('Exam fixture required');
-const kinds=['heartbeat','overload','draft','soak','rapid','submit','close','mixed','sequential'];
+const kinds=['heartbeat','overload','draft','soak','rapid','submit','close','mixed','sequential','ui-draft'];
 if(!kinds.includes(kind))throw Error('Unknown exam workload');
 const seconds=Number(__ENV.PERF_SECONDS);
 const metrics={};
@@ -32,6 +32,7 @@ function single(name,vus,duration,fn,startTime='0s'){
 if(kind==='heartbeat')scenarios.main={executor:'ramping-vus',startVUs:200,stages:[{duration:'3m',target:200},{duration:'0s',target:400},{duration:'3m',target:400},{duration:'0s',target:600},{duration:'3m',target:600},{duration:'0s',target:800},{duration:'3m',target:800},{duration:'0s',target:1000},{duration:'3m',target:1000},{duration:'1m',target:0}],exec:'active',gracefulRampDown:'5s'};
 if(kind==='draft')scenarios.main={...stages(500,120,600,60),exec:'active'};
 if(kind==='soak')scenarios.main={...stages(200,60,1800,60),exec:'active'};
+if(kind==='ui-draft')scenarios.main={...stages(200,60,180,60),exec:'active'};
 if(kind==='rapid')scenarios.main={...stages(200,30,300,1),exec:'active'};
 if(kind==='overload')scenarios.main={executor:'per-vu-iterations',vus:750,iterations:1,maxDuration:'13m',exec:'overloaded'};
 if(kind==='submit')scenarios.main=single('submit',n,seconds,'oneSubmit');
@@ -118,6 +119,7 @@ function runActive(a,auth,period,rapid=false){
 }
 export function active(state){
   const index=exec.vu.idInTest-1;
+  if(index===0&&exec.vu.iterationInScenario===0)console.log('PERF_START '+exec.scenario.startTime);
   if(index>=actors.length||(kind==='mixed'&&index>=200))throw Error('Invalid VU mapping');
   runActive(actors[index],state.tokens[index],kind==='heartbeat'?0:kind==='rapid'?1:model==='B'?10:15,kind==='rapid');
 }
