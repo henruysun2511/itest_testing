@@ -1,8 +1,15 @@
-import baseConfig from './jest.base.config';
+import baseConfig from "./jest.base.config";
 
 export default {
   ...baseConfig,
-  displayName: 'security',
-  testMatch: ['<rootDir>/tests/security/**/*.spec.ts'],
+  displayName: "security",
+  moduleNameMapper: {
+    ...baseConfig.moduleNameMapper,
+    "^@be/(.*)$": "<rootDir>/../itest_be/src/$1",
+    "^(common|config|modules|prompts|shared|logger|generated)/(.*)$":
+      "<rootDir>/../itest_be/src/$1/$2",
+    "^config$": "<rootDir>/../itest_be/src/config",
+  },
+  testMatch: ["<rootDir>/tests/security/**/*.spec.ts"],
   testTimeout: 30000,
 };
