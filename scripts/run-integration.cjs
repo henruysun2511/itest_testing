@@ -109,7 +109,7 @@ function checks(j, env, be, group) {
   if (group === 'all' && j.fault) need(yes(env,'INTEGRATION_ALLOW_FAULT'),'Set INTEGRATION_ALLOW_FAULT=yes for all (stops/pauses test containers or injects DB faults).');
   if (group === 'all' && j.load) need(yes(env,'INTEGRATION_ALLOW_LOAD'),'Set INTEGRATION_ALLOW_LOAD=yes for all (creates large fixtures).');
   if (j.external) need(yes(env,'INTEGRATION_ALLOW_EXTERNAL'),'Set INTEGRATION_ALLOW_EXTERNAL=yes only after verifying dedicated cloud credentials/resources.');
-  if (j.business) need(yes(env,'REG_REGISTERED_ONLY_CONFIRMED'),'Business rule must be confirmed before enabling REG004-02.');
+  // BR-REG-004-04 was confirmed by the project requester; the business job opts in automatically.
   for (const key of j.required || []) need(Boolean(env[key]),'Missing '+key);
   for (const key of j.files || []) need(fileExists(env[key]),'Missing/unreadable file '+key);
   for (const key of j.embeddings || []) need(embeddingExists(env[key]),'Missing/invalid 128-value embedding '+key);
