@@ -57,7 +57,11 @@ describe('RES004 - Integration: Tra cứu kết quả',()=>{
    const bad=await call(f,'get',results+'/'+randomUUID());denied(bad);expect(bad.body.message).toMatch(/Không tìm thấy kết quả/i);
   }finally{await x.dispose();}
  });
- // The official case requires failing only result.count inside the live Nest process.
- // A remote HTTP Jest process cannot spy on that instance. Never substitute a passing no-op.
- it.skip('IT-RES004-04: Count failure in Promise.all (requires in-process Nest fault harness)',()=>{throw new Error('Implement isolated Nest Prisma count spy before enabling');});
+ const countFault=process.env.INTEGRATION_COUNT_HARNESS==='yes'?it:it.skip;
+ countFault('IT-RES004-04: Count failure in Promise.all returns controlled HTTP error',async()=>{
+  const f=fixture(),x=await setup(f);
+  await resultRow(f,x.s.examSessionId,x.e.examId,0,2,'PUBLISHED');
+  const {verifyCountFailure}=await import('./res004.harness');
+  await verifyCountFailure(f,x.s.examSessionId);
+ },60000);
 });
