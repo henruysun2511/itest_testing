@@ -133,7 +133,11 @@ function checks(j, env, be, group) {
   if (j.external) need(yes(env,'INTEGRATION_ALLOW_EXTERNAL'),'Set INTEGRATION_ALLOW_EXTERNAL=yes only after verifying dedicated cloud credentials/resources.');
   // BR-REG-004-04 was confirmed by the project requester; the business job opts in automatically.
   for (const key of j.required || []) need(Boolean(env[key]),'Missing '+key);
-  for (const key of j.files || []) need(fileExists(env[key]),'Missing/unreadable file '+key);
+  for (const key of j.evidence && yes(env,'INTEGRATION_GENERATE_K6_EVIDENCE') ? [] : j.files || []) need(fileExists(env[key]),'Missing/unreadable file '+key);
+  if(j.evidence&&yes(env,'INTEGRATION_GENERATE_K6_EVIDENCE')) {
+    need(env.PERF_ALLOW_LOAD==='YES','Set PERF_ALLOW_LOAD=YES only for dedicated test workloads');
+    need(yes(env,'INTEGRATION_ALLOW_EVIDENCE'),'Set INTEGRATION_ALLOW_EVIDENCE=yes for real k6 evidence generation');
+  }
   for (const key of j.embeddings || []) need(embeddingExists(env[key]),'Missing/invalid 128-value embedding '+key);
   if (j.ai) {
     const mode = env.INTEGRATION_AI_MODE || 'real';
@@ -149,7 +153,7 @@ function checks(j, env, be, group) {
     need(Boolean(be.SUPABASE_SERVICE_ROLE_KEY) && env.SUPABASE_SERVICE_ROLE_KEY === be.SUPABASE_SERVICE_ROLE_KEY,'Backend and test Supabase credentials must match.');
   }
   if(j.expiry) need(env.SUPABASE_SIGNED_URL_EXPIRES_IN==='60' && be.SUPABASE_SIGNED_URL_EXPIRES_IN==='60','Set signed URL expiry to 60 in both Backend and test environment; restart Backend.');
-  if (j.evidence) {
+  if (j.evidence && !yes(env,'INTEGRATION_GENERATE_K6_EVIDENCE')) {
     const key='PERF_'+j.evidence+'_SESSION_ID';
     need(yes(env,'INTEGRATION_ALLOW_EVIDENCE'),'Set INTEGRATION_ALLOW_EVIDENCE=yes; draft evidence closes its selected session.');
     need(/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(env[key]||''),'Set dedicated session UUID '+key);
@@ -206,11 +210,27 @@ function runJest(env,j,dir) {
   try { return {name,ids:j?fullIds(j):[],...(j?.name==='face-retention'?{variant:env.SEC_FACE_OUTCOME,coverage:'ONE_OF_TWO_REQUIRED_OUTCOMES'}:{}),exitCode:result.status,report:path.basename(output),...parseReport(JSON.parse(fs.readFileSync(output,'utf8')),j,result.status)}; }
   catch { return {name,status:'FAILED',reason:'Cannot parse Jest JSON',ids:j?fullIds(j):[]}; }
 }
+function runEvidenceWorkload(env,j,dir) {
+  const name=j.name, caseId=j.evidence==='DRAFT'?'PT-PERF002-06':'PT-PERF004-02';
+  const out=path.join(dir,name+'.workload.json');
+  const run=spawnSync(process.execPath,['--import','tsx','scripts/performance/exam-run.ts',caseId,'--integration-evidence'],{
+    cwd:root,env:{...cleanEnv(env),INTEGRATION_EVIDENCE_RESULT:out,PERF_API_URL:env.BACKEND_URL},stdio:'inherit',windowsHide:true
+  });
+  if(!fs.existsSync(out))return {name,ids:fullIds(j),status:'BLOCKED',performanceExitCode:run.status,reason:'Real k6 workflow did not produce Integration evidence'};
+  try{
+    const evidence=JSON.parse(fs.readFileSync(out,'utf8'));
+    if(evidence.testId!==fullIds(j)[0]||!fileExists(evidence.report))throw Error('Invalid report');
+    const report=JSON.parse(fs.readFileSync(evidence.report,'utf8'));
+    const result=parseReport(report,j,evidence.jestExitCode);
+    // Keep performance acceptance separate; do not infer it from the integrity assertion.
+    return {name,ids:fullIds(j),...result,performanceExitCode:run.status,evidence: path.relative(root,evidence.evidence),report:path.relative(root,evidence.report),acknowledged:evidence.acknowledged,failedRequests:evidence.failed};
+  }catch{return {name,ids:fullIds(j),status:'FAILED',reason:'Invalid k6 integration report'};}
+}
 async function main() {
   const argv=process.argv.slice(2);
   const group=argv[0]||'all';
   const options=argv.slice(1);
-  if(options.some(x=>x!=='--list'&&!x.startsWith('--only='))) throw Error('Use --list or --only=<job>.');
+  if(options.some(x=>!['--list','--preflight','--generate'].includes(x)&&!x.startsWith('--only='))) throw Error('Use --list, --preflight, --generate or --only=<job>.');
   const only=options.find(x=>x.startsWith('--only='))?.slice(7);
   const list=selected(group,only);
   if(options.includes('--list')) {
@@ -224,8 +244,30 @@ async function main() {
   const env={...(fs.existsSync(generated)?dotenv.parse(fs.readFileSync(generated)):{}),...dotenv.parse(fs.readFileSync(path.join(root,'.env.test'))),...process.env};
   const bePath=path.join(root,'../itest_be/.env');
   const be=fs.existsSync(bePath)?dotenv.parse(fs.readFileSync(bePath)):{};
+  if(options.includes('--generate')) {
+    if(!['all','evidence'].includes(group)) throw Error('--generate is only available for evidence or all');
+    env.INTEGRATION_GENERATE_K6_EVIDENCE='yes';
+  }
+  if(yes(env,'INTEGRATION_ALLOW_EXTERNAL')&&env.EXM_TEST_STORAGE_BUCKET&&be.PROJECT_STAGE==='test'&&env.EXM_TEST_STORAGE_BUCKET===be.SUPABASE_STORAGE_BUCKET_EXAM){
+    if(!env.SUPABASE_URL)env.SUPABASE_URL=be.SUPABASE_URL;
+    if(!env.SUPABASE_SERVICE_ROLE_KEY)env.SUPABASE_SERVICE_ROLE_KEY=be.SUPABASE_SERVICE_ROLE_KEY;
+  }
   if(!env.ATT_BACKEND_LOG && fileExists('../itest_be/logs/app.log')) env.ATT_BACKEND_LOG='../itest_be/logs/app.log';
   local(env);
+  if(options.includes('--preflight')){
+    const base=await readiness(env);
+    for(const kind of ['postgres','redis'])try{dockerCheck(kind);console.log('[preflight] '+kind+': READY');}catch(e){base.push(e.message);}
+    if(base.length)console.log('[preflight] infrastructure: BLOCKED - '+base.join('; '));else console.log('[preflight] infrastructure: READY');
+    let blocked=base.length>0;
+    for(const j of list){
+      const reasons=[...base,...checks(j,env,be,group)];
+      if(j.browser){if(!(await socketReady(3001)))reasons.push('Frontend unavailable');try{if(!fs.existsSync(require('@playwright/test').chromium.executablePath()))reasons.push('Chromium not installed');}catch{reasons.push('Playwright unavailable');}}
+      if(j.evidence&&yes(env,'INTEGRATION_GENERATE_K6_EVIDENCE')&&spawnSync('k6',['version'],{stdio:'ignore',timeout:5000}).status!==0)reasons.push('k6 not installed');
+      console.log('[preflight] '+j.name+': '+(reasons.length?'BLOCKED - '+reasons.join('; '):'READY (not executed)'));
+      if(reasons.length)blocked=true;
+    }
+    process.exitCode=blocked?2:0;return;
+  }
   const dir=path.join(root,'reports','integration','runs',new Date().toISOString().replace(/[:.]/g,'-')+'-'+process.pid);
   fs.mkdirSync(dir,{recursive:true});
   const summary={group,only:only||null,startedAt:new Date().toISOString(),jobs:[],hardBlocked:group==='all'&&!only?hardBlocked.map(([id,reason])=>({id,status:'BLOCKED',reason})):[],notes:['Default skipped counts are not additive with targeted runs.','A passed Jest assertion is not proof of manual/UI coverage.','SEC007-01 needs both controlled outcomes in separate runs.']};
@@ -249,7 +291,8 @@ async function main() {
       }catch{reasons.push('Local Frontend or Chromium is not configured');}
     }
     if(reasons.length) { record({name:j.name,ids:fullIds(j),status:'BLOCKED',reasons}); continue; }
-    record(runJest(childEnv(env,j),j,dir));
+    if(j.evidence&&yes(env,'INTEGRATION_GENERATE_K6_EVIDENCE')) record(runEvidenceWorkload(env,j,dir));
+    else record(runJest(childEnv(env,j),j,dir));
     if(j.fault) recoveryFailure=await waitForRecovery(env,j.docker);
   }
   summary.finishedAt=new Date().toISOString();
