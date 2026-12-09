@@ -34,6 +34,8 @@ async function clean(){
   console.log('Performance fixture removed');
 }
 async function seed(){
+  const large=process.argv.includes('--large');
+  const sessionCount=large?100000:5000;
   if(existsSync(lock)||existsSync(manifest))throw new Error('Existing performance data; cleanup first');
   mkdirSync(dir,{recursive:true});
   const prefix='PERF-'+randomBytes(6).toString('hex')+'-';
@@ -55,16 +57,16 @@ async function seed(){
   state.examSetId=randomUUID();persist(state);
   const set=await db.examSet.create({data:{examSetId:state.examSetId,name:prefix+'set',courseId:course.courseId,createdBy:state.adminId}});
   const exam=await db.exam.create({data:{title:prefix+'exam',examSetId:set.examSetId,createdBy:state.adminId,status:'ACCEPTED',examCodes:['101'],objectKey:prefix+'test.pdf',hasEssay:false}});
-  const sessions=Array.from({length:5000},(_,i)=>({examSessionId:randomUUID(),examSessionCode:prefix+'session-'+i,examSetId:set.examSetId,date:new Date('2026-06-15T02:00:00Z'),room:'PERF',duration:90,isCameraRequired:false,status:'FINISHED' as const,createdBy:state.adminId}));
+  const sessions=Array.from({length:sessionCount},(_,i)=>({examSessionId:randomUUID(),examSessionCode:prefix+'CT2026-'+String(i).padStart(6,'0'),examSetId:set.examSetId,date:new Date('2026-06-15T02:00:00Z'),room:'PERF',duration:90,isCameraRequired:false,status:'FINISHED' as const,createdBy:state.adminId}));
   for(let i=0;i<sessions.length;i+=500)await db.examSession.createMany({data:sessions.slice(i,i+500)});
   const students:Array<{username:string,password:string}>=[];
   for(let offset=0;offset<100000;offset+=500){
     const rows=Array.from({length:500},(_,i)=>{
       const n=offset+i;
-      return {accountId:randomUUID(),studentId:randomUUID(),attemptId:randomUUID(),username:prefix+'student-'+n,studentCode:prefix+'SV-'+n,sessionId:sessions[n%5000].examSessionId};
+      return {accountId:randomUUID(),studentId:randomUUID(),attemptId:randomUUID(),username:prefix+'SV26'+String(n).padStart(5,'0'),studentCode:prefix+'26A'+String(n).padStart(5,'0'),sessionId:sessions[n%sessionCount].examSessionId};
     });
     await db.$transaction([
-      db.account.createMany({data:rows.map(x=>({accountId:x.accountId,username:x.username,type:'LOCAL',status:'ACTIVE',roleId:studentRole.roleId,password:hash}))}),
+      db.account.createMany({data:rows.map(x=>({accountId:x.accountId,username:x.username,email:x.username.toLowerCase()+'@hvnh.edu.vn',type:'LOCAL',status:'ACTIVE',roleId:studentRole.roleId,password:hash}))}),
       db.profile.createMany({data:rows.map(x=>({accountId:x.accountId,fullName:x.username,faceEmbedding:[]}))}),
       db.student.createMany({data:rows.map(x=>({studentId:x.studentId,accountId:x.accountId,studentCode:x.studentCode,departmentId:department.departmentId}))}),
       db.examRegistration.createMany({data:rows.map(x=>({examSessionId:x.sessionId,studentCode:x.studentCode,fullName:x.username,candidateNumber:x.studentCode,status:'REGISTERED',isAccessGranted:true}))}),
@@ -76,8 +78,8 @@ async function seed(){
   }
   await db.$executeRawUnsafe('ANALYZE');
   const credentials=staff.map(a=>({username:a.username,password}));
-  writeFileSync(manifest,JSON.stringify({prefix,admins:credentials.slice(0,50),staff:credentials,students,examSessionId:sessions[0].examSessionId,examSetId:set.examSetId}),{mode:0o600});
-  console.log('Performance fixture ready: 100000 students/results, 5000 sessions, 200 admins.');
+  writeFileSync(manifest,JSON.stringify({prefix,profile:large?'large':'lookup',admins:credentials.slice(0,50),staff:credentials,students,examSessionId:sessions[0].examSessionId,examSetId:set.examSetId}),{mode:0o600});
+  console.log('Performance fixture ready: 100000 students/results, '+sessionCount+' sessions, 200 admins.');
 }
 async function main(){
   guard();

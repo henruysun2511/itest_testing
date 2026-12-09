@@ -6,6 +6,7 @@ dotenv.config({path:path.resolve('.env.test')});
 const supported={
   'PT-PERF001-01':'perf001-01.js',
   'PT-PERF001-02':'perf001-02.js',
+  'PT-PERF001-03':'perf001-03.js',
   'PT-PERF002-01':'perf002-01.js'
 };
 const all=Array.from([7,7,4,5,5],(n,i)=>Array.from({length:n},(_,j)=>'PT-PERF00'+(i+1)+'-'+String(j+1).padStart(2,'0'))).flat();
@@ -34,7 +35,11 @@ if(!fs.existsSync(dataFile)){console.error('Run performance:seed first');process
 const runId=new Date().toISOString().replace(/[:.]/g,'-')+'-'+id;
 const out=path.resolve('reports/performance',runId);
 fs.mkdirSync(out,{recursive:true});
-const env={...process.env,PERF_API_URL:url,PERF_DATA_FILE:dataFile,PERF_RESULT_FILE:path.join(out,'k6-summary.json')};
+const env={...process.env,PERF_API_URL:url,PERF_DATA_FILE:dataFile,PERF_RESULT_FILE:path.join(out,'k6-summary.json'),PERF_PLAN_FILE:path.join(out,'search-plans.json')};
+if(id==='PT-PERF001-03'){
+  const prep=spawnSync(process.execPath,['--import','tsx','scripts/performance/search-plans.ts'],{env,stdio:'inherit'});
+  if(prep.status!==0){console.error('Search reference/plan preparation failed');process.exit(prep.status??2);}
+}
 const git=(p)=>spawnSync('git',['-C',p,'rev-parse','HEAD'],{encoding:'utf8'}).stdout?.trim()||null;
 fs.writeFileSync(path.join(out,'environment.json'),JSON.stringify({caseId:id,runId,startedAt:new Date().toISOString(),apiUrl:url,
   commits:{testing:git('.'),backend:git('../itest_be'),frontend:git('../itest_fe'),ai:git('../itest_ai')},

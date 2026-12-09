@@ -1,8 +1,8 @@
 # Performance Testing – implementation increment 1
 
 Source: 06_Performance_Test_Cases_Template.xlsx. 28 original IDs are preserved.
-This increment adds executable k6 workloads for PT-PERF001-01, PT-PERF001-02 and PT-PERF002-01.
-It does not claim the remaining 25 cases are implemented or that any case has passed.
+This increment adds executable k6 workloads for PT-PERF001-01, PT-PERF001-02, PT-PERF001-03 and PT-PERF002-01.
+It does not claim the remaining 24 cases are implemented or that any case has passed.
 The existing smoke script, Jest suites and Playwright configuration are unchanged.
 
 ## Prerequisites
@@ -30,10 +30,14 @@ Reports live in reports/performance/<run-id>/. k6 summary includes tagged HTTP m
 
 ## Outstanding cases
 
-- PERF001-03 through -07: large-search plan verification, bandwidth-controlled upload, import and mixed load, authenticated Lighthouse.
+- PERF001-04 through -07: bandwidth-controlled upload, import and mixed load, authenticated Lighthouse.
 - PERF002-02 through -07: join, face verification, dual sessions, heartbeat stress, overload and Lighthouse.
 - PERF003-01 through -04: draft A/B, soak, rapid changes, UI saved-state timing; server processing metrics and final Redis comparison required.
 - PERF004-01 through -05: concurrent submission, auto grading, session close, mixed traffic and per-attempt grading timestamps.
 - PERF005-01 through -05: real SSE clients, correlated event/display timing, disconnect, long-running monitoring UI and authenticated Lighthouse.
 
 No placeholders are counted as implemented. Do not mark a PT case as Đạt without all applicable criteria and actual evidence.
+
+## Large-search profile
+
+For PT-PERF001-03, clean the previous profile and run `npm run performance:seed -- --large` to create 100,000 exam sessions as well as 100,000 synthetic students/results. The runner generates independent SQL reference counts and representative EXPLAIN ANALYZE JSON plans immediately before k6. The workload checks many/few/empty results and filter predicates against SQL counts, and per-filter p95/p99/5xx. Configure PostgreSQL test slow-query logging (`log_min_duration_statement=500`) separately, retain server logs and review the plans/index inventory. The runner does not change PostgreSQL-wide logging settings or claim an index verdict automatically. The representative plan SQL is not an exact capture of all Prisma-generated statements. Actual slow-query and query-plan review are still required.
