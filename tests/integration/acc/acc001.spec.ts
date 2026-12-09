@@ -37,7 +37,7 @@ describe('ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất', () =
   });
 
   const oauth = process.env.INTEGRATION_OAUTH_HARNESS === 'yes' ? it : it.skip;
-  oauth('IT-ACC001-02: Google OAuth callback tạo mới tài khoản và chuyển hướng an toàn', async () => {
+  oauth('IT-ACC001-02: Google OAuth callback tạo mới hoặc liên kết tài khoản và chuyển hướng an toàn', async () => {
     const f=fixture();
     const {oauthHarness,profileFor,assertOAuthSuccess}=await import('./oauth.harness');
     const profile=profileFor(f,'new');
@@ -48,12 +48,20 @@ describe('ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất', () =
         expect(account).toMatchObject({type:'GOOGLE',email:profile.emails[0].value,password:null});
         expect(await f.db.profile.count({where:{accountId:account.accountId}})).toBe(1);
         expect(await f.db.student.count({where:{accountId:account.accountId}})).toBe(1);
+        expect((await f.db.student.findUniqueOrThrow({where:{accountId:account.accountId}})).studentCode).toBe(profile.emails[0].value.split('@')[0].toUpperCase());
         await assertOAuthSuccess(f,res,refresh,account.accountId,'STUDENT',true);
       });
     } finally {
       const account=await f.db.account.findUnique({where:{googleId:profile.id}});
       if(account) f.trackAccount(account.accountId);
     }
+    const existing=profileFor(f,'existing');
+    const {account:local}=await f.createAccount({suffix:'existing',roleName:'TEACHER',email:existing.emails[0].value});
+    await oauthHarness(f,existing,async(callback,refresh)=>{
+      await assertOAuthSuccess(f,await callback(),refresh,local.accountId,'TEACHER',false);
+      expect(await f.db.account.count({where:{email:existing.emails[0].value}})).toBe(1);
+      expect(await f.db.account.findUniqueOrThrow({where:{accountId:local.accountId}})).toMatchObject({googleId:existing.id,type:'LOCAL'});
+    });
   },60000);
 
   it('IT-ACC001-03: Làm mới phiên phối hợp cookie refreshToken, JWT và bảng tokens', async () => {
