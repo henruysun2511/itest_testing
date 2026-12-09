@@ -108,4 +108,27 @@ describe('MON001 - Unit Tests (FR-MON-001: Theo dõi danh sách lượt làm bà
       sse.closeSession('A');
     }
   });
+  it('UT-MON001-SSE: private stream receives only own attempt and handling details', () => {
+    const sse = new ExamSessionSseService();
+    const a: any[] = [], b: any[] = [], teacher: any[] = [];
+    const subs = [
+      sse.subscribeStudent('A', 'student-a').subscribe(e => a.push(e)),
+      sse.subscribeStudent('A', 'student-b').subscribe(e => b.push(e)),
+      sse.subscribeToSession('A').subscribe(e => teacher.push(e)),
+    ];
+    try {
+      sse.notifyAttemptPaused('A', { status: 'PAUSE', updatedAttempts: [
+        { studentId: 'student-a', consumedTime: 1200 },
+        { studentId: 'student-b', consumedTime: 900 },
+      ] });
+      sse.notifySessionHandlingEvent('A', 'student-a', 'WARNING', { reason: 'Vi phạm quy chế', examAttemptId: 'attempt-a' });
+      sse.notifySessionStatusChanged('A', 'IN_PROGRESS');
+      expect(a.map(e => e.type)).toEqual(['ATTEMPT_PAUSED', 'WARNING', 'SESSION_STATUS_CHANGED']);
+      expect(a[0].data.updatedAttempts).toEqual([{ studentId: 'student-a', consumedTime: 1200 }]);
+      expect(a[1].data).toEqual({ studentId: 'student-a', reason: 'Vi phạm quy chế', examAttemptId: 'attempt-a' });
+      expect(b.map(e => e.type)).toEqual(['ATTEMPT_PAUSED', 'SESSION_STATUS_CHANGED']);
+      expect(b[0].data.updatedAttempts).toEqual([{ studentId: 'student-b', consumedTime: 900 }]);
+      expect(teacher.map(e => e.type)).toEqual(['ATTEMPT_PAUSED', 'SESSION_STATUS_CHANGED']);
+    } finally { subs.forEach(sub => sub.unsubscribe()); }
+  });
 });
