@@ -31,7 +31,7 @@
     "test:performance": "node scripts/performance/run.cjs",
     "performance:collect": "tsx scripts/performance/metrics.ts",
     "performance:check": "node scripts/performance/check.cjs",
-    "test:performance:config": "node --test tests/performance/config/environment.test.cjs",
+    "test:performance:config": "node --test tests/performance/config/environment.test.cjs tests/performance/config/coverage.test.cjs",
     "test:performance:exam": "tsx scripts/performance/exam-run.ts",
     "performance:exam-cleanup": "tsx scripts/performance/exam-run.ts cleanup"
   },

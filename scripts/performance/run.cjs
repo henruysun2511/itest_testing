@@ -6,20 +6,20 @@ dotenv.config({path:path.resolve('.env.test')});
 const {validateEnvironment}=require('../../config/performance/environment.cjs');
 const examCases=require('../../config/performance/exam-cases.cjs');
 const uiCases=require('../../config/performance/ui-cases.cjs');
-const supported={
-  'PT-PERF001-01':{file:'perf001-01.js',profiles:['lookup-5000','large-100000'],phases:[60,600,30]},
-  'PT-PERF001-02':{file:'perf001-02.js',profiles:['lookup-5000','large-100000'],phases:[120,900,60]},
-  'PT-PERF001-03':{file:'perf001-03.js',profiles:['large-100000'],phases:[60,600,30]},
-  'PT-PERF002-01':{file:'perf002-01.js',profiles:['login-500'],phases:[60,300,30]}
-};
+const supported=require('../../config/performance/base-cases.cjs');
+const mixedCases=require('../../config/performance/mixed-cases.cjs');
 const all=Array.from([7,7,4,5,5],(n,i)=>Array.from({length:n},(_,j)=>'PT-PERF00'+(i+1)+'-'+String(j+1).padStart(2,'0'))).flat();
 const args=process.argv.slice(2);
 if(args.includes('--list')){
-  for(const id of all)console.log(id,supported[id]?'script available; runtime not verified':examCases[id]?'exam workload available; evidence review required':uiCases[id]?'browser workload available; evidence review required':'NOT IMPLEMENTED');
+  for(const id of all)console.log(id,supported[id]?'script available; runtime not verified':examCases[id]?'exam workload available; evidence review required':uiCases[id]?'browser workload available; evidence review required':mixedCases[id]?'mixed workload available; evidence review required':'NOT IMPLEMENTED');
   process.exit(0);
 }
 const pos=args.indexOf('--case');
 const id=pos>=0?args[pos+1]:null;
+if(id&&mixedCases[id]){
+  const r=spawnSync(process.execPath,['--import','tsx','scripts/performance/mixed-file-run.ts'],{stdio:'inherit',env:process.env});
+  process.exit(r.status??2);
+}
 if(id&&uiCases[id]){
   const r=spawnSync(process.execPath,['--import','tsx','scripts/performance/ui-run.ts',id,...args.slice(pos+2)],{stdio:'inherit',env:process.env});
   process.exit(r.status??2);
@@ -29,8 +29,8 @@ if(id&&examCases[id]){
   process.exit(r.status??2);
 }
 if(!id||!supported[id]){
-  console.error('Select an implemented case: --case '+Object.keys(supported).join(' | '));
-  console.error('Full suite not implemented. Use --list for coverage.');
+  console.error('Select one case: --case PT-PERFxxx-xx. Use --list for all 28 registered workloads.');
+  console.error('Run cases sequentially with the required isolated fixture profile.');
   process.exit(2);
 }
 const selected=supported[id];
