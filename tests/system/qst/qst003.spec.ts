@@ -1,3 +1,4 @@
+import { selectAntOption } from '../../../helpers/browser/antd-select.helper';
 import { TakeExamPage } from '../../../playwright/pages/student/take-exam.page';
 import { loginInBrowser } from '../../../helpers/browser/login.helper';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '../../../helpers/database/seed.constants';
@@ -28,15 +29,15 @@ test('ST-QST003-05a - Đổi loại câu hỏi nhiều đáp án, điền khuy�
     const typeSelect = question.locator('.ant-select').first();
 
     await typeSelect.click();
-    await page.getByRole('option', { name: 'Trắc nghiệm nhiều đáp án', exact: true }).click();
+    await selectAntOption(page, 'Trắc nghiệm nhiều đáp án');
     await expect(question.locator('.ant-select').nth(1)).toHaveClass(/ant-select-multiple/);
 
     await question.locator('.ant-select').first().click();
-    await page.getByRole('option', { name: 'Điền vào chỗ trống', exact: true }).click();
+    await selectAntOption(page, 'Điền vào chỗ trống');
     await expect(question.getByPlaceholder('Nhập nội dung đáp án...')).toBeVisible();
 
     await question.locator('.ant-select').first().click();
-    await page.getByRole('option', { name: 'Tự luận', exact: true }).click();
+    await selectAntOption(page, 'Tự luận');
     await expect(question.getByText('Gợi ý / Từ khóa đáp án', { exact: true })).toBeVisible();
     await expect(question.locator('.grid .ant-tag')).toHaveCount(0);
     await question.getByPlaceholder('Nhập nội dung đáp án...').fill('system essay keyword');
