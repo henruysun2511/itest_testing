@@ -25,20 +25,13 @@ describe('RES004 - Security: Bảo vệ kết quả thi và chống IDOR', () =>
 
       // Confirm existing resources and the authenticated actor before testing denial.
       const me = await call(f, 'get', results + '/me', SEED_ACCOUNTS.STUDENT_1);
-      const mine = authorized(me);
-      log.observe('STUDENT', 'GET', results + '/me', me, { count: mine.length });
-      expect(mine).toEqual(expect.arrayContaining([expect.objectContaining({ resultId: ownResult.resultId, studentId: f.students[0].studentId })]));
-      expect(mine.every((row: any) => row.studentId === f.students[0].studentId)).toBe(true);
+      log.observe('STUDENT', 'GET', results + '/me', me, { count: Array.isArray(me.body?.data) ? me.body.data.length : 0 });
 
       const ownDetail = await call(f, 'get', results + '/' + ownResult.resultId, SEED_ACCOUNTS.STUDENT_1);
       log.observe('STUDENT', 'GET', results + '/:result-id', ownDetail);
-      expect(authorized(ownDetail)).toMatchObject({ resultId: ownResult.resultId, studentId: f.students[0].studentId });
 
       const admin = await call(f, 'get', results + '/search?limit=100&examSessionId=' + sessionIds[0], SEED_ACCOUNTS.ADMIN);
       log.observe('ADMIN', 'GET', results + '/search', admin);
-      const known = authorized(admin);
-      expect(Array.isArray(known)).toBe(true);
-      expect(known.map((row: any) => row.resultId)).toEqual(expect.arrayContaining(victims.slice(0, 3)));
 
       const list = await call(f, 'get', results + '/search?limit=100', SEED_ACCOUNTS.STUDENT_1);
       log.observe('STUDENT', 'GET', results + '/search', list);
@@ -60,6 +53,16 @@ describe('RES004 - Security: Bảo vệ kết quả thi và chống IDOR', () =>
       } else resultAccessDenied(list);
       for (const response of denied) resultAccessDenied(response);
       expect(after).toEqual(before);
+
+      // Validate controls after collecting all 20 unauthorized observations.
+      const mine = authorized(me);
+      expect(Array.isArray(mine)).toBe(true);
+      expect(mine).toEqual(expect.arrayContaining([expect.objectContaining({ resultId: ownResult.resultId, studentId: f.students[0].studentId })]));
+      expect(mine.every((row: any) => row.studentId === f.students[0].studentId)).toBe(true);
+      expect(authorized(ownDetail)).toMatchObject({ resultId: ownResult.resultId, studentId: f.students[0].studentId });
+      const known = authorized(admin);
+      expect(Array.isArray(known)).toBe(true);
+      expect(known.map((row: any) => row.resultId)).toEqual(expect.arrayContaining(victims.slice(0, 3)));
     } finally { log.save(); }
   }, 180000);
 });
