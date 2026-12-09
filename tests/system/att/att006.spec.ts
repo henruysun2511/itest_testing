@@ -1,10 +1,11 @@
 import { test, expect, enterExam } from '../../../playwright/fixtures/att.fixture';
+import { MonitorExamPage } from '../../../playwright/pages/teacher/monitor-exam.page';
 import { loginInBrowser } from '../../../helpers/browser/login.helper';
 import { SEED_PASSWORD } from '../../../helpers/database/seed.constants';
 
 const ago = (min: number) => new Date(Date.now() - min * 60000);
 
-test('ST-ATT006-02a - Giám thị tạm dừng lượt làm bài: màn sinh viên bị khóa, đồng hồ dừng', async ({ page, browser, att }) => {
+test('ST-ATT006-02a - Giám thị tạm dừng lượt làm bài: màn sinh viên bị khóa, đồng hồ dừng', async ({ page, actorPage, att }) => {
   test.setTimeout(330000);
   const set = await att.set([{ codes: ['101'], layout: [[3]], richOptions: true }]);
   const session = await att.session(set.examSetId, { duration: 60, date: ago(25) });
@@ -13,13 +14,13 @@ test('ST-ATT006-02a - Giám thị tạm dừng lượt làm bài: màn sinh viê
   const attempt = await att.attempt(session.examSessionId, sv, set.exams[0].examId, { status: 'DISCONNECTED', startTime: ago(20), lastResumedAt: ago(20), consumedTime: 0 });
   const ui = await enterExam(page, att, session, sv.username);
 
-  const teacherCtx = await browser.newContext();
-  const teacher = await teacherCtx.newPage();
+  const teacher = await actorPage();
   try {
     await test.step('GV01 mở màn giám sát, tạm dừng lượt của sinh viên A', async () => {
       await loginInBrowser(teacher, 'gv01', SEED_PASSWORD, 'teacher');
-      await teacher.goto('/teacher/examSession/monitorExam/' + session.examSessionId);
-      const card = teacher.locator('.ant-card').filter({ hasText: sv.studentCode }).first();
+      const monitor = new MonitorExamPage(teacher);
+      await monitor.open(session.examSessionId, session.examSessionCode);
+      const card = monitor.studentCard(sv.studentCode);
       await expect(card).toBeVisible({ timeout: 20000 });
       await card.getByRole('img', { name: 'pause-circle' }).click();
       await teacher.getByRole('button', { name: 'Xác nhận' }).click();
@@ -42,6 +43,6 @@ test('ST-ATT006-02a - Giám thị tạm dừng lượt làm bài: màn sinh viê
       }).toEqual({ clockAtPause: '≈40:00', clockFrozenFor3Minutes: true, notAutoSubmitted: true, dbStatus: 'PAUSE', consumedTimeAbout20Min: true });
     });
   } finally {
-    await teacherCtx.close();
+    await teacher.close();
   }
 });

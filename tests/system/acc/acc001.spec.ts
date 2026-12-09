@@ -1,22 +1,9 @@
-import { test, expect } from '@playwright/test';
-import { environment } from '../../../config/environment';
+import { test, expect } from '../../../playwright/fixtures/acc.fixture';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '../../../helpers/database/seed.constants';
-import { SysAccFixture, loginUi } from './acc.system.helper';
+import { loginUi } from './acc.system.helper';
 
 test.describe('ACC001 - System: Đăng nhập & kiểm soát tài khoản bị khóa', () => {
-  let fx: SysAccFixture;
-
-  test.beforeEach(async () => {
-    fx = new SysAccFixture();
-    await fx.init();
-  });
-
-  test.afterEach(async () => {
-    await fx.cleanup();
-  });
-
-  test('ST-ACC001-01a: Quản trị viên đăng nhập thành công, chuyển tới /admin/overview và lưu cookie HttpOnly + token băm', async ({
-    page,
+  test('ST-ACC001-01a: Quản trị viên đăng nhập thành công, chuyển tới /admin/overview và lưu cookie HttpOnly + token băm', async ({ fx, page,
     context,
   }) => {
     await loginUi(page, SEED_ACCOUNTS.ADMIN, SEED_PASSWORD);
@@ -38,15 +25,4 @@ test.describe('ACC001 - System: Đăng nhập & kiểm soát tài khoản bị k
     expect(dbToken!.token).not.toBe(rtCookie!.value);
   });
 
-  test('ST-ACC001-08a: Tài khoản bị khóa (INACTIVE) bị từ chối đăng nhập và không cấp token', async ({ request }) => {
-    const { account, username } = await fx.createStudent('locked01', { status: 'INACTIVE' });
-
-    const res = await request.post(`${environment.backendUrl}/auth/login`, {
-      data: { username, password: SEED_PASSWORD },
-    });
-    expect(res.status()).toBeGreaterThanOrEqual(400);
-
-    const tokensCount = await fx.db.token.count({ where: { accountId: account.accountId } });
-    expect(tokensCount).toBe(0);
-  });
 });

@@ -32,7 +32,10 @@ test('ST-ATT003-01 - Tự động lưu bản nháp khi chọn hoặc nhập đá
   await answerFirstDraft(page, ui);
   const res = await saved;
   expect(res.ok()).toBe(true);
-  await page.waitForTimeout(10500); // chu kỳ tự lưu 10 giây — chờ lần lưu chứa đủ đáp án mới nhất
+  await expect.poll(async () => {
+    const latest = await readDraft(att, session.examSessionId, sv.studentId);
+    return [latest[`qid:${q[0]}`], [...(latest[`qid:${q[1]}`] ?? [])].sort(), latest[`qid:${q[9]}`]?.content];
+  }, { timeout: 25000 }).toEqual(['A', ['A', 'C'], 'Kiểm thử hộp đen là...']);
 
   const draft = await readDraft(att, session.examSessionId, sv.studentId);
   expect(draft[`qid:${q[0]}`]).toBe('A');
@@ -41,6 +44,7 @@ test('ST-ATT003-01 - Tự động lưu bản nháp khi chọn hoặc nhập đá
   await page.getByRole('tab', { name: /PHẦN 1/ }).click();
   expect(await ui.isChosen(1, 'A')).toBe(true);
   expect(await ui.isChosen(2, 'C')).toBe(true);
+  await page.getByRole('tab', { name: /TỰ LUẬN/ }).click();
   await expect(page.locator('textarea').first()).toHaveValue('Kiểm thử hộp đen là...');
 });
 

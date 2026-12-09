@@ -1,20 +1,9 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../../playwright/fixtures/acc.fixture';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '../../../helpers/database/seed.constants';
-import { SysAccFixture, loginUi } from './acc.system.helper';
+import { loginUi } from './acc.system.helper';
 
 test.describe('ACC002 - System: Khóa tài khoản trên giao diện /admin/account', () => {
-  let fx: SysAccFixture;
-
-  test.beforeEach(async () => {
-    fx = new SysAccFixture();
-    await fx.init();
-  });
-
-  test.afterEach(async () => {
-    await fx.cleanup();
-  });
-
-  test('ST-ACC002-01a: Quản trị viên tắt công tắc trạng thái để khóa tài khoản và giữ nguyên sau reload', async ({ page }) => {
+  test('ST-ACC002-01a: Quản trị viên tắt công tắc trạng thái để khóa tài khoản và giữ nguyên sau reload', async ({ fx, page,}) => {
     const { account, username } = await fx.createStudent('test01');
 
     await loginUi(page, SEED_ACCOUNTS.ADMIN, SEED_PASSWORD);

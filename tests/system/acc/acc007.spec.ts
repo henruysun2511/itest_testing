@@ -1,21 +1,9 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../../playwright/fixtures/acc.fixture';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '../../../helpers/database/seed.constants';
-import { SysAccFixture, buildAccountsExcel, loginUi } from './acc.system.helper';
+import { buildAccountsExcel, loginUi } from './acc.system.helper';
 
 test.describe('ACC007 - System: Tạo hàng loạt tài khoản từ Excel', () => {
-  let fx: SysAccFixture;
-
-  test.beforeEach(async () => {
-    fx = new SysAccFixture();
-    await fx.init();
-  });
-
-  test.afterEach(async () => {
-    await fx.cleanup();
-  });
-
-  test('ST-ACC007-01a: Admin tải tệp Excel tạo 3 tài khoản Sinh viên thành công và đăng nhập được', async ({
-    page,
+  test('ST-ACC007-01a: Admin tải tệp Excel tạo 3 tài khoản Sinh viên thành công và đăng nhập được', async ({ fx, page,
     context,
   }) => {
     const rows = [101, 102, 103].map((n) => ({

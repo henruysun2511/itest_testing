@@ -1,21 +1,9 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../../playwright/fixtures/acc.fixture';
 import { SEED_PASSWORD } from '../../../helpers/database/seed.constants';
-import { SysAccFixture, loginUi } from './acc.system.helper';
+import { loginUi } from './acc.system.helper';
 
 test.describe('ACC006 - System: Đổi mật khẩu trên /student/profile', () => {
-  let fx: SysAccFixture;
-
-  test.beforeEach(async () => {
-    fx = new SysAccFixture();
-    await fx.init();
-  });
-
-  test.afterEach(async () => {
-    await fx.cleanup();
-  });
-
-  test('ST-ACC006-01: Sinh viên đổi mật khẩu thành công, mật khẩu cũ bị từ chối và mật khẩu mới đăng nhập được', async ({
-    page,
+  test('ST-ACC006-01: Sinh viên đổi mật khẩu thành công, mật khẩu cũ bị từ chối và mật khẩu mới đăng nhập được', async ({ fx, page,
     context,
   }) => {
     const { username } = await fx.createStudent('cp01', { password: SEED_PASSWORD });

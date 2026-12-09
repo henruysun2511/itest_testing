@@ -1,10 +1,11 @@
 import { test, expect, enterExam } from '../../../playwright/fixtures/att.fixture';
+import { MonitorExamPage } from '../../../playwright/pages/teacher/monitor-exam.page';
 import { loginInBrowser } from '../../../helpers/browser/login.helper';
 import { SEED_PASSWORD } from '../../../helpers/database/seed.constants';
 
-test('ST-ATT007-02 - Mất mạng quá 10 giây chuyển lượt sang Mất kết nối và báo giám thị', async ({ page, browser, context, att }) => {
+test('ST-ATT007-02 - Mất mạng quá 10 giây chuyển lượt sang Mất kết nối và báo giám thị', async ({ page, actorPage, context, att }) => {
   test.setTimeout(180000);
-  await att.redis.config('SET', 'notify-keyspace-events', 'Ex'); // tiền điều kiện hạ tầng (như ST-ATT007-01)
+  await att.setRedisConfig('notify-keyspace-events', 'Ex'); // tiền điều kiện hạ tầng (như ST-ATT007-01)
   const set = await att.set([{ codes: ['101'], layout: [[3]], richOptions: true }]);
   const session = await att.session(set.examSetId, { duration: 60 });
   const sv = att.students[0];
@@ -12,14 +13,14 @@ test('ST-ATT007-02 - Mất mạng quá 10 giây chuyển lượt sang Mất kế
   await enterExam(page, att, session, sv.username);
   const attempt = await att.db.examAttempt.findUniqueOrThrow({ where: { studentId_examSessionId: { studentId: sv.studentId, examSessionId: session.examSessionId } } });
 
-  const teacherCtx = await browser.newContext();
-  const teacher = await teacherCtx.newPage();
+  const teacher = await actorPage();
   try {
     await loginInBrowser(teacher, 'gv01', SEED_PASSWORD, 'teacher');
-    await teacher.goto('/teacher/examSession/monitorExam/' + session.examSessionId);
-    const card = teacher.locator('.ant-card').filter({ hasText: sv.studentCode }).first();
+    const monitor = new MonitorExamPage(teacher);
+    await monitor.open(session.examSessionId, session.examSessionCode);
+    const card = monitor.studentCard(sv.studentCode);
     await expect(card).toBeVisible({ timeout: 20000 });
-    await page.waitForTimeout(3000); // để heartbeat tạo khóa hiện diện
+    await expect.poll(() => att.redis.exists('exam:presence:' + attempt.examAttemptId), { timeout: 15000 }).toBe(1);
 
     await test.step('Ngắt mạng máy sinh viên 20 giây', async () => {
       await context.setOffline(true);
@@ -36,6 +37,6 @@ test('ST-ATT007-02 - Mất mạng quá 10 giây chuyển lượt sang Mất kế
     });
   } finally {
     await context.setOffline(false);
-    await teacherCtx.close();
+    await teacher.close();
   }
 });

@@ -1,20 +1,9 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../../../playwright/fixtures/acc.fixture';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '../../../helpers/database/seed.constants';
-import { SysAccFixture, loginUi } from './acc.system.helper';
+import { loginUi } from './acc.system.helper';
 
 test.describe('ACC003 - System: Thêm tài khoản Sinh viên qua /admin/account', () => {
-  let fx: SysAccFixture;
-
-  test.beforeEach(async () => {
-    fx = new SysAccFixture();
-    await fx.init();
-  });
-
-  test.afterEach(async () => {
-    await fx.cleanup();
-  });
-
-  test('ST-ACC003-01a: Admin thêm tài khoản Sinh viên thành công qua modal', async ({ page }) => {
+  test('ST-ACC003-01a: Admin thêm tài khoản Sinh viên thành công qua modal', async ({ fx, page,}) => {
     const username = `${fx.prefix}-svmoi01`;
     const studentCode = `26A4${fx.prefix.slice(-6)}`;
 
