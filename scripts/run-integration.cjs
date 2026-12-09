@@ -32,22 +32,19 @@ const jobs = [
   job('load-close', 'load', ['PERF004-02'], {PERF_CLOSE_200:'yes'}, {load:true}),
   job('evidence-draft', 'evidence', ['PERF002-02'], {PERF_EXTERNAL_EVIDENCE:'yes'}, {evidence:'DRAFT', files:['PERF_DRAFT_OK_JSONL']}),
   job('evidence-submit', 'evidence', ['PERF004-01'], {PERF_EXTERNAL_EVIDENCE:'yes'}, {evidence:'SUBMIT', files:['PERF_SUBMIT_OK_JSONL']}),
+  job('oauth', 'oauth', ['ACC001-02','ACC004-01','ACC004-02','ACC004-03'], {INTEGRATION_OAUTH_HARNESS:'yes'}, {fault:true}),
+  job('count-failure', 'harness', ['RES004-04'], {INTEGRATION_COUNT_HARNESS:'yes'}, {fault:true}),
+  job('sse-browser', 'browser', ['MON001-04','MON001-05'], {INTEGRATION_BROWSER_HARNESS:'yes'}, {browser:true}),
   job('registered-only', 'business', ['REG004-02'], {REG_REGISTERED_ONLY_CONFIRMED:'yes'}, {business:true}),
 ];
-const hardBlocked = [
-  ['IT-ACC001-02','Controlled Google OAuth callback harness required'],
-  ['IT-ACC004-01','Controlled Google OAuth callback harness required'],
-  ['IT-ACC004-02','Controlled Google OAuth callback harness required'],
-  ['IT-ACC004-03','Controlled Google OAuth callback/DB fault harness required'],
-  ['IT-MON001-04','Frontend/browser evidence required'],
-  ['IT-MON001-05','Frontend/browser evidence required'],
-  ['IT-RES004-04','Isolated Nest Prisma count fault harness required'],
-];
+const hardBlocked = [];
+
 const aliases = {
   fault: ['db-fault','redis-fault','transaction'],
   external: ['storage','gemini','cloudinary'],
+  harness: ['harness','oauth','browser'],
 };
-const groups = ['all','fault','db-fault','redis-fault','transaction','ai','external','storage','gemini','cloudinary','load','evidence','business'];
+const groups = ['all','fault','db-fault','redis-fault','transaction','ai','external','storage','gemini','cloudinary','load','evidence','business','harness','oauth','browser'];
 const flags = [...new Set(['ACC_DB_FAULT', ...jobs.flatMap(j => Object.keys(j.flags))])];
 const escape = s => s.replace(/[.*+?^$\{\}()|[\]\\]/g, '\\$&');
 const pattern = j => j.ids.map(id => 'IT-' + escape(id) + (id.includes(':') ? '' : '(?![0-9])')).join('|');
@@ -219,11 +216,12 @@ async function main() {
   if(options.includes('--list')) {
     if(group==='all'&&!only) console.log('default: ordinary Integration tests (conditional gates disabled)');
     for(const j of list) console.log(j.name+': '+fullIds(j).join(', '));
-    if(group==='all'&&!only) console.log('Hard-blocked (not executed): '+hardBlocked.map(x=>x[0]).join(', '));
+    if(group==='all'&&!only&&hardBlocked.length) console.log('Hard-blocked (not executed): '+hardBlocked.map(x=>x[0]).join(', '));
     return;
   }
   const dotenv=require('dotenv');
-  const env={...dotenv.parse(fs.readFileSync(path.join(root,'.env.test'))),...process.env};
+  const generated=path.join(root,'fixtures/integration/.local/fixtures.env');
+  const env={...(fs.existsSync(generated)?dotenv.parse(fs.readFileSync(generated)):{}),...dotenv.parse(fs.readFileSync(path.join(root,'.env.test'))),...process.env};
   const bePath=path.join(root,'../itest_be/.env');
   const be=fs.existsSync(bePath)?dotenv.parse(fs.readFileSync(bePath)):{};
   if(!env.ATT_BACKEND_LOG && fileExists('../itest_be/logs/app.log')) env.ATT_BACKEND_LOG='../itest_be/logs/app.log';
@@ -242,6 +240,14 @@ async function main() {
   for(const j of list) {
     const reasons=recoveryFailure.length?['Previous fault run left infrastructure unavailable; restore services before continuing.',...recoveryFailure]:checks(j,env,be,group);
     if(!reasons.length) reasons.push(...await readiness(env));
+    if(!reasons.length&&j.browser){
+      try{
+        const fe=new URL(env.FRONTEND_URL||'http://localhost:3001');
+        if(!['localhost','127.0.0.1','[::1]'].includes(fe.hostname)||fe.port!=='3001'||fe.protocol!=='http:') throw Error('Dedicated frontend required');
+        if(!(await socketReady(3001))) reasons.push('Local Frontend is unavailable on port 3001');
+        if(!fs.existsSync(require('@playwright/test').chromium.executablePath())) reasons.push('Install Chromium using npx playwright install chromium');
+      }catch{reasons.push('Local Frontend or Chromium is not configured');}
+    }
     if(reasons.length) { record({name:j.name,ids:fullIds(j),status:'BLOCKED',reasons}); continue; }
     record(runJest(childEnv(env,j),j,dir));
     if(j.fault) recoveryFailure=await waitForRecovery(env,j.docker);
