@@ -25,7 +25,8 @@ function handlingService() {
   const examSessionService = { findStatusById: jest.fn().mockResolvedValue('IN_PROGRESS') };
   const teacherService = { isTeacherAssignedToSession: jest.fn().mockResolvedValue(true) };
   const attemptService = {
-    findByStudentIdAndExamSessionId: jest.fn().mockResolvedValue({ examAttemptId: 'att-01', status: 'IN_PROGRESS' }),
+    findByStudentIdAndExamSessionId: jest.fn().mockResolvedValue({ examAttemptId: '550e8400-e29b-41d4-a716-446655440010', status: 'IN_PROGRESS' }),
+    finalizeSuspendedAttempt: jest.fn().mockResolvedValue(undefined),
   };
   const service = new ExamSessionHandlingService(
     repo as any, prisma as any, sse as any, examSessionService as any, teacherService as any, attemptService as any,
@@ -44,14 +45,14 @@ describe('MON004 - Unit Tests (FR-MON-004: Xử lý vi phạm)', () => {
       const { service, examSessionService, teacherService, attemptService, prisma } = handlingService();
       examSessionService.findStatusById.mockResolvedValue(status);
 
-      await expect(service.create('att-01', dto(), 'acc-gv01')).rejects.toThrow(new BadRequestException(SAFE_MESSAGES.ACCESS_DENIED));
+      await expect(service.create('550e8400-e29b-41d4-a716-446655440010', dto(), 'acc-gv01')).rejects.toThrow(new BadRequestException(SAFE_MESSAGES.ACCESS_DENIED));
       expect(teacherService.isTeacherAssignedToSession).not.toHaveBeenCalled();
       expect(attemptService.findByStudentIdAndExamSessionId).not.toHaveBeenCalled();
       expect(prisma.$transaction).not.toHaveBeenCalled();
     }
 
     const { service, teacherService } = handlingService();
-    await service.create('att-01', dto(), 'acc-gv01');
+    await service.create('550e8400-e29b-41d4-a716-446655440010', dto(), 'acc-gv01');
     expect(teacherService.isTeacherAssignedToSession).toHaveBeenCalled();
   });
 
@@ -59,7 +60,7 @@ describe('MON004 - Unit Tests (FR-MON-004: Xử lý vi phạm)', () => {
     const { service, teacherService, attemptService, prisma } = handlingService();
     teacherService.isTeacherAssignedToSession.mockResolvedValue(false);
 
-    await expect(service.create('att-01', dto(), 'acc-gv02')).rejects.toThrow(new ForbiddenException(SAFE_MESSAGES.ACCESS_DENIED));
+    await expect(service.create('550e8400-e29b-41d4-a716-446655440010', dto(), 'acc-gv02')).rejects.toThrow(new ForbiddenException(SAFE_MESSAGES.ACCESS_DENIED));
     expect(teacherService.isTeacherAssignedToSession).toHaveBeenCalledWith('acc-gv02', 'ses-01');
     expect(attemptService.findByStudentIdAndExamSessionId).not.toHaveBeenCalled();
     expect(prisma.$transaction).not.toHaveBeenCalled();
@@ -69,23 +70,28 @@ describe('MON004 - Unit Tests (FR-MON-004: Xử lý vi phạm)', () => {
     const { service, attemptService, prisma } = handlingService();
     attemptService.findByStudentIdAndExamSessionId.mockResolvedValue(null);
 
-    await expect(service.create('att-01', dto(), 'acc-gv01')).rejects.toThrow(new NotFoundException('Thí sinh không thuộc ca thi này'));
+    await expect(service.create('550e8400-e29b-41d4-a716-446655440010', dto(), 'acc-gv01')).rejects.toThrow(new NotFoundException('Thí sinh không thuộc ca thi này'));
     expect(prisma.$transaction).not.toHaveBeenCalled();
   });
 
   it('UT-MON004-04: Loại quyết định ánh xạ đúng trạng thái lượt thi', async () => {
     const cases: Array<[string, string | null]> = [
-      ['STOP_FOR_SESSION_TRANSFER', 'TRANSFERRED'], ['SUSPENSION', 'COMPLETED'], ['WARNING', null], ['REPRIMAND', null],
+      ['STOP_FOR_SESSION_TRANSFER', 'TRANSFERRED'], ['SUSPENSION', null], ['WARNING', null], ['REPRIMAND', null],
     ];
     for (const [type, nextStatus] of cases) {
-      const { service, tx } = handlingService();
-      await service.create('att-01', dto(type), 'acc-gv01');
+      const { service, tx, attemptService } = handlingService();
+      await service.create('550e8400-e29b-41d4-a716-446655440010', dto(type), 'acc-gv01');
 
       expect(tx.examSessionHandling.create).toHaveBeenCalledTimes(1);
       if (nextStatus) {
-        expect(tx.examAttempt.update).toHaveBeenCalledWith({ where: { examAttemptId: 'att-01' }, data: { status: nextStatus } });
+        expect(tx.examAttempt.update).toHaveBeenCalledWith({ where: { examAttemptId: '550e8400-e29b-41d4-a716-446655440010' }, data: { status: nextStatus } });
       } else {
         expect(tx.examAttempt.update).not.toHaveBeenCalled();
+      }
+      if (type === 'SUSPENSION') {
+        expect(attemptService.finalizeSuspendedAttempt).toHaveBeenCalledWith(
+          'ses-01', expect.objectContaining({ examAttemptId: '550e8400-e29b-41d4-a716-446655440010' }),
+        );
       }
     }
   });
@@ -93,7 +99,7 @@ describe('MON004 - Unit Tests (FR-MON-004: Xử lý vi phạm)', () => {
   it('UT-MON004-05: Lưu quyết định WARNING đủ dữ liệu, thông báo thí sinh sau khi commit', async () => {
     const { service, tx, sse } = handlingService();
 
-    const result = await service.create('att-01', dto('WARNING'), 'acc-gv01');
+    const result = await service.create('550e8400-e29b-41d4-a716-446655440010', dto('WARNING'), 'acc-gv01');
 
     expect(tx.examSessionHandling.create).toHaveBeenCalledWith({
       data: { reason: 'Sử dụng điện thoại', studentId: 'stu-01', examSessionId: 'ses-01', createdBy: 'acc-gv01', type: 'WARNING' },
@@ -111,7 +117,7 @@ describe('MON004 - Unit Tests (FR-MON-004: Xử lý vi phạm)', () => {
     const p2025 = new Prisma.PrismaClientKnownRequestError('Record to update not found', { code: 'P2025', clientVersion: '6.19.2' });
     tx.examAttempt.update.mockRejectedValue(p2025);
 
-    const err = await service.create('att-01', dto('SUSPENSION'), 'acc-gv01').catch((e) => e);
+    const err = await service.create('550e8400-e29b-41d4-a716-446655440010', dto('STOP_FOR_SESSION_TRANSFER'), 'acc-gv01').catch((e) => e);
     expect(err).toBeInstanceOf(Prisma.PrismaClientKnownRequestError);
     expect(err.code).toBe('P2025');
     expect(tx.examSessionHandling.create).toHaveBeenCalledTimes(1);
@@ -121,10 +127,9 @@ describe('MON004 - Unit Tests (FR-MON-004: Xử lý vi phạm)', () => {
   it('UT-MON004-07: Mã lượt thi trên đường dẫn phải thuộc đúng thí sinh/ca thi (BR-MON-004-03)', async () => {
     const { service, tx } = handlingService();
 
-    const err = await service.create('att-99', dto('STOP_FOR_SESSION_TRANSFER'), 'acc-gv01').catch((e) => e);
+    const err = await service.create('550e8400-e29b-41d4-a716-446655440099', dto('STOP_FOR_SESSION_TRANSFER'), 'acc-gv01').catch((e) => e);
 
-    expect(err).toBeInstanceOf(HttpException);
-    expect([BadRequestException, ForbiddenException].some((E) => err instanceof E)).toBe(true);
+    expect(err).toBeInstanceOf(NotFoundException);
     expect(tx.examAttempt.update).not.toHaveBeenCalled();
   });
 
@@ -138,7 +143,7 @@ describe('MON004 - Unit Tests (FR-MON-004: Xử lý vi phạm)', () => {
         .find((e) => e.property === prop)?.constraints;
 
     expect(await constraintsOf({ ...valid, reason: '' }, 'reason')).toHaveProperty('isNotEmpty');
-    expect(await constraintsOf({ ...valid, reason: ' ' }, 'reason')).toBeUndefined(); // lệch DR-MON-004-02 — cần xác nhận
+    expect(await constraintsOf({ ...valid, reason: ' ' }, 'reason')).toHaveProperty('matches');
     for (const type of ['EXPEL', 'warning']) expect(await constraintsOf({ ...valid, type }, 'type')).toHaveProperty('isEnum');
     expect(await constraintsOf({ ...valid, studentId: 'abc' }, 'studentId')).toHaveProperty('isUuid');
     const { examSessionId: _omit, ...withoutSession } = valid;
@@ -223,9 +228,9 @@ describe('MON004 - Unit Tests (FR-MON-004: Xử lý vi phạm)', () => {
     for (const status of ['COMPLETED', 'TRANSFERRED']) {
       for (const type of ['STOP_FOR_SESSION_TRANSFER', 'SUSPENSION']) {
         const { service, attemptService, tx } = handlingService();
-        attemptService.findByStudentIdAndExamSessionId.mockResolvedValue({ examAttemptId: 'att-01', status });
+        attemptService.findByStudentIdAndExamSessionId.mockResolvedValue({ examAttemptId: '550e8400-e29b-41d4-a716-446655440010', status });
 
-        await expect(service.create('att-01', dto(type), 'acc-gv01')).rejects.toThrow();
+        await expect(service.create('550e8400-e29b-41d4-a716-446655440010', dto(type), 'acc-gv01')).rejects.toThrow();
         expect(tx.examAttempt.update).not.toHaveBeenCalled();
       }
     }

@@ -21,8 +21,9 @@ function registrationService() {
 }
 describe('REG / 001 — Kiểm thử đơn vị', () => {
   it('UT-REG001-01: kiểm tra ca ở trạng thái NOT_STARTED và tạo danh sách đăng ký một lần', async () => {
-    const { service, repo, session } = registrationService();
+    const { service, repo, session, students } = registrationService();
     const rows = [{ studentCode: 'SV001', fullName: 'Nguyen An', candidateNumber: '01', dateOfBirth: '2000-01-01' }, { studentCode: 'SV002', fullName: 'Tran Binh', candidateNumber: '02', dateOfBirth: '' }] as CreateExamRegistrationDto[];
+    students.getExistingStudentCodes.mockResolvedValue([{ studentCode: 'SV001' }, { studentCode: 'SV002' }]);
     repo.createMany.mockResolvedValue({ count: 2 });
     await expect(service.createMany(sessionId, rows)).resolves.toEqual({ count: 2 });
     expect(session.ensureExamSessionValid).toHaveBeenCalledWith(sessionId, 'NOT_STARTED');

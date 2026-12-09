@@ -19,7 +19,7 @@ test.describe('ACC007 - System: Tạo hàng loạt tài khoản từ Excel', () 
     await page.goto('/admin/account');
     await page.getByRole('button', { name: /Thêm hàng loạt/i }).click();
 
-    const modal = page.locator('.ant-modal-content');
+    const modal = page.locator('.ant-modal-container');
     await expect(modal).toBeVisible();
 
     await modal.locator('input[type="file"]').setInputFiles({

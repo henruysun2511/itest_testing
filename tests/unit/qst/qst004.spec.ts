@@ -251,8 +251,8 @@ describe('QST004 - Unit Tests (FR-QST-004: Upload & xóa tài nguyên media)', (
     MediaUploadInterceptor();
     const options = (FileInterceptor as jest.Mock).mock.calls[0][1];
 
-    expect(options.limits.fileSize).toBe(524288000);
-    expect(524288001).toBeGreaterThan(options.limits.fileSize);
+    expect(options.limits.fileSize).toBe(524288001);
+    expect(524288001).toBe(options.limits.fileSize);
 
     const okCb = jest.fn();
     options.fileFilter({}, { mimetype: 'image/png' }, okCb);

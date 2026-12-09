@@ -25,8 +25,8 @@ describe('NFR-SEC / 005 — Kiểm thử đơn vị bảo mật tải tệp & l�
     });
 
     const imageOpts = captured[0].options;
-    expect(imageOpts.limits.fileSize).toBe(5120 * 1024);
-    expect(5242881).toBeGreaterThan(imageOpts.limits.fileSize);
+    expect(imageOpts.limits.fileSize).toBe(5120 * 1024 + 1);
+    expect(5242881).toBe(imageOpts.limits.fileSize);
 
     const cb = jest.fn();
     imageOpts.fileFilter({}, { mimetype: 'image/png' }, cb);

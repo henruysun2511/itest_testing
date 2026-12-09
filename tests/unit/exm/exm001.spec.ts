@@ -101,7 +101,7 @@ describe('EXM001 - Unit Tests (FR-EXM-001: Quản lý bộ đề)', () => {
       sortBy: 'createdAt',
       sortOrder: 'desc',
     } as any);
-    expect(findMany.mock.calls[0][0].where).toEqual({});
+    expect(findMany.mock.calls[0][0].where).toEqual({ deletedAt: null });
 
     await repository.findMany({
       search: 'Toán',
@@ -112,6 +112,7 @@ describe('EXM001 - Unit Tests (FR-EXM-001: Quản lý bộ đề)', () => {
     } as any);
     expect(findMany.mock.calls[1][0].where).toEqual({
       OR: [{ name: { contains: 'Toán', mode: 'insensitive' } }],
+      deletedAt: null,
     });
   });
 

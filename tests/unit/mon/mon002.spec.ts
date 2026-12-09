@@ -200,7 +200,7 @@ describe('MON002 - Unit Tests (FR-MON-002: Xác thực khuôn mặt định kỳ
 
     expect(queue.add).toHaveBeenCalledTimes(1);
     expect(queue.add).toHaveBeenCalledWith('face-verification', payload, {
-      attempts: 2, backoff: { type: 'fixed', delay: 3000 }, removeOnComplete: true, removeOnFail: 50,
+      attempts: 2, backoff: { type: 'fixed', delay: 3000 }, removeOnComplete: true, removeOnFail: true,
     });
   });
 

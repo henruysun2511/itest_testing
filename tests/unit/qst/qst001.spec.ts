@@ -8,6 +8,7 @@ import { ExamShuffleHelper } from 'shared/helpers';
 function createExamServiceHarness() {
   const examRepo = {
     findDetailById: jest.fn(),
+    findExamCodeByAttemptId: jest.fn().mockResolvedValue(null),
     findById: jest.fn(),
     updateById: jest.fn(),
     findManyByExamSetId: jest.fn(),
@@ -144,6 +145,7 @@ describe('QST001 - Unit Tests (FR-QST-001: Xem chi tiết đề thi)', () => {
       examId: true,
       title: true,
       examSetId: true,
+      examCodes: true,
       parts: {
         orderBy: { partIndex: 'asc' },
         select: {
@@ -157,6 +159,7 @@ describe('QST001 - Unit Tests (FR-QST-001: Xem chi tiết đề thi)', () => {
               groupId: true,
               groupIndex: true,
               instruction: true,
+              mediaUrls: true,
               questions: {
                 orderBy: { questionNumber: 'asc' },
                 select: {

@@ -93,7 +93,7 @@ describe('NFR-SEC / 009 — Kiểm thử đơn vị kiểm soát đặc quyền,
     const sse = { notifySessionHandlingEvent: jest.fn() };
     const sessionSvc = { findStatusById: jest.fn() };
     const teacherSvc = { isTeacherAssignedToSession: jest.fn() };
-    const attemptSvc = { findByStudentIdAndExamSessionId: jest.fn() };
+    const attemptSvc = { findByStudentIdAndExamSessionId: jest.fn(), finalizeSuspendedAttempt: jest.fn().mockResolvedValue(undefined) };
 
     const service = new ExamSessionHandlingService(
       {} as any,
@@ -106,27 +106,27 @@ describe('NFR-SEC / 009 — Kiểm thử đơn vị kiểm soát đặc quyền,
     const dto = { examSessionId: 'CS01', studentId: 'ST1', type: ProctoringHandleType.SUSPENSION, reason: 'Sử dụng tài liệu' };
 
     sessionSvc.findStatusById.mockResolvedValueOnce(ExamSessionStatus.FINISHED);
-    await expect(service.create('A1', dto, 'gv1')).rejects.toThrow(new BadRequestException(SAFE_MESSAGES.ACCESS_DENIED));
+    await expect(service.create('550e8400-e29b-41d4-a716-446655440010', dto, 'gv1')).rejects.toThrow(new BadRequestException(SAFE_MESSAGES.ACCESS_DENIED));
 
     sessionSvc.findStatusById.mockResolvedValue(ExamSessionStatus.IN_PROGRESS);
     teacherSvc.isTeacherAssignedToSession.mockResolvedValueOnce(false);
-    await expect(service.create('A1', dto, 'gv1')).rejects.toThrow(new ForbiddenException(SAFE_MESSAGES.ACCESS_DENIED));
+    await expect(service.create('550e8400-e29b-41d4-a716-446655440010', dto, 'gv1')).rejects.toThrow(new ForbiddenException(SAFE_MESSAGES.ACCESS_DENIED));
 
     teacherSvc.isTeacherAssignedToSession.mockResolvedValue(true);
     attemptSvc.findByStudentIdAndExamSessionId.mockResolvedValueOnce(null);
-    await expect(service.create('A1', dto, 'gv1')).rejects.toThrow(
+    await expect(service.create('550e8400-e29b-41d4-a716-446655440010', dto, 'gv1')).rejects.toThrow(
       new NotFoundException('Thí sinh không thuộc ca thi này')
     );
 
-    attemptSvc.findByStudentIdAndExamSessionId.mockResolvedValue({ examAttemptId: 'A1' });
-    await service.create('A1', dto, 'gv1');
-    expect(tx.examAttempt.update).toHaveBeenCalledWith({
-      where: { examAttemptId: 'A1' },
-      data: { status: 'COMPLETED' },
+    attemptSvc.findByStudentIdAndExamSessionId.mockResolvedValue({ examAttemptId: '550e8400-e29b-41d4-a716-446655440010' });
+    await service.create('550e8400-e29b-41d4-a716-446655440010', dto, 'gv1');
+    expect(tx.examAttempt.update).not.toHaveBeenCalled();
+    expect(attemptSvc.finalizeSuspendedAttempt).toHaveBeenCalledWith('CS01', {
+      examAttemptId: '550e8400-e29b-41d4-a716-446655440010',
     });
 
     tx.examAttempt.update.mockClear();
-    await expect(service.create('A9', dto, 'gv1')).rejects.toThrow();
+    await expect(service.create('550e8400-e29b-41d4-a716-446655440099', dto, 'gv1')).rejects.toThrow();
     expect(tx.examAttempt.update).not.toHaveBeenCalled();
   });
 

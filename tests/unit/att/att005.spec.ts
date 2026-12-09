@@ -16,7 +16,7 @@ const inProgressAttempt = (overrides: Record<string, unknown> = {}) => ({
   examAttemptId: 'att-1',
   examId: 'exam-1',
   status: 'IN_PROGRESS',
-  examSession: { status: 'IN_PROGRESS' },
+  examSession: { status: 'IN_PROGRESS', date: new Date('2026-12-09T10:00:00Z'), duration: 60 },
   ...overrides,
 });
 

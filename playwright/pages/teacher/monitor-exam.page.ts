@@ -13,7 +13,7 @@ export class MonitorExamPage {
     return response;
   }
   studentCard(code: string) {
-    return this.page.locator('.ant-card').filter({ has: this.page.getByText(code, { exact: true }) });
+    return this.page.locator('[data-testid^="exam-attempt-"]').filter({ has: this.page.getByText(code, { exact: true }) });
   }
   async fraudLog() {
     await this.page.getByRole('tab', { name: /Nhật ký vi phạm/ }).click();

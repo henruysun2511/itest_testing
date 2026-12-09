@@ -139,7 +139,7 @@ describe('EXM003 - Unit Tests (FR-EXM-003: Trộn mã đề, kiểm tra mã đ�
   });
 
   it('UT-EXM003-04: ExamService.getExamContent từ chối đề không tồn tại và xáo trộn theo seed att-1 khi đề tồn tại', async () => {
-    const examRepo = { findDetailById: jest.fn() };
+    const examRepo = { findDetailById: jest.fn(), findExamCodeByAttemptId: jest.fn().mockResolvedValue(null) };
     const service = new ExamService(
       examRepo as any,
       {} as any,

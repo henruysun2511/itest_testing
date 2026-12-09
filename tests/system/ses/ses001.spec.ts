@@ -13,7 +13,7 @@ test('ST-SES001-01 - Quản trị viên tạo ca thi hợp lệ', async ({ page,
   const setName = ses.prefix + ' Kiểm thử phần mềm – Cuối kỳ';
   await ses.db.examSet.update({ where: { examSetId: set.examSetId }, data: { name: setName } });
   const original = new Date('2026-12-20T07:00:00+07:00');
-  const future = new Date(Date.now() + 2 * 86400000 + 7 * 3600000).toISOString().slice(0,10);
+  const future = new Date(Date.now() + 2 * 86400000 + 7 * 3600000).toISOString().slice(0, 10);
   const date = original.getTime() > Date.now() + 86400000 ? original : new Date(future + 'T07:00:00+07:00');
   const dateLabel = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -37,8 +37,10 @@ test('ST-SES001-01 - Quản trị viên tạo ca thi hợp lệ', async ({ page,
   });
   await test.step('Kiểm tra PostgreSQL và đáp án hai đề trong Redis', async () => {
     const saved = await ses.db.examSession.findUniqueOrThrow({ where: { examSessionCode: code } });
-    expect(saved).toMatchObject({ examSetId: set.examSetId, status: 'NOT_STARTED', room: 'P.A101',
-      duration: 90, isCameraRequired: true, createdBy: ses.admin });
+    expect(saved).toMatchObject({
+      examSetId: set.examSetId, status: 'NOT_STARTED', room: 'P.A101',
+      duration: 90, isCameraRequired: true, createdBy: ses.admin
+    });
     // UI currently exposes date only. Do not silently drop the original 07:00 requirement.
     expect.soft(saved.date.toISOString(), 'Giờ bắt đầu theo thiết kế: 07:00 UTC+7').toBe(date.toISOString());
     for (const exam of set.exams) {

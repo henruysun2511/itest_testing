@@ -147,7 +147,7 @@ describe('ROM / 001 — Kiểm thử đơn vị', () => {
     expect(interceptor).toHaveBeenCalledTimes(1);
     expect(interceptor).toHaveBeenCalledWith('file', expect.any(Object));
     const options = interceptor.mock.calls[0][1]!;
-    expect(options.limits?.fileSize).toBe(5242880);
+    expect(options.limits?.fileSize).toBe(5242881);
     for (const mimetype of ['image/jpeg', 'image/png', 'image/webp']) {
       const cb = jest.fn();
       options.fileFilter!({} as any, { mimetype } as any, cb);

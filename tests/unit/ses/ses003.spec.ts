@@ -20,7 +20,7 @@ function makeService() {
 describe('SES003 - vào thi, khóa ca và thời lượng', () => {
   afterEach(() => { jest.useRealTimers(); jest.restoreAllMocks(); });
   it('UT-SES003-01: từ chối khi yêu cầu camera nhưng không gửi ảnh', async () => {
-    const { service, repo } = makeService(); repo.findDetailWithStudent.mockResolvedValue({ status: 'IN_PROGRESS', isCameraRequired: true, examRegistrations: [{ studentCode: 'S1', status: 'REGISTERED', isAccessGranted: true }], examAttempts: [] });
+    const { service, repo } = makeService(); repo.findDetailWithStudent.mockResolvedValue({ status: 'IN_PROGRESS', isCameraRequired: true, examDetail: { parts: [], examCodes: ['A'] }, examRegistrations: [{ studentCode: 'S1', status: 'REGISTERED', isAccessGranted: true }], examAttempts: [] });
     await expect(service.joinExamSession('s1', { accountId: 'a1', numberCode: 'u1', ip: '127.0.0.1' } as any)).rejects.toThrow('Ảnh xác thực khuôn mặt là bắt buộc');
   });
   it('UT-SES003-02: xử lý ảnh chưa đăng ký, không khớp và khớp', async () => {

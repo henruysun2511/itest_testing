@@ -18,6 +18,7 @@ function createMockExamSessionService() {
     examSessionTeacher: { createMany: jest.fn() },
   };
   const prisma = {
+    examSessionTeacher: { findMany: jest.fn().mockResolvedValue([]) },
     $transaction: jest.fn(async (cb: (client: typeof tx) => Promise<unknown>) => cb(tx)),
   };
   const profileService = {};

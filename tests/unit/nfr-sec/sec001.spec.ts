@@ -92,7 +92,7 @@ describe('NFR-SEC / 001 — Kiểm thử đơn vị xác thực JWT, Google OAut
     await expect(service.refreshToken('raw-rt')).rejects.toThrow(new UnauthorizedException('Token đã hết hạn'));
 
     authRepo.findTokenByAccountIdAndToken.mockResolvedValueOnce({ token: hashToken('raw-rt') });
-    accountService.findById.mockResolvedValueOnce({ accountId: 'a1', roleId: 'r-sv', password: 'hash' });
+    accountService.findById.mockResolvedValueOnce({ accountId: 'a1', roleId: 'r-sv', password: 'hash', status: 'ACTIVE' });
     roleService.getRoleNameByRoleId.mockResolvedValueOnce('STUDENT');
     await expect(service.refreshToken('raw-rt')).resolves.toEqual({ accessToken: 'signed-token' });
   });

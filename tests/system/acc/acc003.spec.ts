@@ -13,7 +13,8 @@ test.describe('ACC003 - System: Thêm tài khoản Sinh viên qua /admin/account
     await page.goto('/admin/account');
     await page.getByRole('button', { name: 'Thêm tài khoản' }).click();
 
-    const modal = page.locator('.ant-modal-content');
+    console.log('Modal DOM after click:', await page.evaluate(() => Array.from(document.querySelectorAll('[class*="modal"]')).map((el) => ({ tag: el.tagName, className: (el as HTMLElement).className, style: (el as HTMLElement).style.cssText }))));
+    const modal = page.locator('.ant-modal-container');
     await expect(modal).toBeVisible();
 
     await modal.getByPlaceholder('Nhập tên đăng nhập...').fill(username);

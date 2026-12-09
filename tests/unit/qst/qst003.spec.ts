@@ -130,10 +130,10 @@ describe('QST003 - Unit Tests (FR-QST-003: Tạo phần thi, nhóm câu hỏi & 
 
     const createdGroups = await (service as any).insertQuestionGroups(tx, 'part-1', questionGroups);
     expect(tx.questionGroup.create).toHaveBeenNthCalledWith(1, {
-      data: { partId: 'part-1', instruction: 'Nhóm A', groupIndex: 1 },
+      data: { partId: 'part-1', instruction: 'Nhóm A', groupIndex: 1, mediaUrls: [] },
     });
     expect(tx.questionGroup.create).toHaveBeenNthCalledWith(2, {
-      data: { partId: 'part-1', instruction: '', groupIndex: 2 },
+      data: { partId: 'part-1', instruction: '', groupIndex: 2, mediaUrls: [] },
     });
 
     const questionIdMap = new Map<string, string>();

@@ -118,7 +118,7 @@ describe('MON003 - Unit Tests (FR-MON-003: Ghi nhận hành vi vi phạm)', () =
       expect(c).toHaveProperty('isEnum');
     }
     const extra = (await errorsOf({ fraudType: 'TAB_SWITCHING', occurredAt: '2026-03-14T01:30:00.000Z' })).find((e) => e.property === 'occurredAt');
-    expect(extra?.constraints).toEqual({ whitelistValidation: 'property occurredAt should not exist' });
+    expect(extra).toBeUndefined(); // occurredAt is supported as an optional client timestamp
   });
 
   it('UT-MON003-07: Heartbeat xử lý IP thay đổi, cùng IP, khóa mới; đổi IP chỉ ghi 1 vi phạm', async () => {
