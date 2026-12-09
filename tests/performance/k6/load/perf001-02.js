@@ -3,7 +3,7 @@ import { performanceTrendStats } from '../../../../config/k6/thresholds.js';
 import { accounts, data, login, token, verifyTokenLifetime, get, page, stages, phase, lookupMetrics, recordLookup, random, delay, summary } from '../../../../helpers/performance/k6/common.js';
 
 if(!['lookup-5000','large-100000'].includes(data.profile))throw new Error('Lookup fixture required');
-const ids={accounts:'accountId',sessions:'examSessionId',results:'resultId',registrations:'examRegistrationId',exams:'examId'};
+const ids={accounts:'accountId',sessions:'examSessionId',results:'resultId',registrations:'studentCode',exams:'examId'};
 const users=accounts('staff',200);
 if(!data.examSessionId||!data.examSetId)throw new Error('Missing registration/session fixture IDs');
 const routes={

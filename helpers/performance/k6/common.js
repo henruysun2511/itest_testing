@@ -7,7 +7,7 @@ import { lookupThresholds } from '../../../config/k6/thresholds.js';
 import encoding from 'k6/encoding';
 
 const base = (__ENV.PERF_API_URL || '').replace(/\/$/, '');
-const local=/^http:\/\/(?:localhost|127\.0\.0\.1|\[::1\]):3000\/api\/v1$/.test(base);
+const local=/^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\]):3000\/api\/v1$/.test(base);
 const remote=/^https?:\/\/(?:(?:10|192\.168|172\.(?:1[6-9]|2[0-9]|3[01]))\.[0-9.]+|[a-z0-9.-]+\.test)(?::[0-9]+)?\/api\/v1$/i.test(base);
 if (__ENV.PERF_ALLOW_LOAD !== 'YES' || !(local || (remote && __ENV.PERF_ALLOW_REMOTE==='YES' && __ENV.PERF_ALLOWED_API_URL===base))) {
   throw new Error('Dedicated test API and explicit allowlist required');
@@ -106,7 +106,7 @@ export function summary(caseId, result, steadySeconds) {
   const throughput = {};
   for(const name of Object.keys(metrics)) {
     if(name.startsWith('perf_') && name.endsWith('_requests'))
-      throughput[name] = metrics[name].values.count / steadySeconds;
+      throughput[name] = metrics[name].values.count / (name==='perf_login_ramp_requests'?60:name==='perf_login_down_requests'?30:steadySeconds);
   }
   const successThroughput={};
   for(const name of Object.keys(metrics)){

@@ -28,7 +28,10 @@
     "security:report": "tsx scripts/security-report.ts report",
     "performance:seed": "tsx scripts/performance/seed.ts seed",
     "performance:cleanup": "tsx scripts/performance/seed.ts cleanup",
-    "test:performance": "node scripts/performance/run.cjs"
+    "test:performance": "node scripts/performance/run.cjs",
+    "performance:collect": "tsx scripts/performance/metrics.ts",
+    "performance:check": "node scripts/performance/check.cjs",
+    "test:performance:config": "node --test tests/performance/config/environment.test.cjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.50.1",

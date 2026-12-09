@@ -95,6 +95,7 @@ async function seed(){
   console.log('Performance fixture ready: 100000 students/results, '+sessionCount+' sessions, 200 admins.');
 }
 async function main(){
+  if(existsSync(path.join(dir,'active-run.json')))throw new Error('Performance run active (or stale lock); verify runner stopped before removing lock');
   if(process.argv[2]==='cleanup')await clean();
   else if(process.argv[2]==='seed')await seed();
   else throw new Error('Use seed or cleanup');

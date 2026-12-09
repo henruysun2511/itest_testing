@@ -1,43 +1,67 @@
-# Performance Testing – implementation increment 1
+# Performance testing – four implemented workload scripts (review required)
 
-Source: 06_Performance_Test_Cases_Template.xlsx. 28 original IDs are preserved.
-This increment adds executable k6 workloads for PT-PERF001-01, PT-PERF001-02, PT-PERF001-03 and PT-PERF002-01.
-It does not claim the remaining 24 cases are implemented or that any case has passed.
-The existing smoke script, Jest suites and Playwright configuration are unchanged.
+Source: 06_Performance_Test_Cases_Template.xlsx. This refactor covers PT-PERF001-01, -02, -03 and PT-PERF002-01. The other 24 cases are not implemented. No case is accepted until run and all required evidence reviewed. Existing integration, security, system and smoke suites are unchanged.
 
-## Prerequisites
+## Environment and profiles
 
-Use a disposable, dedicated test database at local port 5433 / itest_test, backend at port 3000 /api/v1, Redis test, and the existing BE workspace ../itest_be with generated Prisma client and dependencies. Existing roles and a department must be seeded. Do not run against production. Install k6 CLI independently. The initial data seeder creates 100,000 synthetic students, results and registrations, 5,000 sessions, 200 admin accounts and a lookup exam. It is for lookup/login workloads, NOT a valid exam-taking dataset. It uses namespaced fixtures and does not reset shared data. Run only on a separate performance environment, not alongside other test suites. Ensure sufficient disk space. If a seed fails, run cleanup before retrying. Credentials and seed state remain in ignored local files. No real student data.
+Use disposable test services. PostgreSQL localhost:5433/itest_test and Redis localhost:6380 (local or SSH tunnel). Local Backend URL http://localhost:3000/api/v1, production build recommended for UI. Backend workspace ../itest_be must have generated Prisma 6.19.x client and dependencies; seed roles and a department first. The performance Prisma factory uses the validated datasource URL and existing generated client's default engine, not the differently versioned PostgreSQL adapter. No real student data.
 
-PowerShell from itest_testing:
+PowerShell:
 
 ~~~powershell
 $env:PERF_ALLOW_LOAD = 'YES'
-npm run performance:seed
+npm run test:performance:config
+npm run performance:check
 npm run test:performance -- --list
+npm run performance:seed -- --profile lookup-5000
 npm run test:performance -- --case PT-PERF001-01
 npm run test:performance -- --case PT-PERF001-02
+npm run performance:cleanup
+npm run performance:seed -- --profile large-100000
+npm run test:performance -- --case PT-PERF001-03
+npm run performance:cleanup
+npm run performance:seed -- --profile login-500
 npm run test:performance -- --case PT-PERF002-01
 npm run performance:cleanup
 Remove-Item Env:PERF_ALLOW_LOAD
 ~~~
 
-For PERF001-01, 10 accounts are mapped to five VUs each using pre-issued access tokens. If the environment invalidates simultaneous use, set PERF_UNIQUE_ACCOUNTS=YES to use 50 accounts and rerun. Verify token expiry covers the complete workload. The complementary pagination probes use separate tags and do not contribute to measured load metrics. For PERF001-02, each of 200 VUs has its own staff account, and routes are weighted 40/20/20/10/10. For PERF002-01, each of 100 VUs rotates among five distinct student accounts. Ramp/steady/down timings follow file 06. No reduced-load run is treated as formal execution.
+lookup-5000: 100,000 synthetic students/results/registrations, 5,000 sessions and 200 ADMIN accounts.
+large-100000: same, but 100,000 sessions. Login-500: only 500 students and their account/profile rows. Older manifests must be cleaned and reseeded. All secrets and local seed state are ignored. Do not run cleanup/seed concurrently with load. A crash may leave active-run.json: check no process is active before deleting stale lock. Cleanup deletes only the generated namespace, not a shared database reset. Fixtures are not valid exam-taking data.
 
-## Evidence and limits
+Formal load requires a separate generator. Use a private IPv4 address or dedicated .test DNS name with verified test-only routing, exact allowlist and explicit opt-in (for example, PERF_API_URL=http://10.0.0.5:3000/api/v1, PERF_ALLOWED_API_URL equal to that URL, PERF_ALLOW_REMOTE=YES). Keep database and Redis tunnels on test ports. Never authorize production targets. Verify that backend and tunnels point to the same test stack, clocks are synchronized and the generator does not saturate. This guard cannot prove deployment identity. Local runs are useful for debugging, not formal topology acceptance.
 
-Reports live in reports/performance/<run-id>/. k6 summary includes tagged HTTP metrics and independent steady-state trends, per-API 5xx, invalid responses, counts and throughput. Setup and boundary tests are excluded from measured custom trends. Resource sampling (CPU, RAM, PostgreSQL connection counts), separate-generator topology verification, and formal execution are still required. The runner intentionally writes REVIEW_REQUIRED and never updates Google Sheets or claims acceptance. The 60 requests/s arrival-rate experiment for PERF001-02 is optional and not implemented. The API status and data contract are based on the current BE controllers and integration helpers, not observed performance results.
+## Authentication and workload
 
-## Outstanding cases
+PT-PERF001-01: 50 VU, 10 accounts × 5 VU; setup checks concurrent token reuse. If the system requires unique accounts, set PERF_UNIQUE_ACCOUNTS=YES and rerun. Verify access-token subject, role, expiry and lifetime across the full workload. If test JWT lifetime is too short, setup blocks rather than silently measuring expiry failures. Configure the test stack only; do not change production authentication. Preserve CT-PERF001-02's default limit 20 expectation: current ResultSearchDto inherits 10. This is a source-level discrepancy, not an accepted result; reproduce and record separately.
 
-- PERF001-04 through -07: bandwidth-controlled upload, import and mixed load, authenticated Lighthouse.
-- PERF002-02 through -07: join, face verification, dual sessions, heartbeat stress, overload and Lighthouse.
-- PERF003-01 through -04: draft A/B, soak, rapid changes, UI saved-state timing; server processing metrics and final Redis comparison required.
-- PERF004-01 through -05: concurrent submission, auto grading, session close, mixed traffic and per-attempt grading timestamps.
-- PERF005-01 through -05: real SSE clients, correlated event/display timing, disconnect, long-running monitoring UI and authenticated Lighthouse.
+PT-PERF001-02: 200 distinct ADMIN accounts, weighted five API workload; measure each API success count, p95, p99, 5xx, timeout, authentication, response validity and throughput during steady phase. Registration identity is studentCode according to the BE response. 60 req/s separate arrival-rate scenario is optional and not implemented.
 
-No placeholders are counted as implemented. Do not mark a PT case as Đạt without all applicable criteria and actual evidence.
+PT-PERF001-03: independent SQL totals, representative EXPLAIN ANALYZE BUFFERS, index inventory, many/few/empty filters and response predicates. The plan SQL is representative, not exact Prisma traces. Review selective scans and document justified sequential scans. Do not impose a universal ban on Seq Scan.
 
-## Large-search profile
+PT-PERF002-01: 100 VU, rotation over 500 students. Check subject, studentId claim, role, expiration and response; distinguish non-2xx failures from business-invalid 2xx responses. Overall and steady p95 <800 ms, http_req_failed <1%, zero 5xx; report per-phase results. Do not infer capacity of full exam flow. Rate and CPU proposed/diagnostic values are not silently elevated to mandatory acceptance thresholds.
 
-For PT-PERF001-03, clean the previous profile and run `npm run performance:seed -- --large` to create 100,000 exam sessions as well as 100,000 synthetic students/results. The runner generates independent SQL reference counts and representative EXPLAIN ANALYZE JSON plans immediately before k6. The workload checks many/few/empty results and filter predicates against SQL counts, and per-filter p95/p99/5xx. Configure PostgreSQL test slow-query logging (`log_min_duration_statement=500`) separately, retain server logs and review the plans/index inventory. The runner does not change PostgreSQL-wide logging settings or claim an index verdict automatically. The representative plan SQL is not an exact capture of all Prisma-generated statements. Actual slow-query and query-plan review are still required.
+## Resource evidence
+
+Before local debugging, set exactly one of PERF_BE_PID (actual Node.js PID) or PERF_BE_CONTAINER (actual backend container). Do not point at the frontend, postgres or a shell supervisor. For example:
+
+~~~powershell
+$env:PERF_BE_CONTAINER = 'actual-backend-test-container'
+$env:PERF_PG_CONTAINER = 'itest_test_postgres'
+~~~
+
+Or set PERF_BE_PID instead, for noncontainer Backend. Runner starts a collector sampling every 5 seconds (CPU percent of one logical core, not whole host; Docker memory usage or process RSS; PostgreSQL state and connection counts excluding the sampler; collector host memory/load). The first PID CPU sample is a baseline. Collector errors/missing evidence remain visible. For remote generator run collector separately on the test server with its own local env/Backend PID/container:
+~~~powershell
+$env:PERF_METRICS_FILE = 'reports/performance/external/resource-metrics.jsonl'
+$env:PERF_METRICS_DURATION_SECONDS = '1800'
+npm run performance:collect
+~~~
+Set the duration to cover the full setup and workload, use a fresh path and associate it with the same run ID. External evidence is manually matched by synchronized UTC timestamps; remote runner cannot measure remote PID/container automatically. On Windows the collector uses Get-Process; Linux uses ps; Docker mode requires Docker CLI.
+
+For PT-PERF001-03 enable log_min_duration_statement=500 in dedicated PostgreSQL test configuration before the run; do not change global or production settings. search-plans.json records the current session setting. When PERF_PG_CONTAINER is explicitly configured, collector extracts duration log lines from Docker logs for its measurement window. Actual BE queries and slow-query logs must still be reviewed; missing evidence is not a pass. Raw logs may contain test query data, keep private.
+
+## Reports and verification
+
+reports/performance/<run-id>/environment.json, source-versions.json (if workspace valid), execution.json, k6-summary.json, resource-metrics.jsonl, search-plans.json (case 03), postgres-slow-queries.log (if configured). The k6 summary includes scenario-start epoch gauge to align resource samples with phase windows. Local checkout revisions are not proof of deployed image revisions. All execution reports deliberately say REVIEW_REQUIRED. No Sheets status is updated.
+
+Run npm run typecheck and npm run test:performance:config on the real workspace. Runner and collector require Node with --import support and installed tsx/k6. The code has not been run against the iTEST environment from this chat. Remaining cases need exam fixtures, actual upload bandwidth/AI flows, Playwright, Lighthouse, server instrumentation, SSE and CI. No placeholders are counted as implemented.
