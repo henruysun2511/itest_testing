@@ -6,6 +6,7 @@ import { withDatabasePaused } from './acc.fault';
 
 describe('ACC008 - Integration: Quản lý vai trò, phân quyền & token rotation', () => {
   const fixture = useFixture();
+  const dbFault = process.env.ACC_DB_FAULT === 'yes' ? it : it.skip;
 
   it('IT-ACC008-01: Chuỗi TrimInterceptor → ValidationPipe → RoleService → DB chuẩn hóa tên vai trò', async () => {
     const f = fixture();
@@ -96,7 +97,7 @@ describe('ACC008 - Integration: Quản lý vai trò, phân quyền & token rotat
     expect(settingAfter).toEqual(settingBefore);
   });
 
-  it('IT-ACC008-05: Lỗi cơ sở dữ liệu khi thêm vai trò trả về lỗi và không lưu bản ghi', async () => {
+  dbFault('IT-ACC008-05: Lỗi cơ sở dữ liệu khi thêm vai trò trả về lỗi và không lưu bản ghi', async () => {
     const f = fixture();
     const roleName = `${f.prefix.toUpperCase()}_LOI_TEST`;
     const token = await f.token(SEED_ACCOUNTS.ADMIN);

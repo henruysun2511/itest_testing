@@ -6,6 +6,7 @@ import { withDatabasePaused } from './acc.fault';
 
 describe('ACC006 - Integration: Đổi mật khẩu, đặt mật khẩu lần đầu & giám thị đặt lại mật khẩu', () => {
   const fixture = useFixture();
+  const dbFault = process.env.ACC_DB_FAULT === 'yes' ? it : it.skip;
 
   it('IT-ACC006-01: Đổi mật khẩu từ API xuống DB và kiểm tra hiệu lực với đăng nhập', async () => {
     const f = fixture();
@@ -69,7 +70,7 @@ describe('ACC006 - Integration: Đổi mật khẩu, đặt mật khẩu lần �
     expect(ok(loginRes).accessToken).toEqual(expect.any(String));
   });
 
-  it('IT-ACC006-05: Lỗi DB lúc lưu mật khẩu giữ nguyên mật khẩu cũ để đăng nhập', async () => {
+  dbFault('IT-ACC006-05: Lỗi DB lúc lưu mật khẩu giữ nguyên mật khẩu cũ để đăng nhập', async () => {
     const f = fixture();
     const { username } = await f.createAccount({ suffix: 'pwfault', roleName: 'STUDENT', password: SEED_PASSWORD });
     const token = await f.token(username, SEED_PASSWORD);

@@ -6,6 +6,7 @@ import { withDatabasePaused } from './acc.fault';
 
 describe('ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất', () => {
   const fixture = useFixture();
+  const dbFault = process.env.ACC_DB_FAULT === 'yes' ? it : it.skip;
 
   it('IT-ACC001-01: Đăng nhập tạo Access Token JWT, cookie HttpOnly refreshToken và lưu token băm HMAC-SHA256 vào DB', async () => {
     const f = fixture();
@@ -115,7 +116,7 @@ describe('ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất', () =
     expect(refreshB.body.message).toBe('Token đã bị thu hồi');
   });
 
-  it('IT-ACC001-05: Xử lý khi cơ sở dữ liệu lỗi trong lúc cấp token không trả accessToken hay cookie', async () => {
+  dbFault('IT-ACC001-05: Xử lý khi cơ sở dữ liệu lỗi trong lúc cấp token không trả accessToken hay cookie', async () => {
     const f = fixture();
     await withDatabasePaused(async () => {
       const res = await request(environment.backendUrl)

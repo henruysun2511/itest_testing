@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { assertLocal } from './acc.helper';
+import { assertLocal, disconnectFixtureDatabases, reconnectFixtureDatabases } from './acc.helper';
 
 const container = 'itest_test_postgres';
 
@@ -17,22 +17,33 @@ export async function withDatabasePaused<T>(run: () => Promise<T>): Promise<T> {
   ) {
     throw new Error('Refusing to pause an unverified test container');
   }
-  execFileSync('docker', ['stop', '-t', '3', container], { stdio: 'ignore', timeout: 15000 });
+  await disconnectFixtureDatabases();
+  let result!: T;
   try {
-    return await run();
+    execFileSync('docker', ['stop', '-t', '3', container], { stdio: 'ignore', timeout: 15000 });
+    result = await run();
   } finally {
-    execFileSync('docker', ['start', container], { stdio: 'ignore', timeout: 15000 });
-    for (let i = 0; i < 30; i++) {
-      try {
-        execFileSync('docker', ['exec', container, 'pg_isready', '-U', 'postgres', '-d', 'itest_test'], {
-          stdio: 'ignore',
-          timeout: 3000,
-        });
-        return undefined as never;
-      } catch {
-        await new Promise((r) => setTimeout(r, 1000));
+    try {
+      execFileSync('docker', ['start', container], { stdio: 'ignore', timeout: 15000 });
+      let ready = false;
+      for (let i = 0; i < 30; i++) {
+        try {
+          execFileSync('docker', ['exec', container, 'pg_isready', '-U', 'postgres', '-d', 'itest_test'], {
+            stdio: 'ignore',
+            timeout: 3000,
+          });
+          await reconnectFixtureDatabases();
+          ready = true;
+          break;
+        } catch {
+          await new Promise((r) => setTimeout(r, 1000));
+        }
       }
+      if (!ready) throw new Error('PostgreSQL did not recover');
+    } catch (error) {
+      await reconnectFixtureDatabases().catch(() => undefined);
+      throw error;
     }
-    throw new Error('PostgreSQL did not recover');
   }
+  return result;
 }
