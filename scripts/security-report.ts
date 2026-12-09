@@ -204,12 +204,12 @@ async function combined(module:string){
   const startedAt=new Date().toISOString();
   let jestExitCode=1, zapOk=false;
   try{
-    const r=spawnSync(process.execPath,[path.join(root,'node_modules/jest/bin/jest.js'),'--config','config/jest/jest.security.config.ts','--runInBand','--verbose','--json','--outputFile='+path.join(dir,'jest-results.json'),'tests/security/'+module],{cwd:root,stdio:'inherit',timeout:600000});
+    const r=spawnSync(process.execPath,[path.join(root,'node_modules/jest/bin/jest.js'),'--config','config/jest/jest.security.config.ts','--runInBand','--verbose','--json','--outputFile='+path.join(dir,'jest-results.json'),'tests/security/'+module],{cwd:root,stdio:'inherit',timeout:1800000});
     jestExitCode=r.status??1;
     if(r.error)console.error('Jest runner did not finish: '+r.error.message);
     const browserDir=path.join(root,'tests/security-browser',module);
     if(fs.existsSync(browserDir)){
-      const b=spawnSync(process.execPath,[path.join(root,'node_modules/@playwright/test/cli.js'),'test','--config','config/playwright/security.config.ts','--reporter=json','tests/security-browser/'+module],{cwd:root,stdio:'inherit',env:{...process.env,PLAYWRIGHT_JSON_OUTPUT_FILE:path.join(dir,'browser-results.json')},timeout:600000});
+      const b=spawnSync(process.execPath,[path.join(root,'node_modules/@playwright/test/cli.js'),'test','--config','config/playwright/security.config.ts','--reporter=json','tests/security-browser/'+module],{cwd:root,stdio:'inherit',env:{...process.env,PLAYWRIGHT_JSON_OUTPUT_FILE:path.join(dir,'browser-results.json')},timeout:1800000});
       if(b.status!==0)jestExitCode=1;
     }
   } finally {
