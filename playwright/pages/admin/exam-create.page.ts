@@ -1,3 +1,4 @@
+import { selectAntOption } from '../../../helpers/browser/antd-select.helper';
 import { expect, type Page } from '@playwright/test';
 
 export class AdminExamCreatePage {
@@ -17,7 +18,7 @@ export class AdminExamCreatePage {
     }
     const set = this.page.locator('.ant-form-item').filter({ hasText: 'Bộ đề thi' }).locator('.ant-select');
     await set.click();
-    await this.page.getByText(values.examSetName, { exact: true }).last().click();
+    await selectAntOption(this.page, values.examSetName);
   }
 
   async uploadPdf(file: string | { name: string; mimeType: string; buffer: Buffer }) {
@@ -53,7 +54,7 @@ export class AdminExamCreatePage {
       if (await controls.count() > 1) {
         const answerSelect = controls.nth(1);
         await answerSelect.click();
-        await this.page.getByRole('option').filter({ hasText: new RegExp(`^${answer}\\.`) }).first().click();
+        await selectAntOption(this.page, new RegExp('^'+answer+'\\.'));
       } else {
         const answerInput = block.getByPlaceholder('Nhập nội dung đáp án...');
         await answerInput.fill(answer);
