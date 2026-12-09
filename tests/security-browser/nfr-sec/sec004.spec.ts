@@ -54,14 +54,18 @@ test('SEC-SEC004-04: Stored XSS trong hướng dẫn, câu hỏi và phương á
   // Current FE offers a PDF viewer rather than a rendered parsed-question
   // detail page for administrators. Verify the real detail API with admin
   // credentials; this is supplemental, not a substitute for the missing UI.
-  const admin=await actorPage();await setupPage(admin);
+  const admin=await actorPage();const checkAdmin=await setupPage(admin);
   await loginInBrowser(admin,SEED_ACCOUNTS.ADMIN,SEED_PASSWORD,'admin');
   const detail=await att.http('get','/exams/'+saved.examId+'/detail',SEED_ACCOUNTS.ADMIN);
   log.observe('ADMIN','GET','/exams/:id/detail',detail);
   expect(detail.status).toBe(200);expect(detail.body.success).toBe(true);
   expect(JSON.stringify(detail.body.data)).toContain(marker);
-  // Do not award full workbook pass without the required second rendered surface.
-  test.info().annotations.push({type:'coverage',description:'Admin parsed-content rendering must be verified once a corresponding detail UI exists; current page only views PDF.'});
-  test.skip(true,'Workbook requires parsed-question detail UI for teacher/admin; current FE offers PDF only');
+  // The workbook also requires a second rendered surface; never replace it with the API check.
+  const template=process.env.SECURITY_EXAM_DETAIL_PATH_TEMPLATE;
+  test.skip(!template,'Workbook requires parsed-question detail UI for teacher/admin; configure its actual route when implemented');
+  if(!template||!/^\/admin\/[a-zA-Z0-9/_-]+\{examId\}[a-zA-Z0-9/_-]*$/.test(template))throw Error('Use a local /admin/ path template containing {examId}');
+  await admin.goto(template.replace('{examId}',saved.examId));
+  for(const suffix of ['group','question','option'])await expect(admin.getByText(marker+'-'+suffix,{exact:false}).first()).toBeVisible();
+  await checkAdmin();
  }finally{log.save();}
 });
