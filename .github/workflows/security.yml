@@ -59,7 +59,15 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p reports/security
-          npm run test:security -- --runInBand --passWithNoTests --json --outputFile=reports/security/jest-results.json
+          npm run test:security -- --runInBand --json --outputFile=reports/security/jest-results.json
+
+      - name: Install Chromium for security browser checks
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser security tests
+        id: browser-security
+        continue-on-error: true
+        run: npm run test:security:browser
 
       - name: Audit test-runner dependencies
         id: audit-testing
@@ -105,13 +113,14 @@ jobs:
         if: always()
         env:
           API_SECURITY_RESULT: ${{ steps.api-security.outcome }}
+          BROWSER_SECURITY_RESULT: ${{ steps.browser-security.outcome }}
           TESTING_AUDIT_RESULT: ${{ steps.audit-testing.outcome }}
           BACKEND_AUDIT_RESULT: ${{ steps.audit-backend.outcome }}
           FRONTEND_AUDIT_RESULT: ${{ steps.audit-frontend.outcome }}
           ZAP_RESULT: ${{ steps.zap.outcome }}
         run: |
           failed=0
-          for result in "$API_SECURITY_RESULT" "$TESTING_AUDIT_RESULT" "$BACKEND_AUDIT_RESULT" "$FRONTEND_AUDIT_RESULT" "$ZAP_RESULT"; do
+          for result in "$API_SECURITY_RESULT" "$BROWSER_SECURITY_RESULT" "$TESTING_AUDIT_RESULT" "$BACKEND_AUDIT_RESULT" "$FRONTEND_AUDIT_RESULT" "$ZAP_RESULT"; do
             if [[ "$result" != "success" ]]; then
               failed=1
             fi
