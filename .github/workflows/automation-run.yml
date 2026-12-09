@@ -52,6 +52,7 @@ jobs:
         id: run
         run: |
           $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $false
           if (-not $env:ITEST_TESTING_PATH) { throw 'Configure ITEST_TESTING_PATH for the dedicated checkout' }
           Set-Location -LiteralPath $env:ITEST_TESTING_PATH
           if (-not (Test-Path 'config/automation/automation-plan.json')) { throw 'Invalid testing checkout' }
