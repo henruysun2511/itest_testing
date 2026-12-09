@@ -1,4 +1,6 @@
 import http from 'k6/http';
+import {SharedArray} from 'k6/data';
+import encoding from 'k6/encoding';
 import exec from 'k6/execution';
 import {check,sleep} from 'k6';
 import {Counter,Rate,Trend} from 'k6/metrics';
@@ -17,8 +19,7 @@ const transport=new Counter('perf_lookup_transport_error');
 const bulkMs=new Trend('perf_bulk_duration',true),mediaMs=new Trend('perf_media_duration',true);
 const bulkErrors=new Rate('perf_bulk_error'),mediaErrors=new Rate('perf_media_error');
 const bulkCount=new Counter('perf_bulk_requests'),mediaCount=new Counter('perf_media_requests'),cleanupErrors=new Counter('perf_media_cleanup_error');
-const png=open(data.pngPath,'b');
-if(png.byteLength!==10*1024*1024)throw Error('Expected 10 MiB PNG');
+const png=new SharedArray('mixed-png',()=>{const b=open(data.pngPath,'b');if(b.byteLength!==10*1024*1024)throw Error('Expected 10 MiB PNG');return [encoding.b64encode(b)];});
 export const options={scenarios:{
  lookup:{executor:'ramping-vus',startVUs:0,stages:[{duration:'120s',target:200},{duration:'900s',target:200},{duration:'60s',target:0}],exec:'lookup',gracefulRampDown:'30s',gracefulStop:'30s'},
  bulk:{executor:'constant-vus',vus:2,startTime:'420s',duration:'600s',exec:'bulk',gracefulStop:'120s'},
@@ -65,7 +66,7 @@ export function bulk(s){
 export function media(s){
  begin();
  const auth=taskToken(s,2,3),start=Date.now();
- const r=http.post(api+'/cloudinaries/media',{file:http.file(png,'media.png','image/png'),folder:data.taskPrefix+'mixed-media'},{headers:{Authorization:'Bearer '+auth},tags:{name:'media-upload',phase:'mixed'},timeout:'120s',redirects:0});
+ const r=http.post(api+'/cloudinaries/media',{file:http.file(encoding.b64decode(png[0]),'media.png','image/png'),folder:data.taskPrefix+'mixed-media'},{headers:{Authorization:'Bearer '+auth},tags:{name:'media-upload',phase:'mixed'},timeout:'120s',redirects:0});
  const id=json(r)?.data?.public_id,ok=r.status>=200&&r.status<300&&json(r)?.success===true&&typeof id==='string';
  mediaCount.add(1);mediaMs.add(r.timings.duration);mediaErrors.add(!ok);check(r,{'upload accepted':()=>ok});
  // Journal the ID before cleanup so an interrupted run retains recovery evidence.

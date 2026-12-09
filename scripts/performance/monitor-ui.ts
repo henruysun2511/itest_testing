@@ -124,8 +124,7 @@ export async function monitorUi(id:string,out:string,base:string){
    return {page,context,session,monitor,requests,navigations};
   }));
   const teacherTokens=await openAll(teachers,t=>apiLogin(base,t));
-  const teacherStreams=await openAll(teachers,(t,i)=>openStream(base,'/exam-sessions/'+data.sessions[i%data.sessions.length].id+'/events',teacherTokens[i],'teacher:'+i+':'+data.sessions[i%data.sessions.length].id));
-  raw.push(...teacherStreams);
+  const teacherStreams=await openAll(teachers,async(t,i)=>{const stream=await openStream(base,'/exam-sessions/'+data.sessions[i%data.sessions.length].id+'/events',teacherTokens[i],'teacher:'+i+':'+data.sessions[i%data.sessions.length].id);raw.push(stream);return stream;});
   if(streams){
    const actors=data.actors;
    const tokens=await openAll(actors,a=>apiLogin(base,a));

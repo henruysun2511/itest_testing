@@ -20,7 +20,7 @@ export async function draftUi(out:string,base:string){
   await page.evaluate(()=>{
     const w=window as any;w.__perfSaveEvents=[];
     let previous='';
-    const sample=()=>{const nodes=Array.from(document.querySelectorAll('span,div,p')).filter(el=>el.children.length===0&&/^(Đang lưu|Đã lưu)(\\.\\.\\.)?$/.test((el.textContent||'').trim()));
+    const sample=()=>{const nodes=Array.from(document.querySelectorAll('span,div,p')).filter(el=>el.children.length===0&&/^(Đang lưu|Đã lưu)(\.\.\.)?$/.test((el.textContent||'').trim()));
       const now=nodes.map(el=>(el.textContent||'').trim()).join('|');if(now!==previous){w.__perfSaveEvents.push({at:performance.now(),value:now});previous=now;}};
     new MutationObserver(sample).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true});sample();
   });

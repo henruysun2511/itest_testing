@@ -30,15 +30,15 @@ function single(name,vus,duration,fn,startTime='0s'){
   return {executor:'constant-arrival-rate',rate:vus,timeUnit:duration+'s',duration:duration+'s',preAllocatedVUs:vus,maxVUs:vus,exec:fn,startTime,gracefulStop:'600s'};
 }
 if(kind==='heartbeat')scenarios.main={executor:'ramping-vus',startVUs:200,stages:[{duration:'3m',target:200},{duration:'0s',target:400},{duration:'3m',target:400},{duration:'0s',target:600},{duration:'3m',target:600},{duration:'0s',target:800},{duration:'3m',target:800},{duration:'0s',target:1000},{duration:'3m',target:1000},{duration:'1m',target:0}],exec:'active',gracefulRampDown:'5s'};
-if(kind==='draft')scenarios.main={...stages(500,120,600,60),exec:'active'};
-if(kind==='soak')scenarios.main={...stages(200,60,1800,60),exec:'active'};
-if(kind==='ui-draft')scenarios.main={...stages(200,60,180,60),exec:'active'};
-if(kind==='rapid')scenarios.main={...stages(200,30,300,1),exec:'active'};
+if(kind==='draft')scenarios.main={...stages(500,120,600,60),exec:'active',gracefulRampDown:'30s',gracefulStop:'30s'};
+if(kind==='soak')scenarios.main={...stages(200,60,1800,60),exec:'active',gracefulRampDown:'30s',gracefulStop:'30s'};
+if(kind==='ui-draft')scenarios.main={...stages(200,60,180,60),exec:'active',gracefulRampDown:'30s',gracefulStop:'30s'};
+if(kind==='rapid')scenarios.main={...stages(200,30,300,1),exec:'active',gracefulRampDown:'30s',gracefulStop:'30s'};
 if(kind==='overload')scenarios.main={executor:'per-vu-iterations',vus:750,iterations:1,maxDuration:'13m',exec:'overloaded'};
 if(kind==='submit')scenarios.main=single('submit',n,seconds,'oneSubmit');
 if(kind==='close')scenarios.main={executor:'shared-iterations',vus:1,iterations:1,maxDuration:'11m',exec:'closeSession'};
 if(kind==='mixed'){
-  scenarios.active={...stages(200,60,600,60),exec:'active'};
+  scenarios.active={...stages(200,60,600,60),exec:'active',gracefulRampDown:'30s',gracefulStop:'30s'};
   scenarios.submit=single('submit',500,60,'oneSubmit','360s');
 }
 if(kind==='sequential')scenarios.main={executor:'shared-iterations',vus:1,iterations:50,maxDuration:'12m',exec:'sequentialSubmit'};
@@ -103,7 +103,7 @@ function runActive(a,auth,period,rapid=false){
     seq++;
     const changes=[];
     const count=rapid?1+seq%3:1;
-    for(let i=0;i<count;i++){
+    for(let i=0;i<count-(rapid&&seq%10===0?1:0);i++){
       const q=data.questions[(seq+i)%39];
       const change={questionId:q.questionId,answer:['A','B','C','D'][seq%4],updatedAtTs:at+i};answers[q.questionId]=change;changes.push(change);
     }
@@ -129,8 +129,8 @@ export function overloaded(state){
   const joined=request('join',a,auth,'/exam-sessions/'+a.sessionId+'/join');
   if(!joined.valid)return;
   const me=http.get(base+'/exam-attempts/exam-sessions/'+a.sessionId+'/me',{headers:{Authorization:'Bearer '+auth},tags:{name:'attempt/me'},redirects:0});
-  const body=json(me);a.attemptId=body?.data?.examAttemptId;
-  if(!a.attemptId){journal('join-missing-attempt',a,{ok:false});return;}
+  const body=json(me);a.attemptId=joined.b?.data?.examAttemptId??body?.data?.examAttemptId;
+  if(!a.attemptId){journal('join-missing-attempt',a,{ok:false,start:joined.start,end:Date.now()});return;}
   const end=exec.scenario.startTime+660000;
   while(Date.now()<end)runActive(a,auth,5);
 }

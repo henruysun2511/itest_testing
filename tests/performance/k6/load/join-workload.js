@@ -1,4 +1,6 @@
 import http from 'k6/http';
+import {SharedArray} from 'k6/data';
+import encoding from 'k6/encoding';
 import exec from 'k6/execution';
 import { sleep,check } from 'k6';
 import { Counter,Rate,Trend } from 'k6/metrics';
@@ -8,7 +10,7 @@ const id=__ENV.PERF_CASE_ID,mode=__ENV.PERF_MODEL||'A',base=__ENV.PERF_API_URL;
 const face=id==='PT-PERF002-03',full=id==='PT-PERF002-04';
 const reserved=JSON.parse(__ENV.PERF_BROWSER_INDICES||'[]');
 const entries=data.actors.map((a,i)=>({a,i})).filter(x=>!reserved.includes(x.i));
-const files=face?entries.map(({a})=>{const b=open(a.facePath,'b');if(b.byteLength<200000||b.byteLength>400*1024)throw Error('Face JPEG outside 200–400 KB fixture range');return b;}):[];
+const files=face?new SharedArray('perf-face-jpeg',()=>entries.map(({a})=>{const b=open(a.facePath,'b');if(b.byteLength<200000||b.byteLength>400*1024)throw Error('Face JPEG outside 200–400 KB fixture range');return encoding.b64encode(b);})):[];
 const windowSeconds=face?10:120;
 const totalSeconds=face?120:full?1320:300;
 const m={};
@@ -60,7 +62,7 @@ export default function(state){
  const planned=start+Math.floor(i/data.actors.length*windowSeconds*1000);
  sleep(Math.max(0,(planned-Date.now())/1000));
  if(Date.now()-planned>1000)missed.add(1);
- const joined=call('join',a,auth,'/exam-sessions/'+a.sessionId+'/join',face?{face:http.file(files[j],'face.jpg','image/jpeg')}:null,true);
+ const joined=call('join',a,auth,'/exam-sessions/'+a.sessionId+'/join',face?{face:http.file(encoding.b64decode(files[j]),'face.jpg','image/jpeg')}:null,true);
  const d=joined.b?.data;
  const observed=ids(d?.examDetail);
  const valid=joined.ok&&typeof d?.examAttemptId==='string'&&d?.randomExamId===data.examId&&observed.size===40&&data.questions.every(q=>observed.has(q.questionId));

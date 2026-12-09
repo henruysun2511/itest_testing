@@ -60,7 +60,7 @@ export async function lighthouseRun(id:string,out:string,apiBase:string){
    const data=await f.create([spec.size],{join:spec.camera||spec.key==='student',faces:face?[face]:undefined});created=true;
    const person=spec.role==='ADMIN'?data.admin:spec.role==='TEACHER'?data.teacher:spec.role==='STUDENT'?data.actors[0]:null;
    if(spec.heartbeat){
-    const tokens=[];for(let i=0;i<data.actors.length;i+=20)tokens.push(...await Promise.all(data.actors.slice(i,i+20).map(a=>apiLogin(apiBase,a))));
+    const tokens:string[]=[];for(let i=0;i<data.actors.length;i+=20)tokens.push(...await Promise.all(data.actors.slice(i,i+20).map(a=>apiLogin(apiBase,a))));
     hbJob=(async()=>{
      while(!stopping){
       const begin=Date.now();
