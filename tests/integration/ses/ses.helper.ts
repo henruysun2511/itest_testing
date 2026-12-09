@@ -41,8 +41,8 @@ export class SesFixture {
   otherTeacher!: string;
   students: Array<{ studentId: string; studentCode: string; accountId: string }> = [];
   tokens = new Map<string, string>();
-  private keys = new Set<string>();
-  private questionIds: string[] = [];
+  protected keys = new Set<string>();
+  protected questionIds: string[] = [];
   private setIds: string[] = [];
   private courseIds: string[] = [];
   private sessionIds: string[] = [];
@@ -152,7 +152,7 @@ export class SesFixture {
     }
   }
 }
-export function listData(res: request.Response) {
+export function listData<T = any>(res: request.Response): { items: T[]; meta: any } {
   const data = ok(res);
   const items = Array.isArray(data) ? data : data?.data;
   const meta = res.body.meta ?? data?.meta;
