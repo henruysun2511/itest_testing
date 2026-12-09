@@ -1,0 +1,1190 @@
+{
+  "source": "05_Security_Test_Cases_Template.xlsx (project reference; preserve Auto/Manual classification)",
+  "modules": {
+    "acc": [
+      {
+        "id": "SEC-ACC001-01",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-ACC001-02",
+        "mode": "Manual",
+        "objective": "Quản lý phiên"
+      },
+      {
+        "id": "SEC-ACC001-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-ACC001-04",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-ACC002-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ACC002-02",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-ACC002-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-ACC002-04",
+        "mode": "Manual",
+        "objective": "Quản lý phiên"
+      },
+      {
+        "id": "SEC-ACC003-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ACC003-02",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-ACC003-03",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ACC003-04",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-ACC004-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ACC004-02",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-ACC004-03",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-ACC005-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ACC005-02",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-ACC005-03",
+        "mode": "Manual",
+        "objective": "Quản lý phiên"
+      },
+      {
+        "id": "SEC-ACC005-04",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-ACC006-01",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ACC006-02",
+        "mode": "Manual",
+        "objective": "Quản lý phiên"
+      },
+      {
+        "id": "SEC-ACC006-03",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ACC006-04",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-ACC007-01",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ACC007-02",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ACC007-03",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ACC007-04",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-ACC008-01",
+        "mode": "Auto",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-ACC008-02",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ACC008-03",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-ACC008-04",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      }
+    ],
+    "qst": [
+      {
+        "id": "SEC-QST001-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-QST001-02",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-QST001-03",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-QST001-04",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-QST002-01",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-QST002-02",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-QST002-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-QST002-04",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-QST003-01",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-QST003-02",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-QST004-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-QST004-02",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-QST004-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-QST004-04",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      }
+    ],
+    "exm": [
+      {
+        "id": "SEC-EXM001-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-EXM001-02",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-EXM001-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-EXM001-04",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-EXM002-01",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-EXM002-02",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-EXM002-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-EXM002-04",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-EXM003-01",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-EXM003-02",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-EXM003-03",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-EXM004-01",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-EXM004-02",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-EXM004-03",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-EXM004-04",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      }
+    ],
+    "ses": [
+      {
+        "id": "SEC-SES001-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SES001-02",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-SES001-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-SES001-04",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-SES002-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SES002-02",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SES002-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-SES002-04",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SES003-01",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SES003-02",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SES003-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-SES003-04",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-SES004-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SES004-02",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SES004-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      }
+    ],
+    "reg": [
+      {
+        "id": "SEC-REG001-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-REG001-02",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-REG001-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-REG002-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-REG002-02",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-REG002-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-REG003-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-REG003-02",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-REG003-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-REG004-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-REG004-02",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-REG004-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      }
+    ],
+    "rom": [
+      {
+        "id": "SEC-ROM001-01",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ROM001-02",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ROM001-03",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-ROM001-04",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-ROM002-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ROM002-02",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-ROM002-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-ROM003-01",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-ROM003-02",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ROM003-03",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      }
+    ],
+    "att": [
+      {
+        "id": "SEC-ATT001-01",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-ATT001-02",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ATT001-03",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-ATT002-01",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ATT002-02",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-ATT002-03",
+        "mode": "Auto",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-ATT003-01",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ATT003-02",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ATT003-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-ATT004-01",
+        "mode": "Auto",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-ATT004-02",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-ATT004-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-ATT004-04",
+        "mode": "Manual",
+        "objective": "Toàn vẹn dữ liệu"
+      },
+      {
+        "id": "SEC-ATT005-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ATT005-02",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-ATT005-03",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ATT005-04",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-ATT006-01",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ATT006-02",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-ATT006-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-ATT007-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-ATT007-02",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-ATT007-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-ATT007-04",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      }
+    ],
+    "mon": [
+      {
+        "id": "SEC-MON001-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-MON001-02",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-MON001-03",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-MON001-04",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-MON002-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-MON002-02",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-MON002-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-MON002-04",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-MON003-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-MON003-02",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-MON003-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-MON003-04",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-MON004-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-MON004-02",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-MON004-03",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-MON004-04",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      }
+    ],
+    "nfr-sec": [
+      {
+        "id": "SEC-SEC001-01",
+        "mode": "Manual",
+        "objective": "Quản lý phiên"
+      },
+      {
+        "id": "SEC-SEC001-02",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-SEC001-03",
+        "mode": "Auto",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-SEC001-04",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-SEC001-05",
+        "mode": "Auto",
+        "objective": "Quản lý phiên"
+      },
+      {
+        "id": "SEC-SEC001-06",
+        "mode": "Manual",
+        "objective": "Quản lý phiên"
+      },
+      {
+        "id": "SEC-SEC001-07",
+        "mode": "Manual",
+        "objective": "Quản lý phiên"
+      },
+      {
+        "id": "SEC-SEC001-08",
+        "mode": "Manual",
+        "objective": "Quản lý phiên"
+      },
+      {
+        "id": "SEC-SEC001-09",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-SEC001-10",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC001-11",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC002-01",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC002-02",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC002-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-SEC002-04",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-SEC002-05",
+        "mode": "Auto",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-SEC002-06",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-SEC002-07",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-SEC003-01",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC003-02",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC003-03",
+        "mode": "Auto",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC003-04",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC003-05",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC003-06",
+        "mode": "Auto",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-SEC003-07",
+        "mode": "Manual",
+        "objective": "Quản lý phiên"
+      },
+      {
+        "id": "SEC-SEC003-08",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC004-01",
+        "mode": "Auto",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-SEC004-02",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-SEC004-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-SEC004-04",
+        "mode": "Auto",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-SEC004-05",
+        "mode": "Auto",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-SEC004-06",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-SEC004-07",
+        "mode": "Auto",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-SEC004-08",
+        "mode": "Manual",
+        "objective": "Quản lý phiên"
+      },
+      {
+        "id": "SEC-SEC004-09",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-SEC004-10",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-SEC005-01",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-SEC005-02",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-SEC005-03",
+        "mode": "Auto",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-SEC005-04",
+        "mode": "Auto",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-SEC005-05",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-SEC005-06",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC005-07",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC005-08",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC006-01",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC006-02",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC006-03",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC006-04",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC006-05",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC006-06",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC006-07",
+        "mode": "Manual",
+        "objective": "Quản lý phiên"
+      },
+      {
+        "id": "SEC-SEC006-08",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC006-09",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC007-01",
+        "mode": "Auto",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC007-02",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC007-03",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC007-04",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC007-05",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC007-06",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC007-07",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC008-01",
+        "mode": "Auto",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-SEC008-02",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC008-03",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC008-04",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC008-05",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC008-06",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC008-07",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC008-08",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC008-09",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-SEC009-01",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC009-02",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC009-03",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC009-04",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC009-05",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC009-06",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC009-07",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC009-08",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC009-09",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-SEC009-10",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      }
+    ],
+    "res": [
+      {
+        "id": "SEC-RES001-01",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-RES001-02",
+        "mode": "Manual",
+        "objective": "Xác thực và phân quyền"
+      },
+      {
+        "id": "SEC-RES001-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-RES001-04",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-RES002-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-RES002-02",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-RES002-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-RES002-04",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-RES003-01",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-RES003-02",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      },
+      {
+        "id": "SEC-RES003-03",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-RES004-01",
+        "mode": "Auto",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-RES004-02",
+        "mode": "Manual",
+        "objective": "Kiểm soát đầu vào"
+      },
+      {
+        "id": "SEC-RES004-03",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-RES005-01",
+        "mode": "Manual",
+        "objective": "Phân quyền"
+      },
+      {
+        "id": "SEC-RES005-02",
+        "mode": "Manual",
+        "objective": "Xác thực"
+      },
+      {
+        "id": "SEC-RES005-03",
+        "mode": "Manual",
+        "objective": "Bảo vệ dữ liệu"
+      }
+    ]
+  }
+}
