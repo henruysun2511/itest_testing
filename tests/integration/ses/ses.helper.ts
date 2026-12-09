@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { environment } from '@config/environment';
 import { loginViaApi } from '@helpers/integration/auth.helper';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '@helpers/database/seed.constants';
-import { PrismaClient } from '../../../../itest_backend/src/generated/prisma/client';
+import { PrismaClient } from '../../../../itest_be/src/generated/prisma/client';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 
@@ -38,7 +38,7 @@ export class SesFixture {
   async init() {
     assertLocal();
     this.db = new PrismaClient();
-    const requireBe = createRequire(path.resolve(process.cwd(), '../itest_backend/package.json'));
+    const requireBe = createRequire(path.resolve(process.cwd(), '../itest_be/package.json'));
     const Redis = requireBe('ioredis');
     const url = new URL(environment.redisUrl || 'redis://localhost:6380');
     this.redis = new Redis({ host: url.hostname, port: Number(url.port), password: url.password ? decodeURIComponent(url.password) : process.env.REDIS_PASSWORD, lazyConnect: true, maxRetriesPerRequest: 1, connectTimeout: 3000 });

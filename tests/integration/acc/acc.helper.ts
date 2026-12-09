@@ -9,9 +9,9 @@ import path from 'node:path';
 import { environment } from '@config/environment';
 import { loginViaApi } from '@helpers/integration/auth.helper';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '@helpers/database/seed.constants';
-import { PrismaClient } from '../../../../itest_backend/src/generated/prisma/client';
+import { PrismaClient } from '../../../../itest_be/src/generated/prisma/client';
 
-const requireBe = createRequire(path.resolve(process.cwd(), '../itest_backend/package.json'));
+const requireBe = createRequire(path.resolve(process.cwd(), '../itest_be/package.json'));
 const bcrypt = requireBe('bcrypt') as { hash(pw: string, rounds: number): Promise<string> };
 
 

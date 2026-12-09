@@ -242,7 +242,7 @@ async function main() {
   const dotenv=require('dotenv');
   const generated=path.join(root,'fixtures/integration/.local/fixtures.env');
   const env={...(fs.existsSync(generated)?dotenv.parse(fs.readFileSync(generated)):{}),...dotenv.parse(fs.readFileSync(path.join(root,'.env.test'))),...process.env};
-  const bePath=path.join(root,'../itest_backend/.env');
+  const bePath=path.join(root,'../itest_be/.env');
   const be=fs.existsSync(bePath)?dotenv.parse(fs.readFileSync(bePath)):{};
   if(options.includes('--generate')) {
     if(!['all','evidence'].includes(group)) throw Error('--generate is only available for evidence or all');
@@ -252,7 +252,7 @@ async function main() {
     if(!env.SUPABASE_URL)env.SUPABASE_URL=be.SUPABASE_URL;
     if(!env.SUPABASE_SERVICE_ROLE_KEY)env.SUPABASE_SERVICE_ROLE_KEY=be.SUPABASE_SERVICE_ROLE_KEY;
   }
-  if(!env.ATT_BACKEND_LOG && fileExists('../itest_backend/logs/app.log')) env.ATT_BACKEND_LOG='../itest_backend/logs/app.log';
+  if(!env.ATT_BACKEND_LOG && fileExists('../itest_be/logs/app.log')) env.ATT_BACKEND_LOG='../itest_be/logs/app.log';
   local(env);
   if(options.includes('--preflight')){
     const base=await readiness(env);

@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto';
 import { environment } from '@config/environment';
 import { loginViaApi } from '@helpers/integration/auth.helper';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '@helpers/database/seed.constants';
-import { PrismaClient } from '../../../../itest_backend/src/generated/prisma/client';
+import { PrismaClient } from '../../../../itest_be/src/generated/prisma/client';
 
 /** Shared EXM fixtures. All rows created here use an isolated namespace and are removed after each test. */
 export const api = '/exam-sets';

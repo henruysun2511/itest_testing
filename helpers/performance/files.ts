@@ -30,7 +30,7 @@ export async function testFiles(dir:string){
  mkdirSync(dir,{recursive:true});
  const png=path.join(dir,'media-10MiB.png'),pdf=path.join(dir,'exam-under-1MiB.pdf');
  writeFileSync(png,png10MiB());
- const requireBe=createRequire(path.resolve('../itest_backend/package.json'));
+ const requireBe=createRequire(path.resolve('../itest_be/package.json'));
  const {PDFDocument,StandardFonts}=requireBe('pdf-lib');
  const doc=await PDFDocument.create();const p=doc.addPage();const font=await doc.embedFont(StandardFonts.Helvetica);p.drawText('Synthetic iTEST performance fixture',{x:40,y:700,size:18,font});
  writeFileSync(pdf,Buffer.from(await doc.save()));return {png,pdf};

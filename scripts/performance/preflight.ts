@@ -8,7 +8,7 @@ dotenv.config({path:path.resolve('.env.test')});
 const {validateEnvironment}=require('../../config/performance/environment.cjs') as {validateEnvironment():{url:string;remote:boolean}};
 const env=validateEnvironment();
 const db=createPerformancePrisma();
-const requireBe=createRequire(path.resolve('../itest_backend/package.json'));
+const requireBe=createRequire(path.resolve('../itest_be/package.json'));
 const Redis=requireBe('ioredis');
 const redis=new Redis(process.env.REDIS_URL||'redis://localhost:6380',{lazyConnect:true,connectTimeout:5000,maxRetriesPerRequest:1,enableOfflineQueue:false});
 redis.on('error',()=>{/* reported by explicit connect/ping, never print credentials */});

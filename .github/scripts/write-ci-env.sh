@@ -3,7 +3,7 @@ set -euo pipefail
 
 mkdir -p reports/setup
 
-cat > itest_backend/.env <<'EOF'
+cat > itest_be/.env <<'EOF'
 PORT=3000
 PROJECT_STAGE=test
 APP_NAME=ITEST

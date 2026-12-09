@@ -9,7 +9,7 @@ try{
   if(k6.status!==0)throw new Error('Install Grafana k6 CLI and add it to PATH');
   console.log('Validated target:',env.url);
   console.log(k6.stdout.trim());
-  if(!fs.existsSync(path.resolve('../itest_backend/src/generated/prisma/client.ts')))console.warn('Verify generated Prisma client in ../itest_backend');
+  if(!fs.existsSync(path.resolve('../itest_be/src/generated/prisma/client.ts')))console.warn('Verify generated Prisma client in ../itest_be');
   if(env.remote)console.warn('Collect Node.js and Docker metrics on test server separately; synchronize clocks.');
   else if(!process.env.PERF_BE_CONTAINER&&!process.env.PERF_BE_PID)console.warn('Configure PERF_BE_CONTAINER or PERF_BE_PID for Backend CPU/RAM evidence.');
   if(process.argv.includes('--config-only')){

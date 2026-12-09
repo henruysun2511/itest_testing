@@ -8,7 +8,7 @@ const mode=process.argv[2]||'all';
 if(!['all','focus','external'].includes(mode))throw Error('Use all, focus or external');
 const read=p=>fs.existsSync(p)?dotenv.parse(fs.readFileSync(p)):{};
 const env={...read(path.join(root,'fixtures/integration/.local/fixtures.env')),...read(path.join(root,'.env.test')),...process.env};
-const be=read(path.join(root,'../itest_backend/.env'));
+const be=read(path.join(root,'../itest_be/.env'));
 require('./run-integration.cjs').local(env);
 const frontend=new URL(env.FRONTEND_URL||'http://localhost:3001');
 if(frontend.protocol!=='http:'||!['localhost','127.0.0.1','[::1]'].includes(frontend.hostname)||frontend.port!=='3001')throw Error('Dedicated local Frontend 3001 required');

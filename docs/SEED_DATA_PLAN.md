@@ -2,7 +2,7 @@
 
 ## Mục tiêu và căn cứ
 
-Tài liệu này xác định dữ liệu nền dùng chung cho kiểm thử tích hợp/API, system bằng Playwright và các kịch bản hồi quy. Kế hoạch được đối chiếu với `docs/test-cases/01_Test_Conditions.xlsx`, các workbook 02–07 (unit, integration, system, security, performance, automation), `docs/test-cases/08_RTM.xlsx` và mô hình `itest_backend/prisma/schema.prisma`.
+Tài liệu này xác định dữ liệu nền dùng chung cho kiểm thử tích hợp/API, system bằng Playwright và các kịch bản hồi quy. Kế hoạch được đối chiếu với `docs/test-cases/01_Test_Conditions.xlsx`, các workbook 02–07 (unit, integration, system, security, performance, automation), `docs/test-cases/08_RTM.xlsx` và mô hình `itest_be/prisma/schema.prisma`.
 
 Unit test dùng mock/fixture riêng, không phụ thuộc seed cơ sở dữ liệu. Dữ liệu lỗi định dạng, dữ liệu trùng và payload biên nên được tạo ngay trong từng test; seed chỉ cung cấp các thực thể hợp lệ và các trạng thái đã tồn tại cần thiết để kiểm tra truy vấn, phân quyền và luồng nghiệp vụ. Danh mục Course/Department được RTM ghi ngoài phạm vi nghiệp vụ chính nhưng vẫn cần làm dữ liệu nền vì ExamSet phụ thuộc Course.
 

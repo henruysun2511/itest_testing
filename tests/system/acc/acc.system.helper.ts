@@ -3,10 +3,10 @@ import { assertLocal } from '../../../helpers/integration/environment.helper';
 import { randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
 import path from 'node:path';
-import { PrismaClient } from '../../../../itest_backend/src/generated/prisma/client';
+import { PrismaClient } from '../../../../itest_be/src/generated/prisma/client';
 import { SEED_PASSWORD } from '../../../helpers/database/seed.constants';
 
-const requireBe = createRequire(path.resolve(process.cwd(), '../itest_backend/package.json'));
+const requireBe = createRequire(path.resolve(process.cwd(), '../itest_be/package.json'));
 const bcrypt = requireBe('bcrypt') as { hash(pw: string, rounds: number): Promise<string> };
 
 export { buildAccountsExcel } from '../../../helpers/browser/excel.helper';

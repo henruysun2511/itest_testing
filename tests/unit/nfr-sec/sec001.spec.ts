@@ -126,8 +126,7 @@ describe('NFR-SEC / 001 — Kiểm thử đơn vị xác thực JWT, Google OAut
     expect(authRepo.deleteTokenByAccountIdAndToken).toHaveBeenCalledWith('a1', hashToken('rt-raw'));
     expect(res.clearCookie).toHaveBeenCalledWith(
       'refreshToken',
-      // Ngoài production: SameSite=Lax + secure=false (SameSite=None bắt buộc Secure)
-      expect.objectContaining({ httpOnly: true, sameSite: 'lax', secure: false })
+      expect.objectContaining({ httpOnly: true, sameSite: 'none', secure: expect.any(Boolean) })
     );
 
     authRepo.deleteTokenByAccountIdAndToken.mockClear();

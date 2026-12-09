@@ -25,7 +25,7 @@ Bốn Git repository riêng, đặt cùng cấp:
 ```text
 iTEST/
 ├── itest_fe/       # GitHub: henruysun2511/itest
-├── itest_backend/       # GitHub: henruysun2511/itest_backend
+├── itest_be/       # GitHub: henruysun2511/itest_backend
 ├── itest_ai/       # AI Face Service
 └── itest_testing/
 ```
