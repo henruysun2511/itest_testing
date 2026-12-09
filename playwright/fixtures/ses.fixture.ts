@@ -1,18 +1,19 @@
-import { test as base, expect } from '@playwright/test';
+import { test as base, expect, type Page, type BrowserContext } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
 import { SesFixture } from '../../tests/integration/ses/ses.helper';
 import { environment } from '../../config/environment';
 import { SEED_ACCOUNTS } from '../../helpers/database/seed.constants';
 
 // Reuse real database/Redis lifecycle only; do not invoke Jest hooks or assertions.
-export const test = base.extend<{ ses: SesFixture }>({
+export function createSessionSystemTest(namespace: 'STSES'|'STREG'|'STROM') {
+return base.extend<{ ses: SesFixture; actorPage: () => Promise<Page> }>({
   ses: async ({ context }, use) => {
     const frontend = new URL(environment.frontendUrl);
     if (!['localhost', '127.0.0.1', '[::1]'].includes(frontend.hostname) || frontend.port !== '3001') {
-      throw new Error('System SES requires the isolated local frontend on port 3001');
+      throw new Error('System test requires the isolated local frontend on port 3001');
     }
     const fixture = new SesFixture();
-    fixture.prefix = 'STSES-' + randomUUID().slice(0, 8);
+    fixture.prefix = namespace + '-' + randomUUID().slice(0, 8);
     try {
       await fixture.init();
       await use(fixture);
@@ -25,7 +26,24 @@ export const test = base.extend<{ ses: SesFixture }>({
       }
     }
   },
+  // Extra browser contexts are torn down before the SES database fixture.
+  actorPage: async ({ browser, ses }, use) => {
+    const contexts: BrowserContext[] = [];
+    try {
+      await use(async () => {
+        const context = await browser.newContext({ baseURL: environment.frontendUrl, timezoneId: 'Asia/Ho_Chi_Minh' });
+        contexts.push(context);
+        return context.newPage();
+      });
+    } finally {
+      const outcomes = await Promise.allSettled(contexts.map(c => c.close()));
+      const failed = outcomes.filter(r => r.status === 'rejected');
+      if (failed.length) throw new Error('Unable to close all actor contexts: ' + failed.length);
+    }
+  },
 });
+}
+export const test = createSessionSystemTest('STSES');
 
 export async function addFifthStudent(fixture: SesFixture) {
   if (fixture.students.length !== 4) throw new Error('Expected four seed students');

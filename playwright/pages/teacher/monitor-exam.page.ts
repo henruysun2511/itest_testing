@@ -12,6 +12,33 @@ export class MonitorExamPage {
     await expect(this.page.getByText('Trực tuyến', { exact: true })).toBeVisible({ timeout: 20000 });
     return response;
   }
+  async detailTable() {
+    await this.page.getByRole('tab',{name:/Danh sách chi tiết/}).click();
+    await expect(this.page.getByRole('columnheader',{name:'IP',exact:true})).toBeVisible();
+  }
+  row(studentCode:string) {
+    return this.page.getByRole('row').filter({has:this.page.getByText(studentCode,{exact:true})});
+  }
+  async pauseSession(sessionId:string) {
+    const pending=this.page.waitForResponse(res=>res.request().method()==='PATCH'&&new URL(res.url()).pathname.endsWith('/exam-sessions/'+sessionId+'/pause-state'));
+    await this.page.getByRole('button',{name:'Tạm dừng',exact:true}).click();
+    return pending;
+  }
+  async collectSelected(sessionId:string,studentCodes:string[]) {
+    await this.detailTable();
+    // Sheet explicitly requires selecting two students and a single bulk operation.
+    // Current FE lacks these controls: fail visibly rather than substitute per-row collection.
+    for(const code of studentCodes){
+      const checkbox=this.row(code).getByRole('checkbox');
+      await expect(checkbox,'Thiếu checkbox chọn thí sinh '+code+' để thu bài hàng loạt').toBeVisible({timeout:10000});
+      await checkbox.check();
+    }
+    const pending=this.page.waitForResponse(res=>res.request().method()==='POST'&&new URL(res.url()).pathname.endsWith('/exam-attempts/'+sessionId+'/force-submit/selected'));
+    await this.page.getByRole('button',{name:'Thu bài',exact:true}).click();
+    // A future bulk dialog must provide a dedicated confirmation action.
+    await this.page.getByRole('dialog').getByRole('button',{name:/Xác nhận|Thu bài/}).click();
+    return pending;
+  }
   async close(sessionId: string) {
     await this.page.getByRole('button', { name: 'Kết thúc & Thu bài', exact: true }).click();
     const [response] = await Promise.all([

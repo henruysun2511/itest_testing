@@ -74,4 +74,39 @@ export class TakeExamPage {
   waitDraftSaved() {
     return this.page.waitForResponse((res) => res.request().method() === 'POST' && new URL(res.url()).pathname.endsWith('/exam-attempts/draft'), { timeout: 20000 });
   }
+  /** ROM: open schedule, join through UI, assert response and enter fullscreen. */
+  async joinFromSchedule(code: string, sessionId: string) {
+    await this.openSchedule();
+    expect((await this.search(code)).ok()).toBe(true);
+    const response = await this.join(code, sessionId);
+    expect(response.ok()).toBe(true);
+    expect((await response.json()).success).toBe(true);
+    await expect(this.page).toHaveURL(url => url.pathname === '/student/examSession/takeExam/' + sessionId);
+    await this.acceptFullscreen();
+    return response;
+  }
+  async answerAllA(count:number) {
+    // One label A per question, all fixture questions in a single part/group.
+    const radios=this.page.locator('input[type=radio][value="A"]');
+    await expect(radios).toHaveCount(count);
+    for(let i=0;i<count;i++){
+      const radio=radios.nth(i);
+      await radio.check();await expect(radio).toBeChecked();
+    }
+  }
+  optionA() {return this.page.locator('input[type=radio][value="A"]').first();}
+  async assertPaused() {
+    await expect(this.page.getByText('BÀI THI ĐANG TẠM DỪNG',{exact:true})).toBeVisible();
+    const radio=this.optionA();
+    await expect(radio).not.toBeChecked();
+    // Actual click, no force: disabled controls or the overlay must prevent selection.
+    await expect(radio.click({timeout:1500})).rejects.toThrow(/timeout/i);
+    await expect(radio).not.toBeChecked();
+  }
+  async assertResult(sessionId:string,score:number) {
+    await expect(this.page).toHaveURL(url=>url.pathname==='/student/examSession/takeExam/'+sessionId+'/result');
+    const card=this.page.locator('.ant-card').filter({hasText:'Tổng điểm của bạn'});
+    await expect(card).toBeVisible();
+    await expect(card.getByText(String(score),{exact:true})).toBeVisible();
+  }
 }
