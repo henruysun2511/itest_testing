@@ -32,3 +32,6 @@ fixtures/face/*
 # Private test credentials and performance seed state
 .env.test
 fixtures/performance/.local/
+
+# Generated Integration fixtures, embeddings and signed URL settings
+fixtures/integration/.local/
