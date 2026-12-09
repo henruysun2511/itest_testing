@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),path=requir
 const H=require('../../helpers/automation/runner.helper.cjs'),P=require('../../config/automation/automation-plan.json');
 const X=require('../../helpers/automation/execution.helper.cjs');
 const root=path.resolve(__dirname,'../..');
-test('139 selected mappings; SES 14 and exactly 3 unit, 3 integration, 4 system, 4 security',()=>{H.validate(P.cases,root);assert.equal(P.cases.length,139);const s=H.select(P.cases,'ses');assert.equal(s.length,14);assert.deepEqual(Object.fromEntries(['unit','integration','system','security'].map(l=>[l,s.filter(c=>c.level===l).length])),{unit:3,integration:3,system:4,security:4});assert.equal(H.select(P.cases,'ses',{suite:'smoke'}).length,5);assert.equal(H.select(P.cases,'acc').length,16);assert.equal(H.select(P.cases,'all').length,30);assert.equal(H.select(P.cases,'ses,acc').length,30);assert.equal(H.select(P.cases,'acc',{suite:'smoke'}).length,4);assert.throws(()=>H.select(P.cases,'qst'));assert.throws(()=>H.select(P.cases,'acc,acc'));});
+test('139 selected mappings; SES 14 and exactly 3 unit, 3 integration, 4 system, 4 security',()=>{H.validate(P.cases,root);assert.equal(P.cases.length,139);const s=H.select(P.cases,'ses');assert.equal(s.length,14);assert.deepEqual(Object.fromEntries(['unit','integration','system','security'].map(l=>[l,s.filter(c=>c.level===l).length])),{unit:3,integration:3,system:4,security:4});assert.equal(H.select(P.cases,'ses',{suite:'smoke'}).length,5);assert.equal(H.select(P.cases,'acc').length,16);assert.equal(H.select(P.cases,'all').length,139);assert.equal(H.select(P.cases,'ses,acc').length,30);assert.equal(H.select(P.cases,'acc',{suite:'smoke'}).length,4);assert.equal(H.select(P.cases,'all',{suite:'smoke'}).length,28);assert.equal(H.select(P.cases,'all',{suite:'critical'}).length,112);assert.equal(H.select(P.cases,'all',{suite:'regression'}).length,138);assert.equal(H.select(P.cases,'qst').length,9);assert.throws(()=>H.select(P.cases,'unknown'));assert.throws(()=>H.select(P.cases,'acc,acc'));});
 test('strict source ID boundary and report path, skipped and missing are not passes',()=>{const c=H.select(P.cases,'ses')[0];const r={file:c.file,title:c.sourceCaseId+': actual',status:'PASSED',durationMs:3};assert.equal(H.summarizeCase(c,[r],0,root).status,'PASSED');assert.equal(H.summarizeCase(c,[{...r,title:c.sourceCaseId+'a: other'}],0,root).status,'ERROR');assert.equal(H.summarizeCase(c,[{...r,file:'wrong.spec.ts'}],0,root).status,'ERROR');assert.equal(H.summarizeCase(c,[r,{...r,status:'SKIPPED'}],0,root).status,'BLOCKED');assert.equal(H.summarizeCase(c,[r,{...r,status:'FAILED'}],1,root).status,'FAILED');assert.equal(H.verdict([{status:'SKIPPED'}]),'BLOCKED');});
 test('Jest and Playwright parsers retain actual statuses; no missing report success',()=>{assert.equal(H.parseJest({testResults:[{name:'x',assertionResults:[{title:'a',status:'pending'}]}]})[0].status,'SKIPPED');assert.equal(H.parsePlaywright({suites:[{file:'x',specs:[{title:'a',tests:[{status:'unexpected',results:[{status:'failed'}]}]}]}]})[0].status,'FAILED');assert.equal(H.verdict([]),'BLOCKED');assert.equal(H.verdict([{status:'PASSED'}],true),'FAILED');});
 test('dashboard escapes untrusted content',()=>{const html=H.html({module:'ses',runId:'<script>',suite:'full',status:'BLOCKED',counts:{BLOCKED:1},cases:[{id:'<img>',sourceCaseId:'x',level:'unit',status:'BLOCKED',reason:'<script>'}]});assert.ok(html.includes('&lt;script&gt;'));assert.ok(!html.includes('<script>'));});
@@ -42,4 +42,36 @@ test('adapters use distinct configs and reports; file patterns match exact filen
  assert.ok(!fileRegex.test('tests/system/acc/acc003XspecXts'));
  const security={file:'tests/security-browser/att/att002.spec.ts',sourceCaseId:'SEC-ATT002-01'};
  assert.equal(H.matchingRows(security,[{file:'att/att002.spec.ts',title:'SEC-ATT002-01: test'}]).length,1);
+});
+
+test('all 139 automation cases are integrated and preserve level/config mapping',()=>{
+ const expected={acc:16,qst:9,exm:10,ses:14,reg:10,rom:9,att:18,mon:11,res:12,'nfr-sec':18,'nfr-perf':12};
+ for(const [m,n] of Object.entries(expected))assert.equal(H.select(P.cases,m).length,n);
+ assert.equal(P.cases.filter(c=>c.implementation==='runner').length,139);
+ assert.ok(P.cases.every(X.supported));
+ assert.ok(!H.select(P.cases,'all',{suite:'regression'}).some(c=>c.id==='AT-PERF002-04'));
+ const groups=X.groupsFor(H.select(P.cases,'all'));
+ assert.equal(groups.flatMap(g=>g.cases).length,139);
+ assert.equal(groups.filter(g=>g.runner==='performance').length,12);
+ assert.ok(groups.filter(g=>g.runner==='performance').every(g=>g.cases.length===1));
+});
+test('all conditional cases remain gated by default; no performance or cloud side effects',()=>{
+ const gated=P.cases.filter(c=>X.profile(c)!=='standard');
+ assert.ok(gated.length>20);
+ assert.ok(gated.every(c=>X.caseBlockers(c,{}).length>0));
+ const g=X.groupsFor(H.select(P.cases,'qst')).find(x=>x.profile==='standard');
+ const env=X.childEnvironment(g,{SYSTEM_AI_INTEGRATION:'yes',EXM_STORAGE_INTEGRATION:'yes',SECURITY_HTTPS_SCAN:'yes',PERF_ALLOW_LOAD:'YES'},v=>({...v}));
+ assert.equal(env.SYSTEM_AI_INTEGRATION,'no');
+ assert.equal(env.EXM_STORAGE_INTEGRATION,'no');
+ assert.equal(env.SECURITY_HTTPS_SCAN,'no');
+ assert.equal(env.PERF_ALLOW_LOAD,'no');
+ const focus=X.groupsFor(H.select(P.cases,'mon')).find(x=>x.profile==='headed-focus');
+ assert.ok(X.argvFor(focus,'reports','focus',H.sourcePattern).argv.includes('--headed'));
+});
+test('explicit performance permission never selects a batch',()=>{
+ const c=H.select(P.cases,'nfr-perf')[0];
+ assert.equal(X.caseBlockers(c,{PERF_ALLOW_LOAD:'YES'},{allowLoad:true,single:false}).length,1);
+ assert.deepEqual(X.caseBlockers(c,{PERF_ALLOW_LOAD:'YES'},{allowLoad:true,single:true}),[]);
+ const g=X.groupsFor([c])[0];
+ assert.deepEqual(X.argvFor(g,'reports','perf',H.sourcePattern).argv,['scripts/performance/run.cjs','--case',c.sourceCaseId]);
 });
