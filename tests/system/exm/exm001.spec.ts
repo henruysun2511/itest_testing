@@ -22,7 +22,14 @@ test('ST-EXM001-07 - Xóa bộ đề khỏi danh sách và selector nhưng giữ
   const row = page.getByRole('row').filter({ hasText: set.name });
   await expect(row).toHaveCount(1);
   await row.getByRole('button', { name: 'Xóa', exact: true }).click();
-  await page.getByRole('button', { name: 'Xóa', exact: true }).last().click();
+  const popover = page.locator('.ant-popover:visible').filter({hasText:'Xóa bộ đề?'});
+  await expect(popover).toBeVisible();
+  const [deleted] = await Promise.all([
+    page.waitForResponse(r => r.request().method()==='DELETE' && new URL(r.url()).pathname.endsWith('/exam-sets/'+set.examSetId), {timeout:20000}),
+    popover.getByRole('button', { name: 'Xóa', exact: true }).click(),
+  ]);
+  expect(deleted.ok()).toBe(true);
+  expect((await deleted.json()).success).toBe(true);
   await expect(page.getByText('Xóa bộ đề thành công', { exact: true })).toBeVisible();
   await expect(row).toHaveCount(0);
 
