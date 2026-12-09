@@ -42,7 +42,7 @@ describe('NFR-SEC008 - Security: Rà quét API chưa xác thực, ma trận phâ
 
       for (const r of protectedRoutes) {
         const res = await makeRequest(r.method, r.url);
-        log.observe('STUDENT', r.method.toUpperCase() as any, r.template, res);
+        log.observe('UNAUTHENTICATED', r.method.toUpperCase() as any, r.template, res);
         expect(res.status).toBe(401);
         denied(res);
       }
@@ -128,7 +128,7 @@ describe('NFR-SEC008 - Security: Rà quét API chưa xác thực, ma trận phâ
         const res = call.body ? await req.send(call.body) : await req;
         log.observeHttp(
           'STUDENT',
-          (call.method === 'put' ? 'PATCH' : call.method.toUpperCase()) as any,
+          call.method.toUpperCase() as any,
           call.template,
           res.status,
           res.body?.success ?? null,
@@ -186,7 +186,9 @@ describe('NFR-SEC008 - Security: Rà quét API chưa xác thực, ma trận phâ
 
       const rGet = await (await f.http('get', `/results/${res2.resultId}`, u1, SEED_PASSWORD)).req;
       log.observe('STUDENT', 'GET', '/results/:resultid', rGet);
-      authorizationDenied(rGet);
+      expect([403,404]).toContain(rGet.status);
+      expect(rGet.body?.success).toBe(false);
+      expect(rGet.body?.data ?? null).toBeNull();
 
       const rSearch = await (await f.http('get', `/results/search?studentCode=${c2}`, u1, SEED_PASSWORD)).req;
       log.observe('STUDENT', 'GET', '/results/search', rSearch);
