@@ -109,6 +109,19 @@ export class ExmFixture {
     return new ExmHttpRequest(this, method, route, user);
   }
 
+  async databaseFault<T>(run: () => Promise<T>): Promise<T> {
+    // Authenticate before disconnecting PostgreSQL: the lazy HTTP wrapper must use cached JWT.
+    await this.token();
+    const { withDatabasePaused } = await import('../ses/ses.fault');
+    return withDatabasePaused(run, {
+      disconnect: () => this.db.$disconnect(),
+      reconnect: async () => {
+        await this.db.$connect();
+        await this.db.$queryRaw`SELECT 1`;
+      }
+    });
+  }
+
   async set(name = `${this.namespace}-set`) {
     const row = await this.db.examSet.create({ data: { name, courseId: this.courseId, createdBy: this.adminId, status: 'APPROVED' } });
     this.setIds.push(row.examSetId);
