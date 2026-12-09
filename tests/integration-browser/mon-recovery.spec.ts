@@ -1,8 +1,8 @@
-import { test, expect } from '../playwright/fixtures/mon.fixture';
-import { MonitorExamPage } from '../playwright/pages/teacher/monitor-exam.page';
-import { loginInBrowser } from '../helpers/browser/login.helper';
-import { SEED_ACCOUNTS, SEED_PASSWORD } from '../helpers/database/seed.constants';
-import { ok, AttFixture } from '../tests/integration/att/att.helper';
+import { test, expect } from '../../playwright/fixtures/mon.fixture';
+import { MonitorExamPage } from '../../playwright/pages/teacher/monitor-exam.page';
+import { loginInBrowser } from '../../helpers/browser/login.helper';
+import { SEED_ACCOUNTS, SEED_PASSWORD } from '../../helpers/database/seed.constants';
+import { ok, AttFixture } from '../integration/att/att.helper';
 import type { Page } from '@playwright/test';
 
 const endpoint=(id:string)=>'/exam-sessions/'+id+'/events';
@@ -47,10 +47,11 @@ test('IT-MON001-04: reconnect SSE and reload actual API state after 30 seconds o
     ok(await att.send('post','/exam-attempts/'+x.id+'/submit',x.students[0].username,{answers:[{questionId:x.exam.questionIds[0],answer:'A'}]}));
     ok(await att.send('post','/exam-attempts/'+x.attempts[1].examAttemptId+'/frauds',x.students[1].username,{fraudType:'WINDOW_BLUR'}));
     await new Promise(r=>setTimeout(r,Math.max(0,30000-(Date.now()-start))));
-  }finally{await context.setOffline(false);}
+  }catch(error){await context.setOffline(false);throw error;}
   const opened=page.waitForResponse(r=>new URL(r.url()).pathname.endsWith(endpoint(x.id))&&r.ok()&&(r.headers()['content-type']||'').includes('text/event-stream'),{timeout:30000});
   const list=page.waitForResponse(r=>new URL(r.url()).pathname.endsWith(listEndpoint(x.id))&&r.ok(),{timeout:30000});
   const fraud=page.waitForResponse(r=>new URL(r.url()).pathname.endsWith('/fraud-details')&&new URL(r.url()).searchParams.get('examSessionId')===x.id&&r.ok(),{timeout:30000});
+  await context.setOffline(false);
   await Promise.all([opened,list,fraud]);
   await expect(page.getByText('Trực tuyến',{exact:true})).toBeVisible();
   expect(await att.db.examAttempt.count({where:{examSessionId:x.id,status:'COMPLETED'}})).toBe(1);
