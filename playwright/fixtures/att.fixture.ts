@@ -6,7 +6,7 @@ import { SEED_PASSWORD } from '../../helpers/database/seed.constants';
 import { TakeExamPage } from '../pages/student/take-exam.page';
 
 /** Fixture System ATT: dữ liệu thật trên DB/Redis test (tiền tố STATT-), dọn sau khi đóng trình duyệt. */
-export function createAttemptSystemTest(namespace: 'STATT' | 'STMON' | 'SECATT') {
+export function createAttemptSystemTest(namespace: 'STATT' | 'STMON' | 'SECATT' | 'SECSEC') {
   return base.extend<{ att: AttFixture; actorPage: () => Promise<Page> }>({
     att: async ({ context }, use) => {
       await useSystemFixture(context, new AttFixture(namespace), use);
