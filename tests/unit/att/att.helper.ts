@@ -126,7 +126,7 @@ export function createExamAttemptService(opts: { realDraftService?: boolean; red
   const prisma = { $transaction: jest.fn(async (cb: (client: typeof tx) => unknown) => cb(tx)) };
   const sse = {
     notifyStudentSubmitted: jest.fn(), notifyRetakePermissionGranted: jest.fn(), notifyAttemptPaused: jest.fn(),
-    notifyAttemptResumed: jest.fn(), notifyAttemptDisconnected: jest.fn(), notifyViolation: jest.fn(),
+    notifyAttemptResumed: jest.fn(), notifyAttemptDisconnected: jest.fn(), notifyViolation: jest.fn(), notifyFaceVerificationUnavailable: jest.fn(),
   };
   const log = logger();
   const examDraftService: any = opts.realDraftService
