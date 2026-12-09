@@ -1,0 +1,97 @@
+name: iTEST Automation (dedicated Windows runner)
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Module or all
+        type: choice
+        default: all
+        options: [all, acc, qst, exm, ses, reg, rom, att, mon, res, nfr-sec, nfr-perf]
+      suite:
+        description: Selection
+        type: choice
+        default: smoke
+        options: [smoke, critical, regression, full]
+      mode:
+        description: Run list, readiness checks or actual standard cases
+        type: choice
+        default: preflight
+        options: [list, preflight, run]
+      only:
+        description: Optional comma-separated Automation IDs
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: itest-dedicated-test-environment
+  cancel-in-progress: false
+
+jobs:
+  automation:
+    # Never run arbitrary pull-request or feature-branch code on the lab machine.
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    runs-on: [self-hosted, Windows, itest-automation]
+    environment: itest-automation
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      ITEST_TESTING_PATH: ${{ vars.ITEST_TESTING_PATH }}
+      REQUEST_SCOPE: ${{ inputs.scope }}
+      REQUEST_SUITE: ${{ inputs.suite }}
+      REQUEST_MODE: ${{ inputs.mode }}
+      REQUEST_ONLY: ${{ inputs.only }}
+    steps:
+      - name: Verify dedicated checkout and run selected suite
+        id: run
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not $env:ITEST_TESTING_PATH) { throw 'Configure ITEST_TESTING_PATH for the dedicated checkout' }
+          Set-Location -LiteralPath $env:ITEST_TESTING_PATH
+          if (-not (Test-Path 'config/automation/automation-plan.json')) { throw 'Invalid testing checkout' }
+          $head = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $head -ne $env:GITHUB_SHA) { throw 'Synchronize the dedicated testing checkout to this trusted main commit before dispatch' }
+          $dirty = git status --porcelain --untracked-files=no
+          if ($LASTEXITCODE -ne 0 -or $dirty) { throw 'Dedicated tracked checkout must be clean' }
+          $modules = @('all','acc','qst','exm','ses','reg','rom','att','mon','res','nfr-sec','nfr-perf')
+          if ($env:REQUEST_SCOPE -notin $modules) { throw 'Invalid scope' }
+          if ($env:REQUEST_SUITE -notin @('smoke','critical','regression','full')) { throw 'Invalid suite' }
+          if ($env:REQUEST_MODE -notin @('list','preflight','run')) { throw 'Invalid mode' }
+          $argv = @('scripts/run-automation.cjs', $env:REQUEST_SCOPE, "--suite=$env:REQUEST_SUITE")
+          if ($env:REQUEST_ONLY) {
+            if ($env:REQUEST_ONLY -cnotmatch '^AT-[A-Z]+[0-9]{3}-[0-9]{2}(,AT-[A-Z]+[0-9]{3}-[0-9]{2})*$') { throw 'Invalid Automation IDs' }
+            $argv += "--only=$env:REQUEST_ONLY"
+          }
+          if ($env:REQUEST_MODE -eq 'list') { $argv += '--list' }
+          if ($env:REQUEST_MODE -eq 'preflight') { $argv += '--preflight' }
+          # No optional external, biometric, security scans or performance load flags are passed here.
+          $latest = Join-Path 'reports/automation' (Join-Path $env:REQUEST_SCOPE 'latest.json')
+          $previous = if (Test-Path $latest) { (Get-Content $latest -Raw | ConvertFrom-Json).runId } else { $null }
+          & node @argv
+          $exit = $LASTEXITCODE
+          if ($env:REQUEST_MODE -eq 'run' -and (Test-Path $latest)) {
+            $summary = Get-Content $latest -Raw | ConvertFrom-Json
+            if ($summary.runId -and $summary.runId -ne $previous -and $summary.module -eq $env:REQUEST_SCOPE) {
+              $dest = Join-Path $env:RUNNER_TEMP "itest-automation-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+              New-Item -ItemType Directory -Force -Path $dest | Out-Null
+              # Only publish an allowlisted status index. Raw reports, credentials, URLs and browser artifacts stay on the lab machine.
+              $safe = [ordered]@{ runId=$summary.runId; module=$summary.module; suite=$summary.suite; status=$summary.status; counts=$summary.counts; cases=@($summary.cases | Select-Object id,sourceCaseId,module,level,status,durationMs) }
+              $safe | ConvertTo-Json -Depth 8 | Set-Content -Encoding utf8 (Join-Path $dest 'summary.json')
+              'fresh=true' | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+            }
+          }
+          exit $exit
+      - name: Upload status index only
+        if: always() && steps.run.outputs.fresh == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: itest-automation-status
+          path: ${{ runner.temp }}/itest-automation-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
+          retention-days: 14
+          if-no-files-found: error
