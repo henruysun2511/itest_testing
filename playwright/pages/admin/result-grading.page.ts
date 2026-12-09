@@ -1,3 +1,4 @@
+import { selectAntOption } from '../../../helpers/browser/antd-select.helper';
 import { expect, type Page } from '@playwright/test';
 
 export class AdminResultGradingPage {
@@ -12,13 +13,13 @@ export class AdminResultGradingPage {
     await expect(dialog).toBeVisible();
     const session=dialog.getByRole('combobox').nth(0);
     await session.click();await session.fill(code);
-    await this.page.getByRole('option',{name:code+' - Phòng: P.A101',exact:true}).click();
+    await selectAntOption(this.page, code+' - Phòng: P.A101');
     await dialog.getByRole('combobox').nth(1).click();
-    await this.page.getByRole('option',{name:'REVIEWER',exact:true}).click();
+    await selectAntOption(this.page, 'REVIEWER');
     const teachers=dialog.getByRole('combobox').nth(2);
     for(const teacherCode of teacherCodes){
       await teachers.click();await teachers.fill(teacherCode);
-      await this.page.getByRole('option').filter({hasText:'('+teacherCode+')'}).click();
+      await selectAntOption(this.page, new RegExp('\\(' + teacherCode.replace(/[.*+?^$\{\}()|[\]\\]/g, '\\$&') + '\\)$'));
     }
     await teachers.press('Escape');
     const [response]=await Promise.all([
