@@ -1,9 +1,10 @@
-import { MSG, ok, presenceKey, sleep, until, useAttFixture } from '../att/att.helper';
+import { useMonFixture } from './mon.helper';
+import { MSG, ok, presenceKey, sleep, until } from '../att/att.helper';
 
 const fraudUrl = (attemptId: string) => `/exam-attempts/${attemptId}/frauds`;
 
 describe('MON003 - Integration: Phát hiện và ghi nhận hành vi vi phạm', () => {
-  const fixture = useAttFixture();
+  const fixture = useMonFixture();
 
   async function base(attemptExtra: Record<string, any> = {}) {
     const f = fixture();
@@ -54,10 +55,10 @@ describe('MON003 - Integration: Phát hiện và ghi nhận hành vi vi phạm',
 
   it('IT-MON003-03: Khóa hiện diện hết hạn → NETWORK_DISRUPTION, DISCONNECTED, thông báo giám thị', async () => {
     const { f, s, sv, att, row } = await base({ warningCount: 0 });
-    await f.redis.config('SET', 'notify-keyspace-events', 'Ex'); // tiền điều kiện của sheet
-    expect((await f.http('post', `/exam-attempts/${att.examAttemptId}/heartbeat`, sv.username, '10.0.0.5')).status).toBe(200);
+    await f.setRedisConfig('notify-keyspace-events', 'Ex'); // tiền điều kiện của sheet
     const sse = await f.sse(s.examSessionId);
     try {
+      expect((await f.http('post', `/exam-attempts/${att.examAttemptId}/heartbeat`, sv.username, '10.0.0.5')).status).toBe(200);
       const after = await until(row, (a) => a.status === 'DISCONNECTED', 17000);
       const violation = await sse.wait('STUDENT_VIOLATION');
       const disconnected = await sse.wait('ATTEMPT_DISCONNECTED');

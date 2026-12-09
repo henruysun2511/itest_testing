@@ -1,10 +1,11 @@
+import { useMonFixture } from './mon.helper';
 import { listData } from '../ses/ses.helper';
-import { ok, useAttFixture } from '../att/att.helper';
+import { ok } from '../att/att.helper';
 
 const listUrl = (sid: string) => `/exam-attempts/exam-sessions/${sid}`;
 
 describe('MON001 - Integration: Theo dõi danh sách lượt làm bài', () => {
-  const fixture = useAttFixture();
+  const fixture = useMonFixture();
 
   /** Ca thi IN_PROGRESS với 12 lượt: 5 IN_PROGRESS, 2 PAUSE, 2 DISCONNECTED, 2 COMPLETED, 1 TRANSFERRED. */
   async function session12() {

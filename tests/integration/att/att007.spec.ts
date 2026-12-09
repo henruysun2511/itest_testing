@@ -37,7 +37,7 @@ describe('ATT007 - Integration: Heartbeat và gián đoạn kết nối', () => 
 
   it('IT-ATT007-02: Khóa hiện diện hết hạn → DISCONNECTED, ghi NETWORK_DISRUPTION, báo giám thị', async () => {
     const { f, s, sv, hb, row, frauds } = await base();
-    await f.redis.config('SET', 'notify-keyspace-events', 'Ex'); // tiền điều kiện của sheet
+    await f.setRedisConfig('notify-keyspace-events', 'Ex'); // tiền điều kiện của sheet
     const sse = await f.sse(s.examSessionId);
     try {
       expect((await hb()).status).toBe(200);
@@ -55,7 +55,7 @@ describe('ATT007 - Integration: Heartbeat và gián đoạn kết nối', () => 
 
   it('IT-ATT007-03: Heartbeat trở lại khôi phục IN_PROGRESS; 3 lần mất kết nối ghi 3 vi phạm, nháp còn nguyên', async () => {
     const { f, s, sv, hb, row, frauds, exam } = await base();
-    await f.redis.config('SET', 'notify-keyspace-events', 'Ex');
+    await f.setRedisConfig('notify-keyspace-events', 'Ex');
     const key = await f.draft(s.examSessionId, sv, [{ questionId: exam.questionIds[0], answer: 'A' }]);
     const beatsNeeded: number[] = [];
 
@@ -119,8 +119,8 @@ describe('ATT007 - Integration: Heartbeat và gián đoạn kết nối', () => 
     const hb = (i: number) => settle(() => f.http('post', `/exam-attempts/${atts[i].examAttemptId}/heartbeat`, [a, b][i].username, '10.0.0.5'));
     for (const i of [0, 1]) expect((await hb(i)).status).toBe(200);
     // Redis chạy không lưu bền: tắt AOF/RDB trước khi dừng.
-    await f.redis.config('SET', 'appendonly', 'no');
-    await f.redis.config('SET', 'save', '');
+    await f.setRedisConfig('appendonly', 'no');
+    await f.setRedisConfig('save', '');
 
     redisContainer('stop');
     let whileDown: any[] = [];

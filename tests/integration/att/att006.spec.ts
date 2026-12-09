@@ -106,7 +106,7 @@ describe('ATT006 - Integration: Thời gian và trạng thái làm bài', () => 
     const sv = f.students[0];
     await f.register(s.examSessionId, sv);
     const att = await f.attempt(s.examSessionId, sv, exam.examId, { startTime: ago(50), lastResumedAt: ago(50), consumedTime: 0 });
-    await f.redis.config('SET', 'notify-keyspace-events', 'Ex'); // tiền điều kiện của sheet
+    await f.setRedisConfig('notify-keyspace-events', 'Ex'); // tiền điều kiện của sheet
     const hb = () => f.http('post', `/exam-attempts/${att.examAttemptId}/heartbeat`, sv.username, '10.0.0.5');
 
     expect((await hb()).status).toBe(200);
