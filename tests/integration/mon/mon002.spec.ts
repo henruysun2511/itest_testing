@@ -91,7 +91,7 @@ describe('MON002 - Integration: Xác thực khuôn mặt định kỳ', () => {
         verifyFaceResponded: verify.status !== 'TIMEOUT',
         meStatus: me.status,
         attemptStatus: row.status,
-        proctorNotified: sse.events.length > 0,
+        proctorNotified: sse.events.some(event => event.type === 'FACE_VERIFICATION_UNAVAILABLE' && event.data?.examAttemptId === att.examAttemptId && event.data?.studentId === sv.studentId),
       }).toEqual({ verifyFaceResponded: true, meStatus: 200, attemptStatus: 'IN_PROGRESS', proctorNotified: true });
     } finally {
       await sse?.close().catch(() => undefined);
