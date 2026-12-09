@@ -1,21 +1,8 @@
-import { test, expect } from '../../../playwright/fixtures/ses.fixture';
-import { StudentExamSessionPage } from '../../../playwright/pages/student/exam-session.page';
+import { createSessionSystemTest, expect } from '../../../playwright/fixtures/ses.fixture';
+const test = createSessionSystemTest('STEXM');
+import { TakeExamPage } from '../../../playwright/pages/student/take-exam.page';
 import { loginInBrowser } from '../../../helpers/browser/login.helper';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '../../../helpers/database/seed.constants';
-
-const addedQuestionIds: string[] = [];
-const createdSessionIds: string[] = [];
-
-test.afterEach(async ({ ses }) => {
-  if (createdSessionIds.length) {
-    await ses.db.examSession.deleteMany({ where: { examSessionId: { in: createdSessionIds.splice(0) } } });
-  }
-  if (addedQuestionIds.length) {
-    const ids = addedQuestionIds.splice(0);
-    await ses.db.questionAnswer.deleteMany({ where: { questionId: { in: ids } } });
-    await ses.db.question.deleteMany({ where: { questionId: { in: ids } } });
-  }
-});
 
 test('ST-EXM003-02a - F5 giữ nguyên thứ tự câu hỏi và lựa chọn trong lượt thi mã 102', async ({ page, ses }) => {
   test.setTimeout(120000);
@@ -32,7 +19,7 @@ test('ST-EXM003-02a - F5 giữ nguyên thứ tự câu hỏi và lựa chọn tr
       groupId: (await ses.db.question.findUniqueOrThrow({ where: { questionId: exam.questionId } })).groupId,
       questionNumber: n, content: `${ses.prefix}-Q${n}`, questionType: 'SINGLE_CHOICE', options,
     } });
-    addedQuestionIds.push(question.questionId);
+    ses.trackQuestion(question.questionId);
     await ses.db.questionAnswer.create({ data: { examId: exam.examId, questionId: question.questionId, correctAnswer: ['A'], points: 2 } });
   }
 
@@ -44,7 +31,6 @@ test('ST-EXM003-02a - F5 giữ nguyên thứ tự câu hỏi và lựa chọn tr
   expect(created.status).toBeLessThan(300);
   expect(created.body.success).toBe(true);
   const sessionId = created.body.data.examSessionId as string;
-  createdSessionIds.push(sessionId);
   await ses.db.examSession.update({
     where: { examSessionId: sessionId },
     data: { status: 'IN_PROGRESS', date: new Date(Date.now() - 60000) },
@@ -52,15 +38,12 @@ test('ST-EXM003-02a - F5 giữ nguyên thứ tự câu hỏi và lựa chọn tr
   await ses.register(sessionId, 0);
 
   await loginInBrowser(page, SEED_ACCOUNTS.STUDENT_1, SEED_PASSWORD, 'student');
-  const ui = new StudentExamSessionPage(page);
-  await ui.open();
-  expect((await ui.search(ses.prefix)).ok()).toBe(true);
-  const joined = await ui.join(code, sessionId);
-  expect(joined.ok()).toBe(true);
+  const ui = new TakeExamPage(page);
+  await ui.joinFromSchedule(code, sessionId);
   const attempt = await ses.db.examAttempt.findUniqueOrThrow({
     where: { studentId_examSessionId: { studentId: ses.students[0].studentId, examSessionId: sessionId } },
   });
-  await expect(page).toHaveURL(new RegExp(`/student/examSession/takeExam/${sessionId}\\?`));
+  await expect(page).toHaveURL(url => url.pathname === '/student/examSession/takeExam/' + sessionId);
   const readState = async () => {
     await expect(page.getByText(`${ses.prefix}-Q1`, { exact: true })).toBeVisible();
     const cards = page.locator('.ant-card.mb-8');
@@ -76,6 +59,7 @@ test('ST-EXM003-02a - F5 giữ nguyên thứ tự câu hỏi và lựa chọn tr
   expect(before.optionOrder).toHaveLength(4);
   expect(attempt.examCode).toBe('102');
   await page.reload();
+  await ui.acceptFullscreen();
   const after = await readState();
   expect(after).toEqual(before);
 });

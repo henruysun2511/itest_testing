@@ -1,9 +1,9 @@
-import { test as base } from '@playwright/test';
+import { test as base, type Page } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
-import { useSystemFixture } from '../../../playwright/fixtures/base-system.fixture';
+import { useSystemFixture, useActorPages } from '../../../playwright/fixtures/base-system.fixture';
 import { ExmFixture } from './exm.fixture';
 
-type SystemFixtures = { exm: ExmFixture };
+type SystemFixtures = { exm: ExmFixture; actorPage: () => Promise<Page> };
 export function createExamSystemTest(namespace: 'STEXM' | 'STQST') {
   return base.extend<SystemFixtures>({
     exm: async ({ context }, use) => {
@@ -11,6 +11,7 @@ export function createExamSystemTest(namespace: 'STEXM' | 'STQST') {
       fixture.namespace = namespace + '-' + randomUUID().slice(0, 8);
       await useSystemFixture(context, fixture, use);
     },
+    actorPage: async ({ browser, exm }, use) => { await useActorPages(browser, use); },
   });
 }
 export const test = createExamSystemTest('STEXM');

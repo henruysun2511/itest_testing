@@ -10,12 +10,11 @@ test('ST-ATT005-01 - Nộp bài thành công và hiển thị kết quả chấm
   const ui = await enterExam(page, att, session, sv.username);
   for (let n = 1; n <= 10; n++) await ui.choose(n, n <= 8 ? 'A' : 'B'); // 8 đúng, 2 sai
 
-  await page.getByRole('button', { name: /NỘP BÀI THI/ }).click();
-  await expect(page.locator('.ant-modal-confirm-title')).toHaveText('Xác nhận nộp bài?');
-  await page.locator('.ant-modal-confirm').getByRole('button', { name: /OK/i }).click();
+  await ui.submit(session.examSessionId);
 
   await expect(page.getByText('Nộp bài thành công!')).toBeVisible();
   await expect(page).toHaveURL((url) => url.pathname === `/student/examSession/takeExam/${session.examSessionId}/result`, { timeout: 20000 });
+  await ui.assertResult(session.examSessionId, 8);
   await expect(page.getByText('TỐI ĐA 10')).toBeVisible();
   await expect(page.locator('.ant-statistic').filter({ hasText: 'Số câu trả lời đúng' })).toContainText(/8\s*\/\s*10/);
   await expect(page.locator('.ant-statistic').filter({ hasText: 'Tỉ lệ chính xác' })).toContainText('80');

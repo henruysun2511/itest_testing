@@ -1,9 +1,10 @@
+import { AdminExamListPage } from '../../../playwright/pages/admin/exam-list.page';
 import { readFile } from 'node:fs/promises';
 import { loginInBrowser } from '../../../helpers/browser/login.helper';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '../../../helpers/database/seed.constants';
 import { environment } from '../../../config/environment';
 import { AdminExamCreatePage } from '../../../playwright/pages/admin/exam-create.page';
-import { test, expect } from '../exm/exm.system.fixture';
+import { test, expect } from '../../../playwright/fixtures/qst.fixture';
 
 test('ST-QST002-01a - Admin creates an exam from PDF with AI', async ({ page, exm }) => {
   test.setTimeout(180000);
@@ -48,7 +49,13 @@ test('ST-QST002-01a - Admin creates an exam from PDF with AI', async ({ page, ex
     const questions = saved.parts.flatMap(part => part.questionGroup.flatMap(group => group.questions));
     expect(questions).toHaveLength(5);
     questions.forEach(question => exm.questionIds.push(question.questionId));
-    expect(questions.every(question => question.answers !== null)).toBe(true);
+    const answers = await exm.db.questionAnswer.findMany({ where: { examId: saved.examId, questionId: { in: questions.map(q => q.questionId) } } });
+    expect(answers).toHaveLength(5);
+    for (const answer of answers) { expect(answer.correctAnswer).toEqual(['A']); expect(answer.points).toBe(2); }
+    const list = new AdminExamListPage(page);
+    await list.find(title);
+    await expect(list.row(saved.examId)).toContainText(title);
+    await expect(list.row(saved.examId)).toContainText('Đã duyệt');
   } finally {
     if (objectKey) {
       await page.request.delete(`${environment.backendUrl}/storage/exam-pdf`, {

@@ -1,11 +1,12 @@
+import { TakeExamPage } from '../../../playwright/pages/student/take-exam.page';
 import { loginInBrowser } from '../../../helpers/browser/login.helper';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '../../../helpers/database/seed.constants';
 import { environment } from '../../../config/environment';
 import { AdminExamCreatePage } from '../../../playwright/pages/admin/exam-create.page';
-import { test, expect } from '../exm/exm.system.fixture';
+import { test, expect } from '../../../playwright/fixtures/qst.fixture';
 import { installParsedDraft, tinyPdf, tinyPng } from './qst.system.helpers';
 
-test('ST-QST004-01a - Upload, preview, save and reopen five images', async ({ page, exm }) => {
+test('ST-QST004-01a - Upload, preview, save and reopen five images', async ({ page, exm, actorPage }) => {
   test.setTimeout(120000);
   test.skip(process.env.SYSTEM_MEDIA_INTEGRATION !== 'yes', 'Requires the configured Cloudinary test account');
   test.skip(process.env.SYSTEM_STORAGE_INTEGRATION !== 'yes', 'Requires the isolated Supabase test bucket');
@@ -36,7 +37,10 @@ test('ST-QST004-01a - Upload, preview, save and reopen five images', async ({ pa
       expect(response.ok()).toBe(true);
       const body = await response.json();
       expect(body.success).toBe(true);
-      uploadedPublicIds.push(body.data.public_id);
+      const publicId = body.data.publicId ?? body.data.public_id;
+      expect(typeof publicId).toBe('string');
+      uploadedPublicIds.push(publicId);
+      await expect(page.getByText('Upload thành công', { exact: true })).toBeVisible();
       await expect(part.locator('img[alt="media"]')).toHaveCount(index);
     }
 
@@ -60,7 +64,16 @@ test('ST-QST004-01a - Upload, preview, save and reopen five images', async ({ pa
     });
     expect(detailResponse.ok()).toBe(true);
     const detail = await detailResponse.json();
-    expect(detail.data.parts[0].mediaUrls).toHaveLength(5);
+    expect(detail.data.parts[0].mediaUrls).toEqual(saved.parts[0].mediaUrls);
+    const session = await exm.prepareStudentView(set.examSetId, saved.examId);
+    const student = await actorPage();
+    await loginInBrowser(student, SEED_ACCOUNTS.STUDENT_1, SEED_PASSWORD, 'student');
+    await new TakeExamPage(student).joinFromSchedule(session.examSessionCode, session.examSessionId);
+    const partView = student.locator('.ant-tabs-tabpane-active');
+    for (const url of saved.parts[0].mediaUrls) {
+      const images = partView.locator('img').filter({ visible: true });
+      await expect.poll(async () => images.evaluateAll((items, expected) => items.filter(i => (i as HTMLImageElement).src === expected && (i as HTMLImageElement).naturalWidth > 0).length, url), { timeout: 15000 }).toBeGreaterThan(0);
+    }
   } finally {
     for (const publicId of uploadedPublicIds) {
       await page.request.delete(`${environment.backendUrl}/cloudinaries/media`, {

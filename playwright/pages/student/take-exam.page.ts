@@ -103,6 +103,16 @@ export class TakeExamPage {
     await expect(radio.click({timeout:1500})).rejects.toThrow(/timeout/i);
     await expect(radio).not.toBeChecked();
   }
+  async submit(sessionId: string) {
+    await this.page.getByRole('button', { name: /NỘP BÀI THI/ }).click();
+    await expect(this.page.locator('.ant-modal-confirm-title')).toHaveText('Xác nhận nộp bài?');
+    const [response] = await Promise.all([
+      this.page.waitForResponse(r => r.request().method() === 'POST' && new URL(r.url()).pathname.endsWith('/exam-attempts/' + sessionId + '/submit')),
+      this.page.locator('.ant-modal-confirm').getByRole('button', { name: /OK/i }).click(),
+    ]);
+    expect(response.ok()).toBe(true); expect((await response.json()).success).toBe(true);
+    return response;
+  }
   async assertResult(sessionId:string,score:number) {
     await expect(this.page).toHaveURL(url=>url.pathname==='/student/examSession/takeExam/'+sessionId+'/result');
     const card=this.page.locator('.ant-card').filter({hasText:'Tổng điểm của bạn'});

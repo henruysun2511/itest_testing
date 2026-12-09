@@ -1,11 +1,12 @@
+import { TakeExamPage } from '../../../playwright/pages/student/take-exam.page';
 import { loginInBrowser } from '../../../helpers/browser/login.helper';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '../../../helpers/database/seed.constants';
 import { environment } from '../../../config/environment';
 import { AdminExamCreatePage } from '../../../playwright/pages/admin/exam-create.page';
-import { test, expect } from '../exm/exm.system.fixture';
+import { test, expect } from '../../../playwright/fixtures/qst.fixture';
 import { installParsedDraft, tinyPdf } from './qst.system.helpers';
 
-test('ST-QST003-05a - Đổi loại câu hỏi nhiều đáp án, điền khuyết, tự luận rồi lưu', async ({ page, exm }) => {
+test('ST-QST003-05a - Đổi loại câu hỏi nhiều đáp án, điền khuyết, tự luận rồi lưu', async ({ page, exm, actorPage }) => {
   test.setTimeout(60000);
   test.skip(process.env.SYSTEM_STORAGE_INTEGRATION !== 'yes', 'Requires the isolated Supabase test bucket');
   const set = await exm.set();
@@ -37,6 +38,7 @@ test('ST-QST003-05a - Đổi loại câu hỏi nhiều đáp án, điền khuy�
     await question.locator('.ant-select').first().click();
     await page.getByRole('option', { name: 'Tự luận', exact: true }).click();
     await expect(question.getByText('Gợi ý / Từ khóa đáp án', { exact: true })).toBeVisible();
+    await expect(question.locator('.grid .ant-tag')).toHaveCount(0);
     await question.getByPlaceholder('Nhập nội dung đáp án...').fill('system essay keyword');
     await question.locator('input[type="number"]').fill('2');
     await page.getByRole('checkbox', { name: /Đề thi có phần tự luận/ }).check();
@@ -58,6 +60,14 @@ test('ST-QST003-05a - Đổi loại câu hỏi nhiều đáp án, điền khuy�
     expect(savedQuestion.questionType).toBe('ESSAY');
     expect(await exm.db.questionAnswer.findUniqueOrThrow({ where: { questionId: savedQuestion.questionId } }))
       .toMatchObject({ correctAnswer: ['system essay keyword'], points: 2 });
+    const session = await exm.prepareStudentView(set.examSetId, saved.examId);
+    const student = await actorPage();
+    await loginInBrowser(student, SEED_ACCOUNTS.STUDENT_1, SEED_PASSWORD, 'student');
+    await new TakeExamPage(student).joinFromSchedule(session.examSessionCode, session.examSessionId);
+    await student.getByRole('tab', { name: /TỰ LUẬN/ }).click();
+    await expect(student.getByText(savedQuestion.content, { exact: true })).toBeVisible();
+    await expect(student.locator('.ant-tabs-tabpane-active textarea')).toBeVisible();
+    await expect(student.locator('.ant-tabs-tabpane-active input[type=radio]')).toHaveCount(0);
   } finally {
     if (objectKey) {
       await page.request.delete(`${environment.backendUrl}/storage/exam-pdf`, {

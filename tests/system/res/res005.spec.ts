@@ -59,11 +59,7 @@ test('ST-RES005-04b - Tải lại kết quả và mở tab mới vẫn đúng 8 
     for(let n=1;n<=10;n++){
       const label=n<=8?'A':'B';await take.choose(n,label);expect(await take.isChosen(n,label)).toBe(true);
     }
-    const pending=page.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname.endsWith('/exam-attempts/'+session.examSessionId+'/submit'));
-    await page.getByRole('button',{name:'NỘP BÀI THI',exact:true}).click();
-    const dialog=page.getByRole('dialog').filter({hasText:'Xác nhận nộp bài?'});
-    await dialog.getByRole('button',{name:/^(OK|Đồng ý|Xác nhận|Có|Nộp bài)$/i}).click();
-    const response=await pending;expect(response.ok()).toBe(true);
+    const response=await take.submit(session.examSessionId);
     const body=await response.json();expect(body.success).toBe(true);expect(body.data).toMatchObject({totalScore:8,totalCorrect:8,totalQuestions:10,percent:80});
     await ui.assertScore(session.examSessionId);
   });

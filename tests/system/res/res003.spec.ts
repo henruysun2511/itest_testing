@@ -10,6 +10,10 @@ function assertNoScore(value:any){
   expect.soft(value?.scoreDetail?.totalScore??null).toBeNull();
   expect.soft(value?.scoreDetail?.parts??null).toBeNull();
   expect.soft(value?.scoreDetail?.essayScores??null).toBeNull();
+  for (const key of ['score','totalCorrect','percent','reviewerComment']) {
+    expect.soft(value?.[key]??null).toBeNull();
+    expect.soft(value?.scoreDetail?.[key]??null).toBeNull();
+  }
 }
 test('ST-RES003-08a - Không tiết lộ điểm chưa công bố',async({page,ses})=>{
   test.setTimeout(90000);
@@ -30,11 +34,15 @@ test('ST-RES003-08a - Không tiết lộ điểm chưa công bố',async({page,s
     // Direct GET with the actual browser's authenticated request headers, not an admin token.
     const authorization=(await response.request().allHeaders()).authorization;
     expect(authorization).toMatch(/^Bearer /);
-    const direct=await page.request.get(new URL('/api/v1/results/me',response.url()).href,{headers:{authorization}});
+    const direct=await page.request.get(response.url(),{headers:{authorization}});
     expect(direct.ok()).toBe(true);
     const payload=await direct.json();expect(payload.success).toBe(true);
     const own=payload.data.find((x:any)=>x.resultId===r.resultId);
     expect(own).toBeDefined();assertNoScore(own);
+    const detailUrl=new URL(response.url());detailUrl.pathname=detailUrl.pathname.replace(/\/me$/, '/'+r.resultId);
+    const detail=await page.request.get(detailUrl.href,{headers:{authorization}});
+    if(detail.ok()) { const body=await detail.json();expect(body.success).toBe(true);assertNoScore(body.data); }
+    else expect([403,404]).toContain(detail.status());
   });
   await test.step('Mở chi tiết, không được hiển thị hoặc trả điểm chưa công bố',async()=>{
     const button=ui.row(r.resultId).getByRole('button');

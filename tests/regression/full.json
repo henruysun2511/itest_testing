@@ -1,6 +1,6 @@
 {
   "suite": "full",
-  "description": "All currently implemented SES unit, integration, and system tests",
+  "description": "All implemented System Test files, plus the existing SES unit/integration regression scope",
   "cases": {
     "unit": [
       "tests/unit/ses/ses001.spec.ts",
@@ -8,7 +8,50 @@
       "tests/unit/ses/ses003.spec.ts",
       "tests/unit/ses/ses004.spec.ts"
     ],
-    "integration": ["tests/integration/ses/ses001.spec.ts"],
-    "system": ["tests/system/ses/ses001.spec.ts"]
+    "integration": [
+      "tests/integration/ses/ses001.spec.ts"
+    ],
+    "system": [
+      "tests/system/acc/acc001.jest.spec.ts",
+      "tests/system/acc/acc001.spec.ts",
+      "tests/system/acc/acc002.spec.ts",
+      "tests/system/acc/acc003.spec.ts",
+      "tests/system/acc/acc005.spec.ts",
+      "tests/system/acc/acc006.spec.ts",
+      "tests/system/acc/acc007.spec.ts",
+      "tests/system/acc/acc008.jest.spec.ts",
+      "tests/system/acc/acc008.spec.ts",
+      "tests/system/att/att001.spec.ts",
+      "tests/system/att/att002.spec.ts",
+      "tests/system/att/att003.spec.ts",
+      "tests/system/att/att004.spec.ts",
+      "tests/system/att/att005.spec.ts",
+      "tests/system/att/att006.spec.ts",
+      "tests/system/att/att007.spec.ts",
+      "tests/system/exm/exm001.spec.ts",
+      "tests/system/exm/exm002.jest.spec.ts",
+      "tests/system/exm/exm003.spec.ts",
+      "tests/system/exm/exm004.spec.ts",
+      "tests/system/mon/mon001.spec.ts",
+      "tests/system/mon/mon003.spec.ts",
+      "tests/system/mon/mon004.spec.ts",
+      "tests/system/qst/qst002.spec.ts",
+      "tests/system/qst/qst003.spec.ts",
+      "tests/system/qst/qst004.spec.ts",
+      "tests/system/reg/reg001.spec.ts",
+      "tests/system/reg/reg002.spec.ts",
+      "tests/system/reg/reg004.spec.ts",
+      "tests/system/res/res002.spec.ts",
+      "tests/system/res/res003.spec.ts",
+      "tests/system/res/res004.spec.ts",
+      "tests/system/res/res005.spec.ts",
+      "tests/system/rom/rom001.spec.ts",
+      "tests/system/rom/rom002.spec.ts",
+      "tests/system/rom/rom003.spec.ts",
+      "tests/system/ses/ses001.spec.ts",
+      "tests/system/ses/ses002.spec.ts",
+      "tests/system/ses/ses003.spec.ts",
+      "tests/system/ses/ses004.spec.ts"
+    ]
   }
 }
