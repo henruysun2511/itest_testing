@@ -1,13 +1,15 @@
 import request from 'supertest';
+import { readFileSync } from 'node:fs';
+import { observeFaceJob } from '@helpers/integration/face-lifecycle.helper';
 import { environment } from '@config/environment';
-import { infraFault, ok, redisContainer, settle, sleep, useAttFixture, waitRedisReady } from '../att/att.helper';
-import { fakeJpeg, faceQueue } from './mon.helper';
+import { infraFault, ok, redisContainer, settle, sleep, waitRedisReady } from '../att/att.helper';
+import { fakeJpeg, faceQueue, useMonFixture } from './mon.helper';
 
 const VERIFY = '/exam-attempts/exam-sessions/verify-face';
 const OCCURRED = '2026-03-14T01:30:00.000Z';
 
 describe('MON002 - Integration: Xác thực khuôn mặt định kỳ', () => {
-  const fixture = useAttFixture();
+  const fixture = useMonFixture();
 
   async function base(status = 'IN_PROGRESS') {
     const f = fixture();
@@ -26,7 +28,8 @@ describe('MON002 - Integration: Xác thực khuôn mặt định kỳ', () => {
   }
 
   it('IT-MON002-01: API xác thực định kỳ phản hồi ngay và tạo đúng job trong hàng đợi BullMQ', async () => {
-    const { sv, att, upload } = await base();
+    const { f, sv, att, upload } = await base();
+    await f.token(sv.username);
     const q = await faceQueue();
     try {
       const file = fakeJpeg(30 * 1024);
@@ -47,28 +50,33 @@ describe('MON002 - Integration: Xác thực khuôn mặt định kỳ', () => {
     }
   });
 
-  it('IT-MON002-02: Worker xử lý job xác thực → ghi FACE_MISMATCH → SSE giám thị (tiền điều kiện: worker đang chạy)', async () => {
-    const { att, upload } = await base();
-    const q = await faceQueue();
-    try {
-      ok(await upload({ file: fakeJpeg(30 * 1024), filename: 'face_other.jpg' }));
-      const workers = await q.workers();
-      // Phần dịch vụ Python giả lập (REJECTED) bị chặn vì API_PY hard-code; trước hết worker phải tồn tại để xử lý job.
-      expect({ workersConsumingQueue: workers.length }).toEqual({ workersConsumingQueue: expect.any(Number) });
-      expect(workers.length).toBeGreaterThan(0);
-    } finally {
-      await q.close([att.examAttemptId]);
-    }
-  });
+  const worker=process.env.FACE_WORKER_INTEGRATION==='yes'?it:it.skip;
+  worker('IT-MON002-02: Worker xử lý ảnh không khớp, ghi FACE_MISMATCH và SSE',async()=>{
+    const {f,s,sv,att,upload}=await base();
+    if(!process.env.MON_FACE_OTHER||!process.env.MON_FACE_EMBEDDING)throw new Error('Provide controlled mismatch image and reference embedding');
+    const embedding=JSON.parse(readFileSync(process.env.MON_FACE_EMBEDDING,'utf8'));
+    expect(embedding).toHaveLength(128);expect(embedding.every(Number.isFinite)).toBe(true);
+    const profile=await f.db.profile.findUniqueOrThrow({where:{accountId:sv.accountId}});
+    await f.db.profile.update({where:{accountId:sv.accountId},data:{faceEmbedding:embedding}});
+    const stream=await f.sse(s.examSessionId);
+    try{
+      await observeFaceJob(att.examAttemptId,async()=>{ok(await upload({file:readFileSync(process.env.MON_FACE_OTHER!),filename:'face_other.jpg'}));},'completed');
+      const fraud=await f.db.fraudDetail.findMany({where:{examAttemptId:att.examAttemptId,fraudType:'FACE_MISMATCH'}});
+      expect(fraud).toHaveLength(1);
+      expect((await f.db.examAttempt.findUniqueOrThrow({where:{examAttemptId:att.examAttemptId}})).warningCount).toBe(att.warningCount+1);
+      expect(await stream.wait('STUDENT_VIOLATION')).toMatchObject({data:{violationType:'FACE_MISMATCH',studentCode:sv.studentCode}});
+    }finally{try{await stream.close();}finally{await f.db.profile.update({where:{accountId:sv.accountId},data:{faceEmbedding:profile.faceEmbedding??[]}});}}
+  },90000);
 
   infraFault('IT-MON002-03 (trường hợp b – Redis/hàng đợi lỗi): bài thi không gián đoạn, giám thị được thông báo', async () => {
     const { f, s, sv, att, upload } = await base();
     const q = await faceQueue(); // tạm dừng để không gửi ảnh tới AI thật khi Redis chạy lại
-    await f.token(sv.username);
-    const sse = await f.sse(s.examSessionId);
+    let sse: Awaited<ReturnType<typeof f.sse>> | undefined;
     let verify: any;
     let me: any;
     try {
+      await f.token(sv.username);
+      sse = await f.sse(s.examSessionId);
       redisContainer('stop');
       try {
         verify = await settle(() => upload({ file: fakeJpeg(30 * 1024) }));
@@ -86,7 +94,7 @@ describe('MON002 - Integration: Xác thực khuôn mặt định kỳ', () => {
         proctorNotified: sse.events.length > 0,
       }).toEqual({ verifyFaceResponded: true, meStatus: 200, attemptStatus: 'IN_PROGRESS', proctorNotified: true });
     } finally {
-      await sse.close().catch(() => undefined);
+      await sse?.close().catch(() => undefined);
       await q.close([att.examAttemptId]);
     }
   }, 90000);

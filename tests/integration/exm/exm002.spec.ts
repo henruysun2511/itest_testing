@@ -1,8 +1,29 @@
 import { readFileSync } from 'node:fs';
-import { randomUUID } from 'node:crypto';
+import { createRequire } from 'node:module';
+import path from 'node:path';
 import { denied, examApi, ok, useFixture } from './exm.helper';
 
 const storageIt = process.env.EXM_STORAGE_INTEGRATION === 'yes' ? it : it.skip;
+const requireBe=createRequire(path.resolve(process.cwd(),'../itest_be/package.json'));
+function testBucket(){
+  if(process.env.EXM_STORAGE_INTEGRATION!=='yes'||!process.env.EXM_TEST_STORAGE_BUCKET||!process.env.SUPABASE_URL||!process.env.SUPABASE_SERVICE_ROLE_KEY)throw new Error('Set explicit dedicated EXM_TEST_STORAGE_BUCKET and test Supabase credentials');
+  const {createClient}=requireBe('@supabase/supabase-js');
+  return createClient(process.env.SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false}}).storage.from(process.env.EXM_TEST_STORAGE_BUCKET);
+}
+async function listObjects(bucket:any){
+  const names:string[]=[];
+  for(let offset=0;;offset+=100){
+    const {data,error}=await bucket.list('exams',{limit:100,offset,sortBy:{column:'name',order:'asc'}});
+    if(error||!data)throw new Error('Unable to list dedicated test storage objects');
+    names.push(...data.map((x:any)=>x.name));
+    if(data.length<100)return names.sort();
+  }
+}
+async function pdfBytes(url:string){
+  const response=await fetch(url,{signal:AbortSignal.timeout(15000)});
+  expect(response.ok).toBe(true);expect(response.headers.get('content-type')).toMatch(/application\/pdf/i);
+  return Buffer.from(await response.arrayBuffer());
+}
 
 describe('EXM002 - Integration: Danh sách và PDF đề thi', () => {
   const fixture = useFixture();
@@ -12,6 +33,8 @@ describe('EXM002 - Integration: Danh sách và PDF đề thi', () => {
     const set = await f.set();
     const a = await f.exam(set.examSetId, `${f.namespace}-visible-a`);
     const b = await f.exam(set.examSetId, `${f.namespace}-visible-b`, { status: 'PENDING' });
+    const deleted=await f.exam(set.examSetId,`${f.namespace}-deleted`);
+    await f.db.exam.update({where:{examId:deleted.exam.examId},data:{deletedAt:new Date()}});
     const otherSet = await f.set(`${f.namespace}-other-set`);
     await f.exam(otherSet.examSetId, `${f.namespace}-other-exam`);
     const response = await f.http('get', `${examApi}/exam-set/${set.examSetId}`).query({ search: f.namespace, page: 1, limit: 10 });
@@ -40,26 +63,35 @@ describe('EXM002 - Integration: Danh sách và PDF đề thi', () => {
     }
   });
 
-  it('IT-EXM002-03: PDF URL API trả lỗi khi không có đề hoặc objectKey', async () => {
-    const f = fixture();
-    const missing = await (await f.http('get', `${examApi}/${randomUUID()}/pdf`));
-    denied(missing);
-    const set = await f.set();
-    const seeded = await f.exam(set.examSetId);
-    await f.db.exam.update({ where: { examId: seeded.exam.examId }, data: { objectKey: '' } });
-    denied(await (await f.http('get', `${examApi}/${seeded.exam.examId}/pdf`)));
-  });
+  storageIt('IT-EXM002-03: Multer từ chối PNG, PDF vượt 1 MB và thiếu file; bucket không đổi',async()=>{
+    const f=fixture(),bucket=testBucket(),before=await listObjects(bucket);
+    const cases=[
+      {req:f.http('post','/storage/exam-pdf-exams').attach('file',Buffer.alloc(100*1024),{filename:'image.png',contentType:'image/png'}),status:400,message:/Chỉ được upload file PDF/i},
+      {req:f.http('post','/storage/exam-pdf-exams').attach('file',Buffer.alloc(1048577),{filename:'large.pdf',contentType:'application/pdf'}),status:413,message:/file too large|kích thước/i},
+      {req:f.http('post','/storage/exam-pdf-exams').send({}),status:400,message:/Vui lòng upload file/i}
+    ];
+    for(const item of cases){
+      const res=await item.req;denied(res);expect(res.status).toBe(item.status);expect(res.body.message).toMatch(item.message);
+      expect(await listObjects(bucket)).toEqual(before);
+    }
+  },60000);
 
-  it('IT-EXM002-04: exam detail giữ nguyên liên kết tới PDF đã lưu', async () => {
-    const f = fixture();
-    const set = await f.set();
-    const seeded = await f.exam(set.examSetId);
-    const objectKey = `${f.namespace}/detail.pdf`;
-    await f.db.exam.update({ where: { examId: seeded.exam.examId }, data: { objectKey } });
-    const data = ok(await (await f.http('get', `${examApi}/${seeded.exam.examId}/detail`)));
-    expect(data).toMatchObject({ examId: seeded.exam.examId, title: seeded.exam.title });
-    expect(await f.db.exam.findUniqueOrThrow({ where: { examId: seeded.exam.examId } })).toMatchObject({ objectKey });
-  });
+  storageIt('IT-EXM002-04: Signed URL PDF còn hiệu lực và hết hạn sau 70 giây',async()=>{
+    const f=fixture();testBucket();
+    if(!process.env.EXM_PDF_FIXTURE||process.env.SUPABASE_SIGNED_URL_EXPIRES_IN!=='60')throw new Error('Set EXM_PDF_FIXTURE and backend expiry 60s');
+    const file=readFileSync(process.env.EXM_PDF_FIXTURE);
+    const uploaded=ok(await f.http('post','/storage/exam-pdf-exams').attach('file',file,{filename:'exm-expiry.pdf',contentType:'application/pdf'}));
+    try{
+      const set=await f.set(),seeded=await f.exam(set.examSetId);
+      await f.db.exam.update({where:{examId:seeded.exam.examId},data:{objectKey:uploaded.objectKey}});
+      const response=await f.http('get',examApi+'/'+seeded.exam.examId+'/pdf');
+      const data=ok(response);expect(response.body.message).toBe('Lấy URL PDF đề thi thành công');
+      expect(await pdfBytes(data.pdfUrl)).toEqual(file);
+      await new Promise(r=>setTimeout(r,70000));
+      const expired=await fetch(data.pdfUrl,{signal:AbortSignal.timeout(15000)});
+      expect(expired.ok).toBe(false);expect([400,401,403,404]).toContain(expired.status);
+    }finally{ok(await f.http('delete','/storage/exam-pdf').send({filePath:uploaded.objectKey}));}
+  },120000);
 
   const storageFault = process.env.EXM_STORAGE_FAULT === 'yes' ? it : it.skip;
   storageFault('IT-EXM002-05: Storage lỗi được trả thành lỗi API', async () => {

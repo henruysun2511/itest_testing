@@ -1,7 +1,11 @@
+import { makeRequest } from '@helpers/integration/http.helper';
+import { assertLocal } from '@helpers/integration/environment.helper';
+import { ok, denied } from '@helpers/integration/assertion.helper';
+export { ok, denied } from '@helpers/integration/assertion.helper';
 import request from 'supertest';
 import { randomUUID } from 'node:crypto';
 import { environment } from '@config/environment';
-import { loginViaApi } from '@helpers/auth/login.helper';
+import { loginViaApi } from '@helpers/integration/auth.helper';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '@helpers/database/seed.constants';
 import { PrismaClient } from '../../../../itest_be/src/generated/prisma/client';
 
@@ -10,30 +14,11 @@ export const api = '/exam-sets';
 export const examApi = '/exams';
 export const prefix = () => `ITEXM-${randomUUID().slice(0, 8)}`;
 
-export function ok(res: request.Response) {
-  expect(res.status).toBeGreaterThanOrEqual(200);
-  expect(res.status).toBeLessThan(300);
-  expect(res.body.success).toBe(true);
-  return res.body.data;
-}
 
-export function denied(res: request.Response) {
-  expect(res.status).toBeGreaterThanOrEqual(400);
-  expect(res.body.success).toBe(false);
-}
 
-function assertLocalTestEnvironment() {
-  const db = new URL(process.env.DATABASE_URL || '');
-  const backend = new URL(environment.backendUrl);
-  const local = (url: URL) => ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
 
-  if (!local(db) || db.port !== '5433' || db.pathname !== '/itest_test' || !local(backend) || backend.port !== '3000') {
-    throw new Error('EXM/QST integration requires dedicated local test DB and backend');
-  }
-  if (process.env.DIRECT_URL && new URL(process.env.DIRECT_URL).href !== db.href) {
-    throw new Error('DIRECT_URL must match DATABASE_URL');
-  }
-}
+
+const assertLocalTestEnvironment = assertLocal;
 
 export function useFixture(namespace: 'ITEXM' | 'ITQST' = 'ITEXM') {
   let f: ExmFixture;
@@ -76,9 +61,7 @@ class ExmHttpRequest implements PromiseLike<request.Response> {
   }
 
   private async execute(): Promise<request.Response> {
-    let req = request(environment.backendUrl)[this.method](this.route)
-      .set('Authorization', `Bearer ${await this.fixture.token(this.user)}`)
-      .timeout({ response: 10000, deadline: 15000 });
+    let req = makeRequest(this.method, this.route, await this.fixture.token(this.user));
     for (const operation of this.operations) req = operation(req);
     return req;
   }

@@ -1,7 +1,11 @@
+import { makeRequest } from '@helpers/integration/http.helper';
+import { assertLocal } from '@helpers/integration/environment.helper';
+import { ok, denied } from '@helpers/integration/assertion.helper';
+export { ok, denied } from '@helpers/integration/assertion.helper';
 import request from 'supertest';
 import { randomUUID } from 'node:crypto';
 import { environment } from '@config/environment';
-import { loginViaApi } from '@helpers/auth/login.helper';
+import { loginViaApi } from '@helpers/integration/auth.helper';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '@helpers/database/seed.constants';
 import { PrismaClient } from '../../../../itest_be/src/generated/prisma/client';
 import { createRequire } from 'node:module';
@@ -12,26 +16,9 @@ export const studentUsers = [SEED_ACCOUNTS.STUDENT_1, SEED_ACCOUNTS.STUDENT_2, S
 export const future = () => new Date(Date.now() + 86400000);
 export const draftKey = (s: string, st: string) => `exam:draft:${s}:${st}`;
 export const answerKey = (e: string) => `exam:${e}:answers`;
-export function ok(res: request.Response) {
-  expect(res.status).toBeGreaterThanOrEqual(200);
-  expect(res.status).toBeLessThan(300);
-  expect(res.body.success).toBe(true);
-  return res.body.data;
-}
-export function denied(res: request.Response) {
-  expect(res.status).toBeGreaterThanOrEqual(400);
-  expect(res.body.success).toBe(false);
-}
-export function assertLocal() {
-  const db = new URL(process.env.DATABASE_URL || '');
-  const be = new URL(environment.backendUrl);
-  const redis = new URL(environment.redisUrl || 'redis://localhost:6380');
-  const local = (u: URL) => ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname);
-  if (!local(db) || db.port !== '5433' || db.pathname !== '/itest_test' || !local(be) || be.port !== '3000' || !local(redis) || redis.port !== '6380' || (redis.pathname && redis.pathname !== '/' && redis.pathname !== '/0')) {
-    throw new Error('SES integration requires dedicated local test DB, backend and Redis');
-  }
-  if (process.env.DIRECT_URL && new URL(process.env.DIRECT_URL).href !== db.href) throw new Error('DIRECT_URL must match DATABASE_URL');
-}
+
+
+export { assertLocal } from '@helpers/integration/environment.helper';
 export class SesFixture {
   db!: PrismaClient;
   redis!: any;
@@ -71,7 +58,7 @@ export class SesFixture {
     return this.tokens.get(user)!;
   }
   async http(method: 'get'|'post'|'patch', url: string, user?: string) {
-    return { req: request(environment.backendUrl)[method](url).set('Authorization', 'Bearer ' + await this.token(user)).timeout({ response: 10000, deadline: 15000 }) };
+    return { req: makeRequest(method, url, await this.token(user)) };
   }
   async course(teacherIds: string[] = [this.teacher]) {
     const c = await this.db.course.create({ data: { name: this.prefix + '-' + randomUUID(), departmentId: this.departmentId } });
@@ -152,14 +139,8 @@ export class SesFixture {
     }
   }
 }
-export function listData(res: request.Response) {
-  const data = ok(res);
-  const items = Array.isArray(data) ? data : data?.data;
-  const meta = res.body.meta ?? data?.meta;
-  expect(Array.isArray(items)).toBe(true);
-  return { items, meta };
-}
-export function useFixture(namespace: 'ITSES' | 'ITREG' | 'ITROM' = 'ITSES') {
+export { listData } from '@helpers/integration/assertion.helper';
+export function useFixture(namespace: 'ITSES' | 'ITREG' | 'ITROM' | 'ITRES' | 'ITPERF' = 'ITSES') {
   let f: SesFixture;
   beforeEach(async () => {
     f = new SesFixture();

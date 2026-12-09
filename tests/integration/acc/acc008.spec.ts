@@ -2,11 +2,10 @@ import request from 'supertest';
 import { environment } from '@config/environment';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '@helpers/database/seed.constants';
 import { denied, extractCookie, ok, useFixture } from './acc.helper';
-import { withDatabasePaused } from './acc.fault';
+import { withDatabasePaused, dbFaultTest } from './acc.fault';
 
 describe('ACC008 - Integration: Quản lý vai trò, phân quyền & token rotation', () => {
   const fixture = useFixture();
-  const dbFault = process.env.ACC_DB_FAULT === 'yes' ? it : it.skip;
 
   it('IT-ACC008-01: Chuỗi TrimInterceptor → ValidationPipe → RoleService → DB chuẩn hóa tên vai trò', async () => {
     const f = fixture();
@@ -97,7 +96,7 @@ describe('ACC008 - Integration: Quản lý vai trò, phân quyền & token rotat
     expect(settingAfter).toEqual(settingBefore);
   });
 
-  dbFault('IT-ACC008-05: Lỗi cơ sở dữ liệu khi thêm vai trò trả về lỗi và không lưu bản ghi', async () => {
+  dbFaultTest('IT-ACC008-05: Lỗi cơ sở dữ liệu khi thêm vai trò trả về lỗi và không lưu bản ghi', async () => {
     const f = fixture();
     const roleName = `${f.prefix.toUpperCase()}_LOI_TEST`;
     const token = await f.token(SEED_ACCOUNTS.ADMIN);

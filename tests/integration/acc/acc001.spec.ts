@@ -2,11 +2,10 @@ import request from 'supertest';
 import { environment } from '@config/environment';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '@helpers/database/seed.constants';
 import { decodeJwtPayload, denied, extractCookie, hashRefreshToken, ok, useFixture } from './acc.helper';
-import { withDatabasePaused } from './acc.fault';
+import { withDatabasePaused, dbFaultTest } from './acc.fault';
 
 describe('ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất', () => {
   const fixture = useFixture();
-  const dbFault = process.env.ACC_DB_FAULT === 'yes' ? it : it.skip;
 
   it('IT-ACC001-01: Đăng nhập tạo Access Token JWT, cookie HttpOnly refreshToken và lưu token băm HMAC-SHA256 vào DB', async () => {
     const f = fixture();
@@ -37,7 +36,7 @@ describe('ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất', () =
     expect(dbToken!.expiresAt.getTime()).toBeGreaterThan(before);
   });
 
-  it('IT-ACC001-02: Google OAuth callback tạo mới hoặc liên kết tài khoản Google và chuyển hướng an toàn', async () => {
+  it.skip('IT-ACC001-02: [BLOCKED: requires controlled OAuth callback] Google OAuth callback tạo mới hoặc liên kết tài khoản Google và chuyển hướng an toàn', async () => {
     const res = await request(environment.backendUrl).get('/auth/google-redirect').redirects(0);
     // Khi chạy với server thật chưa gắn mock GoogleStrategy, guard chuyển hướng về Google/error;
     // khi chạy với môi trường mock OAuth, kiểm tra 302 hợp lệ không lộ token trên query.
@@ -50,9 +49,10 @@ describe('ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất', () =
 
   it('IT-ACC001-03: Làm mới phiên phối hợp cookie refreshToken, JWT và bảng tokens', async () => {
     const f = fixture();
+    const { account, username } = await f.createAccount({suffix:'refresh',roleName:'STUDENT'});
     const loginRes = await request(environment.backendUrl)
       .post('/auth/login')
-      .send({ username: SEED_ACCOUNTS.ADMIN, password: SEED_PASSWORD });
+      .send({ username, password: SEED_PASSWORD });
     ok(loginRes);
     const cookie = extractCookie(loginRes, 'refreshToken')!;
 
@@ -63,7 +63,7 @@ describe('ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất', () =
     expect(refreshOk.body.message).toBe('Lấy lại accessToken thành công');
     expect(refreshData.accessToken).toEqual(expect.any(String));
 
-    await f.db.token.deleteMany({ where: { accountId: f.adminId } });
+    await f.db.token.deleteMany({ where: { accountId: account.accountId } });
     const revoked = await request(environment.backendUrl)
       .post('/auth/refresh-token')
       .set('Cookie', `refreshToken=${cookie.value}`);
@@ -116,7 +116,7 @@ describe('ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất', () =
     expect(refreshB.body.message).toBe('Token đã bị thu hồi');
   });
 
-  dbFault('IT-ACC001-05: Xử lý khi cơ sở dữ liệu lỗi trong lúc cấp token không trả accessToken hay cookie', async () => {
+  dbFaultTest('IT-ACC001-05: Xử lý khi cơ sở dữ liệu lỗi trong lúc cấp token không trả accessToken hay cookie', async () => {
     const f = fixture();
     await withDatabasePaused(async () => {
       const res = await request(environment.backendUrl)

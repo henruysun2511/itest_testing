@@ -1,31 +1,27 @@
+import { makeRequest } from '@helpers/integration/http.helper';
+import { assertLocal } from '@helpers/integration/environment.helper';
+import { ok, denied } from '@helpers/integration/assertion.helper';
+export { ok, denied } from '@helpers/integration/assertion.helper';
 import request from 'supertest';
 import { createHmac, randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { environment } from '@config/environment';
-import { loginViaApi } from '@helpers/auth/login.helper';
+import { loginViaApi } from '@helpers/integration/auth.helper';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '@helpers/database/seed.constants';
 import { PrismaClient } from '../../../../itest_be/src/generated/prisma/client';
 
 const requireBe = createRequire(path.resolve(process.cwd(), '../itest_be/package.json'));
 const bcrypt = requireBe('bcrypt') as { hash(pw: string, rounds: number): Promise<string> };
 
-export function ok(res: request.Response) {
-  expect(res.status).toBeGreaterThanOrEqual(200);
-  expect(res.status).toBeLessThan(300);
-  expect(res.body.success).toBe(true);
-  return res.body.data;
-}
+
 
 export function listItems(res: request.Response): any[] {
   const data = ok(res);
   return Array.isArray(data) ? data : (data?.data ?? []);
 }
 
-export function denied(res: request.Response) {
-  expect(res.status).toBeGreaterThanOrEqual(400);
-  expect(res.body.success).toBe(false);
-}
+
 
 export function decodeJwtPayload(token: string): Record<string, any> {
   const [, payload] = token.split('.');
@@ -46,14 +42,7 @@ export function extractCookie(res: request.Response, name: string): { raw: strin
   return { raw: found, value };
 }
 
-export function assertLocal() {
-  const db = new URL(process.env.DATABASE_URL || '');
-  const be = new URL(environment.backendUrl);
-  const local = (u: URL) => ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname);
-  if (!local(db) || db.port !== '5433' || db.pathname !== '/itest_test' || !local(be) || be.port !== '3000') {
-    throw new Error('ACC integration requires dedicated local test DB (5433/itest_test) and backend (3000)');
-  }
-}
+export { assertLocal } from '@helpers/integration/environment.helper';
 
 const fixtureDatabases = new Set<PrismaClient>();
 
@@ -102,10 +91,7 @@ export class AccFixture {
   }
 
   async http(method: 'get' | 'post' | 'put' | 'patch' | 'delete', urlPath: string, user?: string, password?: string) {
-    const req = request(environment.backendUrl)[method](urlPath).timeout({ response: 10000, deadline: 15000 });
-    if (user !== undefined) {
-      req.set('Authorization', 'Bearer ' + (await this.token(user, password)));
-    }
+    const req = makeRequest(method, urlPath, user === undefined ? undefined : await this.token(user, password));
     return { req };
   }
 
