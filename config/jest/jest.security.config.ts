@@ -11,5 +11,6 @@ export default {
     "^config$": "<rootDir>/../itest_be/src/config",
   },
   testMatch: ["<rootDir>/tests/security/**/*.spec.ts"],
+  maxWorkers: 1,
   testTimeout: 30000,
 };
