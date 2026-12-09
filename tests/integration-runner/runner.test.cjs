@@ -9,9 +9,10 @@ const report = (rows,success=true) => ({success,testResults:[{assertionResults:r
 const row = (id,status='passed') => ({fullName:'suite IT-'+id,status});
 test('manifest has unique cases and existing target suites',()=>{
   const ids=jobs.flatMap(j=>j.ids);
-  assert.equal(ids.length,43);
-  assert.equal(new Set(ids).size,43);
-  assert.equal(hardBlocked.length,7);
+  assert.equal(ids.length,50);
+  assert.equal(new Set(ids).size,50);
+  assert.equal(hardBlocked.length,0);
+  assert.equal(selected('harness').flatMap(j=>j.ids).length,7);
   assert.equal(selected('fault').flatMap(j=>j.ids).length,20);
   assert.equal(selected('external').flatMap(j=>j.ids).length,13);
   for(const j of jobs) {
