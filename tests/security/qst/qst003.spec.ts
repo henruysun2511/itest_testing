@@ -73,7 +73,7 @@ describe("QST003 - Security: question content validation and safe rendering data
         const body = make(`${f.namespace}-invalid-${i}`),
           before = await f.db.exam.count();
         const res = await f.http("post", examApi).send(body);
-        log.observe("TEACHER", "POST", examApi, res);
+        log.observe("ADMIN", "POST", examApi, res);
         expect(res.status).toBeGreaterThanOrEqual(400);
         expect(res.status).toBeLessThan(500);
         expect(await f.db.exam.count()).toBe(before);
@@ -87,7 +87,7 @@ describe("QST003 - Security: question content validation and safe rendering data
   });
 
   largePayloadEnabled(
-    "SEC-QST003-02-large: oversized question payload is bounded without crashing the service",
+    "SEC-QST003-02a: oversized question payload is bounded without crashing the service",
     async () => {
       const f = fixture(),
         log = evidence("SEC-QST003-02a");
