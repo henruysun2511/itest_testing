@@ -1,4 +1,6 @@
 module.exports={
+ 'PT-PERF001-04':{kind:'upload'},
+ 'PT-PERF001-05':{kind:'import'},
  'PT-PERF001-07':{kind:'lighthouse'},
  'PT-PERF002-07':{kind:'lighthouse'},
  'PT-PERF005-05':{kind:'lighthouse'},
