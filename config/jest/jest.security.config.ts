@@ -3,6 +3,7 @@ import baseConfig from "./jest.base.config";
 export default {
   ...baseConfig,
   displayName: "security",
+  moduleDirectories: ["node_modules", "<rootDir>/../itest_be/node_modules"],
   moduleNameMapper: {
     ...baseConfig.moduleNameMapper,
     "^@be/(.*)$": "<rootDir>/../itest_be/src/$1",

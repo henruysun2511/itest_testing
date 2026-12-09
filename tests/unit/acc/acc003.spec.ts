@@ -25,7 +25,10 @@ function createLocalAccountDeps() {
   const roleService = {
     getRoleIdByNameOrThrow: jest.fn(async (name: string) => `role-${name.toLowerCase()}`),
   };
-  const examSessionTeacherService = { validateNotFinishedInvigilatorAssignment: jest.fn().mockResolvedValue(undefined) };
+  const examSessionTeacherService = {
+    assertCanManageSession: jest.fn().mockResolvedValue(undefined),
+    validateNotFinishedInvigilatorAssignment: jest.fn().mockResolvedValue(undefined),
+  };
 
   const service = new AccountService(
     {} as any,
