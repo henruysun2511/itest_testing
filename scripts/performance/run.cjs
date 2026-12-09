@@ -4,6 +4,7 @@ const {spawn,spawnSync}=require('node:child_process');
 const dotenv=require('dotenv');
 dotenv.config({path:path.resolve('.env.test')});
 const {validateEnvironment}=require('../../config/performance/environment.cjs');
+const examCases=require('../../config/performance/exam-cases.cjs');
 const supported={
   'PT-PERF001-01':{file:'perf001-01.js',profiles:['lookup-5000','large-100000'],phases:[60,600,30]},
   'PT-PERF001-02':{file:'perf001-02.js',profiles:['lookup-5000','large-100000'],phases:[120,900,60]},
@@ -13,11 +14,15 @@ const supported={
 const all=Array.from([7,7,4,5,5],(n,i)=>Array.from({length:n},(_,j)=>'PT-PERF00'+(i+1)+'-'+String(j+1).padStart(2,'0'))).flat();
 const args=process.argv.slice(2);
 if(args.includes('--list')){
-  for(const id of all)console.log(id,supported[id]?'script available; runtime not verified':'NOT IMPLEMENTED');
+  for(const id of all)console.log(id,supported[id]?'script available; runtime not verified':examCases[id]?'exam workload available; evidence review required':'NOT IMPLEMENTED');
   process.exit(0);
 }
 const pos=args.indexOf('--case');
 const id=pos>=0?args[pos+1]:null;
+if(id&&examCases[id]){
+  const r=spawnSync(process.execPath,['--import','tsx','scripts/performance/exam-run.ts',id,...args.slice(pos+2)],{stdio:'inherit',env:process.env});
+  process.exit(r.status??2);
+}
 if(!id||!supported[id]){
   console.error('Select an implemented case: --case '+Object.keys(supported).join(' | '));
   console.error('Full suite not implemented. Use --list for coverage.');
