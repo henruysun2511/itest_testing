@@ -60,7 +60,9 @@ export function profileFor(f: AccFixture, suffix: string): GoogleProfile {
 }
 export async function assertOAuthSuccess(f: AccFixture, res: request.Response, refresh: (cookie:string)=>Promise<request.Response>, accountId: string, roleName: string, needSetPassword: boolean) {
   expect(res.status).toBe(302);
-  const url = new URL(res.headers.location);
+  const frontend = new URL(process.env.FRONTEND_URL || 'http://localhost:3001');
+  const url = new URL(res.headers.location, frontend);
+  expect(url.origin).toBe(frontend.origin);
   expect(url.pathname).toBe('/auth/callback');
   expect(url.search).toBe('');
   const cookie=extractCookie(res,'refreshToken');
