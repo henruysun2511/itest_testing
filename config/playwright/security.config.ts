@@ -5,7 +5,9 @@ export default defineConfig({
   ...base,
   testDir: '../../tests/security-browser',
   outputDir: '../../reports/security/browser-results',
+  // Browser traces can contain auth cookies and biometric metadata. Keep reports minimal.
+  use: { ...base.use, trace: 'off', screenshot: 'off', video: 'off' },
   retries: 0,
   workers: 1,
-  reporter: [['list'], ['json', { outputFile: '../../reports/security/browser-results.json' }]],
+  reporter: [['list'], ['json', { outputFile: process.env.PLAYWRIGHT_JSON_OUTPUT_FILE || '../../reports/security/browser-results.json' }]],
 });
