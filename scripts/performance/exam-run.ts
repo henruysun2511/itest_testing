@@ -18,7 +18,7 @@ const sleep=(ms:number)=>new Promise(r=>setTimeout(r,ms));
 function execute(cmd:string,args:string[],e:NodeJS.ProcessEnv):Promise<number>{
   return new Promise(resolve=>{const p=spawn(cmd,args,{env:e,stdio:'inherit',windowsHide:true});p.once('error',()=>resolve(2));p.once('close',c=>resolve(c??2));});
 }
-type Event={op:string;attemptId:string|null;studentId:string;sessionId:string;start:number;end:number;ok:boolean;changes?:Array<{questionId:string;answer:any;updatedAtTs?:number}>;answers?:Array<{questionId:string;answer:any}>;serverMs?:number;status?:number};
+type Event={op:string;attemptId:string|null;studentId:string;sessionId:string;start:number;end:number;ok:boolean;changes?:Array<{questionId:string;answer:any;updatedAtTs?:number}>;answers?:Array<{questionId:string;answer:any}>;serverMs?:number;status?:number;committedAt?:number|null;submitAcknowledgedAt?:number};
 async function evaluate(f:PerformanceExamFixture,manifest:any,journal:string,out:string,kind:string){
   const latest=new Map<string,Map<string,any>>();
   const submissions=new Map<string,Event>();
@@ -89,11 +89,25 @@ async function evaluate(f:PerformanceExamFixture,manifest:any,journal:string,out
   const unexpected=frauds.filter(x=>{const h=heartbeat.get(x.examAttemptId);return h&&h.max<=10000&&x.occurredAt.getTime()>=h.first&&x.occurredAt.getTime()<=h.last;});
   const p95=(v:number[])=>v.length?v.sort((a,b)=>a-b)[Math.ceil(v.length*.95)-1]:null;
   const server=Object.fromEntries(Object.entries(serverSamples).map(([name,v])=>[name,{count:v.length,p95:p95(v),complete:v.length===(operations[name]?.ok??0)&&v.length>0}]));
+  const gradeDurations:number[]=[];
+  const gradeVisibility:number[]=[];
+  for(const e of gradeEvents){
+    if(!e.ok||typeof e.submitAcknowledgedAt!=='number'||e.submitAcknowledgedAt<e.start||e.submitAcknowledgedAt>e.end)continue;
+    gradeVisibility.push(e.end-e.submitAcknowledgedAt);
+    if(typeof e.committedAt==='number'&&e.committedAt>=e.start&&e.committedAt<=e.submitAcknowledgedAt){
+      gradeDurations.push(e.committedAt-e.start);
+    }
+  }
+  const gradeTiming=kind==='sequential'?{
+    committed:{samples:gradeDurations.length,p95:p95(gradeDurations),max:gradeDurations.length?Math.max(...gradeDurations):null},
+    visibleAfterAcknowledgment:{samples:gradeVisibility.length,p95:p95(gradeVisibility),max:gradeVisibility.length?Math.max(...gradeVisibility):null}
+  }:undefined;
   const mandatoryFailures=[];
   if(mismatches.length)mandatoryFailures.push('Data integrity mismatch');
   if(expectedSubmit&&checkedSubmissions!==expectedSubmit)mandatoryFailures.push('Incomplete submissions');
   if((kind==='close'&&manifest.actors.length===500||kind==='submit'&&manifest.actors.length===500)&&(!completedAt||completedAt-submitStart>300000))mandatoryFailures.push('500-result completion not observed within 300s (polling upper bound)');
-  if(kind==='sequential'&&(gradeEvents.filter(e=>e.ok).length!==50||gradeEvents.some(e=>e.ok&&e.end-e.start>5000)))mandatoryFailures.push('Grade publication not observed within 5s; inspect polling and server timestamps');
+  if(kind==='sequential'&&gradeEvents.filter(e=>e.ok).length!==expectedSubmit)mandatoryFailures.push('Published results with the expected score were not observed for all submissions');
+  if(gradeDurations.some(ms=>ms>5000))mandatoryFailures.push('Committed grade exceeded 5s from submission');
   if(['draft','soak','rapid','mixed'].includes(kind)&&server.draft.complete&&server.draft.p95!>500)mandatoryFailures.push('Server draft p95 >500ms');
   if(['submit','mixed','sequential'].includes(kind)&&server.submit.complete&&server.submit.p95!>3000)mandatoryFailures.push('Server submit p95 >3000ms');
   if(['soak','mixed'].includes(kind)&&unexpected.length)mandatoryFailures.push('Unexpected NETWORK_DISRUPTION during regular heartbeat');
@@ -104,8 +118,8 @@ async function evaluate(f:PerformanceExamFixture,manifest:any,journal:string,out
   if(kind==='overload')missing.push('Service restart/health evidence across overload and rejected response review');
   if(kind==='heartbeat')missing.push('False disconnect per load step and resource/limit review');
   if(kind==='soak')missing.push('Redis used_memory and stable RSS comparison across first/last 10 minutes');
-  if(kind==='sequential')missing.push('Exact server grading timestamps; polling is an upper bound');
-  write(path.join(out,'integrity.json'),{assessment:mandatoryFailures.length?'FAILURE_EVIDENCE':missing.length?'BLOCKED_EVIDENCE':'REVIEW_REQUIRED',operations,checkedAnswers,checkedSubmissions,expectedSubmit,mismatches,unexpectedFrauds:unexpected,heartbeatMaxGapMs:Math.max(0,...[...heartbeat.values()].map(x=>x.max)),server,submitStart,completedAt,completionUpperBoundMs:completedAt&&submitStart?completedAt-submitStart:null,gradeEvents,mandatoryFailures,missing});
+  if(kind==='sequential'&&gradeDurations.length!==expectedSubmit)missing.push('Correlated server commit timestamps bounded by client submission and acknowledgment; verify clock synchronization');
+  write(path.join(out,'integrity.json'),{assessment:mandatoryFailures.length?'FAILURE_EVIDENCE':missing.length?'BLOCKED_EVIDENCE':'REVIEW_REQUIRED',operations,checkedAnswers,checkedSubmissions,expectedSubmit,mismatches,unexpectedFrauds:unexpected,heartbeatMaxGapMs:Math.max(0,...[...heartbeat.values()].map(x=>x.max)),server,submitStart,completedAt,completionUpperBoundMs:completedAt&&submitStart?completedAt-submitStart:null,gradeTiming,gradeEvents,mandatoryFailures,missing});
   return mandatoryFailures.length?1:missing.length?2:0;
 }
 async function main(){
@@ -136,6 +150,7 @@ async function main(){
         await f.init();
         const fixture=await f.create(groups,{join:cfg.join,essay:cfg.essay,close:cfg.kind==='close'});created=true;
         const e={...process.env,PERF_API_URL:env.url,PERF_CASE_ID:id,PERF_KIND:cfg.kind,PERF_MODEL:model,PERF_SECONDS:String(cfg.seconds),PERF_DATA_FILE:f.manifest,
+          PERF_SERVER_TIMING_HEADER:process.env.PERF_SERVER_TIMING_HEADER??'X-Exam-Processing-Ms',
           PERF_RESULT_FILE:path.join(out,'k6-summary.json'),PERF_METRICS_FILE:path.join(out,'resource-metrics.jsonl'),PERF_METRICS_STOP_FILE:stop,PERF_METRICS_DURATION_SECONDS:'4200'};
         const probe=await execute(process.execPath,['--import','tsx','scripts/performance/preflight.ts'],{...e,PERF_DATA_FILE:''});
         if(probe)throw Error('Test service preflight failed');
