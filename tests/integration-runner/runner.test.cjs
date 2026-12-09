@@ -55,5 +55,6 @@ test('all requires explicit permission for fault/load and external evidence',()=
   assert.ok(checks(selected('load')[0],{}, {},'all').some(x=>x.includes('INTEGRATION_ALLOW_LOAD')));
   assert.ok(checks(selected('cloudinary')[0],{}, {},'external').some(x=>x.includes('INTEGRATION_ALLOW_EXTERNAL')));
   assert.ok(checks(selected('evidence')[0],{}, {},'evidence').some(x=>x.includes('INTEGRATION_ALLOW_EVIDENCE')));
-  assert.ok(checks(selected('business')[0],{}, {},'business').length);
+  assert.equal(checks(selected('business')[0],{}, {},'business').length,0);
+  assert.equal(childEnv({},selected('business')[0]).REG_REGISTERED_ONLY_CONFIRMED,'yes');
 });
