@@ -123,7 +123,18 @@ describe("QST002 - Security: exam creation, review, and mass assignment", () => 
       const created = await f.db.exam.findFirst({
         where: { title: body.title },
       });
-      expect(created).not.toBeNull();
+      // Global DTO pipe forbids unknown fields rather than silently accepting them.
+      // Check denial and then prove that legitimate teacher creation still works.
+      expect(res.status).toBe(400);
+      expect(res.body?.success).toBe(false);
+      expect(created).toBeNull();
+      const clean = createExamBody(set.examSetId, `${f.namespace}-mass-valid`, 1);
+      const positive = await f.http('post', examApi, SEED_ACCOUNTS.TEACHER_1).send(clean);
+      expect(positive.status).toBe(201);
+      const valid = await f.db.exam.findFirstOrThrow({where:{title:clean.title}});
+      f.examIds.push(valid.examId);
+      expect(valid).toMatchObject({status:'PENDING',deletedAt:null});
+      expect(valid.createdBy).toBe((await f.db.account.findUniqueOrThrow({where:{username:SEED_ACCOUNTS.TEACHER_1}})).accountId);
       if (created) {
         f.examIds.push(created.examId);
         expect(created).toMatchObject({
