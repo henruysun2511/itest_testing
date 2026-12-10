@@ -1,0 +1,48 @@
+{
+  "module": "acc",
+  "status": "completed",
+  "scope": "Passive-only unauthenticated GET requests to explicitly listed local API routes; generated nonexistent resource ID for parameterized routes; no SSE streams, spider, active scan or authenticated coverage.",
+  "startedAt": "2026-12-10T19:03:40.639Z",
+  "endedAt": "2026-12-10T19:04:06.777Z",
+  "version": "2.17.1",
+  "requests": [
+    {
+      "route": "/accounts",
+      "status": 401
+    },
+    {
+      "route": "/roles",
+      "status": 401
+    },
+    {
+      "route": "/profiles",
+      "status": 401
+    }
+  ],
+  "alerts": [
+    {
+      "pluginId": "10037",
+      "name": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+      "risk": "Low",
+      "confidence": "Medium",
+      "method": "GET",
+      "route": "/profiles"
+    },
+    {
+      "pluginId": "10037",
+      "name": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+      "risk": "Low",
+      "confidence": "Medium",
+      "method": "GET",
+      "route": "/roles"
+    },
+    {
+      "pluginId": "10037",
+      "name": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+      "risk": "Low",
+      "confidence": "Medium",
+      "method": "GET",
+      "route": "/accounts"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "group": "default",
+  "startedAt": "2026-12-10T16:32:59.974Z",
+  "finishedAt": "2026-12-10T16:39:57.167Z",
+  "status": "PASSED",
+  "jobs": [
+    {
+      "name": "default",
+      "status": "PASSED",
+      "passed": 200,
+      "failed": 0,
+      "skipped": 52,
+      "report": "reports\\integration\\runs\\2026-12-10T16-32-50-113Z-5392-default\\default.jest.json",
+      "log": "reports\\integration\\runs\\2026-12-10T16-32-50-113Z-5392-default\\default.log"
+    }
+  ],
+  "note": "Conditional cases are skipped; see separately executed integration jobs."
+}

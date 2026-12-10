@@ -1,0 +1,152 @@
+{
+  "caseId": "SEC-SEC008-01",
+  "startedAt": "2026-12-10T06:43:02.492Z",
+  "endedAt": "2026-12-10T06:43:02.580Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "GET",
+      "route": "/accounts",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "POST",
+      "route": "/accounts",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "GET",
+      "route": "/roles",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "POST",
+      "route": "/roles",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "GET",
+      "route": "/profiles",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "GET",
+      "route": "/students",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "GET",
+      "route": "/teachers",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "GET",
+      "route": "/courses",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "GET",
+      "route": "/exam-sets",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "GET",
+      "route": "/exams/:examid/detail",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "GET",
+      "route": "/exam-sessions",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "POST",
+      "route": "/exam-sessions",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "GET",
+      "route": "/exam-registrations/:examsessionid",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "GET",
+      "route": "/exam-attempts/exam-sessions/:examsessionid",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "GET",
+      "route": "/results/me",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "GET",
+      "route": "/results/search",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "POST",
+      "route": "/storage/signed-url",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "GET",
+      "route": "/settings",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    }
+  ]
+}

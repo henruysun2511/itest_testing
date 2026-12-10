@@ -1,0 +1,34 @@
+{
+  "caseId": "SEC-ACC004-01",
+  "startedAt": "2026-12-10T16:19:22.426Z",
+  "endedAt": "2026-12-10T16:19:22.776Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/roles",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "PUT",
+      "route": "/roles/:roleid",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "STUDENT",
+      "method": "PUT",
+      "route": "/roles/:roleid",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    }
+  ]
+}

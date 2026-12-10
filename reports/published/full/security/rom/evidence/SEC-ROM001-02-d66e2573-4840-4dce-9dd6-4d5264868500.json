@@ -1,0 +1,34 @@
+{
+  "caseId": "SEC-ROM001-02",
+  "startedAt": "2026-12-10T12:55:13.335Z",
+  "endedAt": "2026-12-10T12:55:14.209Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "TEACHER",
+      "method": "PATCH",
+      "route": "/exam-attempts/retake-permission",
+      "status": 200,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/exam-sessions/:id/student-events/:student-id",
+      "status": 200,
+      "success": true,
+      "hasData": false,
+      "eventReceived": true
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/exam-sessions/:id/student-events/:student-id",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "eventReceived": false
+    }
+  ]
+}

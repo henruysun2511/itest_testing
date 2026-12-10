@@ -1,0 +1,17 @@
+{
+  "caseId": "SEC-ACC008-01",
+  "startedAt": "2026-12-10T13:06:31.270Z",
+  "endedAt": "2026-12-10T13:06:31.507Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "route": "/roles",
+      "status": 200,
+      "success": true,
+      "hasData": true,
+      "count": 3
+    }
+  ]
+}

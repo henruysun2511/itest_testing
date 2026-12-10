@@ -1,0 +1,9 @@
+PASS unit tests/unit/nfr-perf/perf003.spec.ts (16.324 s)
+PASS unit tests/unit/nfr-perf/perf004.spec.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        21.632 s
+Ran all test suites matching /tests\\unit\\nfr-perf\\/i.
+Test results written to: reports\unit\nfr-perf\jest-results.json

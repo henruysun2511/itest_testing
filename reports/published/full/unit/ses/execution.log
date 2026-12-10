@@ -1,0 +1,11 @@
+PASS unit tests/unit/ses/ses003.spec.ts (7.255 s)
+PASS unit tests/unit/ses/ses004.spec.ts
+PASS unit tests/unit/ses/ses001.spec.ts
+PASS unit tests/unit/ses/ses002.spec.ts
+
+Test Suites: 4 passed, 4 total
+Tests:       35 passed, 35 total
+Snapshots:   0 total
+Time:        13.623 s, estimated 18 s
+Ran all test suites matching /tests\\unit\\ses\\/i.
+Test results written to: reports\unit\ses\jest-results.json

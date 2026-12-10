@@ -1,0 +1,40 @@
+{
+  "caseId": "SEC-EXM004-01",
+  "startedAt": "2026-12-10T13:06:11.353Z",
+  "endedAt": "2026-12-10T13:06:11.951Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/gemini/parse-exam",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/gemini/parse-exam",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "TEACHER",
+      "method": "POST",
+      "route": "/gemini/parse-exam",
+      "status": 400,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "ADMIN",
+      "method": "POST",
+      "route": "/gemini/parse-exam",
+      "status": 400,
+      "success": false,
+      "hasData": false
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "caseId": "SEC-SEC001-05",
+  "startedAt": "2026-12-10T07:35:16.283Z",
+  "endedAt": "2026-12-10T07:35:16.586Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/auth/refresh-token",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/auth/refresh-token",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    }
+  ]
+}

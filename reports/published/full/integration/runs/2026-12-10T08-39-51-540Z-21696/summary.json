@@ -1,0 +1,32 @@
+{
+  "group": "gemini",
+  "only": null,
+  "startedAt": "2026-12-10T08:39:51.542Z",
+  "jobs": [
+    {
+      "name": "gemini-small",
+      "ids": [
+        "IT-EXM004-01"
+      ],
+      "exitCode": 1,
+      "report": "gemini-small.jest.json",
+      "status": "FAILED",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "EXM004 - Integration: Storage, Gemini và duyệt đề IT-EXM004-01: Upload PDF rồi parse qua Gemini trả cấu trúc đề",
+          "status": "failed"
+        }
+      ]
+    }
+  ],
+  "hardBlocked": [],
+  "notes": [
+    "Default skipped counts are not additive with targeted runs.",
+    "A passed Jest assertion is not proof of manual/UI coverage.",
+    "SEC007-01 needs both controlled outcomes in separate runs."
+  ]
+}

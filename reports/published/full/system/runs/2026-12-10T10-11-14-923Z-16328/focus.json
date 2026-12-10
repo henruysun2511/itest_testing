@@ -1,0 +1,360 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "F:\\Project\\ITEST\\itest_testing\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "config/playwright/playwright.config.ts",
+      "--workers=1",
+      "--reporter=list,json",
+      "--output",
+      "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T10-11-14-923Z-16328\\focus-artifacts",
+      "--headed",
+      "--grep",
+      "ST-MON001-02c|ST-MON003-01a"
+    ],
+    "configFile": "F:\\Project\\ITEST\\itest_testing\\config\\playwright\\playwright.config.ts",
+    "rootDir": "F:/Project/ITEST/itest_testing/tests/system",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "F:/Project/ITEST/itest_testing/reports/system/runs/2026-12-10T10-11-14-923Z-16328/focus-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "F:/Project/ITEST/itest_testing/tests/system",
+        "testIgnore": [
+          "**/*.jest.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T10-11-14-923Z-16328\\focus-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "F:\\Project\\ITEST\\itest_testing\\tests\\system",
+        "snapshotDir": "F:\\Project\\ITEST\\itest_testing\\tests\\system",
+        "testIgnore": "**/*.jest.spec.ts",
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3001",
+          "timezoneId": "Asia/Ho_Chi_Minh",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "headless": false
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "mon\\mon001.spec.ts",
+      "file": "mon/mon001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-MON001-02c - WINDOW_BLUR cập nhật giám sát và nhật ký không reload",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 103052,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:64:31\n    at observeRealFocus (F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:52:22)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts:17:15\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts:13:3",
+                    "location": {
+                      "file": "F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts",
+                      "column": 31,
+                      "line": 64
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mmon\\mon.system.helper.ts:64\n\n \u001b[90m 62 |\u001b[39m       \u001b[36mtry\u001b[39m {\n \u001b[90m 63 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m student\u001b[33m.\u001b[39mevaluate(focusKind \u001b[33m=>\u001b[39m focusKind \u001b[33m===\u001b[39m \u001b[32m'TAB_SWITCHING'\u001b[39m \u001b[33m?\u001b[39m document\u001b[33m.\u001b[39mvisibilityState \u001b[33m===\u001b[39m \u001b[32m'hidden'\u001b[39m \u001b[33m:\u001b[39m \u001b[33m!\u001b[39mdocument\u001b[33m.\u001b[39mhasFocus()\u001b[33m,\u001b[39m kind)\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 64 |\u001b[39m           { timeout\u001b[33m:\u001b[39m \u001b[35m60000\u001b[39m })\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 65 |\u001b[39m         \u001b[90m// The prescribed three seconds is a real hold, not a synchronization sleep.\u001b[39m\n \u001b[90m 66 |\u001b[39m         \u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m(r \u001b[33m=>\u001b[39m setTimeout(r\u001b[33m,\u001b[39m \u001b[35m3000\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m 67 |\u001b[39m       } \u001b[36mfinally\u001b[39m { \u001b[36mawait\u001b[39m student\u001b[33m.\u001b[39mbringToFront()\u001b[33m;\u001b[39m }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts",
+                        "column": 31,
+                        "line": 64
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n\n\u001b[90m   at \u001b[39mmon\\mon.system.helper.ts:64\n\n \u001b[90m 62 |\u001b[39m       \u001b[36mtry\u001b[39m {\n \u001b[90m 63 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m student\u001b[33m.\u001b[39mevaluate(focusKind \u001b[33m=>\u001b[39m focusKind \u001b[33m===\u001b[39m \u001b[32m'TAB_SWITCHING'\u001b[39m \u001b[33m?\u001b[39m document\u001b[33m.\u001b[39mvisibilityState \u001b[33m===\u001b[39m \u001b[32m'hidden'\u001b[39m \u001b[33m:\u001b[39m \u001b[33m!\u001b[39mdocument\u001b[33m.\u001b[39mhasFocus()\u001b[33m,\u001b[39m kind)\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 64 |\u001b[39m           { timeout\u001b[33m:\u001b[39m \u001b[35m60000\u001b[39m })\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 65 |\u001b[39m         \u001b[90m// The prescribed three seconds is a real hold, not a synchronization sleep.\u001b[39m\n \u001b[90m 66 |\u001b[39m         \u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m(r \u001b[33m=>\u001b[39m setTimeout(r\u001b[33m,\u001b[39m \u001b[35m3000\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m 67 |\u001b[39m       } \u001b[36mfinally\u001b[39m { \u001b[36mawait\u001b[39m student\u001b[33m.\u001b[39mbringToFront()\u001b[33m;\u001b[39m }\n\u001b[2m    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:64:31\u001b[22m\n\u001b[2m    at observeRealFocus (F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:52:22)\u001b[22m\n\u001b[2m    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts:17:15\u001b[22m\n\u001b[2m    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts:13:3\u001b[22m"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[focus] Switch to the about:blank tab now for WINDOW_BLUR; return to the exam after about 3 seconds.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Rời cửa sổ ba giây, phát sinh đúng một WINDOW_BLUR",
+                      "duration": 60826,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:64:31\n    at observeRealFocus (F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:52:22)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts:17:15\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts:13:3",
+                        "location": {
+                          "file": "F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts",
+                          "column": 31,
+                          "line": 64
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mmon\\mon.system.helper.ts:64\n\n \u001b[90m 62 |\u001b[39m       \u001b[36mtry\u001b[39m {\n \u001b[90m 63 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m student\u001b[33m.\u001b[39mevaluate(focusKind \u001b[33m=>\u001b[39m focusKind \u001b[33m===\u001b[39m \u001b[32m'TAB_SWITCHING'\u001b[39m \u001b[33m?\u001b[39m document\u001b[33m.\u001b[39mvisibilityState \u001b[33m===\u001b[39m \u001b[32m'hidden'\u001b[39m \u001b[33m:\u001b[39m \u001b[33m!\u001b[39mdocument\u001b[33m.\u001b[39mhasFocus()\u001b[33m,\u001b[39m kind)\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 64 |\u001b[39m           { timeout\u001b[33m:\u001b[39m \u001b[35m60000\u001b[39m })\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 65 |\u001b[39m         \u001b[90m// The prescribed three seconds is a real hold, not a synchronization sleep.\u001b[39m\n \u001b[90m 66 |\u001b[39m         \u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m(r \u001b[33m=>\u001b[39m setTimeout(r\u001b[33m,\u001b[39m \u001b[35m3000\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m 67 |\u001b[39m       } \u001b[36mfinally\u001b[39m { \u001b[36mawait\u001b[39m student\u001b[33m.\u001b[39mbringToFront()\u001b[33m;\u001b[39m }"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-10T10:29:08.880Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T10-11-14-923Z-16328\\focus-artifacts\\mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium\\test-failed-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T10-11-14-923Z-16328\\focus-artifacts\\mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium\\test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T10-11-14-923Z-16328\\focus-artifacts\\mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T10-11-14-923Z-16328\\focus-artifacts\\mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium\\video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T10-11-14-923Z-16328\\focus-artifacts\\mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T10-11-14-923Z-16328\\focus-artifacts\\mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts",
+                    "column": 31,
+                    "line": 64
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fcd62249f28b8cdfa1c9-d7cc150a695c23d5af53",
+          "file": "mon/mon001.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "mon\\mon003.spec.ts",
+      "file": "mon/mon003.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-MON003-01a - Chuyển tab, cảnh báo sinh viên và ghi nhận TAB_SWITCHING",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 92574,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:64:31\n    at observeRealFocus (F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:52:22)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts:16:15\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts:12:3",
+                    "location": {
+                      "file": "F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts",
+                      "column": 31,
+                      "line": 64
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mmon\\mon.system.helper.ts:64\n\n \u001b[90m 62 |\u001b[39m       \u001b[36mtry\u001b[39m {\n \u001b[90m 63 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m student\u001b[33m.\u001b[39mevaluate(focusKind \u001b[33m=>\u001b[39m focusKind \u001b[33m===\u001b[39m \u001b[32m'TAB_SWITCHING'\u001b[39m \u001b[33m?\u001b[39m document\u001b[33m.\u001b[39mvisibilityState \u001b[33m===\u001b[39m \u001b[32m'hidden'\u001b[39m \u001b[33m:\u001b[39m \u001b[33m!\u001b[39mdocument\u001b[33m.\u001b[39mhasFocus()\u001b[33m,\u001b[39m kind)\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 64 |\u001b[39m           { timeout\u001b[33m:\u001b[39m \u001b[35m60000\u001b[39m })\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 65 |\u001b[39m         \u001b[90m// The prescribed three seconds is a real hold, not a synchronization sleep.\u001b[39m\n \u001b[90m 66 |\u001b[39m         \u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m(r \u001b[33m=>\u001b[39m setTimeout(r\u001b[33m,\u001b[39m \u001b[35m3000\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m 67 |\u001b[39m       } \u001b[36mfinally\u001b[39m { \u001b[36mawait\u001b[39m student\u001b[33m.\u001b[39mbringToFront()\u001b[33m;\u001b[39m }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts",
+                        "column": 31,
+                        "line": 64
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n\n\u001b[90m   at \u001b[39mmon\\mon.system.helper.ts:64\n\n \u001b[90m 62 |\u001b[39m       \u001b[36mtry\u001b[39m {\n \u001b[90m 63 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m student\u001b[33m.\u001b[39mevaluate(focusKind \u001b[33m=>\u001b[39m focusKind \u001b[33m===\u001b[39m \u001b[32m'TAB_SWITCHING'\u001b[39m \u001b[33m?\u001b[39m document\u001b[33m.\u001b[39mvisibilityState \u001b[33m===\u001b[39m \u001b[32m'hidden'\u001b[39m \u001b[33m:\u001b[39m \u001b[33m!\u001b[39mdocument\u001b[33m.\u001b[39mhasFocus()\u001b[33m,\u001b[39m kind)\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 64 |\u001b[39m           { timeout\u001b[33m:\u001b[39m \u001b[35m60000\u001b[39m })\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 65 |\u001b[39m         \u001b[90m// The prescribed three seconds is a real hold, not a synchronization sleep.\u001b[39m\n \u001b[90m 66 |\u001b[39m         \u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m(r \u001b[33m=>\u001b[39m setTimeout(r\u001b[33m,\u001b[39m \u001b[35m3000\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m 67 |\u001b[39m       } \u001b[36mfinally\u001b[39m { \u001b[36mawait\u001b[39m student\u001b[33m.\u001b[39mbringToFront()\u001b[33m;\u001b[39m }\n\u001b[2m    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:64:31\u001b[22m\n\u001b[2m    at observeRealFocus (F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:52:22)\u001b[22m\n\u001b[2m    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts:16:15\u001b[22m\n\u001b[2m    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts:12:3\u001b[22m"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[focus] Switch to the about:blank tab now for TAB_SWITCHING; return to the exam after about 3 seconds.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Chuyển tab ba giây và quay lại, quan sát cảnh báo",
+                      "duration": 59974,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 60000ms exceeded while waiting on the predicate\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:64:31\n    at observeRealFocus (F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:52:22)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts:16:15\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts:12:3",
+                        "location": {
+                          "file": "F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts",
+                          "column": 31,
+                          "line": 64
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39mmon\\mon.system.helper.ts:64\n\n \u001b[90m 62 |\u001b[39m       \u001b[36mtry\u001b[39m {\n \u001b[90m 63 |\u001b[39m         \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(() \u001b[33m=>\u001b[39m student\u001b[33m.\u001b[39mevaluate(focusKind \u001b[33m=>\u001b[39m focusKind \u001b[33m===\u001b[39m \u001b[32m'TAB_SWITCHING'\u001b[39m \u001b[33m?\u001b[39m document\u001b[33m.\u001b[39mvisibilityState \u001b[33m===\u001b[39m \u001b[32m'hidden'\u001b[39m \u001b[33m:\u001b[39m \u001b[33m!\u001b[39mdocument\u001b[33m.\u001b[39mhasFocus()\u001b[33m,\u001b[39m kind)\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 64 |\u001b[39m           { timeout\u001b[33m:\u001b[39m \u001b[35m60000\u001b[39m })\u001b[33m.\u001b[39mtoBe(\u001b[36mtrue\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 65 |\u001b[39m         \u001b[90m// The prescribed three seconds is a real hold, not a synchronization sleep.\u001b[39m\n \u001b[90m 66 |\u001b[39m         \u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m(r \u001b[33m=>\u001b[39m setTimeout(r\u001b[33m,\u001b[39m \u001b[35m3000\u001b[39m))\u001b[33m;\u001b[39m\n \u001b[90m 67 |\u001b[39m       } \u001b[36mfinally\u001b[39m { \u001b[36mawait\u001b[39m student\u001b[33m.\u001b[39mbringToFront()\u001b[33m;\u001b[39m }"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-10T10:30:59.047Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T10-11-14-923Z-16328\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\test-failed-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T10-11-14-923Z-16328\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T10-11-14-923Z-16328\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T10-11-14-923Z-16328\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T10-11-14-923Z-16328\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T10-11-14-923Z-16328\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts",
+                    "column": 31,
+                    "line": 64
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2398d16620a81815c9bc-43d9d3b1921ca8b67d63",
+          "file": "mon/mon003.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-10T10:29:07.049Z",
+    "duration": 208318.93600000002,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

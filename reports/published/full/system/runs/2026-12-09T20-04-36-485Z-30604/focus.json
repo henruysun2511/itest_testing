@@ -1,0 +1,348 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "F:\\Project\\ITEST\\itest_testing\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "config/playwright/playwright.config.ts",
+      "--workers=1",
+      "--reporter=list,json",
+      "--output",
+      "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-04-36-485Z-30604\\focus-artifacts",
+      "--headed",
+      "--grep",
+      "ST-MON001-02c|ST-MON003-01a"
+    ],
+    "configFile": "F:\\Project\\ITEST\\itest_testing\\config\\playwright\\playwright.config.ts",
+    "rootDir": "F:/Project/ITEST/itest_testing/tests/system",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "F:/Project/ITEST/itest_testing/reports/system/runs/2026-12-09T20-04-36-485Z-30604/focus-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "F:/Project/ITEST/itest_testing/tests/system",
+        "testIgnore": [
+          "**/*.jest.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-04-36-485Z-30604\\focus-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "F:\\Project\\ITEST\\itest_testing\\tests\\system",
+        "snapshotDir": "F:\\Project\\ITEST\\itest_testing\\tests\\system",
+        "testIgnore": "**/*.jest.spec.ts",
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3001",
+          "timezoneId": "Asia/Ho_Chi_Minh",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "headless": false
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "mon\\mon001.spec.ts",
+      "file": "mon/mon001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-MON001-02c - WINDOW_BLUR cập nhật giám sát và nhật ký không reload",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 118950,
+                  "error": {
+                    "message": "Error: page.evaluate: ReferenceError: kind is not defined\n    at eval (eval at evaluate (:370:30), <anonymous>:1:7)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+                    "stack": "Error: page.evaluate: ReferenceError: kind is not defined\n    at eval (eval at evaluate (:370:30), <anonymous>:1:7)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:7)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at Promise.all._test.expect.poll.timeout (F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:53:41)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:53:9\n    at observeRealFocus (F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:46:22)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts:14:21\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts:13:3",
+                    "location": {
+                      "file": "eval at evaluate (:370:30), <anonymous>",
+                      "column": 7,
+                      "line": 1
+                    }
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "eval at evaluate (:370:30), <anonymous>",
+                        "column": 7,
+                        "line": 1
+                      },
+                      "message": "Error: page.evaluate: ReferenceError: kind is not defined\n    at eval (eval at evaluate (:370:30), <anonymous>:1:7)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:7)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at Promise.all._test.expect.poll.timeout (F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:53:41)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:53:9\n    at observeRealFocus (F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:46:22)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts:14:21\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts:13:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Rời cửa sổ ba giây, phát sinh đúng một WINDOW_BLUR",
+                      "duration": 4710,
+                      "error": {
+                        "message": "Error: page.evaluate: ReferenceError: kind is not defined\n    at eval (eval at evaluate (:370:30), <anonymous>:1:7)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+                        "stack": "Error: page.evaluate: ReferenceError: kind is not defined\n    at eval (eval at evaluate (:370:30), <anonymous>:1:7)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:7)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at Promise.all._test.expect.poll.timeout (F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:53:41)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:53:9\n    at observeRealFocus (F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:46:22)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts:14:21\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts:13:3",
+                        "location": {
+                          "file": "eval at evaluate (:370:30), <anonymous>",
+                          "column": 7,
+                          "line": 1
+                        }
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-09T20:04:42.540Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-04-36-485Z-30604\\focus-artifacts\\mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium\\test-failed-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-04-36-485Z-30604\\focus-artifacts\\mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium\\test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-04-36-485Z-30604\\focus-artifacts\\mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-04-36-485Z-30604\\focus-artifacts\\mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium\\video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-04-36-485Z-30604\\focus-artifacts\\mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-04-36-485Z-30604\\focus-artifacts\\mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "eval at evaluate (:370:30), <anonymous>",
+                    "column": 7,
+                    "line": 1
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fcd62249f28b8cdfa1c9-d7cc150a695c23d5af53",
+          "file": "mon/mon001.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "mon\\mon003.spec.ts",
+      "file": "mon/mon003.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-MON003-01a - Chuyển tab, cảnh báo sinh viên và ghi nhận TAB_SWITCHING",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 66741,
+                  "error": {
+                    "message": "Error: page.evaluate: ReferenceError: kind is not defined\n    at eval (eval at evaluate (:370:30), <anonymous>:1:7)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+                    "stack": "Error: page.evaluate: ReferenceError: kind is not defined\n    at eval (eval at evaluate (:370:30), <anonymous>:1:7)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:7)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at Promise.all._test.expect.poll.timeout (F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:53:41)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:53:9\n    at observeRealFocus (F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:46:22)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts:13:21\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts:12:3",
+                    "location": {
+                      "file": "eval at evaluate (:370:30), <anonymous>",
+                      "column": 7,
+                      "line": 1
+                    }
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "eval at evaluate (:370:30), <anonymous>",
+                        "column": 7,
+                        "line": 1
+                      },
+                      "message": "Error: page.evaluate: ReferenceError: kind is not defined\n    at eval (eval at evaluate (:370:30), <anonymous>:1:7)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:7)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at Promise.all._test.expect.poll.timeout (F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:53:41)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:53:9\n    at observeRealFocus (F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:46:22)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts:13:21\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts:12:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Chuyển tab ba giây và quay lại, quan sát cảnh báo",
+                      "duration": 873,
+                      "error": {
+                        "message": "Error: page.evaluate: ReferenceError: kind is not defined\n    at eval (eval at evaluate (:370:30), <anonymous>:1:7)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+                        "stack": "Error: page.evaluate: ReferenceError: kind is not defined\n    at eval (eval at evaluate (:370:30), <anonymous>:1:7)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at eval (eval at evaluate (:370:30), <anonymous>:1:7)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at Promise.all._test.expect.poll.timeout (F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:53:41)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:53:9\n    at observeRealFocus (F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon.system.helper.ts:46:22)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts:13:21\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts:12:3",
+                        "location": {
+                          "file": "eval at evaluate (:370:30), <anonymous>",
+                          "column": 7,
+                          "line": 1
+                        }
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-09T20:07:00.209Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-04-36-485Z-30604\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-04-36-485Z-30604\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\test-failed-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-04-36-485Z-30604\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-04-36-485Z-30604\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-04-36-485Z-30604\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-04-36-485Z-30604\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "eval at evaluate (:370:30), <anonymous>",
+                    "column": 7,
+                    "line": 1
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2398d16620a81815c9bc-43d9d3b1921ca8b67d63",
+          "file": "mon/mon003.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T20:04:38.324Z",
+    "duration": 216923.799,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

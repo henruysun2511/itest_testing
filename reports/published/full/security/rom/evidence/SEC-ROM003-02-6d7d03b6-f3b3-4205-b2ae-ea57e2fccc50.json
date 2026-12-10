@@ -1,0 +1,34 @@
+{
+  "caseId": "SEC-ROM003-02",
+  "startedAt": "2026-12-10T07:43:04.185Z",
+  "endedAt": "2026-12-10T07:43:14.841Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/exam-attempts/:id/heartbeat",
+      "status": 200,
+      "success": true,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/exam-attempts/:id/heartbeat",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/exam-attempts/:id/heartbeat",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    }
+  ]
+}

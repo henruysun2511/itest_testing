@@ -1,0 +1,1455 @@
+{
+  "group": "all",
+  "only": null,
+  "startedAt": "2026-12-10T16:20:16.628Z",
+  "jobs": [
+    {
+      "name": "default",
+      "ids": [],
+      "exitCode": 1,
+      "report": "default.jest.json",
+      "status": "FAILED",
+      "passed": 199,
+      "failed": 1,
+      "skipped": 52,
+      "missing": [],
+      "tests": [
+        {
+          "name": "PERF002 - Toàn vẹn bản nháp sau quá tải IT-PERF002-02: Đối chiếu draft đã xác nhận từ k6",
+          "status": "pending"
+        },
+        {
+          "name": "PERF004 - Toàn vẹn nộp bài và đóng ca IT-PERF004-01: Đối chiếu kết quả nộp 500 từ k6",
+          "status": "pending"
+        },
+        {
+          "name": "PERF004 - Toàn vẹn nộp bài và đóng ca IT-PERF004-02: Đóng ca 200 lượt, 30 câu nháp mỗi lượt",
+          "status": "pending"
+        },
+        {
+          "name": "ROM003 - Integration: Trạng thái và kết nối IT-ROM003-01: Đổi trạng thái và cô lập SSE giữa hai phòng",
+          "status": "passed"
+        },
+        {
+          "name": "ROM003 - Integration: Trạng thái và kết nối IT-ROM003-02: Pause/resume toàn phòng, giữ nguyên COMPLETED và TRANSFERRED",
+          "status": "passed"
+        },
+        {
+          "name": "ROM003 - Integration: Trạng thái và kết nối IT-ROM003-03: Redis presence expired, DISCONNECTED và heartbeat phục hồi",
+          "status": "passed"
+        },
+        {
+          "name": "ROM003 - Integration: Trạng thái và kết nối IT-ROM003-04: SSE reconnect và API tải lại trạng thái (API portion)",
+          "status": "passed"
+        },
+        {
+          "name": "ROM003 - Integration: Trạng thái và kết nối IT-ROM003-05: 100 sinh viên join đồng thời, 3 SSE",
+          "status": "pending"
+        },
+        {
+          "name": "ROM003 - Integration: Trạng thái và kết nối IT-ROM003-06: Redis gián đoạn và nộp bài sau phục hồi (API portion)",
+          "status": "pending"
+        },
+        {
+          "name": "ATT006 - Integration: Thời gian và trạng thái làm bài IT-ATT006-01: Tạm dừng / tiếp tục một lượt cập nhật consumed_time, last_resumed_at và SSE",
+          "status": "passed"
+        },
+        {
+          "name": "ATT006 - Integration: Thời gian và trạng thái làm bài IT-ATT006-02: Tạm dừng / tiếp tục cả ca chỉ đổi lượt đang làm hoặc mất kết nối",
+          "status": "passed"
+        },
+        {
+          "name": "ATT006 - Integration: Thời gian và trạng thái làm bài IT-ATT006-03: Dữ liệu GET /me cho đồng hồ giao diện dừng khi tạm dừng, chạy tiếp khi tiếp tục (phần API)",
+          "status": "passed"
+        },
+        {
+          "name": "ATT006 - Integration: Thời gian và trạng thái làm bài IT-ATT006-04: Mất kết nối rồi khôi phục bằng heartbeat phải bảo toàn thời gian đã làm",
+          "status": "passed"
+        },
+        {
+          "name": "ATT006 - Integration: Thời gian và trạng thái làm bài IT-ATT006-05: Lỗi DB khi tạm dừng cả ca phải hoàn tác, không phát ATTEMPT_PAUSED",
+          "status": "passed"
+        },
+        {
+          "name": "ATT007 - Integration: Heartbeat và gián đoạn kết nối IT-ATT007-01: Heartbeat ghi khóa hiện diện với IP và TTL ≤ 10 giây, được làm mới",
+          "status": "passed"
+        },
+        {
+          "name": "ATT007 - Integration: Heartbeat và gián đoạn kết nối IT-ATT007-02: Khóa hiện diện hết hạn → DISCONNECTED, ghi NETWORK_DISRUPTION, báo giám thị",
+          "status": "passed"
+        },
+        {
+          "name": "ATT007 - Integration: Heartbeat và gián đoạn kết nối IT-ATT007-03: Heartbeat trở lại khôi phục IN_PROGRESS; 3 lần mất kết nối ghi 3 vi phạm, nháp còn nguyên",
+          "status": "passed"
+        },
+        {
+          "name": "ATT007 - Integration: Heartbeat và gián đoạn kết nối IT-ATT007-04: Đổi IP chỉ ghi 1 vi phạm IP_CHANGED, giám thị nhận 1 sự kiện",
+          "status": "passed"
+        },
+        {
+          "name": "ATT007 - Integration: Heartbeat và gián đoạn kết nối IT-ATT007-05: Redis dừng/khởi động lại: heartbeat lỗi không làm sập app, cơ chế phát hiện mất kết nối vẫn hoạt động",
+          "status": "pending"
+        },
+        {
+          "name": "PERF001 - Phân trang và nhập hàng loạt IT-PERF001-01: Pagination mặc định và giới hạn",
+          "status": "passed"
+        },
+        {
+          "name": "PERF001 - Phân trang và nhập hàng loạt IT-PERF001-02: API bulk 500 tài khoản (API portion)",
+          "status": "pending"
+        },
+        {
+          "name": "RES004 - Integration: Tra cứu kết quả IT-RES004-01: Search và JSON score range",
+          "status": "passed"
+        },
+        {
+          "name": "RES004 - Integration: Tra cứu kết quả IT-RES004-02: Sắp xếp và phân trang",
+          "status": "passed"
+        },
+        {
+          "name": "RES004 - Integration: Tra cứu kết quả IT-RES004-03: Chi tiết, search và bảng điểm nhất quán",
+          "status": "passed"
+        },
+        {
+          "name": "RES004 - Integration: Tra cứu kết quả IT-RES004-04: Count failure in Promise.all returns controlled HTTP error",
+          "status": "pending"
+        },
+        {
+          "name": "PERF003 - Lưu và khôi phục nháp IT-PERF003-01: Delta draft và cachedSubmission",
+          "status": "passed"
+        },
+        {
+          "name": "ROM001 - Integration: Vào phòng thi và SSE IT-ROM001-01: Vào thi lần đầu, DB và SSE",
+          "status": "passed"
+        },
+        {
+          "name": "ROM001 - Integration: Vào phòng thi và SSE IT-ROM001-02: SSE chỉ nhận sự kiện đúng ca thi",
+          "status": "passed"
+        },
+        {
+          "name": "ROM001 - Integration: Vào phòng thi và SSE IT-ROM001-03: Đóng ca, lưu kết quả và đóng cả hai luồng",
+          "status": "passed"
+        },
+        {
+          "name": "ROM001 - Integration: Vào phòng thi và SSE IT-ROM001-04: AI HTTP 500 không tạo lượt hoặc SSE",
+          "status": "pending"
+        },
+        {
+          "name": "ROM001 - Integration: Vào phòng thi và SSE IT-ROM001-05: Multer giới hạn ảnh 5 MiB",
+          "status": "passed"
+        },
+        {
+          "name": "ACC004 - Integration: Liên kết Google & bảo vệ trường nhạy cảm IT-ACC004-01: Liên kết Google chỉ cập nhật google_id của tài khoản LOCAL",
+          "status": "pending"
+        },
+        {
+          "name": "ACC004 - Integration: Liên kết Google & bảo vệ trường nhạy cảm IT-ACC004-02: Đăng nhập Google lặp lại không tạo trùng tài khoản",
+          "status": "pending"
+        },
+        {
+          "name": "ACC004 - Integration: Liên kết Google & bảo vệ trường nhạy cảm IT-ACC004-03: Lỗi DB khi liên kết Google không cấp token và không đổi dữ liệu",
+          "status": "pending"
+        },
+        {
+          "name": "ACC004 - Integration: Liên kết Google & bảo vệ trường nhạy cảm IT-ACC004-04: Không có đường API nào cho phép đổi username, email hoặc role của tài khoản",
+          "status": "passed"
+        },
+        {
+          "name": "REG002 - Integration: Danh sách thí sinh IT-REG002-01: Lọc và đối chiếu DB ({})",
+          "status": "passed"
+        },
+        {
+          "name": "REG002 - Integration: Danh sách thí sinh IT-REG002-01: Lọc và đối chiếu DB ({\"search\":\"nguyễn\"})",
+          "status": "passed"
+        },
+        {
+          "name": "REG002 - Integration: Danh sách thí sinh IT-REG002-01: Lọc và đối chiếu DB ({\"status\":\"BLOCKED\"})",
+          "status": "passed"
+        },
+        {
+          "name": "REG002 - Integration: Danh sách thí sinh IT-REG002-01: Lọc và đối chiếu DB ({\"search\":\"nguyễn\",\"status\":\"REGISTERED\"})",
+          "status": "passed"
+        },
+        {
+          "name": "REG002 - Integration: Danh sách thí sinh IT-REG002-02: API contract phân trang Admin và Giám thị (cần bổ sung UI)",
+          "status": "passed"
+        },
+        {
+          "name": "REG002 - Integration: Danh sách thí sinh IT-REG002-03: Mã ca không hợp lệ (00000000-0000-4000-8000-000000000000)",
+          "status": "passed"
+        },
+        {
+          "name": "REG002 - Integration: Danh sách thí sinh IT-REG002-03: Mã ca không hợp lệ (abc)",
+          "status": "passed"
+        },
+        {
+          "name": "REG002 - Integration: Danh sách thí sinh IT-REG002-03: PostgreSQL gián đoạn (cần bổ sung UI)",
+          "status": "pending"
+        },
+        {
+          "name": "ATT003 - Integration: Ghi nhận và lưu câu trả lời (bản nháp) IT-ATT003-01: Lưu nháp ghi Redis Hash theo câu và có TTL theo ca thi",
+          "status": "passed"
+        },
+        {
+          "name": "ATT003 - Integration: Ghi nhận và lưu câu trả lời (bản nháp) IT-ATT003-02: Lần lưu thứ hai chỉ ghi đè đúng câu thay đổi",
+          "status": "passed"
+        },
+        {
+          "name": "ATT003 - Integration: Ghi nhận và lưu câu trả lời (bản nháp) IT-ATT003-03: Giám thị lưu nháp vào student_answers, bỏ qua câu đã có, gọi lại không tạo trùng",
+          "status": "passed"
+        },
+        {
+          "name": "ATT003 - Integration: Ghi nhận và lưu câu trả lời (bản nháp) IT-ATT003-04: Redis mất kết nối khi lưu nháp trả 5xx, ứng dụng vẫn sống và phục hồi khi Redis chạy lại",
+          "status": "pending"
+        },
+        {
+          "name": "SES003 - Integration: Vào thi, khóa ca và cache IT-SES003-01: Xác thực khuôn mặt qua AI thật",
+          "status": "pending"
+        },
+        {
+          "name": "SES003 - Integration: Vào thi, khóa ca và cache IT-SES003-02: Khóa, mở khóa, dữ liệu sai và mã ca không tồn tại",
+          "status": "passed"
+        },
+        {
+          "name": "SES003 - Integration: Vào thi, khóa ca và cache IT-SES003-03: Ca khóa từ chối người mới nhưng cho người đang thi lưu nháp",
+          "status": "passed"
+        },
+        {
+          "name": "SES003 - Integration: Vào thi, khóa ca và cache IT-SES003-04: TTL đáp án và chấm điểm khi cache miss",
+          "status": "passed"
+        },
+        {
+          "name": "SES003 - Integration: Vào thi, khóa ca và cache IT-SES003-05: Lỗi PostgreSQL khi khóa ca không làm đổi trạng thái",
+          "status": "pending"
+        },
+        {
+          "name": "SES004 - Integration: Trạng thái và thu bài IT-SES004-02: Tạm dừng và tiếp tục cập nhật thời gian và SSE",
+          "status": "passed"
+        },
+        {
+          "name": "SES004 - Integration: Trạng thái và thu bài IT-SES004-03: Đóng ca thu đủ ba bài, lưu điểm, xóa nháp và kết thúc SSE",
+          "status": "passed"
+        },
+        {
+          "name": "SES004 - Integration: Trạng thái và thu bài IT-SES004-04: Thu bài thất bại một phần và thử đóng lại",
+          "status": "passed"
+        },
+        {
+          "name": "SES004 - Integration: Trạng thái và thu bài IT-SES004-05: Từ chối chuyển trạng thái trái luồng",
+          "status": "passed"
+        },
+        {
+          "name": "SES004 - Integration: Trạng thái và thu bài IT-SES004-06: Pause/resume đồng bộ lưu nháp, nộp bài và SSE",
+          "status": "passed"
+        },
+        {
+          "name": "NFR-SEC005 - Integration: Tải tệp PDF đề thi tới Supabase & signed URL IT-SEC005-01: Upload PDF đề thi tạo objectKey UUID và signedUrl trả về application/pdf",
+          "status": "pending"
+        },
+        {
+          "name": "SES002 - Integration: Tra cứu ca thi IT-SES002-01: Lọc kết hợp và đối chiếu PostgreSQL",
+          "status": "passed"
+        },
+        {
+          "name": "SES002 - Integration: Tra cứu ca thi IT-SES002-02: Hợp đồng tìm kiếm examSessionCode của Frontend",
+          "status": "passed"
+        },
+        {
+          "name": "SES002 - Integration: Tra cứu ca thi IT-SES002-03: Danh sách ca thi của sinh viên",
+          "status": "passed"
+        },
+        {
+          "name": "SES002 - Integration: Tra cứu ca thi IT-SES002-04: Giảng viên lọc ca theo học phần",
+          "status": "passed"
+        },
+        {
+          "name": "SES002 - Integration: Tra cứu ca thi IT-SES002-05: Lỗi PostgreSQL khi tra cứu",
+          "status": "pending"
+        },
+        {
+          "name": "QST004 - Integration: Media của câu hỏi IT-QST004-01: Upload media trả về URL và public ID từ Cloudinary",
+          "status": "pending"
+        },
+        {
+          "name": "QST004 - Integration: Media của câu hỏi IT-QST004-02: Tệp sai định dạng bị chặn trước khi gọi Cloudinary",
+          "status": "passed"
+        },
+        {
+          "name": "QST004 - Integration: Media của câu hỏi IT-QST004-03: Xóa media gọi Cloudinary với publicId và resourceType",
+          "status": "pending"
+        },
+        {
+          "name": "QST004 - Integration: Media của câu hỏi IT-QST004-04: Media URL được lưu cùng đề và trả lại ở đúng phần, nhóm",
+          "status": "passed"
+        },
+        {
+          "name": "QST004 - Integration: Media của câu hỏi IT-QST004-05: Lỗi dịch vụ Cloudinary được trả về, không báo upload thành công",
+          "status": "pending"
+        },
+        {
+          "name": "QST004 - Integration: Media của câu hỏi IT-QST004-06: Không xóa media đang được đề thi tham chiếu",
+          "status": "pending"
+        },
+        {
+          "name": "REG003 - Integration: Phân công giám thị IT-REG003-01: Phân công và truy vấn danh sách",
+          "status": "passed"
+        },
+        {
+          "name": "REG003 - Integration: Phân công giám thị IT-REG003-02: Phân công sai và rollback (unknown-session)",
+          "status": "passed"
+        },
+        {
+          "name": "REG003 - Integration: Phân công giám thị IT-REG003-02: Phân công sai và rollback (unknown-teacher)",
+          "status": "passed"
+        },
+        {
+          "name": "REG003 - Integration: Phân công giám thị IT-REG003-02: Phân công sai và rollback (student-id)",
+          "status": "passed"
+        },
+        {
+          "name": "REG003 - Integration: Phân công giám thị IT-REG003-03: Từ chối trùng lịch (same-start)",
+          "status": "passed"
+        },
+        {
+          "name": "REG003 - Integration: Phân công giám thị IT-REG003-03: Từ chối trùng lịch (overlap)",
+          "status": "passed"
+        },
+        {
+          "name": "REG003 - Integration: Phân công giám thị IT-REG003-03: Từ chối trùng lịch (create-session)",
+          "status": "passed"
+        },
+        {
+          "name": "REG003 - Integration: Phân công giám thị IT-REG003-04: Không được gỡ giám thị khi ca đang diễn ra",
+          "status": "passed"
+        },
+        {
+          "name": "REG003 - Integration: Phân công giám thị IT-REG003-04: Gỡ trước giờ thi, sau đó từ chối 5 thao tác giám thị",
+          "status": "passed"
+        },
+        {
+          "name": "EXM003 - Integration: Đảo đề và chấm điểm IT-EXM003-01: Vào thi và vào lại giữ nguyên mã đề và thứ tự",
+          "status": "passed"
+        },
+        {
+          "name": "EXM003 - Integration: Đảo đề và chấm điểm IT-EXM003-02: 40 câu nguyên vẹn, cùng lượt có thứ tự ổn định",
+          "status": "passed"
+        },
+        {
+          "name": "EXM003 - Integration: Đảo đề và chấm điểm IT-EXM003-03: Hai biến thể đề có điểm đúng và nhất quán",
+          "status": "passed"
+        },
+        {
+          "name": "EXM003 - Integration: hasEssay và validation IT-EXM003-04: hasEssay trong bản ghi đề khớp loại câu tự luận",
+          "status": "passed"
+        },
+        {
+          "name": "EXM003 - Integration: hasEssay và validation IT-EXM003-05: examCodes rỗng bị từ chối trước khi lưu",
+          "status": "passed"
+        },
+        {
+          "name": "RES002 - Integration: Phân công chấm IT-RES002-01: Phân công loại bỏ teacherId trùng",
+          "status": "passed"
+        },
+        {
+          "name": "RES002 - Integration: Phân công chấm IT-RES002-02: Điều chuyển công việc",
+          "status": "passed"
+        },
+        {
+          "name": "RES002 - Integration: Phân công chấm IT-RES002-03: Lọc, tìm kiếm, phân trang công việc",
+          "status": "passed"
+        },
+        {
+          "name": "RES002 - Integration: Phân công chấm IT-RES002-04: Phân công đồng thời không trùng hoặc dở dang",
+          "status": "passed"
+        },
+        {
+          "name": "SES001 - Integration: Tạo ca thi IT-SES001-01: Tạo ca thi, phân công giám thị và cache đáp án",
+          "status": "passed"
+        },
+        {
+          "name": "SES001 - Integration: Tạo ca thi IT-SES001-02: Từ chối mã ca thi trùng",
+          "status": "passed"
+        },
+        {
+          "name": "SES001 - Integration: Tạo ca thi IT-SES001-03: Tạo hàng loạt không hợp lệ phải từ chối toàn bộ",
+          "status": "passed"
+        },
+        {
+          "name": "SES001 - Integration: Tạo ca thi IT-SES001-04: Rollback khi phân công giám thị lỗi khóa ngoại",
+          "status": "passed"
+        },
+        {
+          "name": "ATT004 - Integration: Lưu và khôi phục bài làm IT-ATT004-01: API lượt làm bài trả đúng số liệu thời gian từ DB",
+          "status": "passed"
+        },
+        {
+          "name": "ATT004 - Integration: Lưu và khôi phục bài làm IT-ATT004-02: Vào lại từ thiết bị mới khôi phục nháp, cập nhật IP và báo giám thị",
+          "status": "passed"
+        },
+        {
+          "name": "ATT004 - Integration: Lưu và khôi phục bài làm IT-ATT004-03: Nộp bài thành công thì xóa bản nháp trong Redis",
+          "status": "passed"
+        },
+        {
+          "name": "ATT004 - Integration: Lưu và khôi phục bài làm IT-ATT004-04: Redis lỗi khi đọc nháp vẫn cho vào lại, cachedSubmission = null, có log cảnh báo",
+          "status": "pending"
+        },
+        {
+          "name": "ATT004 - Integration: Lưu và khôi phục bài làm IT-ATT004-05: Không khôi phục khi nháp đã hết hạn hoặc ca thi đã kết thúc",
+          "status": "passed"
+        },
+        {
+          "name": "PERF005 - SSE vi phạm IT-PERF005-01: Vi phạm đúng ca, đo thời gian và đóng SSE",
+          "status": "passed"
+        },
+        {
+          "name": "EXM002 - Integration: Danh sách và PDF đề thi IT-EXM002-01: Danh sách đề theo bộ đề khớp PostgreSQL và bộ lọc",
+          "status": "passed"
+        },
+        {
+          "name": "EXM002 - Integration: Danh sách và PDF đề thi IT-EXM002-02: Upload PDF lên Supabase rồi cấp signed URL từ objectKey của đề",
+          "status": "pending"
+        },
+        {
+          "name": "EXM002 - Integration: Danh sách và PDF đề thi IT-EXM002-03: Multer từ chối PNG, PDF vượt 1 MB và thiếu file; bucket không đổi",
+          "status": "pending"
+        },
+        {
+          "name": "EXM002 - Integration: Danh sách và PDF đề thi IT-EXM002-04: Signed URL PDF còn hiệu lực và hết hạn sau 70 giây",
+          "status": "pending"
+        },
+        {
+          "name": "EXM002 - Integration: Danh sách và PDF đề thi IT-EXM002-05: Storage lỗi được trả thành lỗi API",
+          "status": "pending"
+        },
+        {
+          "name": "RES005 - Integration: Kết quả cá nhân và bảng điểm IT-RES005-01: Kết quả cá nhân theo JWT",
+          "status": "passed"
+        },
+        {
+          "name": "RES005 - Integration: Kết quả cá nhân và bảng điểm IT-RES005-02: Admin và teacher không xem kết quả cá nhân sinh viên",
+          "status": "passed"
+        },
+        {
+          "name": "RES005 - Integration: Kết quả cá nhân và bảng điểm IT-RES005-04: Chỉ công bố 10/12 kết quả, đúng thứ tự",
+          "status": "passed"
+        },
+        {
+          "name": "ATT002 - Integration: Hiển thị nội dung đề IT-ATT002-01: Cấu trúc đề trả về khớp phần/nhóm/câu trong DB (3 phần, 6 nhóm, 30 câu)",
+          "status": "passed"
+        },
+        {
+          "name": "ATT002 - Integration: Hiển thị nội dung đề IT-ATT002-02: Phản hồi API và SSE cho thí sinh không lộ correctAnswer / points",
+          "status": "passed"
+        },
+        {
+          "name": "ATT002 - Integration: Hiển thị nội dung đề IT-ATT002-03: Nháp lưu qua API được khôi phục khi vào lại",
+          "status": "passed"
+        },
+        {
+          "name": "ATT002 - Integration: Hiển thị nội dung đề IT-ATT002-04: API chi tiết đề (tải lại trang) trả cùng thứ tự với lúc vào thi (AC-ATT-002-05)",
+          "status": "passed"
+        },
+        {
+          "name": "ATT002 - Integration: Hiển thị nội dung đề IT-ATT002-05: Media của phần và nhóm được trả về đầy đủ và truy cập được",
+          "status": "passed"
+        },
+        {
+          "name": "ATT002 - Integration: Hiển thị nội dung đề IT-ATT002-06: Sinh viên không lấy được đề ngoài lượt làm bài của mình; mã không tồn tại trả 404",
+          "status": "passed"
+        },
+        {
+          "name": "RES001 - Integration: Chấm điểm IT-RES001-01: Đọc câu tự luận và fileUrls",
+          "status": "passed"
+        },
+        {
+          "name": "RES001 - Integration: Chấm điểm IT-RES001-02: Bắt đầu chấm idempotent",
+          "status": "passed"
+        },
+        {
+          "name": "RES001 - Integration: Chấm điểm IT-RES001-03: Reviewer và final approver lưu điểm",
+          "status": "passed"
+        },
+        {
+          "name": "RES001 - Integration: Chấm điểm IT-RES001-04: Chấm tự động khi cache miss/hit",
+          "status": "passed"
+        },
+        {
+          "name": "RES001 - Integration: Chấm điểm IT-RES001-05: Rollback khi cập nhật results lỗi",
+          "status": "pending"
+        },
+        {
+          "name": "RES001 - Integration: Chấm điểm IT-RES001-06: ValidationPipe từ chối điểm sai",
+          "status": "passed"
+        },
+        {
+          "name": "ACC008 - Integration: Quản lý vai trò, phân quyền & token rotation IT-ACC008-01: Chuỗi TrimInterceptor → ValidationPipe → RoleService → DB chuẩn hóa tên vai trò",
+          "status": "passed"
+        },
+        {
+          "name": "ACC008 - Integration: Quản lý vai trò, phân quyền & token rotation IT-ACC008-02: Ánh xạ lỗi Prisma P2002 (trùng tên vai trò) và P2025 (không tìm thấy) qua GlobalExceptionFilter",
+          "status": "passed"
+        },
+        {
+          "name": "ACC008 - Integration: Quản lý vai trò, phân quyền & token rotation IT-ACC008-03: Xóa mềm vai trò loại khỏi GET /roles và chặn tạo tài khoản dùng vai trò đã xóa",
+          "status": "passed"
+        },
+        {
+          "name": "ACC008 - Integration: Quản lý vai trò, phân quyền & token rotation IT-ACC008-04: Chuỗi JwtAuthGuard → RolesGuard chặn STUDENT/TEACHER trên endpoint hạn chế và endpoint thiếu @Roles",
+          "status": "passed"
+        },
+        {
+          "name": "ACC008 - Integration: Quản lý vai trò, phân quyền & token rotation IT-ACC008-05: Lỗi cơ sở dữ liệu khi thêm vai trò trả về lỗi và không lưu bản ghi",
+          "status": "pending"
+        },
+        {
+          "name": "ACC008 - Integration: Quản lý vai trò, phân quyền & token rotation IT-ACC008-06: Dùng lại Refresh Token cũ sau khi logout bị từ chối HTTP 401 và không ghi thêm token",
+          "status": "passed"
+        },
+        {
+          "name": "ATT001 - Integration: Vào ca thi / bắt đầu lượt làm bài IT-ATT001-01: Vào thi lần đầu lưu lượt làm bài khớp với đề trả về",
+          "status": "passed"
+        },
+        {
+          "name": "ATT001 - Integration: Vào ca thi / bắt đầu lượt làm bài IT-ATT001-02: STUDENT_JOINED chỉ phát sau khi lượt làm bài đã lưu, độ trễ < 1 giây",
+          "status": "passed"
+        },
+        {
+          "name": "ATT001 - Integration: Vào ca thi / bắt đầu lượt làm bài IT-ATT001-03: Vào thi xác thực khuôn mặt qua dịch vụ AI thật",
+          "status": "pending"
+        },
+        {
+          "name": "ATT001 - Integration: Vào ca thi / bắt đầu lượt làm bài IT-ATT001-04: Hai yêu cầu vào thi đồng thời chỉ tạo 1 lượt, yêu cầu còn lại 409",
+          "status": "passed"
+        },
+        {
+          "name": "ATT001 - Integration: Vào ca thi / bắt đầu lượt làm bài IT-ATT001-05: Vào lại lượt DISCONNECTED trả đúng đề/mã đề cũ, khôi phục nháp từ Redis",
+          "status": "passed"
+        },
+        {
+          "name": "ATT001 - Integration: Vào ca thi / bắt đầu lượt làm bài IT-ATT001-06: 20 sinh viên vào thi nhận đề hợp lệ, không nhận đề đã xóa mềm",
+          "status": "passed"
+        },
+        {
+          "name": "ATT001 - Integration: Vào ca thi / bắt đầu lượt làm bài IT-ATT001-07: Từ chối vào thi khi đã có lượt IN_PROGRESS / COMPLETED / PAUSE",
+          "status": "failed"
+        },
+        {
+          "name": "NFR-SEC001 - Integration: Đăng nhập, thuộc tính cookie & cập nhật vai trò khi refresh IT-SEC001-01: Đăng nhập tạo cookie HttpOnly, lưu token băm HMAC-SHA256 và không lộ refreshToken trong body",
+          "status": "passed"
+        },
+        {
+          "name": "NFR-SEC001 - Integration: Đăng nhập, thuộc tính cookie & cập nhật vai trò khi refresh IT-SEC001-02: Thay đổi vai trò trong DB được áp dụng ở lần làm mới phiên tiếp theo",
+          "status": "passed"
+        },
+        {
+          "name": "EXM001 - Integration: Quản lý bộ đề IT-EXM001-01: Danh sách bộ đề phối hợp repository và PostgreSQL, chỉ trả bộ đề chưa xóa",
+          "status": "passed"
+        },
+        {
+          "name": "EXM001 - Integration: Quản lý bộ đề IT-EXM001-02: Tạo bộ đề lưu đúng trạng thái theo vai trò",
+          "status": "passed"
+        },
+        {
+          "name": "EXM001 - Integration: Quản lý bộ đề IT-EXM001-03: Unique name trong cùng course trả lỗi chuẩn và không tạo thêm row",
+          "status": "passed"
+        },
+        {
+          "name": "EXM001 - Integration: Quản lý bộ đề IT-EXM001-04: Xóa mềm bộ đề không xóa đề thi hoặc ca thi tham chiếu",
+          "status": "passed"
+        },
+        {
+          "name": "EXM001 - Integration: Quản lý bộ đề IT-EXM001-05: DB lỗi khi cập nhật bộ đề trả lỗi, dữ liệu giữ nguyên",
+          "status": "pending"
+        },
+        {
+          "name": "NFR-SEC002 - Integration: Băm mật khẩu & không lộ mật khẩu trong phản hồi API IT-SEC002-01: Tạo tài khoản đơn lẻ và hàng loạt lưu mật khẩu bcrypt khác nhau và không trả password",
+          "status": "passed"
+        },
+        {
+          "name": "NFR-SEC002 - Integration: Băm mật khẩu & không lộ mật khẩu trong phản hồi API IT-SEC002-02: Các API cập nhật mật khẩu, trạng thái và xóa tài khoản không trả trường password hay chuỗi bcrypt",
+          "status": "passed"
+        },
+        {
+          "name": "NFR-SEC009 - Integration: Nhật ký kiểm toán @AuditLog & giám thị lập biên bản vi phạm IT-SEC009-01: Ghi audit_logs cho thao tác tạo, xóa thành công (SUCCESS) và xóa không tồn tại (FAILED)",
+          "status": "passed"
+        },
+        {
+          "name": "NFR-SEC009 - Integration: Nhật ký kiểm toán @AuditLog & giám thị lập biên bản vi phạm IT-SEC009-02: Giám thị lập biên bản SUSPENSION cập nhật DB và phát SSE tới thí sinh",
+          "status": "passed"
+        },
+        {
+          "name": "NFR-SEC007 - Integration: Vòng đời ảnh khuôn mặt IT-SEC007-01: Worker xử lý job và không giữ imageBuffer sau kết thúc",
+          "status": "pending"
+        },
+        {
+          "name": "MON001 - Integration: Theo dõi danh sách lượt làm bài IT-MON001-01: Danh sách lượt làm bài khớp trạng thái, cảnh báo, mức vi phạm và tổng số trong DB",
+          "status": "passed"
+        },
+        {
+          "name": "MON001 - Integration: Theo dõi danh sách lượt làm bài IT-MON001-02: Ghi nhận vi phạm đẩy STUDENT_VIOLATION tới giám thị, dữ liệu khớp DB",
+          "status": "passed"
+        },
+        {
+          "name": "MON001 - Integration: Theo dõi danh sách lượt làm bài IT-MON001-03: ValidationPipe từ chối tham số lọc/phân trang sai, cho phép tham số hợp lệ",
+          "status": "passed"
+        },
+        {
+          "name": "MON001 - Integration: Theo dõi danh sách lượt làm bài IT-MON001-04: Giao diện tự kết nối lại SSE và tải lại trạng thái",
+          "status": "pending"
+        },
+        {
+          "name": "MON001 - Integration: Theo dõi danh sách lượt làm bài IT-MON001-05: Giao diện giám sát vẫn đúng số liệu khi SSE lỗi",
+          "status": "pending"
+        },
+        {
+          "name": "MON001 - Integration: Theo dõi danh sách lượt làm bài IT-MON001-06: Mã ca thi không tồn tại / sai định dạng bị từ chối, không trả danh sách rỗng",
+          "status": "passed"
+        },
+        {
+          "name": "MON002 - Integration: Xác thực khuôn mặt định kỳ IT-MON002-01: API xác thực định kỳ phản hồi ngay và tạo đúng job trong hàng đợi BullMQ",
+          "status": "passed"
+        },
+        {
+          "name": "MON002 - Integration: Xác thực khuôn mặt định kỳ IT-MON002-02: Worker xử lý ảnh không khớp, ghi FACE_MISMATCH và SSE",
+          "status": "pending"
+        },
+        {
+          "name": "MON002 - Integration: Xác thực khuôn mặt định kỳ IT-MON002-03 (trường hợp b – Redis/hàng đợi lỗi): bài thi không gián đoạn, giám thị được thông báo",
+          "status": "pending"
+        },
+        {
+          "name": "MON002 - Integration: Xác thực khuôn mặt định kỳ IT-MON002-04: Tệp/tham số sai bị từ chối trước khi vào hàng đợi",
+          "status": "passed"
+        },
+        {
+          "name": "MON002 - Integration: Xác thực khuôn mặt định kỳ IT-MON002-05: Ảnh khuôn mặt không bị lưu lâu dài trong Redis sau khi job xử lý xong / thất bại",
+          "status": "passed"
+        },
+        {
+          "name": "MON002 - Integration: Xác thực khuôn mặt định kỳ IT-MON002-06: Vi phạm NO_FACE_DETECTED / MULTIPLE_FACES_DETECTED được ghi và báo giám thị (phần API)",
+          "status": "passed"
+        },
+        {
+          "name": "ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất IT-ACC001-01: Đăng nhập tạo Access Token JWT, cookie HttpOnly refreshToken và lưu token băm HMAC-SHA256 vào DB",
+          "status": "passed"
+        },
+        {
+          "name": "ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất IT-ACC001-02: Google OAuth callback tạo mới hoặc liên kết tài khoản và chuyển hướng an toàn",
+          "status": "pending"
+        },
+        {
+          "name": "ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất IT-ACC001-03: Làm mới phiên phối hợp cookie refreshToken, JWT và bảng tokens",
+          "status": "passed"
+        },
+        {
+          "name": "ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất IT-ACC001-04: Đăng xuất 1 thiết bị và đăng xuất tất cả thiết bị thu hồi đúng token trong DB",
+          "status": "passed"
+        },
+        {
+          "name": "ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất IT-ACC001-05: Xử lý khi cơ sở dữ liệu lỗi trong lúc cấp token không trả accessToken hay cookie",
+          "status": "pending"
+        },
+        {
+          "name": "RES003 - Integration: Công bố kết quả IT-RES003-01: Nộp trắc nghiệm công bố ngay",
+          "status": "passed"
+        },
+        {
+          "name": "RES003 - Integration: Công bố kết quả IT-RES003-02: Vòng đời NOT_GRADED đến PUBLISHED",
+          "status": "passed"
+        },
+        {
+          "name": "RES003 - Integration: Công bố kết quả IT-RES003-03: Quyền bảng điểm theo teacher_courses",
+          "status": "passed"
+        },
+        {
+          "name": "RES003 - Integration: Công bố kết quả IT-RES003-04: Submit rollback khi results lỗi",
+          "status": "pending"
+        },
+        {
+          "name": "NFR-SEC008 - Integration: Chuỗi Guard toàn cục JwtAuthGuard → RolesGuard → Controller IT-SEC008-01: Phân biệt 401 khi thiếu token, 403 khi sai vai trò và 201 khi đúng vai trò ADMIN/TEACHER",
+          "status": "passed"
+        },
+        {
+          "name": "MON003 - Integration: Phát hiện và ghi nhận hành vi vi phạm IT-MON003-01: Ghi nhận vi phạm cập nhật fraud_details và exam_attempts nhất quán",
+          "status": "passed"
+        },
+        {
+          "name": "MON003 - Integration: Phát hiện và ghi nhận hành vi vi phạm IT-MON003-02: SSE STUDENT_VIOLATION trong vòng 1 giây với đủ loại, số cảnh báo, mức và thời điểm",
+          "status": "passed"
+        },
+        {
+          "name": "MON003 - Integration: Phát hiện và ghi nhận hành vi vi phạm IT-MON003-03: Khóa hiện diện hết hạn → NETWORK_DISRUPTION, DISCONNECTED, thông báo giám thị",
+          "status": "passed"
+        },
+        {
+          "name": "MON003 - Integration: Phát hiện và ghi nhận hành vi vi phạm IT-MON003-04: Lỗi cập nhật exam_attempts trong transaction thì hoàn tác vi phạm, không báo giám thị",
+          "status": "passed"
+        },
+        {
+          "name": "MON003 - Integration: Phát hiện và ghi nhận hành vi vi phạm IT-MON003-05: 10 vi phạm đồng thời tăng warning_count đúng 10, không mất cập nhật",
+          "status": "passed"
+        },
+        {
+          "name": "MON003 - Integration: Phát hiện và ghi nhận hành vi vi phạm IT-MON003-06: Loại vi phạm không hợp lệ bị từ chối 400, không tạo bản ghi, không báo giám thị",
+          "status": "passed"
+        },
+        {
+          "name": "MON003 - Integration: Phát hiện và ghi nhận hành vi vi phạm IT-MON003-07: Lượt không IN_PROGRESS bị từ chối 400, lượt không tồn tại 404, không tạo bản ghi",
+          "status": "passed"
+        },
+        {
+          "name": "MON003 - Integration: Phát hiện và ghi nhận hành vi vi phạm IT-MON003-08: Lưu đúng occurredAt do giao diện gửi; dùng giờ máy chủ khi không gửi",
+          "status": "passed"
+        },
+        {
+          "name": "EXM004 - Integration: Storage, Gemini và duyệt đề IT-EXM004-01: Upload PDF rồi parse qua Gemini trả cấu trúc đề",
+          "status": "pending"
+        },
+        {
+          "name": "EXM004 - Integration: Storage, Gemini và duyệt đề IT-EXM004-02: PDF dài được chia đoạn và gộp theo thứ tự",
+          "status": "pending"
+        },
+        {
+          "name": "EXM004 - Integration: Storage, Gemini và duyệt đề IT-EXM004-03: Signed URL hết hạn hoặc không tồn tại trả lỗi",
+          "status": "pending"
+        },
+        {
+          "name": "EXM004 - Integration: Storage, Gemini và duyệt đề IT-EXM004-04: Dịch vụ AI lỗi không phát sinh đề thi",
+          "status": "pending"
+        },
+        {
+          "name": "EXM004 - Integration: Storage, Gemini và duyệt đề IT-EXM004-05: Dữ liệu parse được lưu và giữ loại câu hỏi, đáp án",
+          "status": "pending"
+        },
+        {
+          "name": "EXM004 - Integration: Storage, Gemini và duyệt đề IT-EXM004-06: Sau khi duyệt đề, có thể tạo ca thi tham chiếu bộ đề",
+          "status": "passed"
+        },
+        {
+          "name": "REG004 - Integration: Quyền vào thi và giám sát IT-REG004-01: Cấp/thu hồi quyền và join thật",
+          "status": "passed"
+        },
+        {
+          "name": "REG004 - Integration: Quyền vào thi và giám sát IT-REG004-02: Cấp/thu hồi hàng loạt chỉ REGISTERED (BR đề xuất)",
+          "status": "pending"
+        },
+        {
+          "name": "REG004 - Integration: Quyền vào thi và giám sát IT-REG004-03: Định danh không tồn tại (unknown-student)",
+          "status": "passed"
+        },
+        {
+          "name": "REG004 - Integration: Quyền vào thi và giám sát IT-REG004-03: Định danh không tồn tại (unknown-session-student)",
+          "status": "passed"
+        },
+        {
+          "name": "REG004 - Integration: Quyền vào thi và giám sát IT-REG004-03: Định danh không tồn tại (unknown-session-all)",
+          "status": "passed"
+        },
+        {
+          "name": "REG004 - Integration: Quyền vào thi và giám sát IT-REG004-04: Thu hồi khi đang thi, giữ nháp và chặn resume",
+          "status": "passed"
+        },
+        {
+          "name": "REG004 - Integration: Quyền vào thi và giám sát IT-REG004-05: Quyền giám sát trước và sau phân công (FR-REG-003)",
+          "status": "passed"
+        },
+        {
+          "name": "ACC006 - Integration: Đổi mật khẩu, đặt mật khẩu lần đầu & giám thị đặt lại mật khẩu IT-ACC006-01: Đổi mật khẩu từ API xuống DB và kiểm tra hiệu lực với đăng nhập",
+          "status": "passed"
+        },
+        {
+          "name": "ACC006 - Integration: Đổi mật khẩu, đặt mật khẩu lần đầu & giám thị đặt lại mật khẩu IT-ACC006-02: Tài khoản Google chưa có mật khẩu đặt mật khẩu lần đầu qua PATCH /accounts/password rồi đăng nhập local",
+          "status": "passed"
+        },
+        {
+          "name": "ACC006 - Integration: Đổi mật khẩu, đặt mật khẩu lần đầu & giám thị đặt lại mật khẩu IT-ACC006-03: Giám thị đặt lại mật khẩu thí sinh thuộc ca thi IN_PROGRESS và thí sinh đăng nhập được bằng mật khẩu mới",
+          "status": "passed"
+        },
+        {
+          "name": "ACC006 - Integration: Đổi mật khẩu, đặt mật khẩu lần đầu & giám thị đặt lại mật khẩu IT-ACC006-05: Lỗi DB lúc lưu mật khẩu giữ nguyên mật khẩu cũ để đăng nhập",
+          "status": "pending"
+        },
+        {
+          "name": "QST002 - Integration: Tạo và duyệt đề IT-QST002-01: Tạo đề ghi nhất quán exam, parts, groups, questions, answers và trạng thái",
+          "status": "passed"
+        },
+        {
+          "name": "QST002 - Integration: Tạo và duyệt đề IT-QST002-02: Lỗi cấu trúc phát sinh sau khi bắt đầu tạo được rollback toàn giao dịch",
+          "status": "passed"
+        },
+        {
+          "name": "QST002 - Integration: Tạo và duyệt đề IT-QST002-03: Tiêu đề đề trùng bị unique constraint chặn",
+          "status": "passed"
+        },
+        {
+          "name": "QST002 - Integration: Tạo và duyệt đề IT-QST002-04: Đề giảng viên tạo ở trạng thái chờ và admin duyệt cập nhật PostgreSQL",
+          "status": "passed"
+        },
+        {
+          "name": "QST002 - Integration: Tạo và duyệt đề IT-QST002-05: PostgreSQL lỗi giữa giao dịch không để lại exam dở dang",
+          "status": "pending"
+        },
+        {
+          "name": "QST002 - Integration: Tạo và duyệt đề IT-QST002-06: Đáp án theo partIndex và questionNumber gắn đúng câu hỏi",
+          "status": "passed"
+        },
+        {
+          "name": "NFR-SEC004 - Integration: Tham số hóa truy vấn SQL chống SQL Injection IT-SEC004-01: Truy vấn tìm kiếm tài khoản và kết quả với chuỗi SQLi không lỗi DB và không lộ cột password",
+          "status": "passed"
+        },
+        {
+          "name": "ATT005 - Integration: Nộp bài thi IT-ATT005-01: Nộp bài cập nhật exam_attempts/results/student_answers, báo giám thị, xóa nháp",
+          "status": "passed"
+        },
+        {
+          "name": "ATT005 - Integration: Nộp bài thi IT-ATT005-02: Nộp bài đồng thời / lặp lại chỉ ghi nhận 1 lần, không lỗi 500",
+          "status": "passed"
+        },
+        {
+          "name": "ATT005 - Integration: Nộp bài thi IT-ATT005-03: Lỗi DB khi tạo kết quả phải hoàn tác toàn bộ (BR-ATT-005-03), nộp lại thành công",
+          "status": "passed"
+        },
+        {
+          "name": "ATT005 - Integration: Nộp bài thi IT-ATT005-04: Điểm nhất quán giữa đáp án từ Redis và từ DB, giữa hai mã đề",
+          "status": "passed"
+        },
+        {
+          "name": "ATT005 - Integration: Nộp bài thi IT-ATT005-05: Câu tự luận có tệp đính kèm lưu file_urls; kết quả NOT_GRADED (phần API)",
+          "status": "passed"
+        },
+        {
+          "name": "ATT005 - Integration: Nộp bài thi IT-ATT005-06: Bài nộp sau khi hết giờ phải bị từ chối hoặc đánh dấu nộp muộn (chính sách cần chốt)",
+          "status": "passed"
+        },
+        {
+          "name": "ATT005 - Integration: Nộp bài thi IT-ATT005-07: Sinh viên không được thu bài (403); giám thị thu bài 2 thí sinh từ bản nháp",
+          "status": "passed"
+        },
+        {
+          "name": "MON004 - Integration: Quản lý vi phạm và quyết định xử lý IT-MON004-01: Danh sách vi phạm lọc ca thi + mã sinh viên (không phân biệt hoa thường) + phân trang, sắp xếp giảm dần",
+          "status": "passed"
+        },
+        {
+          "name": "MON004 - Integration: Quản lý vi phạm và quyết định xử lý IT-MON004-02: Chi tiết vi phạm trả đúng dữ liệu liên kết; mã không tồn tại trả 404",
+          "status": "passed"
+        },
+        {
+          "name": "MON004 - Integration: Quản lý vi phạm và quyết định xử lý IT-MON004-03: Quyết định đình chỉ lưu bản ghi, đổi lượt sang COMPLETED và gửi sự kiện tới kênh riêng sinh viên (phần API)",
+          "status": "passed"
+        },
+        {
+          "name": "MON004 - Integration: Quản lý vi phạm và quyết định xử lý IT-MON004-04: Mã lượt trên đường dẫn không tồn tại → hoàn tác quyết định, 404, sinh viên không nhận sự kiện",
+          "status": "passed"
+        },
+        {
+          "name": "MON004 - Integration: Quản lý vi phạm và quyết định xử lý IT-MON004-05: Danh sách quyết định lọc theo ca thi, mã sinh viên, loại xử lý",
+          "status": "passed"
+        },
+        {
+          "name": "MON004 - Integration: Quản lý vi phạm và quyết định xử lý IT-MON004-06: Sau quyết định đình chỉ, sinh viên không lưu nháp / nộp bài được nữa",
+          "status": "passed"
+        },
+        {
+          "name": "MON004 - Integration: Quản lý vi phạm và quyết định xử lý IT-MON004-07: Dữ liệu quyết định không hợp lệ bị từ chối 400, không lưu, không đổi trạng thái",
+          "status": "passed"
+        },
+        {
+          "name": "MON004 - Integration: Quản lý vi phạm và quyết định xử lý IT-MON004-08: Ca thi không IN_PROGRESS → 400; người lập không phải giám thị được phân công → 403",
+          "status": "passed"
+        },
+        {
+          "name": "MON004 - Integration: Quản lý vi phạm và quyết định xử lý IT-MON004-09: Sinh viên không có lượt trong ca bị từ chối 404",
+          "status": "passed"
+        },
+        {
+          "name": "MON004 - Integration: Quản lý vi phạm và quyết định xử lý IT-MON004-10: Đình chỉ phải chốt kết quả: COMPLETED, end_time, đúng 1 bản ghi results (chính sách điểm cần thống nhất)",
+          "status": "passed"
+        },
+        {
+          "name": "ROM002 - Integration: Điều khiển lượt thi IT-ROM002-01: Lọc, phân trang và đối chiếu SQL",
+          "status": "passed"
+        },
+        {
+          "name": "ROM002 - Integration: Điều khiển lượt thi IT-ROM002-02: Pause/resume cá nhân và consumed time",
+          "status": "passed"
+        },
+        {
+          "name": "ROM002 - Integration: Điều khiển lượt thi IT-ROM002-03: Thu bài từ Redis, chấm điểm và SSE",
+          "status": "passed"
+        },
+        {
+          "name": "ROM002 - Integration: Điều khiển lượt thi IT-ROM002-04: Thi lại xóa kết quả cũ, đổi đề và SSE",
+          "status": "passed"
+        },
+        {
+          "name": "ROM002 - Integration: Điều khiển lượt thi IT-ROM002-05: Thu nhiều bài lỗi một phần phải rollback cả hai",
+          "status": "pending"
+        },
+        {
+          "name": "REG001 - Integration: Đăng ký thi IT-REG001-01: Thêm danh sách hợp lệ",
+          "status": "passed"
+        },
+        {
+          "name": "REG001 - Integration: Đăng ký thi IT-REG001-02: Từ chối trùng mã, rollback (within-list)",
+          "status": "passed"
+        },
+        {
+          "name": "REG001 - Integration: Đăng ký thi IT-REG001-02: Từ chối trùng mã, rollback (already-registered)",
+          "status": "passed"
+        },
+        {
+          "name": "REG001 - Integration: Đăng ký thi IT-REG001-03: Dữ liệu không hợp lệ (empty-name)",
+          "status": "passed"
+        },
+        {
+          "name": "REG001 - Integration: Đăng ký thi IT-REG001-03: Dữ liệu không hợp lệ (invalid-birth)",
+          "status": "passed"
+        },
+        {
+          "name": "REG001 - Integration: Đăng ký thi IT-REG001-03: Dữ liệu không hợp lệ (unknown-student)",
+          "status": "passed"
+        },
+        {
+          "name": "QST003 - Integration: Lưu và đọc cấu trúc đề IT-QST003-01: Lưu xong đọc lại đúng cấu trúc ba cấp qua API detail",
+          "status": "passed"
+        },
+        {
+          "name": "QST003 - Integration: Lưu và đọc cấu trúc đề IT-QST003-02: Câu trùng vị trí bị từ chối và giao dịch rollback",
+          "status": "passed"
+        },
+        {
+          "name": "QST003 - Integration: Lưu và đọc cấu trúc đề IT-QST003-03: Nhóm tham chiếu câu không tồn tại trả lỗi và không lưu dữ liệu dở dang",
+          "status": "passed"
+        },
+        {
+          "name": "QST003 - Integration: Lưu và đọc cấu trúc đề IT-QST003-04: Loại câu, lựa chọn và đáp án từ payload được lưu rồi trả lại nhất quán",
+          "status": "passed"
+        },
+        {
+          "name": "QST003 - Integration: Lưu và đọc cấu trúc đề IT-QST003-05: Lỗi PostgreSQL khi lưu nhóm rollback toàn bộ đề",
+          "status": "pending"
+        },
+        {
+          "name": "QST001 - Integration: Đọc ngân hàng câu hỏi IT-QST001-01: Chi tiết đề trả cấu trúc phần, nhóm, câu hỏi theo thứ tự DB",
+          "status": "passed"
+        },
+        {
+          "name": "QST001 - Integration: Đọc ngân hàng câu hỏi IT-QST001-02: Mã đề không tồn tại trả lỗi chuẩn",
+          "status": "passed"
+        },
+        {
+          "name": "QST001 - Integration: Đọc ngân hàng câu hỏi IT-QST001-03: Đề xóa mềm không được trả qua API detail",
+          "status": "passed"
+        },
+        {
+          "name": "QST001 - Integration: Đọc ngân hàng câu hỏi IT-QST001-04: Media ở cấp phần và nhóm giữ đúng vị trí trong detail",
+          "status": "passed"
+        },
+        {
+          "name": "QST001 - Integration: Đọc ngân hàng câu hỏi IT-QST001-05: PostgreSQL lỗi khi đọc chi tiết trả lỗi API",
+          "status": "pending"
+        },
+        {
+          "name": "NFR-SEC006 - Integration: Bảo mật dữ liệu đề thi khi vào thi & khôi phục bài IT-SEC006-01: API vào thi và khôi phục bài không tiết lộ đáp án đúng và chỉ trả bản nháp của chính sinh viên",
+          "status": "passed"
+        },
+        {
+          "name": "ACC005 - Integration: Khóa/mở khóa, xóa mềm & xử lý lỗi tài khoản IT-ACC005-01: Luồng đổi trạng thái từ API đến DB và định dạng phản hồi",
+          "status": "passed"
+        },
+        {
+          "name": "ACC005 - Integration: Khóa/mở khóa, xóa mềm & xử lý lỗi tài khoản IT-ACC005-02: Xử lý accountId không tồn tại qua Prisma P2025 và GlobalExceptionFilter",
+          "status": "passed"
+        },
+        {
+          "name": "ACC005 - Integration: Khóa/mở khóa, xóa mềm & xử lý lỗi tài khoản IT-ACC005-03: Trạng thái khóa INACTIVE chặn đăng nhập, refresh-token và API bảo vệ",
+          "status": "passed"
+        },
+        {
+          "name": "ACC005 - Integration: Khóa/mở khóa, xóa mềm & xử lý lỗi tài khoản IT-ACC005-04: Xóa mềm sv05 giữ nguyên lịch sử thi, ghi audit log và chặn đăng nhập",
+          "status": "passed"
+        },
+        {
+          "name": "ACC005 - Integration: Khóa/mở khóa, xóa mềm & xử lý lỗi tài khoản IT-ACC005-05: Lỗi tầng DB khi đổi trạng thái trả về lỗi chung và giữ nguyên trạng thái ACTIVE",
+          "status": "pending"
+        },
+        {
+          "name": "ACC007 - Integration: Tạo tài khoản hàng loạt & giám thị tạo trong ca thi IT-ACC007-01: POST /accounts/bulk tạo đồng bộ 3 tài khoản, profiles và students với mật khẩu bcrypt",
+          "status": "passed"
+        },
+        {
+          "name": "ACC007 - Integration: Tạo tài khoản hàng loạt & giám thị tạo trong ca thi IT-ACC007-02: Hoàn tác giao dịch khi tạo hàng loạt gặp lỗi ở bước ghi bản ghi theo vai trò",
+          "status": "passed"
+        },
+        {
+          "name": "ACC007 - Integration: Tạo tài khoản hàng loạt & giám thị tạo trong ca thi IT-ACC007-03: Giám thị tạo tài khoản trong ca thi IN_PROGRESS ép vai trò STUDENT bất kể roleName gửi lên",
+          "status": "passed"
+        },
+        {
+          "name": "ACC003 - Integration: Tạo tài khoản cục bộ, ràng buộc duy nhất & transaction IT-ACC003-01: Tạo tài khoản LOCAL ghi đồng bộ accounts, profiles, students và audit_logs",
+          "status": "passed"
+        },
+        {
+          "name": "ACC003 - Integration: Tạo tài khoản cục bộ, ràng buộc duy nhất & transaction IT-ACC003-02: Từ chối dữ liệu trùng username, studentCode và teacherCode với HTTP 409",
+          "status": "passed"
+        },
+        {
+          "name": "ACC003 - Integration: Tạo tài khoản cục bộ, ràng buộc duy nhất & transaction IT-ACC003-03: Hoàn tác giao dịch khi tạo bản ghi sinh viên trùng mã lỗi",
+          "status": "passed"
+        },
+        {
+          "name": "ACC003 - Integration: Tạo tài khoản cục bộ, ràng buộc duy nhất & transaction IT-ACC003-04: Tài khoản mới lưu mật khẩu bcrypt và đăng nhập được với vai trò đúng",
+          "status": "passed"
+        },
+        {
+          "name": "ACC002 - Integration: Đổi trạng thái, xóa mềm & nhật ký kiểm toán IT-ACC002-01: Đổi trạng thái INACTIVE/ACTIVE được ghi DB và phản ánh trong danh sách",
+          "status": "passed"
+        },
+        {
+          "name": "ACC002 - Integration: Đổi trạng thái, xóa mềm & nhật ký kiểm toán IT-ACC002-02: Trạng thái khóa INACTIVE chặn đăng nhập và làm mới phiên cho đến khi mở khóa",
+          "status": "passed"
+        },
+        {
+          "name": "ACC002 - Integration: Đổi trạng thái, xóa mềm & nhật ký kiểm toán IT-ACC002-03: Xóa mềm gán deleted_at, loại khỏi danh sách, chặn đăng nhập và giữ nguyên dữ liệu thi",
+          "status": "passed"
+        },
+        {
+          "name": "ACC002 - Integration: Đổi trạng thái, xóa mềm & nhật ký kiểm toán IT-ACC002-04: Ghi nhật ký kiểm toán khi xóa tài khoản và ngăn admin tự xóa chính mình",
+          "status": "passed"
+        },
+        {
+          "name": "ACC002 - Integration: Đổi trạng thái, xóa mềm & nhật ký kiểm toán IT-ACC002-05: Xử lý lỗi DB khi đổi trạng thái giữ nguyên status cũ",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "postgres",
+      "ids": [
+        "IT-ACC001-05",
+        "IT-ACC002-05",
+        "IT-ACC005-05",
+        "IT-ACC006-05",
+        "IT-ACC008-05",
+        "IT-SES002-05",
+        "IT-SES003-05",
+        "IT-QST001-05",
+        "IT-QST002-05",
+        "IT-QST003-05",
+        "IT-EXM001-05",
+        "IT-REG002-03: PostgreSQL"
+      ],
+      "exitCode": 0,
+      "report": "postgres.jest.json",
+      "status": "PASSED",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "REG002 - Integration: Danh sách thí sinh IT-REG002-03: PostgreSQL gián đoạn (cần bổ sung UI)",
+          "status": "passed"
+        },
+        {
+          "name": "ACC002 - Integration: Đổi trạng thái, xóa mềm & nhật ký kiểm toán IT-ACC002-05: Xử lý lỗi DB khi đổi trạng thái giữ nguyên status cũ",
+          "status": "passed"
+        },
+        {
+          "name": "ACC005 - Integration: Khóa/mở khóa, xóa mềm & xử lý lỗi tài khoản IT-ACC005-05: Lỗi tầng DB khi đổi trạng thái trả về lỗi chung và giữ nguyên trạng thái ACTIVE",
+          "status": "passed"
+        },
+        {
+          "name": "QST002 - Integration: Tạo và duyệt đề IT-QST002-05: PostgreSQL lỗi giữa giao dịch không để lại exam dở dang",
+          "status": "passed"
+        },
+        {
+          "name": "SES002 - Integration: Tra cứu ca thi IT-SES002-05: Lỗi PostgreSQL khi tra cứu",
+          "status": "passed"
+        },
+        {
+          "name": "ACC006 - Integration: Đổi mật khẩu, đặt mật khẩu lần đầu & giám thị đặt lại mật khẩu IT-ACC006-05: Lỗi DB lúc lưu mật khẩu giữ nguyên mật khẩu cũ để đăng nhập",
+          "status": "passed"
+        },
+        {
+          "name": "SES003 - Integration: Vào thi, khóa ca và cache IT-SES003-05: Lỗi PostgreSQL khi khóa ca không làm đổi trạng thái",
+          "status": "passed"
+        },
+        {
+          "name": "ACC008 - Integration: Quản lý vai trò, phân quyền & token rotation IT-ACC008-05: Lỗi cơ sở dữ liệu khi thêm vai trò trả về lỗi và không lưu bản ghi",
+          "status": "passed"
+        },
+        {
+          "name": "EXM001 - Integration: Quản lý bộ đề IT-EXM001-05: DB lỗi khi cập nhật bộ đề trả lỗi, dữ liệu giữ nguyên",
+          "status": "passed"
+        },
+        {
+          "name": "QST001 - Integration: Đọc ngân hàng câu hỏi IT-QST001-05: PostgreSQL lỗi khi đọc chi tiết trả lỗi API",
+          "status": "passed"
+        },
+        {
+          "name": "ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất IT-ACC001-05: Xử lý khi cơ sở dữ liệu lỗi trong lúc cấp token không trả accessToken hay cookie",
+          "status": "passed"
+        },
+        {
+          "name": "QST003 - Integration: Lưu và đọc cấu trúc đề IT-QST003-05: Lỗi PostgreSQL khi lưu nhóm rollback toàn bộ đề",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "redis",
+      "ids": [
+        "IT-ATT003-04",
+        "IT-ATT007-05",
+        "IT-MON002-03"
+      ],
+      "exitCode": 0,
+      "report": "redis.jest.json",
+      "status": "PASSED",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "ATT007 - Integration: Heartbeat và gián đoạn kết nối IT-ATT007-05: Redis dừng/khởi động lại: heartbeat lỗi không làm sập app, cơ chế phát hiện mất kết nối vẫn hoạt động",
+          "status": "passed"
+        },
+        {
+          "name": "MON002 - Integration: Xác thực khuôn mặt định kỳ IT-MON002-03 (trường hợp b – Redis/hàng đợi lỗi): bài thi không gián đoạn, giám thị được thông báo",
+          "status": "passed"
+        },
+        {
+          "name": "ATT003 - Integration: Ghi nhận và lưu câu trả lời (bản nháp) IT-ATT003-04: Redis mất kết nối khi lưu nháp trả 5xx, ứng dụng vẫn sống và phục hồi khi Redis chạy lại",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "redis-draft-log",
+      "ids": [
+        "IT-ATT004-04"
+      ],
+      "exitCode": 0,
+      "report": "redis-draft-log.jest.json",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "ATT004 - Integration: Lưu và khôi phục bài làm IT-ATT004-04: Redis lỗi khi đọc nháp vẫn cho vào lại, cachedSubmission = null, có log cảnh báo",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "redis-room",
+      "ids": [
+        "IT-ROM003-06"
+      ],
+      "exitCode": 0,
+      "report": "redis-room.jest.json",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "ROM003 - Integration: Trạng thái và kết nối IT-ROM003-06: Redis gián đoạn và nộp bài sau phục hồi (API portion)",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "transaction",
+      "ids": [
+        "IT-ROM002-05",
+        "IT-RES001-05",
+        "IT-RES003-04"
+      ],
+      "exitCode": 0,
+      "report": "transaction.jest.json",
+      "status": "PASSED",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "ROM002 - Integration: Điều khiển lượt thi IT-ROM002-05: Thu nhiều bài lỗi một phần phải rollback cả hai",
+          "status": "passed"
+        },
+        {
+          "name": "RES001 - Integration: Chấm điểm IT-RES001-05: Rollback khi cập nhật results lỗi",
+          "status": "passed"
+        },
+        {
+          "name": "RES003 - Integration: Công bố kết quả IT-RES003-04: Submit rollback khi results lỗi",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "face-att-join",
+      "ids": [
+        "IT-ATT001-03"
+      ],
+      "exitCode": 0,
+      "report": "face-att-join.jest.json",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "ATT001 - Integration: Vào ca thi / bắt đầu lượt làm bài IT-ATT001-03: Vào thi xác thực khuôn mặt qua dịch vụ AI thật",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "storage-security-pdf",
+      "ids": [
+        "IT-SEC005-01"
+      ],
+      "exitCode": 0,
+      "report": "storage-security-pdf.jest.json",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "NFR-SEC005 - Integration: Tải tệp PDF đề thi tới Supabase & signed URL IT-SEC005-01: Upload PDF đề thi tạo objectKey UUID và signedUrl trả về application/pdf",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "face-join",
+      "ids": [
+        "IT-SES003-01"
+      ],
+      "exitCode": 0,
+      "report": "face-join.jest.json",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "SES003 - Integration: Vào thi, khóa ca và cache IT-SES003-01: Xác thực khuôn mặt qua AI thật",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "face-mismatch",
+      "ids": [
+        "IT-MON002-02"
+      ],
+      "exitCode": 0,
+      "report": "face-mismatch.jest.json",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "MON002 - Integration: Xác thực khuôn mặt định kỳ IT-MON002-02: Worker xử lý ảnh không khớp, ghi FACE_MISMATCH và SSE",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "face-retention",
+      "ids": [
+        "IT-SEC007-01"
+      ],
+      "variant": "completed",
+      "coverage": "ONE_OF_TWO_REQUIRED_OUTCOMES",
+      "exitCode": 0,
+      "report": "face-retention.jest.json",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "NFR-SEC007 - Integration: Vòng đời ảnh khuôn mặt IT-SEC007-01: Worker xử lý job và không giữ imageBuffer sau kết thúc",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "face-ai-500",
+      "ids": [
+        "IT-ROM001-04"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Requires INTEGRATION_AI_MODE=stub-500 and Backend configured for that controlled AI state.",
+        "Confirm the dedicated AI stub returns HTTP 500; set INTEGRATION_AI_STUB_CONFIRMED=yes."
+      ]
+    },
+    {
+      "name": "storage-pdf",
+      "ids": [
+        "IT-EXM002-02"
+      ],
+      "exitCode": 0,
+      "report": "storage-pdf.jest.json",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "EXM002 - Integration: Danh sách và PDF đề thi IT-EXM002-02: Upload PDF lên Supabase rồi cấp signed URL từ objectKey của đề",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "storage-validation",
+      "ids": [
+        "IT-EXM002-03"
+      ],
+      "exitCode": 0,
+      "report": "storage-validation.jest.json",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "EXM002 - Integration: Danh sách và PDF đề thi IT-EXM002-03: Multer từ chối PNG, PDF vượt 1 MB và thiếu file; bucket không đổi",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "storage-expiry",
+      "ids": [
+        "IT-EXM002-04"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Set signed URL expiry to 60 in both Backend and test environment; restart Backend."
+      ]
+    },
+    {
+      "name": "storage-missing",
+      "ids": [
+        "IT-EXM002-05"
+      ],
+      "exitCode": 0,
+      "report": "storage-missing.jest.json",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "EXM002 - Integration: Danh sách và PDF đề thi IT-EXM002-05: Storage lỗi được trả thành lỗi API",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "gemini-small",
+      "ids": [
+        "IT-EXM004-01"
+      ],
+      "exitCode": 0,
+      "report": "gemini-small.jest.json",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "EXM004 - Integration: Storage, Gemini và duyệt đề IT-EXM004-01: Upload PDF rồi parse qua Gemini trả cấu trúc đề",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "gemini-long",
+      "ids": [
+        "IT-EXM004-02"
+      ],
+      "exitCode": 1,
+      "report": "gemini-long.jest.json",
+      "status": "FAILED",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "EXM004 - Integration: Storage, Gemini và duyệt đề IT-EXM004-02: PDF dài được chia đoạn và gộp theo thứ tự",
+          "status": "failed"
+        }
+      ]
+    },
+    {
+      "name": "gemini-expired",
+      "ids": [
+        "IT-EXM004-03"
+      ],
+      "exitCode": 0,
+      "report": "gemini-expired.jest.json",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "EXM004 - Integration: Storage, Gemini và duyệt đề IT-EXM004-03: Signed URL hết hạn hoặc không tồn tại trả lỗi",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "gemini-fault",
+      "ids": [
+        "IT-EXM004-04"
+      ],
+      "exitCode": 0,
+      "report": "gemini-fault.jest.json",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "EXM004 - Integration: Storage, Gemini và duyệt đề IT-EXM004-04: Dịch vụ AI lỗi không phát sinh đề thi",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "hardBlocked": [],
+  "notes": [
+    "Default skipped counts are not additive with targeted runs.",
+    "A passed Jest assertion is not proof of manual/UI coverage.",
+    "SEC007-01 needs both controlled outcomes in separate runs."
+  ]
+}

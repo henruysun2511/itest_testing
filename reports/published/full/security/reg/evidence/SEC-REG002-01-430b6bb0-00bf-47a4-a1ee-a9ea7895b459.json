@@ -1,0 +1,24 @@
+{
+  "caseId": "SEC-REG002-01",
+  "startedAt": "2026-12-10T07:24:16.751Z",
+  "endedAt": "2026-12-10T07:24:17.163Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/exam-registrations/:id",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "route": "/exam-registrations/:id",
+      "status": 200,
+      "success": true,
+      "hasData": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "mode": "focus",
+  "status": "FAILED",
+  "results": [
+    {
+      "name": "focus",
+      "status": "FAILED",
+      "passed": 0,
+      "failed": 2,
+      "skipped": 0,
+      "report": "reports\\system\\runs\\2026-12-09T21-33-25-564Z-26392\\focus.json",
+      "exitCode": 1
+    }
+  ]
+}

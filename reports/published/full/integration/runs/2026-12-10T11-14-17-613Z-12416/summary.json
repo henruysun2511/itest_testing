@@ -1,0 +1,34 @@
+{
+  "group": "all",
+  "only": "redis-draft-log",
+  "startedAt": "2026-12-10T11:14:17.614Z",
+  "jobs": [
+    {
+      "name": "redis-draft-log",
+      "ids": [
+        "IT-ATT004-04"
+      ],
+      "exitCode": 0,
+      "report": "redis-draft-log.jest.json",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "ATT004 - Integration: Lưu và khôi phục bài làm IT-ATT004-04: Redis lỗi khi đọc nháp vẫn cho vào lại, cachedSubmission = null, có log cảnh báo",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "hardBlocked": [],
+  "notes": [
+    "Default skipped counts are not additive with targeted runs.",
+    "A passed Jest assertion is not proof of manual/UI coverage.",
+    "SEC007-01 needs both controlled outcomes in separate runs."
+  ],
+  "finishedAt": "2026-12-10T11:14:29.573Z",
+  "status": "PASSED"
+}

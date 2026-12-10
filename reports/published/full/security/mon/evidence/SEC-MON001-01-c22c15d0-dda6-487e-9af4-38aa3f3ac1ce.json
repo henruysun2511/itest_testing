@@ -1,0 +1,32 @@
+{
+  "caseId": "SEC-MON001-01",
+  "startedAt": "2026-12-10T07:05:08.244Z",
+  "endedAt": "2026-12-10T07:05:08.771Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "TEACHER",
+      "method": "GET",
+      "route": "/exam-attempts/exam-sessions/:id",
+      "status": 200,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/exam-attempts/exam-sessions/:id",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNASSIGNED_TEACHER",
+      "method": "GET",
+      "route": "/exam-attempts/exam-sessions/:id",
+      "status": 400,
+      "success": false,
+      "hasData": false
+    }
+  ]
+}

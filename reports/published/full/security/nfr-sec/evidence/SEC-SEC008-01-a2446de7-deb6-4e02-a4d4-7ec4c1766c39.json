@@ -1,0 +1,40 @@
+{
+  "caseId": "SEC-SEC008-01",
+  "startedAt": "2026-12-10T06:24:41.793Z",
+  "endedAt": "2026-12-10T06:24:41.820Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "GET",
+      "route": "/accounts",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "POST",
+      "route": "/accounts",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "GET",
+      "route": "/roles",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "UNAUTHENTICATED",
+      "method": "POST",
+      "route": "/roles",
+      "status": 400,
+      "success": false,
+      "hasData": false
+    }
+  ]
+}

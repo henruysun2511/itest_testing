@@ -1,0 +1,11 @@
+PASS unit tests/unit/mon/mon001.spec.ts (14.335 s)
+PASS unit tests/unit/mon/mon002.spec.ts
+PASS unit tests/unit/mon/mon003.spec.ts
+PASS unit tests/unit/mon/mon004.spec.ts
+
+Test Suites: 4 passed, 4 total
+Tests:       40 passed, 40 total
+Snapshots:   0 total
+Time:        27.17 s
+Ran all test suites matching /tests\\unit\\mon\\/i.
+Test results written to: reports\unit\mon\jest-results.json

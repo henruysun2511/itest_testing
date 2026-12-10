@@ -1,0 +1,16 @@
+PASS unit tests/unit/nfr-sec/sec002.spec.ts (18.419 s)
+PASS unit tests/unit/nfr-sec/sec001.spec.ts
+PASS unit tests/unit/nfr-sec/sec004.spec.ts
+PASS unit tests/unit/nfr-sec/sec003.spec.ts
+PASS unit tests/unit/nfr-sec/sec006.spec.ts
+PASS unit tests/unit/nfr-sec/sec009.spec.ts (9.573 s)
+PASS unit tests/unit/nfr-sec/sec008.spec.ts
+PASS unit tests/unit/nfr-sec/sec007.spec.ts
+PASS unit tests/unit/nfr-sec/sec005.spec.ts
+
+Test Suites: 9 passed, 9 total
+Tests:       27 passed, 27 total
+Snapshots:   0 total
+Time:        49.446 s
+Ran all test suites matching /tests\\unit\\nfr-sec\\/i.
+Test results written to: reports\unit\nfr-sec\jest-results.json

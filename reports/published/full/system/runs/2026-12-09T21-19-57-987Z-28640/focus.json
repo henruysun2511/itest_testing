@@ -1,0 +1,352 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "F:\\Project\\ITEST\\itest_testing\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "config/playwright/playwright.config.ts",
+      "--workers=1",
+      "--reporter=list,json",
+      "--output",
+      "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T21-19-57-987Z-28640\\focus-artifacts",
+      "--headed",
+      "--grep",
+      "ST-MON001-02c|ST-MON003-01a"
+    ],
+    "configFile": "F:\\Project\\ITEST\\itest_testing\\config\\playwright\\playwright.config.ts",
+    "rootDir": "F:/Project/ITEST/itest_testing/tests/system",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "F:/Project/ITEST/itest_testing/reports/system/runs/2026-12-09T21-19-57-987Z-28640/focus-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "F:/Project/ITEST/itest_testing/tests/system",
+        "testIgnore": [
+          "**/*.jest.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T21-19-57-987Z-28640\\focus-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "F:\\Project\\ITEST\\itest_testing\\tests\\system",
+        "snapshotDir": "F:\\Project\\ITEST\\itest_testing\\tests\\system",
+        "testIgnore": "**/*.jest.spec.ts",
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3001",
+          "timezoneId": "Asia/Ho_Chi_Minh",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "headless": false
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "mon\\mon001.spec.ts",
+      "file": "mon/mon001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-MON001-02c - WINDOW_BLUR cập nhật giám sát và nhật ký không reload",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 71312,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Giám sát vi phạm: SV02 (WINDOW_BLUR)', { exact: true })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Giám sát vi phạm: SV02 (WINDOW_BLUR)', { exact: true }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Giám sát vi phạm: SV02 (WINDOW_BLUR)', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Giám sát vi phạm: SV02 (WINDOW_BLUR)', { exact: true })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Giám sát vi phạm: SV02 (WINDOW_BLUR)', { exact: true }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Giám sát vi phạm: SV02 (WINDOW_BLUR)', { exact: true })\u001b[22m\n\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts:16:107\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts:13:3",
+                    "location": {
+                      "file": "F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts",
+                      "column": 107,
+                      "line": 16
+                    },
+                    "snippet": " \u001b[90m 14 |\u001b[39m     \u001b[36mconst\u001b[39m [start] \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall([\n \u001b[90m 15 |\u001b[39m       observeRealFocus(student\u001b[33m,\u001b[39m other\u001b[33m,\u001b[39m \u001b[32m'WINDOW_BLUR'\u001b[39m\u001b[33m,\u001b[39m x\u001b[33m.\u001b[39mattempt\u001b[33m.\u001b[39mexamAttemptId)\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m       expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Giám sát vi phạm: '\u001b[39m \u001b[33m+\u001b[39m x\u001b[33m.\u001b[39msv\u001b[33m.\u001b[39mstudentCode \u001b[33m+\u001b[39m \u001b[32m' (WINDOW_BLUR)'\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m20000\u001b[39m })\u001b[33m,\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 17 |\u001b[39m     ])\u001b[33m;\u001b[39m\n \u001b[90m 18 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m (\u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mfrauds())\u001b[33m.\u001b[39mfilter(v \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39mids\u001b[33m.\u001b[39mhas(v\u001b[33m.\u001b[39mfraudDetailId))\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 19 |\u001b[39m     \u001b[36mconst\u001b[39m added \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mfrauds())\u001b[33m.\u001b[39mfilter(v \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39mids\u001b[33m.\u001b[39mhas(v\u001b[33m.\u001b[39mfraudDetailId))\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts",
+                        "column": 107,
+                        "line": 16
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Giám sát vi phạm: SV02 (WINDOW_BLUR)', { exact: true })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Giám sát vi phạm: SV02 (WINDOW_BLUR)', { exact: true }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Giám sát vi phạm: SV02 (WINDOW_BLUR)', { exact: true })\u001b[22m\n\n\n  14 |     const [start] = await Promise.all([\n  15 |       observeRealFocus(student, other, 'WINDOW_BLUR', x.attempt.examAttemptId),\n> 16 |       expect(page.getByText('Giám sát vi phạm: ' + x.sv.studentCode + ' (WINDOW_BLUR)', { exact: true })).toBeVisible({ timeout: 20000 }),\n     |                                                                                                           ^\n  17 |     ]);\n  18 |     await expect.poll(async () => (await x.frauds()).filter(v => !ids.has(v.fraudDetailId)).length).toBe(1);\n  19 |     const added = (await x.frauds()).filter(v => !ids.has(v.fraudDetailId));\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts:16:107\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts:13:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Rời cửa sổ ba giây, phát sinh đúng một WINDOW_BLUR",
+                      "duration": 20197,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Giám sát vi phạm: SV02 (WINDOW_BLUR)', { exact: true })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Giám sát vi phạm: SV02 (WINDOW_BLUR)', { exact: true }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Giám sát vi phạm: SV02 (WINDOW_BLUR)', { exact: true })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Giám sát vi phạm: SV02 (WINDOW_BLUR)', { exact: true })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Giám sát vi phạm: SV02 (WINDOW_BLUR)', { exact: true }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Giám sát vi phạm: SV02 (WINDOW_BLUR)', { exact: true })\u001b[22m\n\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts:16:107\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts:13:3",
+                        "location": {
+                          "file": "F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts",
+                          "column": 107,
+                          "line": 16
+                        },
+                        "snippet": " \u001b[90m 14 |\u001b[39m     \u001b[36mconst\u001b[39m [start] \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall([\n \u001b[90m 15 |\u001b[39m       observeRealFocus(student\u001b[33m,\u001b[39m other\u001b[33m,\u001b[39m \u001b[32m'WINDOW_BLUR'\u001b[39m\u001b[33m,\u001b[39m x\u001b[33m.\u001b[39mattempt\u001b[33m.\u001b[39mexamAttemptId)\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 16 |\u001b[39m       expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Giám sát vi phạm: '\u001b[39m \u001b[33m+\u001b[39m x\u001b[33m.\u001b[39msv\u001b[33m.\u001b[39mstudentCode \u001b[33m+\u001b[39m \u001b[32m' (WINDOW_BLUR)'\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m20000\u001b[39m })\u001b[33m,\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 17 |\u001b[39m     ])\u001b[33m;\u001b[39m\n \u001b[90m 18 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m (\u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mfrauds())\u001b[33m.\u001b[39mfilter(v \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39mids\u001b[33m.\u001b[39mhas(v\u001b[33m.\u001b[39mfraudDetailId))\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39mtoBe(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 19 |\u001b[39m     \u001b[36mconst\u001b[39m added \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mfrauds())\u001b[33m.\u001b[39mfilter(v \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39mids\u001b[33m.\u001b[39mhas(v\u001b[33m.\u001b[39mfraudDetailId))\u001b[33m;\u001b[39m"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-09T21:20:03.267Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T21-19-57-987Z-28640\\focus-artifacts\\mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium\\test-failed-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T21-19-57-987Z-28640\\focus-artifacts\\mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium\\test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T21-19-57-987Z-28640\\focus-artifacts\\mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T21-19-57-987Z-28640\\focus-artifacts\\mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium\\video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T21-19-57-987Z-28640\\focus-artifacts\\mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T21-19-57-987Z-28640\\focus-artifacts\\mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon001.spec.ts",
+                    "column": 107,
+                    "line": 16
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fcd62249f28b8cdfa1c9-d7cc150a695c23d5af53",
+          "file": "mon/mon001.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "mon\\mon003.spec.ts",
+      "file": "mon/mon003.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-MON003-01a - Chuyển tab, cảnh báo sinh viên và ghi nhận TAB_SWITCHING",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 49870,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Cảnh báo: Bạn vừa rời khỏi trang thi!', { exact: true })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Cảnh báo: Bạn vừa rời khỏi trang thi!', { exact: true }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Cảnh báo: Bạn vừa rời khỏi trang thi!', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Cảnh báo: Bạn vừa rời khỏi trang thi!', { exact: true })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Cảnh báo: Bạn vừa rời khỏi trang thi!', { exact: true }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Cảnh báo: Bạn vừa rời khỏi trang thi!', { exact: true })\u001b[22m\n\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts:15:91\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts:12:3",
+                    "location": {
+                      "file": "F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts",
+                      "column": 91,
+                      "line": 15
+                    },
+                    "snippet": " \u001b[90m 13 |\u001b[39m     \u001b[36mconst\u001b[39m [start] \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall([\n \u001b[90m 14 |\u001b[39m       observeRealFocus(student\u001b[33m,\u001b[39m other\u001b[33m,\u001b[39m \u001b[32m'TAB_SWITCHING'\u001b[39m\u001b[33m,\u001b[39m x\u001b[33m.\u001b[39mattempt\u001b[33m.\u001b[39mexamAttemptId)\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 15 |\u001b[39m       expect(student\u001b[33m.\u001b[39mgetByText(\u001b[32m'Cảnh báo: Bạn vừa rời khỏi trang thi!'\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m20000\u001b[39m })\u001b[33m,\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 16 |\u001b[39m     ])\u001b[33m;\u001b[39m\n \u001b[90m 17 |\u001b[39m     \u001b[36mconst\u001b[39m added \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mfrauds())\u001b[33m.\u001b[39mfilter(v \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39mids\u001b[33m.\u001b[39mhas(v\u001b[33m.\u001b[39mfraudDetailId) \u001b[33m&&\u001b[39m v\u001b[33m.\u001b[39mfraudType \u001b[33m===\u001b[39m \u001b[32m'TAB_SWITCHING'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 18 |\u001b[39m     expect(added)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts",
+                        "column": 91,
+                        "line": 15
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Cảnh báo: Bạn vừa rời khỏi trang thi!', { exact: true })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Cảnh báo: Bạn vừa rời khỏi trang thi!', { exact: true }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Cảnh báo: Bạn vừa rời khỏi trang thi!', { exact: true })\u001b[22m\n\n\n  13 |     const [start] = await Promise.all([\n  14 |       observeRealFocus(student, other, 'TAB_SWITCHING', x.attempt.examAttemptId),\n> 15 |       expect(student.getByText('Cảnh báo: Bạn vừa rời khỏi trang thi!', { exact: true })).toBeVisible({ timeout: 20000 }),\n     |                                                                                           ^\n  16 |     ]);\n  17 |     const added = (await x.frauds()).filter(v => !ids.has(v.fraudDetailId) && v.fraudType === 'TAB_SWITCHING');\n  18 |     expect(added).toHaveLength(1);\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts:15:91\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts:12:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Chuyển tab ba giây và quay lại, quan sát cảnh báo",
+                      "duration": 20161,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Cảnh báo: Bạn vừa rời khỏi trang thi!', { exact: true })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Cảnh báo: Bạn vừa rời khỏi trang thi!', { exact: true }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Cảnh báo: Bạn vừa rời khỏi trang thi!', { exact: true })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Cảnh báo: Bạn vừa rời khỏi trang thi!', { exact: true })\nExpected: visible\nTimeout: 20000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Cảnh báo: Bạn vừa rời khỏi trang thi!', { exact: true }) with timeout 20000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Cảnh báo: Bạn vừa rời khỏi trang thi!', { exact: true })\u001b[22m\n\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts:15:91\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts:12:3",
+                        "location": {
+                          "file": "F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts",
+                          "column": 91,
+                          "line": 15
+                        },
+                        "snippet": " \u001b[90m 13 |\u001b[39m     \u001b[36mconst\u001b[39m [start] \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[33mPromise\u001b[39m\u001b[33m.\u001b[39mall([\n \u001b[90m 14 |\u001b[39m       observeRealFocus(student\u001b[33m,\u001b[39m other\u001b[33m,\u001b[39m \u001b[32m'TAB_SWITCHING'\u001b[39m\u001b[33m,\u001b[39m x\u001b[33m.\u001b[39mattempt\u001b[33m.\u001b[39mexamAttemptId)\u001b[33m,\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 15 |\u001b[39m       expect(student\u001b[33m.\u001b[39mgetByText(\u001b[32m'Cảnh báo: Bạn vừa rời khỏi trang thi!'\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible({ timeout\u001b[33m:\u001b[39m \u001b[35m20000\u001b[39m })\u001b[33m,\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 16 |\u001b[39m     ])\u001b[33m;\u001b[39m\n \u001b[90m 17 |\u001b[39m     \u001b[36mconst\u001b[39m added \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m x\u001b[33m.\u001b[39mfrauds())\u001b[33m.\u001b[39mfilter(v \u001b[33m=>\u001b[39m \u001b[33m!\u001b[39mids\u001b[33m.\u001b[39mhas(v\u001b[33m.\u001b[39mfraudDetailId) \u001b[33m&&\u001b[39m v\u001b[33m.\u001b[39mfraudType \u001b[33m===\u001b[39m \u001b[32m'TAB_SWITCHING'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 18 |\u001b[39m     expect(added)\u001b[33m.\u001b[39mtoHaveLength(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-09T21:21:21.885Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T21-19-57-987Z-28640\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\test-failed-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T21-19-57-987Z-28640\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\test-failed-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T21-19-57-987Z-28640\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T21-19-57-987Z-28640\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T21-19-57-987Z-28640\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T21-19-57-987Z-28640\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "F:\\Project\\ITEST\\itest_testing\\tests\\system\\mon\\mon003.spec.ts",
+                    "column": 91,
+                    "line": 15
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2398d16620a81815c9bc-43d9d3b1921ca8b67d63",
+          "file": "mon/mon003.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T21:19:59.623Z",
+    "duration": 134606.574,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

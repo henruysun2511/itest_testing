@@ -1,0 +1,87 @@
+{
+  "caseId": "SEC-SES003-02",
+  "startedAt": "2026-12-10T15:45:44.736Z",
+  "endedAt": "2026-12-10T15:45:45.320Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "STUDENT",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/lock-state",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "STUDENT",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/lock-state",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "UNASSIGNED_TEACHER",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/lock-state",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "UNASSIGNED_TEACHER",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/lock-state",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "TEACHER",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/lock-state",
+      "status": 200,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "TEACHER",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/lock-state",
+      "status": 200,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/exam-sessions/:id/join",
+      "status": 400,
+      "success": false,
+      "hasData": false,
+      "unchanged": true,
+      "count": 0
+    },
+    {
+      "role": "ADMIN",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/lock-state",
+      "status": 200,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/exam-sessions/:id/join",
+      "status": 201,
+      "success": true,
+      "hasData": true,
+      "count": 1
+    }
+  ]
+}

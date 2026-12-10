@@ -21,6 +21,7 @@ reports/**/*
 !reports/published/*.json
 !reports/published/*.html
 !reports/published/*.md
+!reports/published/full/**
 
 *.log
 .DS_Store

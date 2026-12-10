@@ -1,0 +1,178 @@
+{
+  "caseId": "SEC-SES004-01",
+  "startedAt": "2026-12-10T15:16:12.579Z",
+  "endedAt": "2026-12-10T15:16:15.255Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "STUDENT",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/status",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "STUDENT",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/status",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "STUDENT",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/pause-state",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "STUDENT",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/pause-state",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/exam-sessions/:id/close",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "UNASSIGNED_TEACHER",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/status",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "UNASSIGNED_TEACHER",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/status",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "UNASSIGNED_TEACHER",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/pause-state",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "UNASSIGNED_TEACHER",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/pause-state",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "UNASSIGNED_TEACHER",
+      "method": "POST",
+      "route": "/exam-sessions/:id/close",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "ADMIN",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/status",
+      "status": 200,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "ADMIN",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/status",
+      "status": 400,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "ADMIN",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/pause-state",
+      "status": 200,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "ADMIN",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/pause-state",
+      "status": 200,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "ADMIN",
+      "method": "POST",
+      "route": "/exam-sessions/:id/close",
+      "status": 201,
+      "success": true,
+      "hasData": false
+    },
+    {
+      "role": "TEACHER",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/status",
+      "status": 200,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "TEACHER",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/status",
+      "status": 400,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "TEACHER",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/pause-state",
+      "status": 200,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "TEACHER",
+      "method": "PATCH",
+      "route": "/exam-sessions/:id/pause-state",
+      "status": 200,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "TEACHER",
+      "method": "POST",
+      "route": "/exam-sessions/:id/close",
+      "status": 201,
+      "success": true,
+      "hasData": false
+    }
+  ]
+}

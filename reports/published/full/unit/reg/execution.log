@@ -1,0 +1,11 @@
+PASS unit tests/unit/reg/reg004.spec.ts (6.8 s)
+PASS unit tests/unit/reg/reg003.spec.ts
+PASS unit tests/unit/reg/reg001.spec.ts
+PASS unit tests/unit/reg/reg002.spec.ts
+
+Test Suites: 4 passed, 4 total
+Tests:       27 passed, 27 total
+Snapshots:   0 total
+Time:        12.792 s, estimated 15 s
+Ran all test suites matching /tests\\unit\\reg\\/i.
+Test results written to: reports\unit\reg\jest-results.json
