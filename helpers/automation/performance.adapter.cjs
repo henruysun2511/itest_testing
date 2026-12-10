@@ -49,6 +49,7 @@ function evidence(root,before,id){
   if(!x)continue;
   const integrity=readJson(path.join(dest,'integrity.json'));
   const environment=readJson(path.join(dest,'environment.json'));
+  const draft=id==='PT-PERF003-04'?readJson(path.join(dest,'draft-ui.json')):null;
   // Keep a safe index, not the raw evidence or application data.
   records.push({sub:sub||'.',caseId:x.caseId||environment?.caseId||null,
    assessment:x.assessment||null,exitCode:Number.isInteger(x.exitCode)?x.exitCode:null,
@@ -57,6 +58,7 @@ function evidence(root,before,id){
    collectorExitCode:Number.isInteger(x.collectorExitCode)?x.collectorExitCode:null,
    metricsAvailable:x.metricsAvailable===true,
    hasError:!!x.error,hasSignal:!!x.signal,
+   draftUi:draft?.caseId===id&&Array.isArray(draft.actions)&&draft.actions.length===20&&Number.isInteger(draft.backgroundExitCode)&&draft.actions.every(a=>typeof a.within1s==='boolean')?{actions:20,missing:draft.actions.filter(a=>!a.within1s).length,backgroundExitCode:draft.backgroundExitCode}:null,
    integrityAssessment:integrity?.assessment||null,
    integrityFailureCount:Array.isArray(integrity?.mandatoryFailures)?integrity.mandatoryFailures.length:0,
    integrityMissingCount:Array.isArray(integrity?.missing)?integrity.missing.length:0});
@@ -69,10 +71,16 @@ function assess(c,ev,result){
  if(result.error||result.status===null)return outcome('ERROR','Performance process terminated abnormally; verify child processes and fixture cleanup');
  if(ev.freshCount!==1||!ev.records.length)return outcome('ERROR','No unique fresh performance execution evidence');
  if(ev.records.some(x=>x.caseId!==c.sourceCaseId))return outcome('ERROR','Performance evidence does not match source case');
- if(ev.records.some(x=>x.integrityAssessment==='FAILURE_EVIDENCE'&&x.integrityFailureCount>0||x.k6ExitCode===99||x.exitCode===99&&!x.hasError&&!x.hasSignal))
+ if(ev.records.some(x=>x.integrityAssessment==='FAILURE_EVIDENCE'&&x.integrityFailureCount>0||x.k6ExitCode===99||x.draftUi?.backgroundExitCode===99||x.exitCode===99&&!x.hasError&&!x.hasSignal))
   return outcome('FAILED','Performance runner reported a threshold or mandatory integrity failure; inspect source evidence');
  if(ev.records.some(x=>x.hasError||x.hasSignal||x.assessment==='BLOCKED'))return outcome('BLOCKED','Performance execution blocked; inspect preflight and cleanup evidence');
- if(result.status!==0&&!ev.records.some(x=>x.integrityAssessment==='BLOCKED_EVIDENCE'))return outcome('ERROR','Nonzero performance exit; review source evidence before deciding failure');
+ if(c.sourceCaseId==='PT-PERF003-04'){
+  if(ev.records.length!==expectedRuns(c.sourceCaseId)||ev.records.some(x=>!x.draftUi))return outcome('ERROR','Missing or incomplete 20-action draft UI evidence');
+  if(ev.records.some(x=>x.draftUi.backgroundExitCode!==0))return outcome('ERROR','Draft UI background load did not complete normally');
+  if(ev.records.some(x=>x.draftUi.missing>0))return outcome('FAILED','At least one draft UI edit missed the one-second threshold');
+  if(result.status===2&&ev.records.every(x=>x.exitCode===2&&x.assessment==='REVIEW_REQUIRED'))return outcome('BLOCKED','Draft UI threshold evidence collected; remaining workbook criteria require review');
+ }
+ if(result.status!==0&&!(result.status===2&&ev.records.some(x=>x.integrityAssessment==='BLOCKED_EVIDENCE')&&ev.records.every(x=>x.k6ExitCode===0&&[0,2].includes(x.integrityExitCode))))return outcome('ERROR','Nonzero performance exit; review source evidence before deciding failure');
  if(ev.records.length!==expectedRuns(c.sourceCaseId))return outcome('BLOCKED','Required performance workload variants or repetitions are missing');
  // Source performance runners deliberately report REVIEW_REQUIRED. An exit code
  // alone cannot establish all workbook thresholds, resource or topology criteria.
