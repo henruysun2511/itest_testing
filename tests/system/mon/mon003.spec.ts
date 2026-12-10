@@ -5,8 +5,17 @@ test('ST-MON003-01a - Chuyển tab, cảnh báo sinh viên và ghi nhận TAB_SW
   test.setTimeout(180000);
   test.skip(process.env.SYSTEM_REAL_FOCUS !== 'yes', 'Requires real tab visibility changes; run headed Chromium');
   const student = await actorPage();
-  const other = await student.context().newPage();
-  await other.goto('about:blank');
+  // Open a real sibling tab from the browser, not a new automation target.
+  const [other] = await Promise.all([
+    student.waitForEvent('popup'),
+    student.evaluate(() => { window.open('about:blank', '_blank'); }),
+  ]);
+  const windowId = async (p: typeof student) => {
+    const cdp = await p.context().newCDPSession(p);
+    try { return (await cdp.send('Browser.getWindowForTarget')).windowId; }
+    finally { await cdp.detach(); }
+  };
+  expect(await windowId(other), 'Both pages must share the same native Chromium window').toBe(await windowId(student));
   const x = await monitoredExam(att, page, student, 0, 0);
   const ids = new Set((await x.frauds()).map(v => v.fraudDetailId));
   await test.step('Chuyển tab ba giây và quay lại, quan sát cảnh báo', async () => {
