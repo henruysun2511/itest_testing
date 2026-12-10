@@ -1,0 +1,210 @@
+{
+  "caseId": "SEC-RES004-01",
+  "startedAt": "2026-12-10T13:05:33.615Z",
+  "endedAt": "2026-12-10T13:05:35.682Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/me",
+      "status": 200,
+      "success": true,
+      "hasData": true,
+      "count": 2
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 200,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "route": "/results/search",
+      "status": 200,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/search",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/:result-id",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/results/search",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    }
+  ]
+}

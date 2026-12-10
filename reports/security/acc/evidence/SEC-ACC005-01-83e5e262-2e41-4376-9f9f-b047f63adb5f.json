@@ -1,0 +1,44 @@
+{
+  "caseId": "SEC-ACC005-01",
+  "startedAt": "2026-12-10T07:35:16.804Z",
+  "endedAt": "2026-12-10T07:35:17.005Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "TEACHER",
+      "method": "PATCH",
+      "route": "/accounts/:accountid/status",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "TEACHER",
+      "method": "DELETE",
+      "route": "/accounts/:accountid",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "STUDENT",
+      "method": "PATCH",
+      "route": "/accounts/:accountid/status",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "STUDENT",
+      "method": "DELETE",
+      "route": "/accounts/:accountid",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    }
+  ]
+}

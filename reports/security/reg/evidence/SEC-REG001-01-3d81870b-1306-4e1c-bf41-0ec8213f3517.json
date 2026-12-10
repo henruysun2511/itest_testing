@@ -1,0 +1,62 @@
+{
+  "caseId": "SEC-REG001-01",
+  "startedAt": "2026-12-10T06:25:23.505Z",
+  "endedAt": "2026-12-10T06:25:23.886Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/exam-registrations/:id",
+      "status": 201,
+      "success": true,
+      "hasData": true,
+      "unchanged": false,
+      "count": 2
+    },
+    {
+      "role": "STUDENT",
+      "method": "DELETE",
+      "route": "/exam-registrations/:id/students/:student-code",
+      "status": 200,
+      "success": true,
+      "hasData": true,
+      "unchanged": false
+    },
+    {
+      "role": "UNASSIGNED_TEACHER",
+      "method": "POST",
+      "route": "/exam-registrations/:id",
+      "status": 201,
+      "success": true,
+      "hasData": true,
+      "unchanged": false,
+      "count": 2
+    },
+    {
+      "role": "UNASSIGNED_TEACHER",
+      "method": "DELETE",
+      "route": "/exam-registrations/:id/students/:student-code",
+      "status": 200,
+      "success": true,
+      "hasData": true,
+      "unchanged": false
+    },
+    {
+      "role": "ADMIN",
+      "method": "POST",
+      "route": "/exam-registrations/:id",
+      "status": 201,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "ADMIN",
+      "method": "DELETE",
+      "route": "/exam-registrations/:id/students/:student-code",
+      "status": 200,
+      "success": true,
+      "hasData": true
+    }
+  ]
+}

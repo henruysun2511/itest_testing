@@ -1,0 +1,24 @@
+{
+  "module": "rom",
+  "status": "completed",
+  "scope": "Passive-only unauthenticated GET requests to explicitly listed local API routes; generated nonexistent resource ID for parameterized routes; no SSE streams, spider, active scan or authenticated coverage.",
+  "startedAt": "2026-12-10T19:06:08.560Z",
+  "endedAt": "2026-12-10T19:06:35.343Z",
+  "version": "2.17.1",
+  "requests": [
+    {
+      "route": "/exam-attempts/exam-sessions/:id",
+      "status": 401
+    }
+  ],
+  "alerts": [
+    {
+      "pluginId": "10037",
+      "name": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+      "risk": "Low",
+      "confidence": "Medium",
+      "method": "GET",
+      "route": "/exam-attempts/exam-sessions/:id"
+    }
+  ]
+}

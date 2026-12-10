@@ -1,0 +1,385 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "F:\\Project\\ITEST\\itest_testing\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "config/playwright/playwright.config.ts",
+      "--workers=1",
+      "--reporter=list,json",
+      "--output",
+      "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-36-04-025Z-28584\\browser-external-artifacts",
+      "--grep",
+      "ST-QST002-01a|ST-QST003-05a|ST-QST004-01a"
+    ],
+    "configFile": "F:\\Project\\ITEST\\itest_testing\\config\\playwright\\playwright.config.ts",
+    "rootDir": "F:/Project/ITEST/itest_testing/tests/system",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "F:/Project/ITEST/itest_testing/reports/system/runs/2026-12-09T20-36-04-025Z-28584/browser-external-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "F:/Project/ITEST/itest_testing/tests/system",
+        "testIgnore": [
+          "**/*.jest.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-36-04-025Z-28584\\browser-external-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "F:\\Project\\ITEST\\itest_testing\\tests\\system",
+        "snapshotDir": "F:\\Project\\ITEST\\itest_testing\\tests\\system",
+        "testIgnore": "**/*.jest.spec.ts",
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3001",
+          "timezoneId": "Asia/Ho_Chi_Minh",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qst\\qst002.spec.ts",
+      "file": "qst/qst002.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-QST002-01a - Admin creates an exam from PDF with AI",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 186607,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 180000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 180000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 180000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "F:\\Project\\ITEST\\itest_testing\\playwright\\pages\\admin\\exam-create.page.ts",
+                        "column": 32,
+                        "line": 70
+                      },
+                      "message": "Error: page.waitForResponse: Target page, context or browser has been closed\n\n   at ..\\..\\playwright\\pages\\admin\\exam-create.page.ts:70\n\n  68 |\n  69 |   async save() {\n> 70 |     const response = this.page.waitForResponse(res => res.request().method() === 'POST'\n     |                                ^\n  71 |       && new URL(res.url()).pathname.endsWith('/exams'));\n  72 |     await this.page.getByRole('button', { name: 'Lưu toàn bộ đề thi', exact: true }).click();\n  73 |     return response;\n    at AdminExamCreatePage.save (F:\\Project\\ITEST\\itest_testing\\playwright\\pages\\admin\\exam-create.page.ts:70:32)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\qst\\qst002.spec.ts:36:35"
+                    },
+                    {
+                      "location": {
+                        "file": "F:\\Project\\ITEST\\itest_testing\\tests\\system\\qst\\qst002.spec.ts",
+                        "column": 32,
+                        "line": 61
+                      },
+                      "message": "Error: apiRequestContext.delete: Target page, context or browser has been closed\n\n  59 |   } finally {\n  60 |     if (objectKey) {\n> 61 |       await page.request.delete(`${environment.backendUrl}/storage/exam-pdf`, {\n     |                                ^\n  62 |         headers: { Authorization: `Bearer ${token}` }, data: { filePath: objectKey },\n  63 |       });\n  64 |     }\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\qst\\qst002.spec.ts:61:32"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T20:36:06.952Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-36-04-025Z-28584\\browser-external-artifacts\\qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-36-04-025Z-28584\\browser-external-artifacts\\qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium\\video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-36-04-025Z-28584\\browser-external-artifacts\\qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-36-04-025Z-28584\\browser-external-artifacts\\qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7e6c070a488cd0b04c4c-5f04b293973896dd84a1",
+          "file": "qst/qst002.spec.ts",
+          "line": 9,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "qst\\qst003.spec.ts",
+      "file": "qst/qst003.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-QST003-05a - Đổi loại câu hỏi nhiều đáp án, điền khuyết, tự luận rồi lưu",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 140292,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "F:\\Project\\ITEST\\itest_testing\\playwright\\pages\\admin\\exam-create.page.ts",
+                        "column": 32,
+                        "line": 70
+                      },
+                      "message": "Error: page.waitForResponse: Target page, context or browser has been closed\n\n   at ..\\..\\playwright\\pages\\admin\\exam-create.page.ts:70\n\n  68 |\n  69 |   async save() {\n> 70 |     const response = this.page.waitForResponse(res => res.request().method() === 'POST'\n     |                                ^\n  71 |       && new URL(res.url()).pathname.endsWith('/exams'));\n  72 |     await this.page.getByRole('button', { name: 'Lưu toàn bộ đề thi', exact: true }).click();\n  73 |     return response;\n    at AdminExamCreatePage.save (F:\\Project\\ITEST\\itest_testing\\playwright\\pages\\admin\\exam-create.page.ts:70:32)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\qst\\qst003.spec.ts:47:32"
+                    },
+                    {
+                      "location": {
+                        "file": "F:\\Project\\ITEST\\itest_testing\\tests\\system\\qst\\qst003.spec.ts",
+                        "column": 32,
+                        "line": 74
+                      },
+                      "message": "Error: apiRequestContext.delete: Target page, context or browser has been closed\n\n  72 |   } finally {\n  73 |     if (objectKey) {\n> 74 |       await page.request.delete(`${environment.backendUrl}/storage/exam-pdf`, {\n     |                                ^\n  75 |         headers: { Authorization: `Bearer ${adminToken}` }, data: { filePath: objectKey },\n  76 |       });\n  77 |     }\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\qst\\qst003.spec.ts:74:32"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T20:39:23.442Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-36-04-025Z-28584\\browser-external-artifacts\\qst-qst003-ST-QST003-05a---3bedd-điền-khuyết-tự-luận-rồi-lưu-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-36-04-025Z-28584\\browser-external-artifacts\\qst-qst003-ST-QST003-05a---3bedd-điền-khuyết-tự-luận-rồi-lưu-chromium\\video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-36-04-025Z-28584\\browser-external-artifacts\\qst-qst003-ST-QST003-05a---3bedd-điền-khuyết-tự-luận-rồi-lưu-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-36-04-025Z-28584\\browser-external-artifacts\\qst-qst003-ST-QST003-05a---3bedd-điền-khuyết-tự-luận-rồi-lưu-chromium\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6fa1d36b3b7310f16567-59e13553d25d90e1601e",
+          "file": "qst/qst003.spec.ts",
+          "line": 10,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "qst\\qst004.spec.ts",
+      "file": "qst/qst004.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-QST004-01a - Upload, preview, save and reopen five images",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 128797,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "F:\\Project\\ITEST\\itest_testing\\playwright\\pages\\admin\\exam-create.page.ts",
+                        "column": 32,
+                        "line": 70
+                      },
+                      "message": "Error: page.waitForResponse: Target page, context or browser has been closed\n\n   at ..\\..\\playwright\\pages\\admin\\exam-create.page.ts:70\n\n  68 |\n  69 |   async save() {\n> 70 |     const response = this.page.waitForResponse(res => res.request().method() === 'POST'\n     |                                ^\n  71 |       && new URL(res.url()).pathname.endsWith('/exams'));\n  72 |     await this.page.getByRole('button', { name: 'Lưu toàn bộ đề thi', exact: true }).click();\n  73 |     return response;\n    at AdminExamCreatePage.save (F:\\Project\\ITEST\\itest_testing\\playwright\\pages\\admin\\exam-create.page.ts:70:32)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\qst\\qst004.spec.ts:48:39"
+                    },
+                    {
+                      "location": {
+                        "file": "F:\\Project\\ITEST\\itest_testing\\tests\\system\\qst\\qst004.spec.ts",
+                        "column": 32,
+                        "line": 79
+                      },
+                      "message": "Error: apiRequestContext.delete: Target page, context or browser has been closed\n\n  77 |   } finally {\n  78 |     for (const publicId of uploadedPublicIds) {\n> 79 |       await page.request.delete(`${environment.backendUrl}/cloudinaries/media`, {\n     |                                ^\n  80 |         headers: { Authorization: `Bearer ${token}` },\n  81 |         data: { publicId, resourceType: 'image' },\n  82 |       });\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\qst\\qst004.spec.ts:79:32"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-09T20:41:46.970Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-36-04-025Z-28584\\browser-external-artifacts\\qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-36-04-025Z-28584\\browser-external-artifacts\\qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium\\video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-36-04-025Z-28584\\browser-external-artifacts\\qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-09T20-36-04-025Z-28584\\browser-external-artifacts\\qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "0f615d7e921cc224424e-3afe2b0c4104c578ea77",
+          "file": "qst/qst004.spec.ts",
+          "line": 9,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-09T20:36:04.663Z",
+    "duration": 478432.369,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

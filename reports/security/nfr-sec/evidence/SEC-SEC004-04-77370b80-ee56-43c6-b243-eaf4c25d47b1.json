@@ -1,0 +1,16 @@
+{
+  "caseId": "SEC-SEC004-04",
+  "startedAt": "2026-12-10T07:19:43.599Z",
+  "endedAt": "2026-12-10T07:19:43.850Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "TEACHER",
+      "method": "POST",
+      "route": "/exams",
+      "status": 201,
+      "success": true,
+      "hasData": true
+    }
+  ]
+}

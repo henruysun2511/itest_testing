@@ -1,0 +1,7 @@
+{
+  "caseId": "SEC-SEC005-04",
+  "startedAt": "2026-12-10T07:05:02.135Z",
+  "endedAt": "2026-12-10T07:05:02.306Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": []
+}

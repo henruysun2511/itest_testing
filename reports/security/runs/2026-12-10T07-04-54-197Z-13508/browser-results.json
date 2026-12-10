@@ -1,0 +1,316 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "F:\\Project\\ITEST\\itest_testing\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "config/playwright/security.config.ts",
+      "--workers=1",
+      "--reporter=list,json"
+    ],
+    "configFile": "F:\\Project\\ITEST\\itest_testing\\config\\playwright\\security.config.ts",
+    "rootDir": "F:/Project/ITEST/itest_testing/tests/security-browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "F:/Project/ITEST/itest_testing/reports/security/browser-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "F:/Project/ITEST/itest_testing/tests/security-browser",
+        "testIgnore": [
+          "**/*.jest.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "F:\\Project\\ITEST\\itest_testing\\reports\\security\\browser-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "F:\\Project\\ITEST\\itest_testing\\tests\\security-browser",
+        "snapshotDir": "F:\\Project\\ITEST\\itest_testing\\tests\\security-browser",
+        "testIgnore": "**/*.jest.spec.ts",
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3001",
+          "timezoneId": "Asia/Ho_Chi_Minh",
+          "trace": "off",
+          "screenshot": "off",
+          "video": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "att\\att002.spec.ts",
+      "file": "att/att002.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "SEC-ATT002-03 - XSS lưu trữ qua hướng dẫn nhóm câu hỏi không được thực thi",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18400,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Hướng dẫn hiển thị dạng văn bản/đã làm sạch",
+                      "duration": 27
+                    },
+                    {
+                      "title": "Mã script không được thực thi",
+                      "duration": 1543
+                    }
+                  ],
+                  "startTime": "2026-12-10T07:05:48.247Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "08d990a9f0dfb022c4c1-5b8ec31609a47ff0f0d5",
+          "file": "att/att002.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "nfr-sec\\sec004.spec.ts",
+      "file": "nfr-sec/sec004.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "SEC-SEC004-04: Stored XSS trong hướng dẫn, câu hỏi và phương án không thực thi",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 821,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m201\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n    at F:\\Project\\ITEST\\itest_testing\\tests\\security-browser\\nfr-sec\\sec004.spec.ts:42:26",
+                    "location": {
+                      "file": "F:\\Project\\ITEST\\itest_testing\\tests\\security-browser\\nfr-sec\\sec004.spec.ts",
+                      "column": 26,
+                      "line": 42
+                    },
+                    "snippet": " \u001b[90m 40 |\u001b[39m   \u001b[90m// API must reject active markup. Seed legacy content only after proving the\u001b[39m\n \u001b[90m 41 |\u001b[39m   \u001b[90m// write was denied, so the real browser test still covers existing records.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 42 |\u001b[39m   expect(created\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39mexpect(created\u001b[33m.\u001b[39mbody\u001b[33m.\u001b[39msuccess)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 43 |\u001b[39m   expect(\u001b[36mawait\u001b[39m att\u001b[33m.\u001b[39mdb\u001b[33m.\u001b[39mexam\u001b[33m.\u001b[39mfindFirst({where\u001b[33m:\u001b[39m{examSetId\u001b[33m:\u001b[39m\u001b[36mset\u001b[39m\u001b[33m.\u001b[39mexamSetId\u001b[33m,\u001b[39mtitle\u001b[33m:\u001b[39mmarker}}))\u001b[33m.\u001b[39mtoBeNull()\u001b[33m;\u001b[39m\n \u001b[90m 44 |\u001b[39m   \u001b[36mconst\u001b[39m clean\u001b[33m=\u001b[39mcreateExamBody(\u001b[36mset\u001b[39m\u001b[33m.\u001b[39mexamSetId\u001b[33m,\u001b[39mmarker\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 45 |\u001b[39m   \u001b[36mconst\u001b[39m valid\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m att\u001b[33m.\u001b[39msend(\u001b[32m'post'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'/exams'\u001b[39m\u001b[33m,\u001b[39m\u001b[33mSEED_ACCOUNTS\u001b[39m\u001b[33m.\u001b[39m\u001b[33mTEACHER_1\u001b[39m\u001b[33m,\u001b[39mclean)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "F:\\Project\\ITEST\\itest_testing\\tests\\security-browser\\nfr-sec\\sec004.spec.ts",
+                        "column": 26,
+                        "line": 42
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m400\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n\n \u001b[90m 40 |\u001b[39m   \u001b[90m// API must reject active markup. Seed legacy content only after proving the\u001b[39m\n \u001b[90m 41 |\u001b[39m   \u001b[90m// write was denied, so the real browser test still covers existing records.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 42 |\u001b[39m   expect(created\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39mexpect(created\u001b[33m.\u001b[39mbody\u001b[33m.\u001b[39msuccess)\u001b[33m.\u001b[39mtoBe(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 43 |\u001b[39m   expect(\u001b[36mawait\u001b[39m att\u001b[33m.\u001b[39mdb\u001b[33m.\u001b[39mexam\u001b[33m.\u001b[39mfindFirst({where\u001b[33m:\u001b[39m{examSetId\u001b[33m:\u001b[39m\u001b[36mset\u001b[39m\u001b[33m.\u001b[39mexamSetId\u001b[33m,\u001b[39mtitle\u001b[33m:\u001b[39mmarker}}))\u001b[33m.\u001b[39mtoBeNull()\u001b[33m;\u001b[39m\n \u001b[90m 44 |\u001b[39m   \u001b[36mconst\u001b[39m clean\u001b[33m=\u001b[39mcreateExamBody(\u001b[36mset\u001b[39m\u001b[33m.\u001b[39mexamSetId\u001b[33m,\u001b[39mmarker\u001b[33m,\u001b[39m\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 45 |\u001b[39m   \u001b[36mconst\u001b[39m valid\u001b[33m=\u001b[39m\u001b[36mawait\u001b[39m att\u001b[33m.\u001b[39msend(\u001b[32m'post'\u001b[39m\u001b[33m,\u001b[39m\u001b[32m'/exams'\u001b[39m\u001b[33m,\u001b[39m\u001b[33mSEED_ACCOUNTS\u001b[39m\u001b[33m.\u001b[39m\u001b[33mTEACHER_1\u001b[39m\u001b[33m,\u001b[39mclean)\u001b[33m;\u001b[39m\n\u001b[2m    at F:\\Project\\ITEST\\itest_testing\\tests\\security-browser\\nfr-sec\\sec004.spec.ts:42:26\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T07:06:06.971Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\security\\browser-results\\nfr-sec-sec004-SEC-SEC004--8ca9a-và-phương-án-không-thực-thi-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "F:\\Project\\ITEST\\itest_testing\\tests\\security-browser\\nfr-sec\\sec004.spec.ts",
+                    "column": 26,
+                    "line": 42
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "0e14603b98d7ce346778-5444e83555ff8151a6fd",
+          "file": "nfr-sec/sec004.spec.ts",
+          "line": 9,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "nfr-sec\\sec007.spec.ts",
+      "file": "nfr-sec/sec007.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "SEC-SEC007-01: Thông báo và đồng ý sinh trắc học trước khi mở camera hoặc cập nhật ảnh",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 22326,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog').filter({ hasText: /sinh trắc học|dữ liệu khuôn mặt/i })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('dialog').filter({ hasText: /sinh trắc học|dữ liệu khuôn mặt/i }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').filter({ hasText: /sinh trắc học|dữ liệu khuôn mặt/i })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog').filter({ hasText: /sinh trắc học|dữ liệu khuôn mặt/i })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('dialog').filter({ hasText: /sinh trắc học|dữ liệu khuôn mặt/i }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').filter({ hasText: /sinh trắc học|dữ liệu khuôn mặt/i })\u001b[22m\n\n    at notice (F:\\Project\\ITEST\\itest_testing\\tests\\security-browser\\nfr-sec\\sec007.spec.ts:21:24)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\security-browser\\nfr-sec\\sec007.spec.ts:29:21",
+                    "location": {
+                      "file": "F:\\Project\\ITEST\\itest_testing\\tests\\security-browser\\nfr-sec\\sec007.spec.ts",
+                      "column": 24,
+                      "line": 21
+                    },
+                    "snippet": " \u001b[90m 19 |\u001b[39m  \u001b[36mconst\u001b[39m notice\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\n \u001b[90m 20 |\u001b[39m   \u001b[36mconst\u001b[39m dialog\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m.\u001b[39mfilter({hasText\u001b[33m:\u001b[39m\u001b[35m/sinh trắc học|dữ liệu khuôn mặt/i\u001b[39m})\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 21 |\u001b[39m   \u001b[36mawait\u001b[39m expect(dialog)\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m15000\u001b[39m})\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 22 |\u001b[39m   \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m text \u001b[36mof\u001b[39m [\u001b[35m/ảnh/i\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/đặc trưng khuôn mặt|embedding/i\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/mục đích/i\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/thời hạn lưu trữ|thời gian lưu trữ/i\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/quyền truy cập|đối tượng.*truy cập/i\u001b[39m])\u001b[36mawait\u001b[39m expect(dialog\u001b[33m.\u001b[39mgetByText(text)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 23 |\u001b[39m   \u001b[36mreturn\u001b[39m dialog\u001b[33m;\u001b[39m\n \u001b[90m 24 |\u001b[39m  }\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "F:\\Project\\ITEST\\itest_testing\\tests\\security-browser\\nfr-sec\\sec007.spec.ts",
+                        "column": 24,
+                        "line": 21
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog').filter({ hasText: /sinh trắc học|dữ liệu khuôn mặt/i })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('dialog').filter({ hasText: /sinh trắc học|dữ liệu khuôn mặt/i }) with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').filter({ hasText: /sinh trắc học|dữ liệu khuôn mặt/i })\u001b[22m\n\n\n \u001b[90m 19 |\u001b[39m  \u001b[36mconst\u001b[39m notice\u001b[33m=\u001b[39m\u001b[36masync\u001b[39m()\u001b[33m=>\u001b[39m{\n \u001b[90m 20 |\u001b[39m   \u001b[36mconst\u001b[39m dialog\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mgetByRole(\u001b[32m'dialog'\u001b[39m)\u001b[33m.\u001b[39mfilter({hasText\u001b[33m:\u001b[39m\u001b[35m/sinh trắc học|dữ liệu khuôn mặt/i\u001b[39m})\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 21 |\u001b[39m   \u001b[36mawait\u001b[39m expect(dialog)\u001b[33m.\u001b[39mtoBeVisible({timeout\u001b[33m:\u001b[39m\u001b[35m15000\u001b[39m})\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 22 |\u001b[39m   \u001b[36mfor\u001b[39m(\u001b[36mconst\u001b[39m text \u001b[36mof\u001b[39m [\u001b[35m/ảnh/i\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/đặc trưng khuôn mặt|embedding/i\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/mục đích/i\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/thời hạn lưu trữ|thời gian lưu trữ/i\u001b[39m\u001b[33m,\u001b[39m\u001b[35m/quyền truy cập|đối tượng.*truy cập/i\u001b[39m])\u001b[36mawait\u001b[39m expect(dialog\u001b[33m.\u001b[39mgetByText(text)\u001b[33m.\u001b[39mfirst())\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 23 |\u001b[39m   \u001b[36mreturn\u001b[39m dialog\u001b[33m;\u001b[39m\n \u001b[90m 24 |\u001b[39m  }\u001b[33m;\u001b[39m\n\u001b[2m    at notice (F:\\Project\\ITEST\\itest_testing\\tests\\security-browser\\nfr-sec\\sec007.spec.ts:21:24)\u001b[22m\n\u001b[2m    at F:\\Project\\ITEST\\itest_testing\\tests\\security-browser\\nfr-sec\\sec007.spec.ts:29:21\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T07:06:09.137Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\security\\browser-results\\nfr-sec-sec007-SEC-SEC007--27785-mở-camera-hoặc-cập-nhật-ảnh-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "F:\\Project\\ITEST\\itest_testing\\tests\\security-browser\\nfr-sec\\sec007.spec.ts",
+                    "column": 24,
+                    "line": 21
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6544e7b6a9189d7d60f4-f165b6b6fedd98322848",
+          "file": "nfr-sec/sec007.spec.ts",
+          "line": 6,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-10T07:05:46.559Z",
+    "duration": 45273.286,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

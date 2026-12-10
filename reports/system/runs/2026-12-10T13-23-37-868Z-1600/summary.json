@@ -1,0 +1,21 @@
+{
+  "mode": "external",
+  "status": "FAILED",
+  "results": [
+    {
+      "name": "browser-external",
+      "status": "FAILED",
+      "reason": "Missing or invalid runner report",
+      "exitCode": 1
+    },
+    {
+      "name": "api-storage",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "report": "reports\\system\\runs\\2026-12-10T13-23-37-868Z-1600\\api-storage.json",
+      "exitCode": 0
+    }
+  ]
+}

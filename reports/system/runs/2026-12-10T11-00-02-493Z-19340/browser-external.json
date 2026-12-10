@@ -1,0 +1,295 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "F:\\Project\\ITEST\\itest_testing\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "config/playwright/playwright.config.ts",
+      "--workers=1",
+      "--reporter=list,json",
+      "--output",
+      "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T11-00-02-493Z-19340\\browser-external-artifacts",
+      "--grep",
+      "ST-QST002-01a|ST-QST003-05a|ST-QST004-01a"
+    ],
+    "configFile": "F:\\Project\\ITEST\\itest_testing\\config\\playwright\\playwright.config.ts",
+    "rootDir": "F:/Project/ITEST/itest_testing/tests/system",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "F:/Project/ITEST/itest_testing/reports/system/runs/2026-12-10T11-00-02-493Z-19340/browser-external-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "F:/Project/ITEST/itest_testing/tests/system",
+        "testIgnore": [
+          "**/*.jest.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T11-00-02-493Z-19340\\browser-external-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "F:\\Project\\ITEST\\itest_testing\\tests\\system",
+        "snapshotDir": "F:\\Project\\ITEST\\itest_testing\\tests\\system",
+        "testIgnore": "**/*.jest.spec.ts",
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3001",
+          "timezoneId": "Asia/Ho_Chi_Minh",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qst\\qst002.spec.ts",
+      "file": "qst/qst002.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-QST002-01a - Admin creates an exam from PDF with AI",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 24844,
+                  "error": {
+                    "message": "Error: locator.click: Error: strict mode violation: locator('.ant-select-dropdown:visible').locator('.ant-select-item-option:not(.ant-select-item-option-disabled):visible').filter({ has: getByText(/^A\\./) }) resolved to 2 elements:\n    1) <div title=\"A. Two\" class=\"ant-select-item ant-select-item-option ant-select-item-option-active ant-select-item-option-selected\">…</div> aka getByTitle('A. Two').nth(1)\n    2) <div title=\"A. Blue\" class=\"ant-select-item ant-select-item-option ant-select-item-option-active\">…</div> aka getByTitle('A. Blue')\n\nCall log:\n\u001b[2m  - waiting for locator('.ant-select-dropdown:visible').locator('.ant-select-item-option:not(.ant-select-item-option-disabled):visible').filter({ has: getByText(/^A\\./) })\u001b[22m\n",
+                    "stack": "Error: locator.click: Error: strict mode violation: locator('.ant-select-dropdown:visible').locator('.ant-select-item-option:not(.ant-select-item-option-disabled):visible').filter({ has: getByText(/^A\\./) }) resolved to 2 elements:\n    1) <div title=\"A. Two\" class=\"ant-select-item ant-select-item-option ant-select-item-option-active ant-select-item-option-selected\">…</div> aka getByTitle('A. Two').nth(1)\n    2) <div title=\"A. Blue\" class=\"ant-select-item ant-select-item-option ant-select-item-option-active\">…</div> aka getByTitle('A. Blue')\n\nCall log:\n\u001b[2m  - waiting for locator('.ant-select-dropdown:visible').locator('.ant-select-item-option:not(.ant-select-item-option-disabled):visible').filter({ has: getByText(/^A\\./) })\u001b[22m\n\n    at selectAntOption (F:\\Project\\ITEST\\itest_testing\\helpers\\browser\\antd-select.helper.ts:12:16)\n    at AdminExamCreatePage.fillAnswerAndPoints (F:\\Project\\ITEST\\itest_testing\\playwright\\pages\\admin\\exam-create.page.ts:60:9)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\qst\\qst002.spec.ts:35:5",
+                    "location": {
+                      "file": "F:\\Project\\ITEST\\itest_testing\\helpers\\browser\\antd-select.helper.ts",
+                      "column": 16,
+                      "line": 12
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m..\\..\\helpers\\browser\\antd-select.helper.ts:12\n\n \u001b[90m 10 |\u001b[39m   \u001b[90m// Ant Design can replace a virtual option between the count check and action.\u001b[39m\n \u001b[90m 11 |\u001b[39m   \u001b[90m// Locator.click re-resolves it and waits for the refreshed option to stabilize.\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m   \u001b[36mawait\u001b[39m target\u001b[33m.\u001b[39mclick({ timeout\u001b[33m:\u001b[39m \u001b[35m10000\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 13 |\u001b[39m }\n \u001b[90m 14 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "F:\\Project\\ITEST\\itest_testing\\helpers\\browser\\antd-select.helper.ts",
+                        "column": 16,
+                        "line": 12
+                      },
+                      "message": "Error: locator.click: Error: strict mode violation: locator('.ant-select-dropdown:visible').locator('.ant-select-item-option:not(.ant-select-item-option-disabled):visible').filter({ has: getByText(/^A\\./) }) resolved to 2 elements:\n    1) <div title=\"A. Two\" class=\"ant-select-item ant-select-item-option ant-select-item-option-active ant-select-item-option-selected\">…</div> aka getByTitle('A. Two').nth(1)\n    2) <div title=\"A. Blue\" class=\"ant-select-item ant-select-item-option ant-select-item-option-active\">…</div> aka getByTitle('A. Blue')\n\nCall log:\n\u001b[2m  - waiting for locator('.ant-select-dropdown:visible').locator('.ant-select-item-option:not(.ant-select-item-option-disabled):visible').filter({ has: getByText(/^A\\./) })\u001b[22m\n\n\n   at ..\\..\\helpers\\browser\\antd-select.helper.ts:12\n\n  10 |   // Ant Design can replace a virtual option between the count check and action.\n  11 |   // Locator.click re-resolves it and waits for the refreshed option to stabilize.\n> 12 |   await target.click({ timeout: 10000 });\n     |                ^\n  13 | }\n  14 |\n    at selectAntOption (F:\\Project\\ITEST\\itest_testing\\helpers\\browser\\antd-select.helper.ts:12:16)\n    at AdminExamCreatePage.fillAnswerAndPoints (F:\\Project\\ITEST\\itest_testing\\playwright\\pages\\admin\\exam-create.page.ts:60:9)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\system\\qst\\qst002.spec.ts:35:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:00:04.830Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T11-00-02-493Z-19340\\browser-external-artifacts\\qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T11-00-02-493Z-19340\\browser-external-artifacts\\qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium\\video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T11-00-02-493Z-19340\\browser-external-artifacts\\qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T11-00-02-493Z-19340\\browser-external-artifacts\\qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "F:\\Project\\ITEST\\itest_testing\\helpers\\browser\\antd-select.helper.ts",
+                    "column": 16,
+                    "line": 12
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7e6c070a488cd0b04c4c-5f04b293973896dd84a1",
+          "file": "qst/qst002.spec.ts",
+          "line": 9,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "qst\\qst003.spec.ts",
+      "file": "qst/qst003.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-QST003-05a - Đổi loại câu hỏi nhiều đáp án, điền khuyết, tự luận rồi lưu",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 36522,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:00:32.452Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6fa1d36b3b7310f16567-59e13553d25d90e1601e",
+          "file": "qst/qst003.spec.ts",
+          "line": 10,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "qst\\qst004.spec.ts",
+      "file": "qst/qst004.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-QST004-01a - Upload, preview, save and reopen five images",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 36373,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T11:01:09.227Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0f615d7e921cc224424e-3afe2b0c4104c578ea77",
+          "file": "qst/qst004.spec.ts",
+          "line": 9,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-10T11:00:03.069Z",
+    "duration": 102958.918,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,15 @@
+PASS unit tests/unit/acc/acc005.spec.ts (6.965 s)
+PASS unit tests/unit/acc/acc001.spec.ts
+PASS unit tests/unit/acc/acc006.spec.ts
+PASS unit tests/unit/acc/acc003.spec.ts
+PASS unit tests/unit/acc/acc004.spec.ts
+PASS unit tests/unit/acc/acc002.spec.ts
+PASS unit tests/unit/acc/acc007.spec.ts
+PASS unit tests/unit/acc/acc008.spec.ts
+
+Test Suites: 8 passed, 8 total
+Tests:       58 passed, 58 total
+Snapshots:   0 total
+Time:        23.837 s
+Ran all test suites matching /tests\\unit\\acc\\/i.
+Test results written to: reports\unit\acc\jest-results.json

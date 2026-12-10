@@ -1,0 +1,284 @@
+{
+  "status": "BLOCKED",
+  "plannedAutomatic": 51,
+  "counts": {
+    "PASSED": 0,
+    "FAILED": 0,
+    "BLOCKED": 51
+  },
+  "cases": [
+    {
+      "id": "SEC-ACC002-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-ACC003-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-ACC004-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-ACC005-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-ACC008-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-QST001-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-QST002-02",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-QST004-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-EXM001-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SES001-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SES002-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SES003-02",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SES004-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-REG001-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-REG002-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-REG003-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-REG004-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-ROM001-02",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-ROM002-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-ROM003-02",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-ATT002-03",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-ATT004-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-ATT005-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-ATT007-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-MON001-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-MON002-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-MON003-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-MON004-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC001-03",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC001-05",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC002-05",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC003-03",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC003-06",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC004-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC004-04",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC004-05",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC004-07",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC005-03",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC005-04",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC005-06",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC006-02",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC006-05",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC007-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC007-05",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC008-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC008-03",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC008-06",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC009-02",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC009-04",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-RES002-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-RES004-01",
+      "status": "BLOCKED",
+      "observations": []
+    }
+  ],
+  "jestExitCode": null,
+  "browserExitCode": null,
+  "readiness": {
+    "ports": {
+      "3000": false,
+      "3001": true,
+      "5433": true,
+      "6380": true
+    },
+    "chromium": true,
+    "backendReady": false,
+    "browserReady": false
+  },
+  "blockedReasons": [
+    "DB, Redis or Backend unavailable",
+    "Frontend or Chromium unavailable"
+  ],
+  "note": "Auto workbook IDs only; additional manual support tests are reported separately in raw runner results. No manual or ZAP coverage is inferred."
+}

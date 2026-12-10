@@ -1,0 +1,121 @@
+{
+    "generatedAt":  "2026-12-11T01:49:35.9497030+07:00",
+    "scope":  "System",
+    "status":  "FAILED",
+    "mainRun":  {
+                    "source":  "runs/2026-12-10T18-30-35-335Z-19996/summary.json",
+                    "status":  "FAILED",
+                    "results":  [
+                                    {
+                                        "name":  "browser-default",
+                                        "status":  "PASSED",
+                                        "passed":  36,
+                                        "failed":  0,
+                                        "skipped":  5,
+                                        "report":  "reports\\system\\runs\\2026-12-10T18-30-35-335Z-19996\\browser-default.json",
+                                        "exitCode":  0
+                                    },
+                                    {
+                                        "name":  "api-default",
+                                        "status":  "PASSED",
+                                        "passed":  2,
+                                        "failed":  0,
+                                        "skipped":  1,
+                                        "report":  "reports\\system\\runs\\2026-12-10T18-30-35-335Z-19996\\api-default.json",
+                                        "exitCode":  0
+                                    },
+                                    {
+                                        "name":  "focus",
+                                        "status":  "FAILED",
+                                        "passed":  1,
+                                        "failed":  1,
+                                        "skipped":  0,
+                                        "report":  "reports\\system\\runs\\2026-12-10T18-30-35-335Z-19996\\focus.json",
+                                        "exitCode":  1
+                                    },
+                                    {
+                                        "name":  "browser-external",
+                                        "status":  "FAILED",
+                                        "passed":  2,
+                                        "failed":  1,
+                                        "skipped":  0,
+                                        "report":  "reports\\system\\runs\\2026-12-10T18-30-35-335Z-19996\\browser-external.json",
+                                        "exitCode":  1
+                                    },
+                                    {
+                                        "name":  "api-storage",
+                                        "status":  "PASSED",
+                                        "passed":  1,
+                                        "failed":  0,
+                                        "skipped":  0,
+                                        "report":  "reports\\system\\runs\\2026-12-10T18-30-35-335Z-19996\\api-storage.json",
+                                        "exitCode":  0
+                                    }
+                                ]
+                },
+    "retests":  [
+                    {
+                        "source":  "runs/2026-12-10T18-44-52-377Z-7192/summary.json",
+                        "status":  "FAILED",
+                        "results":  [
+                                        {
+                                            "name":  "focus",
+                                            "status":  "FAILED",
+                                            "passed":  1,
+                                            "failed":  1,
+                                            "skipped":  0,
+                                            "report":  "reports\\system\\runs\\2026-12-10T18-44-52-377Z-7192\\focus.json",
+                                            "exitCode":  1
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "runs/2026-12-10T18-47-23-167Z-15252/summary.json",
+                        "status":  "PASSED",
+                        "results":  [
+                                        {
+                                            "name":  "browser-external",
+                                            "status":  "PASSED",
+                                            "passed":  3,
+                                            "failed":  0,
+                                            "skipped":  0,
+                                            "report":  "reports\\system\\runs\\2026-12-10T18-47-23-167Z-15252\\browser-external.json",
+                                            "exitCode":  0
+                                        },
+                                        {
+                                            "name":  "api-storage",
+                                            "status":  "PASSED",
+                                            "passed":  1,
+                                            "failed":  0,
+                                            "skipped":  0,
+                                            "report":  "reports\\system\\runs\\2026-12-10T18-47-23-167Z-15252\\api-storage.json",
+                                            "exitCode":  0
+                                        }
+                                    ]
+                    }
+                ],
+    "findings":  [
+                     {
+                         "id":  "ST-MON003-01a",
+                         "status":  "FAILED",
+                         "reason":  "Retest did not observe trusted visibility hidden; focus diagnostic showed blur and visible. Inspect trace; product defect not established.",
+                         "source":  "runs/2026-12-10T18-44-52-377Z-7192/focus.json"
+                     },
+                     {
+                         "id":  "ST-QST002-01a",
+                         "status":  "PASSED_ON_RETEST",
+                         "reason":  "Dropdown option missing in main run after database connectivity interruption; passed in external retest.",
+                         "source":  "runs/2026-12-10T18-47-23-167Z-15252/browser-external.json"
+                     }
+                 ],
+    "manual":  {
+                   "planned":  716,
+                   "status":  "NOT_ASSESSED",
+                   "note":  "Manual evidence was not assessed in these runs."
+               },
+    "notes":  [
+                  "Default skipped cases are selected again by focus/external profiles; do not add skipped or retest counts.",
+                  "Run summary and JSON are execution evidence; no Playwright HTML or Allure report was generated in this run.",
+                  "Test results are not official workbook or RTM status."
+              ]
+}

@@ -1,0 +1,496 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: qst\qst002.spec.ts >> ST-QST002-01a - Admin creates an exam from PDF with AI
+- Location: tests\system\qst\qst002.spec.ts:9:1
+
+# Error details
+
+```
+TimeoutError: locator.click: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('.ant-select-dropdown:visible').locator('.ant-select-item-option:not(.ant-select-item-option-disabled):visible').filter({ has: getByText(/^A\./) })
+    - locator resolved to <div title="A. Blue" class="ant-select-item ant-select-item-option ant-select-item-option-active ant-select-item-option-selected">…</div>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is not stable
+  - retrying click action
+    - waiting for element to be visible, enabled and stable
+    - element is not visible
+  - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+      - waiting 100ms
+    18 × waiting for element to be visible, enabled and stable
+       - element is not visible
+     - retrying click action
+       - waiting 500ms
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=f1e1]:
+  - generic [ref=f1e3]:
+    - complementary [ref=f1e4]:
+      - generic [ref=f1e6]:
+        - generic [ref=f1e8]:
+          - generic [ref=f1e9]: i
+          - generic [ref=f1e10]: iTEST ADMIN
+        - menu [ref=f1e12]:
+          - menuitem "dashboard Tổng quan" [ref=f1e13] [cursor=pointer]:
+            - img "dashboard" [ref=f1e14]
+            - generic [ref=f1e17]: Tổng quan
+          - menuitem "user Quản lý người dùng" [ref=f1e18] [cursor=pointer]:
+            - img "user" [ref=f1e19]
+            - generic [ref=f1e22]: Quản lý người dùng
+          - menuitem "bank Quản lý chung" [ref=f1e23] [cursor=pointer]:
+            - img "bank" [ref=f1e24]
+            - generic [ref=f1e27]: Quản lý chung
+          - menuitem "database Ngân hàng đề thi" [ref=f1e28] [cursor=pointer]:
+            - img "database" [ref=f1e29]
+            - generic [ref=f1e32]: Ngân hàng đề thi
+          - menuitem "schedule Quản lý thi" [ref=f1e33] [cursor=pointer]:
+            - img "schedule" [ref=f1e34]
+            - generic [ref=f1e37]: Quản lý thi
+          - menuitem "form Phân công chấm tự luận" [ref=f1e38] [cursor=pointer]:
+            - img "form" [ref=f1e39]
+            - generic [ref=f1e43]: Phân công chấm tự luận
+          - menuitem "setting Cài đặt chung" [ref=f1e44] [cursor=pointer]:
+            - img "setting" [ref=f1e45]
+            - generic [ref=f1e48]: Cài đặt chung
+        - button [ref=f1e50] [cursor=pointer]:
+          - img "logout" [ref=f1e51]
+          - text: Đăng xuất
+    - generic [ref=f1e54]:
+      - banner [ref=f1e55]:
+        - button [ref=f1e56] [cursor=pointer]:
+          - img "menu-fold" [ref=f1e58]
+      - main [ref=f1e61]:
+        - generic [ref=f1e63]:
+          - generic [ref=f1e64]:
+            - tablist [ref=f1e65]:
+              - generic [ref=f1e67]:
+                - tab "Danh sách đề thi" [ref=f1e69] [cursor=pointer]
+                - tab "Tạo đề thi mới" [selected] [ref=f1e71] [cursor=pointer]
+            - generic:
+              - generic:
+                - tabpanel "Tạo đề thi mới"
+          - generic [ref=f1e74]:
+            - generic [ref=f1e75]:
+              - generic [ref=f1e76]:
+                - heading "Tạo đề thi mới" [level=1] [ref=f1e77]
+                - paragraph [ref=f1e78]: Upload PDF và để AI hỗ trợ bạn phân tích câu hỏi
+              - generic [ref=f1e79]:
+                - button "delete Xóa dữ liệu cũ" [ref=f1e80] [cursor=pointer]:
+                  - img "delete" [ref=f1e82]
+                  - generic [ref=f1e85]: Xóa dữ liệu cũ
+                - button "save Lưu toàn bộ đề thi" [ref=f1e86] [cursor=pointer]:
+                  - img "save" [ref=f1e88]
+                  - generic [ref=f1e91]: Lưu toàn bộ đề thi
+            - generic [ref=f1e92]:
+              - generic [ref=f1e95]:
+                - heading [level=3] [ref=f1e97]:
+                  - img "edit" [ref=f1e98]
+                  - text: Thông tin cơ bản
+                - generic [ref=f1e101]:
+                  - generic [ref=f1e103]:
+                    - generic [ref=f1e105]:
+                      - text: "*"
+                      - generic [ref=f1e106]: Tiêu đề đề thi
+                    - textbox "* Tiêu đề đề thi" [ref=f1e110]:
+                      - /placeholder: "Ví dụ: Đề thi THPT Quốc Gia 2024"
+                      - text: STQST-aae5d53d-ai-created-exam
+                  - generic [ref=f1e112]:
+                    - generic [ref=f1e114]:
+                      - text: "*"
+                      - generic [ref=f1e115]: Mã đề (Nhiều mã)
+                      - img "question-circle" [ref=f1e116]
+                    - generic [ref=f1e123]:
+                      - generic [ref=f1e124]:
+                        - generic "STQ2" [ref=f1e126]:
+                          - generic [aria-hidden] [ref=f1e128] [cursor=pointer]
+                        - combobox "* Mã đề (Nhiều mã) question-circle" [ref=f1e133]
+                      - img "down" [ref=f1e135]
+                  - generic [ref=f1e139]:
+                    - generic [ref=f1e141]:
+                      - text: "*"
+                      - generic [ref=f1e142]: Bộ đề thi
+                    - generic [ref=f1e146] [cursor=pointer]:
+                      - generic [ref=f1e147]:
+                        - generic "STQST-aae5d53d-set" [ref=f1e148]
+                        - combobox "* Bộ đề thi" [ref=f1e149]
+                      - img "down" [ref=f1e151]
+                  - generic [ref=f1e159] [cursor=pointer]:
+                    - checkbox "Đề thi có phần tự luận (Essay)" [ref=f1e161]
+                    - generic [ref=f1e163]: Đề thi có phần tự luận (Essay)
+                  - generic [ref=f1e164]:
+                    - generic [ref=f1e165]: File đề thi (PDF)
+                    - generic [ref=f1e166]:
+                      - button "file-pdf Chọn file PDF" [ref=f1e169] [cursor=pointer]:
+                        - img "file-pdf" [ref=f1e171]
+                        - generic [ref=f1e174]: Chọn file PDF
+                      - generic [ref=f1e177]:
+                        - img "paper-clip" [ref=f1e179]
+                        - generic "system-ai-fixture.pdf" [ref=f1e182]
+                        - button [ref=f1e184] [cursor=pointer]:
+                          - img "delete" [ref=f1e186]
+                    - paragraph [ref=f1e189]: ✓ Đã sẵn sàng để phân tích
+                  - button "robot Phân tích bằng AI" [ref=f1e190] [cursor=pointer]:
+                    - img "robot" [ref=f1e192]
+                    - generic [ref=f1e195]: Phân tích bằng AI
+              - generic [ref=f1e197]:
+                - generic [ref=f1e198]: Chế độ chỉnh sửa đang bật
+                - generic [ref=f1e202]:
+                  - generic [ref=f1e203]:
+                    - generic [ref=f1e204]:
+                      - generic [ref=f1e205]:
+                        - img "book" [ref=f1e206]
+                        - text: Phần số 1
+                      - 'textbox "Tiêu đề phần (vd: Listening Section 1)" [ref=f1e209]': "PART 1: READING COMPREHENSION"
+                    - button "delete Xóa Part" [ref=f1e210] [cursor=pointer]:
+                      - img "delete" [ref=f1e212]
+                      - generic [ref=f1e215]: Xóa Part
+                  - generic [ref=f1e216]:
+                    - generic [ref=f1e217]:
+                      - img "info-circle" [ref=f1e218]
+                      - generic [ref=f1e222]: Hướng dẫn làm bài
+                    - textbox "Mô tả hướng dẫn cho thí sinh..." [ref=f1e223]
+                  - generic [ref=f1e224]:
+                    - generic [ref=f1e225]: Media của Part (Audio/Hình ảnh chung)
+                    - button "upload Thêm file (Ảnh/Audio)" [ref=f1e229] [cursor=pointer]:
+                      - img "upload" [ref=f1e231]
+                      - generic [ref=f1e234]: Thêm file (Ảnh/Audio)
+                  - generic [ref=f1e235]:
+                    - generic [ref=f1e236]:
+                      - heading "Nhóm câu hỏi" [level=4] [ref=f1e237]
+                      - button "plus Thêm nhóm" [ref=f1e238] [cursor=pointer]:
+                        - img "plus" [ref=f1e240]
+                        - generic [ref=f1e244]: Thêm nhóm
+                    - generic [ref=f1e245]:
+                      - generic [ref=f1e246]:
+                        - generic [ref=f1e247]:
+                          - generic [ref=f1e248]:
+                            - img "tags" [ref=f1e249]
+                            - generic [ref=f1e252]: "Nhóm câu:"
+                          - generic [ref=f1e253]:
+                            - generic [ref=f1e254]:
+                              - generic "1" [ref=f1e256]:
+                                - generic [aria-hidden] [ref=f1e258] [cursor=pointer]
+                              - generic "2" [ref=f1e263]:
+                                - generic [aria-hidden] [ref=f1e265] [cursor=pointer]
+                              - generic "3" [ref=f1e270]:
+                                - generic [aria-hidden] [ref=f1e272] [cursor=pointer]
+                              - combobox [ref=f1e277]
+                            - img "down" [ref=f1e279]
+                        - button "delete Xóa nhóm" [ref=f1e282] [cursor=pointer]:
+                          - img "delete" [ref=f1e284]
+                          - generic [ref=f1e287]: Xóa nhóm
+                      - textbox "Hướng dẫn hoặc văn bản đọc hiểu cho nhóm câu hỏi này..." [ref=f1e288]: "Group 1: Read the passage and answer Questions 1-3. Lan has two red books and one blue book. She studies at home."
+                      - button "upload Thêm file (Ảnh/Audio)" [ref=f1e293] [cursor=pointer]:
+                        - img "upload" [ref=f1e295]
+                        - generic [ref=f1e298]: Thêm file (Ảnh/Audio)
+                    - generic [ref=f1e299]:
+                      - generic [ref=f1e300]:
+                        - generic [ref=f1e301]:
+                          - generic [ref=f1e302]:
+                            - img "tags" [ref=f1e303]
+                            - generic [ref=f1e306]: "Nhóm câu:"
+                          - generic [ref=f1e307]:
+                            - generic [ref=f1e308]:
+                              - generic "4" [ref=f1e310]:
+                                - generic [aria-hidden] [ref=f1e312] [cursor=pointer]
+                              - generic "5" [ref=f1e317]:
+                                - generic [aria-hidden] [ref=f1e319] [cursor=pointer]
+                              - combobox [ref=f1e324]
+                            - img "down" [ref=f1e326]
+                        - button "delete Xóa nhóm" [ref=f1e329] [cursor=pointer]:
+                          - img "delete" [ref=f1e331]
+                          - generic [ref=f1e334]: Xóa nhóm
+                      - textbox "Hướng dẫn hoặc văn bản đọc hiểu cho nhóm câu hỏi này..." [ref=f1e335]: "Group 2: Read the passage and answer Questions 4-5. Minh rides a bicycle and visits the library on Monday."
+                      - button "upload Thêm file (Ảnh/Audio)" [ref=f1e340] [cursor=pointer]:
+                        - img "upload" [ref=f1e342]
+                        - generic [ref=f1e345]: Thêm file (Ảnh/Audio)
+                  - generic [ref=f1e347]:
+                    - generic [ref=f1e348]:
+                      - generic [ref=f1e349]:
+                        - generic [ref=f1e350]:
+                          - generic [ref=f1e351]: CÂU 1
+                          - generic [ref=f1e354] [cursor=pointer]:
+                            - generic [ref=f1e355]:
+                              - generic "Trắc nghiệm 1 đáp án" [ref=f1e356]
+                              - combobox [ref=f1e357]
+                            - img "setting" [ref=f1e359]
+                        - generic [ref=f1e362]:
+                          - button "plus Thêm câu phía trên" [ref=f1e363] [cursor=pointer]:
+                            - img "plus" [ref=f1e365]
+                            - generic [ref=f1e369]: Thêm câu phía trên
+                          - button [ref=f1e370] [cursor=pointer]:
+                            - img "delete" [ref=f1e372]
+                      - generic [ref=f1e375]:
+                        - generic [ref=f1e376]:
+                          - img "question-circle" [ref=f1e377]
+                          - text: Nội dung câu hỏi
+                        - textbox "Nhập nội dung câu hỏi..." [ref=f1e381]: How many red books does Lan have?
+                      - generic [ref=f1e382]:
+                        - generic [ref=f1e383]:
+                          - generic [ref=f1e384]: A
+                          - textbox [ref=f1e385]: Two
+                        - generic [ref=f1e386]:
+                          - generic [ref=f1e387]: B
+                          - textbox [ref=f1e388]: One
+                        - generic [ref=f1e389]:
+                          - generic [ref=f1e390]: C
+                          - textbox [ref=f1e391]: Three
+                        - generic [ref=f1e392]:
+                          - generic [ref=f1e393]: D
+                          - textbox [ref=f1e394]: Four
+                      - button "upload Thêm file (Ảnh/Audio)" [ref=f1e400] [cursor=pointer]:
+                        - img "upload" [ref=f1e402]
+                        - generic [ref=f1e405]: Thêm file (Ảnh/Audio)
+                      - generic [ref=f1e407]:
+                        - generic [ref=f1e408]:
+                          - generic [ref=f1e409]: Đáp án đúng
+                          - generic [ref=f1e410] [cursor=pointer]:
+                            - generic [ref=f1e411]:
+                              - generic "A. Two" [ref=f1e412]
+                              - combobox [ref=f1e413]
+                            - img "down" [ref=f1e415]
+                        - generic [ref=f1e418]:
+                          - generic [ref=f1e419]: Điểm
+                          - spinbutton "0.0" [ref=f1e420]: "2"
+                    - generic [ref=f1e421]:
+                      - generic [ref=f1e422]:
+                        - generic [ref=f1e423]:
+                          - generic [ref=f1e424]: CÂU 2
+                          - generic [ref=f1e427] [cursor=pointer]:
+                            - generic [ref=f1e428]:
+                              - generic "Trắc nghiệm 1 đáp án" [ref=f1e429]
+                              - combobox [ref=f1e430]
+                            - img "setting" [ref=f1e432]
+                        - generic [ref=f1e435]:
+                          - button "plus Thêm câu phía trên" [ref=f1e436] [cursor=pointer]:
+                            - img "plus" [ref=f1e438]
+                            - generic [ref=f1e442]: Thêm câu phía trên
+                          - button [ref=f1e443] [cursor=pointer]:
+                            - img "delete" [ref=f1e445]
+                      - generic [ref=f1e448]:
+                        - generic [ref=f1e449]:
+                          - img "question-circle" [ref=f1e450]
+                          - text: Nội dung câu hỏi
+                        - textbox "Nhập nội dung câu hỏi..." [ref=f1e454]: What color is her other book?
+                      - generic [ref=f1e455]:
+                        - generic [ref=f1e456]:
+                          - generic [ref=f1e457]: A
+                          - textbox [ref=f1e458]: Blue
+                        - generic [ref=f1e459]:
+                          - generic [ref=f1e460]: B
+                          - textbox [ref=f1e461]: Green
+                        - generic [ref=f1e462]:
+                          - generic [ref=f1e463]: C
+                          - textbox [ref=f1e464]: White
+                        - generic [ref=f1e465]:
+                          - generic [ref=f1e466]: D
+                          - textbox [ref=f1e467]: Yellow
+                      - button "upload Thêm file (Ảnh/Audio)" [ref=f1e473] [cursor=pointer]:
+                        - img "upload" [ref=f1e475]
+                        - generic [ref=f1e478]: Thêm file (Ảnh/Audio)
+                      - generic [ref=f1e480]:
+                        - generic [ref=f1e481]:
+                          - generic [ref=f1e482]: Đáp án đúng
+                          - generic [ref=f1e483] [cursor=pointer]:
+                            - generic [ref=f1e484]:
+                              - generic "A. Blue" [ref=f1e485]
+                              - combobox [ref=f1e486]
+                            - img "down" [ref=f1e488]
+                        - generic [ref=f1e491]:
+                          - generic [ref=f1e492]: Điểm
+                          - spinbutton "0.0" [ref=f1e493]: "2"
+                    - generic [ref=f1e494]:
+                      - generic [ref=f1e495]:
+                        - generic [ref=f1e496]:
+                          - generic [ref=f1e497]: CÂU 3
+                          - generic [ref=f1e500] [cursor=pointer]:
+                            - generic [ref=f1e501]:
+                              - generic "Trắc nghiệm 1 đáp án" [ref=f1e502]
+                              - combobox [ref=f1e503]
+                            - img "setting" [ref=f1e505]
+                        - generic [ref=f1e508]:
+                          - button "plus Thêm câu phía trên" [ref=f1e509] [cursor=pointer]:
+                            - img "plus" [ref=f1e511]
+                            - generic [ref=f1e515]: Thêm câu phía trên
+                          - button [ref=f1e516] [cursor=pointer]:
+                            - img "delete" [ref=f1e518]
+                      - generic [ref=f1e521]:
+                        - generic [ref=f1e522]:
+                          - img "question-circle" [ref=f1e523]
+                          - text: Nội dung câu hỏi
+                        - textbox "Nhập nội dung câu hỏi..." [ref=f1e527]: Where does Lan study?
+                      - generic [ref=f1e528]:
+                        - generic [ref=f1e529]:
+                          - generic [ref=f1e530]: A
+                          - textbox [ref=f1e531]: At home
+                        - generic [ref=f1e532]:
+                          - generic [ref=f1e533]: B
+                          - textbox [ref=f1e534]: At school
+                        - generic [ref=f1e535]:
+                          - generic [ref=f1e536]: C
+                          - textbox [ref=f1e537]: At a cafe
+                        - generic [ref=f1e538]:
+                          - generic [ref=f1e539]: D
+                          - textbox [ref=f1e540]: On a bus
+                      - button "upload Thêm file (Ảnh/Audio)" [ref=f1e546] [cursor=pointer]:
+                        - img "upload" [ref=f1e548]
+                        - generic [ref=f1e551]: Thêm file (Ảnh/Audio)
+                      - generic [ref=f1e553]:
+                        - generic [ref=f1e554]:
+                          - generic [ref=f1e555]: Đáp án đúng
+                          - generic [ref=f1e556] [cursor=pointer]:
+                            - generic [ref=f1e557]:
+                              - generic: Chọn một đáp án đúng
+                              - combobox [expanded] [active] [ref=f1e558]:
+                                - listbox:
+                                  - option "A. At home": A
+                                  - option "B. At school": B
+                            - img "down" [ref=f1e560]
+                        - generic [ref=f1e563]:
+                          - generic [ref=f1e564]: Điểm
+                          - spinbutton "0.0" [ref=f1e565]: "0"
+                    - generic [ref=f1e566]:
+                      - generic [ref=f1e567]:
+                        - generic [ref=f1e568]:
+                          - generic [ref=f1e569]: CÂU 4
+                          - generic [ref=f1e572] [cursor=pointer]:
+                            - generic [ref=f1e573]:
+                              - generic "Trắc nghiệm 1 đáp án" [ref=f1e574]
+                              - combobox [ref=f1e575]
+                            - img "setting" [ref=f1e577]
+                        - generic [ref=f1e580]:
+                          - button "plus Thêm câu phía trên" [ref=f1e581] [cursor=pointer]:
+                            - img "plus" [ref=f1e583]
+                            - generic [ref=f1e587]: Thêm câu phía trên
+                          - button [ref=f1e588] [cursor=pointer]:
+                            - img "delete" [ref=f1e590]
+                      - generic [ref=f1e593]:
+                        - generic [ref=f1e594]:
+                          - img "question-circle" [ref=f1e595]
+                          - text: Nội dung câu hỏi
+                        - textbox "Nhập nội dung câu hỏi..." [ref=f1e599]: What does Minh ride?
+                      - generic [ref=f1e600]:
+                        - generic [ref=f1e601]:
+                          - generic [ref=f1e602]: A
+                          - textbox [ref=f1e603]: A bicycle
+                        - generic [ref=f1e604]:
+                          - generic [ref=f1e605]: B
+                          - textbox [ref=f1e606]: A train
+                        - generic [ref=f1e607]:
+                          - generic [ref=f1e608]: C
+                          - textbox [ref=f1e609]: A bus
+                        - generic [ref=f1e610]:
+                          - generic [ref=f1e611]: D
+                          - textbox [ref=f1e612]: A car
+                      - button "upload Thêm file (Ảnh/Audio)" [ref=f1e618] [cursor=pointer]:
+                        - img "upload" [ref=f1e620]
+                        - generic [ref=f1e623]: Thêm file (Ảnh/Audio)
+                      - generic [ref=f1e625]:
+                        - generic [ref=f1e626]:
+                          - generic [ref=f1e627]: Đáp án đúng
+                          - generic [ref=f1e628] [cursor=pointer]:
+                            - generic [ref=f1e629]:
+                              - generic: Chọn một đáp án đúng
+                              - combobox [ref=f1e630]
+                            - img "down" [ref=f1e632]
+                        - generic [ref=f1e635]:
+                          - generic [ref=f1e636]: Điểm
+                          - spinbutton "0.0" [ref=f1e637]: "0"
+                    - generic [ref=f1e638]:
+                      - generic [ref=f1e639]:
+                        - generic [ref=f1e640]:
+                          - generic [ref=f1e641]: CÂU 5
+                          - generic [ref=f1e644] [cursor=pointer]:
+                            - generic [ref=f1e645]:
+                              - generic "Trắc nghiệm 1 đáp án" [ref=f1e646]
+                              - combobox [ref=f1e647]
+                            - img "setting" [ref=f1e649]
+                        - generic [ref=f1e652]:
+                          - button "plus Thêm câu phía trên" [ref=f1e653] [cursor=pointer]:
+                            - img "plus" [ref=f1e655]
+                            - generic [ref=f1e659]: Thêm câu phía trên
+                          - button [ref=f1e660] [cursor=pointer]:
+                            - img "delete" [ref=f1e662]
+                      - generic [ref=f1e665]:
+                        - generic [ref=f1e666]:
+                          - img "question-circle" [ref=f1e667]
+                          - text: Nội dung câu hỏi
+                        - textbox "Nhập nội dung câu hỏi..." [ref=f1e671]: When does Minh visit the library?
+                      - generic [ref=f1e672]:
+                        - generic [ref=f1e673]:
+                          - generic [ref=f1e674]: A
+                          - textbox [ref=f1e675]: Monday
+                        - generic [ref=f1e676]:
+                          - generic [ref=f1e677]: B
+                          - textbox [ref=f1e678]: Tuesday
+                        - generic [ref=f1e679]:
+                          - generic [ref=f1e680]: C
+                          - textbox [ref=f1e681]: Friday
+                        - generic [ref=f1e682]:
+                          - generic [ref=f1e683]: D
+                          - textbox [ref=f1e684]: Sunday
+                      - button "upload Thêm file (Ảnh/Audio)" [ref=f1e690] [cursor=pointer]:
+                        - img "upload" [ref=f1e692]
+                        - generic [ref=f1e695]: Thêm file (Ảnh/Audio)
+                      - generic [ref=f1e697]:
+                        - generic [ref=f1e698]:
+                          - generic [ref=f1e699]: Đáp án đúng
+                          - generic [ref=f1e700] [cursor=pointer]:
+                            - generic [ref=f1e701]:
+                              - generic: Chọn một đáp án đúng
+                              - combobox [ref=f1e702]
+                            - img "down" [ref=f1e704]
+                        - generic [ref=f1e707]:
+                          - generic [ref=f1e708]: Điểm
+                          - spinbutton "0.0" [ref=f1e709]: "0"
+                    - generic [ref=f1e710]:
+                      - button "plus Thêm câu hỏi Trắc nghiệm" [ref=f1e711] [cursor=pointer]:
+                        - img "plus" [ref=f1e713]
+                        - generic [ref=f1e717]: Thêm câu hỏi Trắc nghiệm
+                      - button "file-text Thêm câu hỏi Tự luận" [ref=f1e718] [cursor=pointer]:
+                        - img "file-text" [ref=f1e720]
+                        - generic [ref=f1e723]: Thêm câu hỏi Tự luận
+                - button "plus-circle Thêm Part mới (Phần thi mới)" [ref=f1e724] [cursor=pointer]:
+                  - img "plus-circle" [ref=f1e726]
+                  - generic [ref=f1e730]: Thêm Part mới (Phần thi mới)
+  - button "Open Next.js Dev Tools" [ref=f1e736] [cursor=pointer]
+  - alert [ref=f1e740]
+  - generic [ref=f1e746]:
+    - generic "A. At home" [ref=f1e747] [cursor=pointer]
+    - generic "B. At school" [ref=f1e749] [cursor=pointer]
+    - generic "C. At a cafe" [ref=f1e751] [cursor=pointer]
+    - generic "D. On a bus" [ref=f1e753] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1  | import { expect, type Page } from '@playwright/test';
+  2  | 
+  3  | /** Ant Design's virtual list exposes hidden accessibility options. Click the
+  4  |  * actual visible list item and never force-click the hidden proxy element. */
+  5  | export async function selectAntOption(page: Page, label: string | RegExp) {
+  6  |   const dropdown = page.locator('.ant-select-dropdown:visible');
+  7  |   const options = dropdown.locator('.ant-select-item-option:not(.ant-select-item-option-disabled):visible');
+  8  |   const target = options.filter({has: page.getByText(label, {exact: typeof label === 'string'})});
+  9  |   await expect(target, 'Expected one visible dropdown option: ' + label).toHaveCount(1, {timeout: 20000});
+> 10 |   await target.click({timeout: 10000});
+     |                ^ TimeoutError: locator.click: Timeout 10000ms exceeded.
+  11 | }
+  12 | 
+```

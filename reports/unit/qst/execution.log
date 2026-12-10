@@ -1,0 +1,11 @@
+PASS unit tests/unit/qst/qst002.spec.ts (7.373 s)
+PASS unit tests/unit/qst/qst003.spec.ts
+PASS unit tests/unit/qst/qst001.spec.ts
+PASS unit tests/unit/qst/qst004.spec.ts
+
+Test Suites: 4 passed, 4 total
+Tests:       30 passed, 30 total
+Snapshots:   0 total
+Time:        12.49 s
+Ran all test suites matching /tests\\unit\\qst\\/i.
+Test results written to: reports\unit\qst\jest-results.json

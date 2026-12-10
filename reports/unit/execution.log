@@ -1,0 +1,1407 @@
+PASS unit tests/unit/mon/mon001.spec.ts (7.552 s)
+[Nest] 21720  - 12/10/2026, 10:46:32 PM     LOG [GeminiService] ⏱ Fetch PDF: 0ms
+[Nest] 21720  - 12/10/2026, 10:46:32 PM     LOG [GeminiService] ⏱ Page count: 1 — elapsed 21ms
+[Nest] 21720  - 12/10/2026, 10:46:32 PM     LOG [GeminiService] Mode: single request (PDF ngắn)
+[Nest] 21720  - 12/10/2026, 10:46:32 PM     LOG [GeminiService] ⏱ Gemini done: 22ms
+[Nest] 21720  - 12/10/2026, 10:46:33 PM     LOG [GeminiService] === RAW GROUPS BEFORE DEDUP ===
+[Nest] 21720  - 12/10/2026, 10:46:33 PM     LOG [GeminiService] Group 0: indices=[4,5,6] | key="Read the passage..."
+[Nest] 21720  - 12/10/2026, 10:46:33 PM     LOG [GeminiService] Group 1: indices=[6,7] | key="Read the passage..."
+[Nest] 21720  - 12/10/2026, 10:46:33 PM     LOG [GeminiService] === FINAL GROUPS AFTER DEDUP ===
+[Nest] 21720  - 12/10/2026, 10:46:33 PM     LOG [GeminiService] Final Group 0: indices=[4,5,6,7] | key="Read the passage..."
+[Nest] 21720  - 12/10/2026, 10:46:33 PM     LOG [GeminiService] mergeFlat: 11 raw questions → 10 unique | 2 raw groups → 1 unique
+[Nest] 21720  - 12/10/2026, 10:46:33 PM     LOG [GeminiService] ⏱ Fetch PDF: 0ms
+[Nest] 21720  - 12/10/2026, 10:46:33 PM     LOG [GeminiService] ⏱ Page count: 1 — elapsed 2ms
+[Nest] 21720  - 12/10/2026, 10:46:33 PM     LOG [GeminiService] Mode: single request (PDF ngắn)
+[Nest] 21720  - 12/10/2026, 10:46:33 PM     LOG [GeminiService] ⏱ Fetch PDF: 0ms
+[Nest] 21720  - 12/10/2026, 10:46:33 PM     LOG [GeminiService] ⏱ Page count: 1 — elapsed 1ms
+[Nest] 21720  - 12/10/2026, 10:46:33 PM     LOG [GeminiService] Mode: single request (PDF ngắn)
+[Nest] 21720  - 12/10/2026, 10:46:33 PM     LOG [GeminiService] ⏱ Gemini done: 2ms
+[Nest] 21720  - 12/10/2026, 10:46:33 PM     LOG [GeminiService] ⏱ Fetch PDF: 0ms
+[Nest] 21720  - 12/10/2026, 10:46:33 PM     LOG [GeminiService] ⏱ Page count: 1 — elapsed 1ms
+[Nest] 21720  - 12/10/2026, 10:46:33 PM     LOG [GeminiService] Mode: single request (PDF ngắn)
+[Nest] 21720  - 12/10/2026, 10:46:33 PM     LOG [GeminiService] ⏱ Fetch PDF: 0ms
+[Nest] 21720  - 12/10/2026, 10:46:33 PM     LOG [GeminiService] ⏱ Page count: 1 — elapsed 1ms
+[Nest] 21720  - 12/10/2026, 10:46:33 PM     LOG [GeminiService] Mode: single request (PDF ngắn)
+[Nest] 21720  - 12/10/2026, 10:46:33 PM    WARN [GeminiService] Gemini temporarily unavailable; retry 2/3 in 1000ms
+[Nest] 21720  - 12/10/2026, 10:46:34 PM    WARN [GeminiService] Gemini temporarily unavailable; retry 3/3 in 2000ms
+[Nest] 21720  - 12/10/2026, 10:46:36 PM    WARN [GeminiService] Gemini gemini-2.5-flash-lite unavailable; falling back to gemini-2.5-flash
+[Nest] 21720  - 12/10/2026, 10:46:36 PM    WARN [GeminiService] Gemini temporarily unavailable; retry 2/3 in 1000ms
+[Nest] 21720  - 12/10/2026, 10:46:37 PM    WARN [GeminiService] Gemini temporarily unavailable; retry 3/3 in 2000ms
+[Nest] 21720  - 12/10/2026, 10:46:39 PM   ERROR [GeminiService] Gemini primary and fallback models remained unavailable
+PASS unit tests/unit/exm/exm004.spec.ts (8.745 s)
+  ● Console
+
+    console.warn
+      Trying to parse invalid object: {"line":27,"column":502,"offset":16})
+
+      at PDFParser.Object.<anonymous>.PDFParser.tryToParseInvalidIndirectObject (../itest_be/node_modules/pdf-lib/src/core/parser/PDFParser.ts:185:13)
+      at PDFParser.<anonymous> (../itest_be/node_modules/pdf-lib/src/core/parser/PDFParser.ts:224:14)
+      at step (../itest_be/node_modules/tslib/tslib.js:196:27)
+      at Object.throw (../itest_be/node_modules/tslib/tslib.js:177:57)
+      at rejected (../itest_be/node_modules/tslib/tslib.js:168:69)
+
+    console.warn
+      Invalid object ref: 6 0 R
+
+      at PDFParser.Object.<anonymous>.PDFParser.tryToParseInvalidIndirectObject (../itest_be/node_modules/pdf-lib/src/core/parser/PDFParser.ts:189:13)
+      at PDFParser.<anonymous> (../itest_be/node_modules/pdf-lib/src/core/parser/PDFParser.ts:224:14)
+      at step (../itest_be/node_modules/tslib/tslib.js:196:27)
+      at Object.throw (../itest_be/node_modules/tslib/tslib.js:177:57)
+      at rejected (../itest_be/node_modules/tslib/tslib.js:168:69)
+
+[Nest] 21720  - 12/10/2026, 10:46:39 PM     LOG [GeminiService] ⏱ Fetch PDF: 1ms
+[Nest] 21720  - 12/10/2026, 10:46:39 PM     LOG [GeminiService] ⏱ Fetch PDF: 1ms
+[Nest] 21720  - 12/10/2026, 10:46:39 PM     LOG [GeminiService] ⏱ Fetch PDF: 1ms
+[Nest] 21720  - 12/10/2026, 10:46:39 PM     LOG [GeminiService] === RAW GROUPS BEFORE DEDUP ===
+[Nest] 21720  - 12/10/2026, 10:46:39 PM     LOG [GeminiService] Group 0: indices=[1,2] | key="Passage"
+[Nest] 21720  - 12/10/2026, 10:46:39 PM     LOG [GeminiService] Group 1: indices=[1] | key="Passage"
+[Nest] 21720  - 12/10/2026, 10:46:39 PM     LOG [GeminiService] === FINAL GROUPS AFTER DEDUP ===
+[Nest] 21720  - 12/10/2026, 10:46:39 PM     LOG [GeminiService] Final Group 0: indices=[1,2] | key="Passage"
+[Nest] 21720  - 12/10/2026, 10:46:39 PM     LOG [GeminiService] mergeFlat: 4 raw questions → 3 unique | 2 raw groups → 1 unique
+PASS unit tests/unit/nfr-perf/perf003.spec.ts (8.653 s)
+PASS unit tests/unit/reg/reg004.spec.ts (7.917 s)
+PASS unit tests/unit/att/att003.spec.ts (5.254 s)
+PASS unit tests/unit/acc/acc005.spec.ts (6.17 s)
+PASS unit tests/unit/att/att005.spec.ts (7.165 s)
+PASS unit tests/unit/ses/ses003.spec.ts (7.153 s)
+PASS unit tests/unit/mon/mon002.spec.ts
+PASS unit tests/unit/att/att006.spec.ts
+PASS unit tests/unit/nfr-sec/sec001.spec.ts
+PASS unit tests/unit/mon/mon003.spec.ts
+PASS unit tests/unit/qst/qst002.spec.ts
+PASS unit tests/unit/rom/rom002.spec.ts
+PASS unit tests/unit/acc/acc007.spec.ts
+PASS unit tests/unit/att/att004.spec.ts
+PASS unit tests/unit/acc/acc006.spec.ts
+PASS unit tests/unit/res/res004.spec.ts
+PASS unit tests/unit/rom/rom003.spec.ts
+  ● Console
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 1
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 0
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Session closed & cleaned up: es-A
+
+      at ExamSessionSseService.closeSession (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:158:13)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 1
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 2
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 3
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 4
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 5
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 6
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 7
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 8
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 9
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 10
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 11
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 12
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 13
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 14
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 15
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 16
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 17
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 18
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 19
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 20
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 21
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 22
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 23
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 24
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 25
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 26
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 27
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 28
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 29
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 30
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 31
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 32
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 33
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 34
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 35
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 36
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 37
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 38
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 39
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 40
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 41
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 42
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 43
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 44
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 45
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 46
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 47
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 48
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 49
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 50
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 51
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 52
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 53
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 54
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 55
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 56
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 57
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 58
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 59
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 60
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 61
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 62
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 63
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 64
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 65
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 66
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 67
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 68
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 69
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 70
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 71
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 72
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 73
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 74
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 75
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 76
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 77
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 78
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 79
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 80
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 81
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 82
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 83
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 84
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 85
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 86
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 87
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 88
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 89
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 90
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 91
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 92
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 93
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 94
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 95
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 96
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 97
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 98
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 99
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 100
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+          at Array.map (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 99
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 98
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 97
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 96
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 95
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 94
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 93
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 92
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 91
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 90
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 89
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 88
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 87
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 86
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 85
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 84
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 83
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 82
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 81
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 80
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 79
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 78
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 77
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 76
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 75
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 74
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 73
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 72
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 71
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 70
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 69
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 68
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 67
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 66
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 65
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 64
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 63
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 62
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 61
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 60
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 59
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 58
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 57
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 56
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 55
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 54
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 53
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 52
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 51
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 50
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 49
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 48
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 47
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 46
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 45
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 44
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 43
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 42
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 41
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 40
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 39
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 38
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 37
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 36
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 35
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 34
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 33
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 32
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 31
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 30
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 29
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 28
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 27
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 26
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 25
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 24
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 23
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 22
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 21
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 20
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 19
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 18
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 17
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 16
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 15
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 14
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 13
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 12
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 11
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 10
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 9
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 8
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 7
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 6
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 5
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 4
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 3
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 2
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 1
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 0
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Session closed & cleaned up: es-A
+
+      at ExamSessionSseService.closeSession (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:158:13)
+
+    console.log
+      [SSE] Connected | session:es-B | subscribers: 1
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+
+    console.log
+      [SSE] Disconnected | session:es-B | remaining: 0
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Session closed & cleaned up: es-B
+
+      at ExamSessionSseService.closeSession (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:158:13)
+
+PASS unit tests/unit/res/res003.spec.ts
+PASS unit tests/unit/acc/acc004.spec.ts
+PASS unit tests/unit/exm/exm003.spec.ts
+PASS unit tests/unit/acc/acc001.spec.ts
+PASS unit tests/unit/nfr-sec/sec008.spec.ts
+PASS unit tests/unit/res/res005.spec.ts
+PASS unit tests/unit/ses/ses004.spec.ts (6.821 s)
+PASS unit tests/unit/reg/reg003.spec.ts
+PASS unit tests/unit/res/res002.spec.ts
+PASS unit tests/unit/res/res001.spec.ts
+PASS unit tests/unit/reg/reg002.spec.ts
+PASS unit tests/unit/att/att002.spec.ts
+PASS unit tests/unit/nfr-sec/sec002.spec.ts
+PASS unit tests/unit/acc/acc003.spec.ts
+PASS unit tests/unit/reg/reg001.spec.ts
+PASS unit tests/unit/acc/acc002.spec.ts
+PASS unit tests/unit/mon/mon004.spec.ts
+PASS unit tests/unit/qst/qst003.spec.ts
+PASS unit tests/unit/nfr-sec/sec006.spec.ts
+PASS unit tests/unit/nfr-sec/sec003.spec.ts
+PASS unit tests/unit/nfr-sec/sec004.spec.ts
+PASS unit tests/unit/rom/rom001.spec.ts
+  ● Console
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 1
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+
+    console.log
+      [SSE] Connected | session:es-B | subscribers: 1
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+
+    console.log
+      [SSE] Connected | student:es-A:stu-1 | subscribers: 1
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+
+    console.log
+      [SSE] Connected | student:es-A:stu-2 | subscribers: 1
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 0
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | session:es-B | remaining: 0
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | student:es-A:stu-1 | remaining: 0
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Disconnected | student:es-A:stu-2 | remaining: 0
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+          at Array.forEach (<anonymous>)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 1
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 2
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 1
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 0
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Session closed & cleaned up: es-A
+
+      at ExamSessionSseService.closeSession (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:158:13)
+
+    console.log
+      [SSE] Connected | session:es-A | subscribers: 1
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+
+    console.log
+      [SSE] Connected | student:es-A:stu-1 | subscribers: 1
+
+      at ExamSessionSseService.buildSubscription (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:71:13)
+
+    console.log
+      [SSE] Disconnected | session:es-A | remaining: 0
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Session closed & cleaned up: es-A
+
+      at ExamSessionSseService.closeSession (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:158:13)
+
+    console.log
+      [SSE] Disconnected | student:es-A:stu-1 | remaining: 0
+
+      at ../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:76:17
+
+    console.log
+      [SSE] Student channel closed: es-A:stu-1
+
+      at ExamSessionSseService.closeAllStudentChannels (../itest_be/src/modules/exam-session/services/exam-session-sse.service.ts:182:17)
+
+PASS unit tests/unit/nfr-sec/sec009.spec.ts
+PASS unit tests/unit/ses/ses002.spec.ts
+PASS unit tests/unit/ses/ses001.spec.ts
+PASS unit tests/unit/exm/exm002.spec.ts
+PASS unit tests/unit/nfr-perf/perf004.spec.ts
+PASS unit tests/unit/qst/qst001.spec.ts
+PASS unit tests/unit/att/att007.spec.ts
+PASS unit tests/unit/qst/qst004.spec.ts
+PASS unit tests/unit/exm/exm001.spec.ts
+PASS unit tests/unit/att/att001.spec.ts
+PASS unit tests/unit/acc/acc008.spec.ts
+PASS unit tests/unit/nfr-sec/sec005.spec.ts
+PASS unit tests/unit/nfr-sec/sec007.spec.ts
+
+Test Suites: 54 passed, 54 total
+Tests:       374 passed, 374 total
+Snapshots:   0 total
+Time:        158.882 s
+Ran all test suites.
+Test results written to: reports\unit\jest-results.json
