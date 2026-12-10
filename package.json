@@ -65,7 +65,9 @@
     "performance:exam-cleanup": "tsx scripts/performance/exam-run.ts cleanup",
     "test:automation": "node scripts/run-automation.cjs",
     "test:automation:check": "node --test tests/automation-runner/*.test.cjs",
-    "automation:report": "node scripts/automation-report.cjs"
+    "automation:report": "node scripts/automation-report.cjs",
+    "test:security:extended": "node scripts/run-security.cjs --profile=extended",
+    "test:security:profiles:check": "node --test tests/security-runner/profile.test.cjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.50.1",
