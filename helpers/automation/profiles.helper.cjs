@@ -62,6 +62,7 @@ function blockers(c, env, opts={}) {
   if(p==='performance'){
     need(opts.allowLoad&&env.PERF_ALLOW_LOAD==='YES','Performance requires --allow-load and PERF_ALLOW_LOAD=YES');
     need(opts.single,'Run exactly one performance case using --only=AT-PERF...');
+    need(be.PROJECT_STAGE==='test','Backend PROJECT_STAGE=test required for dedicated performance instrumentation');
     return reasons;
   }
   if(external.has(p)){
@@ -119,7 +120,7 @@ function blockers(c, env, opts={}) {
   }
   if(p==='parsed-exam-ui'){
     const t=env.SECURITY_EXAM_DETAIL_PATH_TEMPLATE||'';
-    need(/^\/(?!\/)[^\\?#]*$/.test(t),'Configure the actual local parsed-exam detail route template');
+    need(/^\/admin\/[a-zA-Z0-9/_-]+\{examId\}[a-zA-Z0-9/_-]*$/.test(t),'Configure the actual local /admin/ parsed-exam detail route template with {examId}');
   }
   return reasons;
 }
