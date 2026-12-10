@@ -76,13 +76,18 @@ function request(op,a,auth,route,body,timeout='30s'){
   const m=metrics[op];m.time.add(r.timings.duration);m.waiting.add(r.timings.waiting);m.failed.add(!valid);m.count.add(1);
   // Accept only explicitly configured server timing instrumentation, never HTTP waiting as a substitute.
   const header=__ENV.PERF_SERVER_TIMING_HEADER;
-  const v=header?r.headers[header]:undefined;
-  if(v!==undefined&&v!==''&&Number.isFinite(Number(v))&&Number(v)>=0){m.server.add(Number(v));m.serverSamples.add(1);}
+  const headers=Object.fromEntries(Object.entries(r.headers).map(([name,value])=>[name.toLowerCase(),value]));
+  const elapsed=header?headers[header.toLowerCase()]:undefined;
+  const correlated=valid&&headers['x-request-id']===corr;
+  const serverMs=correlated&&elapsed!==undefined&&elapsed.trim()!==''&&
+    Number.isFinite(Number(elapsed))&&Number(elapsed)>=0?Number(elapsed):null;
+  const committedAt=correlated&&op==='submit'?Number(headers['x-exam-result-committed-at']):NaN;
+  if(serverMs!==null){m.server.add(serverMs);m.serverSamples.add(1);}
   check(r,{[op+' response valid']:()=>valid});
   const transport=r.status===0||r.error_code===1050;
   if(kind==='overload')overload.add(transport||(!valid&&typeof b?.message!=='string')?1:0);
-  journal(op,a,{start,end,status:r.status,ok:valid,correlationId:corr,serverMs:v===undefined?null:Number(v),...(op==='draft'?{changes:body.changes}:op==='submit'?{answers:body.answers}:{})});
-  return {r,b,valid,start,end};
+  journal(op,a,{start,end,status:r.status,ok:valid,correlationId:corr,serverMs,...(op==='draft'?{changes:body.changes}:op==='submit'?{answers:body.answers}:{})});
+  return {r,b,valid,start,end,committedAt:Number.isSafeInteger(committedAt)&&committedAt>0?committedAt:null};
 }
 let nextHB=0,nextDraft=0,lastHB=0,seq=0,answers={},initialized=false;
 function runActive(a,auth,period,rapid=false){
@@ -150,7 +155,7 @@ export function closeSession(state){
 }
 export function sequentialSubmit(state){
   const i=exec.scenario.iterationInTest;
-  const {a,auth,valid,start}=submitAt(i,state);
+  const {a,auth,valid,start,end:submitAcknowledgedAt,committedAt}=submitAt(i,state);
   if(!valid)return;
   const expected=data.questions.reduce((sum,q,j)=>sum+((i+j)%4===0?0.25:0),0);
   const deadline=start+15000;
@@ -158,7 +163,8 @@ export function sequentialSubmit(state){
     const r=request('result',a,auth,'/results/me');
     const row=r.b?.data?.find?.(x=>x.examSessionId===a.sessionId);
     if(row?.status==='PUBLISHED'&&Number(row.scoreDetail?.totalScore)===expected){
-      sequentialGrade.add(Date.now()-start);sequentialCount.add(1);journal('grade-visible',a,{ok:true,start,end:Date.now(),expected});return;
+      sequentialGrade.add(r.end-start);sequentialCount.add(1);
+      journal('grade-visible',a,{ok:true,start,end:r.end,expected,submitAcknowledgedAt,committedAt});return;
     }
     sleep(0.2);
   }
