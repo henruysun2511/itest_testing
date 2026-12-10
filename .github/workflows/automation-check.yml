@@ -6,6 +6,10 @@ on:
       - 'config/automation/**'
       - 'config/performance/**'
       - 'helpers/automation/**'
+      - 'helpers/security/**'
+      - 'config/security/**'
+      - 'scripts/run-security.cjs'
+      - 'scripts/check-security-sync.cjs'
       - 'scripts/run-automation.cjs'
       - 'scripts/run-integration.cjs'
       - 'scripts/performance/**'
@@ -18,6 +22,10 @@ on:
       - 'config/automation/**'
       - 'config/performance/**'
       - 'helpers/automation/**'
+      - 'helpers/security/**'
+      - 'config/security/**'
+      - 'scripts/run-security.cjs'
+      - 'scripts/check-security-sync.cjs'
       - 'scripts/run-automation.cjs'
       - 'scripts/run-integration.cjs'
       - 'scripts/performance/**'
@@ -45,7 +53,10 @@ jobs:
           npm run test:automation:check
           npm run test:integration:check
           npm run test:performance:config
+          npm run test:security:profiles:check
+          npm run test:security:sync
       - name: Syntax check entry points
         run: |
           node --check scripts/run-automation.cjs
           node --check scripts/automation-report.cjs
+          node --check scripts/run-security.cjs
