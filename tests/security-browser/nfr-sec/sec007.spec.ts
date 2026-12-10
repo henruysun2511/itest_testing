@@ -27,7 +27,13 @@ test('SEC-SEC007-01: Thông báo và đồng ý sinh trắc học trước khi m
  await page.goto('/student/examSession/verifyFace/'+session.examSessionId);
  await expect(page.getByRole('heading',{name:'Xác minh danh tính'})).toBeVisible();
  const before=await notice();expect(await calls()).toBe(0);
- await before.getByRole('button',{name:/đồng ý|chấp thuận/i}).click();
+ await before.getByRole('button',{name:'Từ chối',exact:true}).click();
+ await expect(before).not.toBeVisible();
+ expect(await calls()).toBe(0);
+ await page.getByRole('button',{name:'Xem thông báo và bật camera',exact:true}).click();
+ const accepted=await notice();
+ expect(await calls()).toBe(0);
+ await accepted.getByRole('button',{name:'Đồng ý',exact:true}).click();
  await expect.poll(calls,{timeout:20000}).toBeGreaterThan(0);
 
  await page.goto('/student/profile');
@@ -35,9 +41,14 @@ test('SEC-SEC007-01: Thông báo và đồng ý sinh trắc học trước khi m
  // Observe file picker initiation without selecting/uploading an actual image.
  let picker=0;page.on('filechooser',()=>{picker++;});
  await page.getByText('Đổi ảnh',{exact:true}).click();
+ const refusedAvatar=await notice();expect(picker).toBe(0);expect(await calls()).toBe(0);
+ await refusedAvatar.getByRole('button',{name:'Từ chối',exact:true}).click();
+ await expect(refusedAvatar).not.toBeVisible();
+ expect(picker).toBe(0);
+ await page.getByText('Đổi ảnh',{exact:true}).click();
  const avatarNotice=await notice();expect(picker).toBe(0);expect(await calls()).toBe(0);
  const opened=page.waitForEvent('filechooser',{timeout:15000});
- await avatarNotice.getByRole('button',{name:/đồng ý|chấp thuận/i}).click();
+ await avatarNotice.getByRole('button',{name:'Đồng ý',exact:true}).click();
  await opened;
  expect(picker).toBe(1);
 });
