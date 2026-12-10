@@ -1,4 +1,4 @@
-import { BadRequestException, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { ExamRegistrationService } from 'modules/exam-registration/services/exam-registration.service';
@@ -84,9 +84,9 @@ describe('REG / 003 — Kiểm thử đơn vị', () => {
     repo.findExamSessionStatusById.mockResolvedValue({ status: 'FINISHED' });
     await expect(service.validateNotFinishedInvigilatorAssignment(sessionId, 'acc')).rejects.toThrow(BadRequestException);
     repo.findExamSessionStatusById.mockResolvedValue({ status: 'IN_PROGRESS' });
-    await expect(service.validateInvigilatorAssignment(sessionId, 'acc')).rejects.toThrow(BadRequestException);
+    await expect(service.validateInvigilatorAssignment(sessionId, 'acc')).rejects.toThrow(ForbiddenException);
     teacher.findTeacherIdByAccountId.mockResolvedValue('teacher-id');
-    await expect(service.validateInvigilatorAssignment(sessionId, 'acc')).rejects.toThrow(BadRequestException);
+    await expect(service.validateInvigilatorAssignment(sessionId, 'acc')).rejects.toThrow(ForbiddenException);
   });
 
   it('UT-REG003-07: yêu cầu ca thi tồn tại trước khi lấy danh sách phân công', async () => {
