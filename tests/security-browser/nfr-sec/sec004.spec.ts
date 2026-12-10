@@ -37,8 +37,16 @@ test('SEC-SEC004-04: Stored XSS trong hướng dẫn, câu hỏi và phương á
   body.parsedJson.parts[0].questions[0].options[0].text=payloads[2];
   const created=await att.send('post','/exams',SEED_ACCOUNTS.TEACHER_1,body);
   log.observe('TEACHER','POST','/exams',created);
-  expect(created.status).toBe(201);expect(created.body.success).toBe(true);
+  // API must reject active markup. Seed legacy content only after proving the
+  // write was denied, so the real browser test still covers existing records.
+  expect(created.status).toBe(400);expect(created.body.success).toBe(false);
+  expect(await att.db.exam.findFirst({where:{examSetId:set.examSetId,title:marker}})).toBeNull();
+  const clean=createExamBody(set.examSetId,marker,1);
+  const valid=await att.send('post','/exams',SEED_ACCOUNTS.TEACHER_1,clean);
+  expect(valid.status).toBe(201);expect(valid.body.success).toBe(true);
   const saved=await att.db.exam.findFirstOrThrow({where:{examSetId:set.examSetId,title:marker}});
+  await att.db.questionGroup.updateMany({where:{part:{examId:saved.examId}},data:{instruction:payloads[0]}});
+  await att.db.question.updateMany({where:{group:{part:{examId:saved.examId}}},data:{content:payloads[1],options:[{label:'A',text:payloads[2]},{label:'B',text:'Option B'}]}});
   expect(saved.status).toBe('PENDING');
   const approval=await att.send('patch','/exams/'+saved.examId,SEED_ACCOUNTS.ADMIN,{status:'ACCEPTED'});
   log.observe('ADMIN','PATCH','/exams/:id',approval);expect(approval.body.success).toBe(true);expect(approval.status).toBe(200);
