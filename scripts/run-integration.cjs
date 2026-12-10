@@ -12,6 +12,8 @@ const jobs = [
   job('redis-draft-log', 'redis-fault', ['ATT004-04'], {ATT_INFRA_FAULT:'yes'}, {docker:'redis', fault:true, files:['ATT_BACKEND_LOG']}),
   job('redis-room', 'redis-fault', ['ROM003-06'], {ROM_REDIS_FAULT:'yes'}, {docker:'redis', fault:true}),
   job('transaction', 'transaction', ['ROM002-05','RES001-05','RES003-04'], {ROM_DB_TRIGGER:'yes',RES_DB_TRIGGER:'yes'}, {fault:true}),
+  job('face-att-join', 'ai', ['ATT001-03'], {ATT_REAL_FACE_INTEGRATION:'yes'}, {ai:'real', faceConsent:true, files:[]}),
+  job('storage-security-pdf', 'storage', ['SEC005-01'], {SEC_STORAGE_INTEGRATION:'yes'}, {external:true, storage:true}),
   job('face-join', 'ai', ['SES003-01'], {}, {ai:'real', files:['SES_FACE_OK','SES_FACE_OTHER'], embeddings:['SES_FACE_EMBEDDING']}),
   job('face-mismatch', 'ai', ['MON002-02'], {FACE_WORKER_INTEGRATION:'yes'}, {ai:'real', files:['MON_FACE_OTHER'], embeddings:['MON_FACE_EMBEDDING']}),
   job('face-retention', 'ai', ['SEC007-01'], {FACE_WORKER_INTEGRATION:'yes'}, {ai:'outcome', files:['SEC_FACE_FILE'], embeddings:['SEC_FACE_EMBEDDING'], required:['SEC_FACE_OUTCOME']}),
@@ -146,12 +148,22 @@ function checks(j, env, be, group) {
     need(mode === expected,'Requires INTEGRATION_AI_MODE='+expected+' and Backend configured for that controlled AI state.');
     if(expected === 'stub-500') need(yes(env,'INTEGRATION_AI_STUB_CONFIRMED'),'Confirm the dedicated AI stub returns HTTP 500; set INTEGRATION_AI_STUB_CONFIRMED=yes.');
   }
+  if(j.faceConsent){
+    need(yes(env,'INTEGRATION_ALLOW_FACE_FIXTURES'),'Set INTEGRATION_ALLOW_FACE_FIXTURES=yes only for approved fixtures');
+    need(be.PROJECT_STAGE==='test','Backend PROJECT_STAGE=test required');
+    try {
+      const ai=new URL(env.AI_FACE_URL||'http://localhost:8000');
+      need(ai.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(ai.hostname)&&ai.port==='8000'&&!ai.username&&!ai.password&&!ai.search&&!ai.hash,'Dedicated local real AI on port 8000 required');
+    } catch { need(false,'Invalid AI_FACE_URL'); }
+    for(const name of ['face_register.jpg','face_other.jpg','face_ok.jpg'])need(fileExists('fixtures/face/'+name),'Missing approved fixture '+name);
+  }
   if (j.storage) {
     for(const key of ['EXM_TEST_STORAGE_BUCKET','SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY']) need(Boolean(env[key]),'Missing '+key);
     need(Boolean(be.SUPABASE_STORAGE_BUCKET_EXAM) && env.EXM_TEST_STORAGE_BUCKET === be.SUPABASE_STORAGE_BUCKET_EXAM,'Backend .env must target EXM_TEST_STORAGE_BUCKET.');
     need(Boolean(be.SUPABASE_URL) && env.SUPABASE_URL === be.SUPABASE_URL,'Backend and test Supabase URL must match.');
     need(Boolean(be.SUPABASE_SERVICE_ROLE_KEY) && env.SUPABASE_SERVICE_ROLE_KEY === be.SUPABASE_SERVICE_ROLE_KEY,'Backend and test Supabase credentials must match.');
   }
+  if(j.name==='storage-security-pdf')need(be.PROJECT_STAGE==='test','Backend PROJECT_STAGE=test required for storage');
   if(j.expiry) need(env.SUPABASE_SIGNED_URL_EXPIRES_IN==='60' && be.SUPABASE_SIGNED_URL_EXPIRES_IN==='60','Set signed URL expiry to 60 in both Backend and test environment; restart Backend.');
   if (j.evidence && !yes(env,'INTEGRATION_GENERATE_K6_EVIDENCE')) {
     const key='PERF_'+j.evidence+'_SESSION_ID';
