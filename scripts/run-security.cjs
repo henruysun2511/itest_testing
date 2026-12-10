@@ -35,9 +35,9 @@ const byId=new Map();
 const idOf=name=>String(name||'').match(/\bSEC-[A-Z]+\d{3}-\d{2}(?:[a-z]|-[a-z]+)?\b/)?.[0];
 function add(id,status){if(id)byId.set(id,[...(byId.get(id)||[]),status]);}
 function load(file,fallback){try{return JSON.parse(fs.readFileSync(file,'utf8'));}catch{return fallback;}}
-const jr=load(jp,{success:false,testResults:[]});
+const jr=load(jp,{success:false,testResults:[],blocked:jest.blocked===true});
 for(const s of jr.testResults||[])for(const a of s.assertionResults||[])add(idOf(a.fullName||a.title),a.status);
-const br=load(bp,{suites:[],stats:{unexpected:0,flaky:0}});
+const br=load(bp,{suites:[],stats:{unexpected:0,flaky:0},blocked:browser.blocked===true});
 function visit(s){for(const spec of s.specs||[])for(const x of spec.tests||[]){
  const last=(x.results||[]).at(-1);
  add(idOf(spec.title),x.status==='expected'&&last?.status==='passed'?'passed':x.status==='skipped'||last?.status==='skipped'?'skipped':'failed');
