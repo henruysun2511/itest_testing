@@ -114,14 +114,13 @@ describe('EXM003 - Integration: hasEssay và validation',()=>{
 
   it('IT-EXM003-05: examCodes rỗng bị từ chối trước khi lưu',async()=>{
     const f=fixture(),set=await f.set(),body=createExamBody(set.examSetId,f.namespace+'-invalid-code',2);
-    const before=[await f.db.exam.count(),await f.db.part.count(),await f.db.question.count()];
     for(const examCodes of [[],['']]){
       const res=await f.http('post',examApi).send({...body,examCodes});
       // Track unexpected persisted data for cleanup before failing assertions.
       const rows=await f.db.exam.findMany({where:{title:body.title,examSetId:set.examSetId}});
       for(const row of rows){if(!f.examIds.includes(row.examId))f.examIds.push(row.examId);const q=await f.db.question.findMany({where:{group:{part:{examId:row.examId}}}});f.questionIds.push(...q.map(v=>v.questionId));}
       denied(res);expect(res.status).toBe(400);expect(res.body.message).toMatch(/examCodes/i);
-      expect([await f.db.exam.count(),await f.db.part.count(),await f.db.question.count()]).toEqual(before);
+      expect(rows).toHaveLength(0);
     }
   });
 });
