@@ -31,7 +31,7 @@ async function fixture(f:AttFixture, count:number){
   }
   return {id,session,exam,students,attempts};
 }
-test('IT-MON001-04: reconnect SSE and reload actual API state after 30 seconds offline',async({page,context,att}=>{
+test('IT-MON001-04: reconnect SSE and reload actual API state after 30 seconds offline',async({page,context,att})=>{
   test.setTimeout(120000);
   const x=await fixture(att,2);
   await loginInBrowser(page,SEED_ACCOUNTS.TEACHER_1,SEED_PASSWORD,'teacher');
