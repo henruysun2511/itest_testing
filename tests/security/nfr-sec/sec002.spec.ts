@@ -6,12 +6,12 @@ import {
   useSecuritySec,
 } from './sec.security.helper';
 
-const rateLimit = process.env.SECURITY_RATE_LIMIT_INTEGRATION === 'yes' && process.env.AUTOMATION_RATE_LIMIT_READY === 'yes' ? it : it.skip;
+const rateLimitEnabled = process.env.SECURITY_RATE_LIMIT_INTEGRATION === 'yes' && process.env.AUTOMATION_RATE_LIMIT_READY === 'yes' ? it : it.skip;
 
 describe('NFR-SEC002 - Security: Giới hạn tần suất đăng nhập (Rate Limiting)', () => {
   const fixture = useSecuritySec();
 
-  rateLimit('SEC-SEC002-05: Chặn từ yêu cầu đăng nhập thứ 11 trong 30 giây và cho phép lại sau 60 giây', async () => {
+  rateLimitEnabled('SEC-SEC002-05: Chặn từ yêu cầu đăng nhập thứ 11 trong 30 giây và cho phép lại sau 60 giây', async () => {
     const f = fixture();
     const log = evidence('SEC-SEC002-05');
     try {
