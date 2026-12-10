@@ -15,7 +15,7 @@ if(process.argv.includes('--audit-legacy')){
     ['helpers/api/response.helper.ts','isSuccessStatus','response.helper'],
     ['helpers/auth/login.helper.ts','auth/login.helper'],
     ['helpers/auth/token.helper.ts','bearerHeader','token.helper'],
-    ['helpers/browser/browser.helper.ts','waitForPageReady','browser.helper'],
+    ['helpers/browser/browser.helper.ts','waitForPageReady','browser/browser.helper'],
     ['helpers/database/prisma.helper.ts','getTestDatabaseUrl','prisma.helper'],
     ['helpers/browser/registration-excel.helper.ts','registration-excel.helper'],
     ['mocks/cloudinary.mock.ts','cloudinaryMock','cloudinary.mock'],
@@ -27,12 +27,13 @@ if(process.argv.includes('--audit-legacy')){
     ['mocks/supabase.mock.ts','supabaseMock','supabase.mock']
   ];
   for(const [file,...terms] of candidates){
-    if(!tracked.includes(file))continue;
+    if(tracked.includes(file))throw Error('Retired legacy path tracked: '+file);
     let hits=[];
     try{
       hits=execFileSync('git',['grep','-l','-I','-F',...terms.flatMap(t=>['-e',t]),'--','.'],{encoding:'utf8'}).trim().split('\n');
     }catch(error){if(error.status!==1)throw error;}
-    hits=hits.filter(p=>p!==file&&p!=='scripts/check-repository-layout.cjs');
-    console.log('LEGACY_REFERENCE '+JSON.stringify({file,references:hits}));
+    hits=hits.filter(p=>p!==file&&p!=='scripts/check-repository-layout.cjs'&&!p.startsWith('docs/plans/'));
+    if(hits.length)throw Error('Reference to retired legacy module '+file+': '+hits.join(', '));
   }
+  console.log('Legacy reference audit: no active references to 14 retired modules.');
 }

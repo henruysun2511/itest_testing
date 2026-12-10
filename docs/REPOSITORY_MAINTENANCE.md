@@ -25,6 +25,7 @@ Nếu pull bị từ chối do local có thay đổi, xử lý hoặc sao lưu t
 
 - Loại placeholder .gitkeep dư thừa; giữ chín thư mục reports cấp chính và placeholder playwright/.auth. Tạo thư mục fixture/report khi cần. Không xóa bằng chứng thực thi hoặc nội dung fixture local.
 - Gỡ hai smoke bootstrap chỉ kiểm tra khởi tạo framework, không phải Test Case nghiệp vụ. Dùng các runner check và lệnh listTests để kiểm tra framework.
+- Gỡ 14 helper/mock sơ khai sau khi rà soát tham chiếu bằng Git trong CI. REG System sử dụng trực tiếp helper Excel chung; giữ lại mocks/redis-client.unit.mock.ts theo cấu hình Jest. Không thay đổi nội dung kiểm thử.
 - Gỡ script validate-test-cases cũ chỉ in thông báo; dùng test:security:sync, test:automation:check cho kiểm tra manifest thật.
 - Giữ các snapshot Excel trong docs/test-cases; Google Sheets chính thức là nguồn quản lý thực thi/RTM. Tài liệu kế hoạch trong docs/plans là lịch sử thiết kế, không phải lệnh chạy hiện hành.
 - Không thay đổi Test Case ID, manifest, expected result, dữ liệu test hoặc kết quả Google Sheets.
@@ -33,6 +34,7 @@ Nếu pull bị từ chối do local có thay đổi, xử lý hoặc sao lưu t
 
 ```powershell
 npm ci
+node scripts/check-repository-layout.cjs --audit-legacy
 npm run test:automation:check
 npm run test:integration:check
 npm run test:security:profiles:check
