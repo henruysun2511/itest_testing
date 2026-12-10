@@ -56,7 +56,10 @@ describe('ATT001 - Integration: Vào ca thi / bắt đầu lượt làm bài', (
     }
   });
 
-  it('IT-ATT001-03: Vào thi xác thực khuôn mặt qua dịch vụ AI thật', async () => {
+  // Real biometrics must be explicitly selected by the dedicated runner.
+  const realFace = process.env.ATT_REAL_FACE_INTEGRATION === 'yes' &&
+    process.env.INTEGRATION_ALLOW_FACE_FIXTURES === 'yes' ? it : it.skip;
+  realFace('IT-ATT001-03: Vào thi xác thực khuôn mặt qua dịch vụ AI thật', async () => {
     const f = fixture();
     const set = await f.set([{ codes: ['101', '102'] }]);
     const s = await f.session(set.examSetId, { isCameraRequired: true });
@@ -66,7 +69,7 @@ describe('ATT001 - Integration: Vào ca thi / bắt đầu lượt làm bài', (
     const referencePath = path.resolve(process.cwd(), 'fixtures/face/face_register.jpg');
     const form = new FormData();
     form.append('image', new Blob([new Uint8Array(readFileSync(referencePath))], { type: 'image/jpeg' }), 'face_register.jpg');
-    const response = await fetch(`${environment.aiFaceUrl}/api/embedding/extract`, { method: 'POST', body: form });
+    const response = await fetch(`${environment.aiFaceUrl}/api/embedding/extract`, { method: 'POST', body: form, redirect: 'error', signal: AbortSignal.timeout(30000) });
     if (!response.ok) throw new Error(`AI embedding extraction failed: HTTP ${response.status}`);
     const extracted = await response.json() as { success?: boolean; dimensions?: number; embedding?: number[] };
     const embedding = extracted.embedding;
