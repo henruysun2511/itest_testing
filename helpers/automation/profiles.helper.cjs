@@ -31,6 +31,7 @@ const flags = {
   'face-queue': ['INTEGRATION_ALLOW_FACE_FIXTURES'],
   'headed-focus': ['SYSTEM_REAL_FOCUS'],
   'https-zap': ['SECURITY_HTTPS_SCAN'],
+  'rate-limit': ['SECURITY_RATE_LIMIT_INTEGRATION'],
 };
 const external = new Set(['gemini-storage','system-storage','integration-storage','cloudinary-security','ai-fault']);
 const biometric = new Set(['real-face','face-queue']);
@@ -71,7 +72,7 @@ function blockers(c, env, opts={}) {
   }
   if(biometric.has(p))need(opts.allowFace&&flag('INTEGRATION_ALLOW_FACE_FIXTURES'),'Approved face fixtures require --allow-face and INTEGRATION_ALLOW_FACE_FIXTURES=yes');
   if(sensitive.has(p))need(opts.allowSecurity&&flag('AUTOMATION_ALLOW_SECURITY'),'Special security check requires --allow-security and AUTOMATION_ALLOW_SECURITY=yes');
-  for(const k of flags[p]||[])if(k!=='ATT_REAL_FACE_INTEGRATION')need(flag(k),'Set '+k+'=yes explicitly');
+  for(const k of flags[p]||[])if(!['ATT_REAL_FACE_INTEGRATION','SECURITY_RATE_LIMIT_INTEGRATION'].includes(k))need(flag(k),'Set '+k+'=yes explicitly');
   if(['gemini-storage','system-storage','integration-storage'].includes(p)){
     need(!!env.EXM_TEST_STORAGE_BUCKET&&env.EXM_TEST_STORAGE_BUCKET===be.SUPABASE_STORAGE_BUCKET_EXAM,'Backend must target the approved EXM_TEST_STORAGE_BUCKET');
     for(const k of ['SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY']){
