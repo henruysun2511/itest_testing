@@ -40,7 +40,7 @@ test('ST-QST004-01a - Upload, preview, save and reopen five images', async ({ pa
       const publicId = body.data.publicId ?? body.data.public_id;
       expect(typeof publicId).toBe('string');
       uploadedPublicIds.push(publicId);
-      await expect(page.getByText('Upload thành công', { exact: true })).toBeVisible();
+      await expect(page.getByText('Upload thành công', { exact: true }).first()).toBeVisible();
       await expect(part.locator('img[alt="media"]')).toHaveCount(index);
     }
 

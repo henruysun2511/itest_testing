@@ -9,6 +9,7 @@ export default {
   transform: {
     '^.+\\.tsx?$': ['ts-jest', { tsconfig: '<rootDir>/config/jest/tsconfig.jest.json' }],
   },
+  moduleDirectories: ['node_modules', '<rootDir>/../itest_be/node_modules'],
   moduleNameMapper: {
     ...baseConfig.moduleNameMapper,
     '^@be/(.*)$': '<rootDir>/../itest_be/src/$1',
@@ -20,5 +21,4 @@ export default {
     '^logger/(.*)$': '<rootDir>/../itest_be/src/logger/$1',
     '^generated/(.*)$': '<rootDir>/../itest_be/src/generated/$1',
   },
-  moduleDirectories: ['node_modules', '<rootDir>/../itest_be/node_modules'],
 };

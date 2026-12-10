@@ -24,7 +24,7 @@ describe('SES003 - vào thi, khóa ca và thời lượng', () => {
     await expect(service.joinExamSession('s1', { accountId: 'a1', numberCode: 'u1', ip: '127.0.0.1' } as any)).rejects.toThrow('Ảnh xác thực khuôn mặt là bắt buộc');
   });
   it('UT-SES003-02: xử lý ảnh chưa đăng ký, không khớp và khớp', async () => {
-    const { service, repo, profile, face, registration } = makeService();
+    const { service, repo, profile, face, registration, attempt, sse } = makeService();
     const session = { status: 'IN_PROGRESS', isCameraRequired: true, randomExamId: 'ex-1', examDetail: { parts: [], examCodes: ['A'] }, examRegistrations: [{ studentCode: 'S1', status: 'REGISTERED', isAccessGranted: true }], examAttempts: [] };
     repo.findDetailWithStudent.mockResolvedValue(session);
     profile.getFaceEmbeddingByAccountId.mockResolvedValue([]);
@@ -32,9 +32,13 @@ describe('SES003 - vào thi, khóa ca và thời lượng', () => {
     profile.getFaceEmbeddingByAccountId.mockResolvedValue([0.1]); face.verifyFace.mockResolvedValue({ match: false });
     await expect(service.joinExamSession('s1', { accountId: 'a1', numberCode: 'u1', ip: '127.0.0.1' } as any, {} as any)).rejects.toThrow('Khuôn mặt không hợp lệ');
     expect(registration.updateByStudentCodeAndExamSessionId).toHaveBeenCalledWith('s1', 'S1', { faceVerificationResult: 'FAILED' });
+    expect(attempt.create).not.toHaveBeenCalled();
+    expect(sse.emitEvent).not.toHaveBeenCalled();
     face.verifyFace.mockResolvedValue({ match: true });
     await service.joinExamSession('s1', { accountId: 'a1', numberCode: 'u1', ip: '127.0.0.1' } as any, {} as any);
     expect(registration.updateByStudentCodeAndExamSessionId).toHaveBeenLastCalledWith('s1', 'S1', { faceVerificationResult: 'PASSED' });
+    expect(attempt.create).toHaveBeenCalledTimes(1);
+    expect(sse.emitEvent).toHaveBeenCalledWith(expect.objectContaining({ type: 'STUDENT_JOINED' }));
   });
   it('UT-SES003-03: không yêu cầu xác minh khuôn mặt khi camera tắt', async () => {
     const { service, repo, attempt, sse } = makeService(); repo.findDetailWithStudent.mockResolvedValue({ status: 'IN_PROGRESS', isCameraRequired: false, randomExamId: 'ex-1', examDetail: { parts: [], examCodes: ['A'] }, examRegistrations: [{ studentCode: 'S1', status: 'REGISTERED', isAccessGranted: true }], examAttempts: [] });

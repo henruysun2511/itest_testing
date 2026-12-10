@@ -37,7 +37,7 @@ function baseline(u:URL){
   return [...new Set<string>(selected.flatMap((s:any)=>(s.alerts??[]).map((a:any)=>String(a.pluginid))))];
  }finally{rmSync(tmp,{recursive:true,force:true});}
 }
-let cached:Promise<{observations:Observation[];cookie:{httpOnly:boolean;secure:boolean;sameSite:boolean}}>|undefined;
+let cached:Promise<{observations:Observation[]}>|undefined;
 export function collectHeaders(){
  return cached??=(async()=>{
   assertLocal();
@@ -51,6 +51,12 @@ export function collectHeaders(){
    await response.body?.cancel();
    observations.push({surface,status:response.status,headers,alerts:baseline(u)});
   }
+  return {observations};
+ })();
+}
+export async function collectCookie(){
+ assertLocal();
+ const api=target(process.env.SECURITY_HTTPS_API_URL,'API');
   const login=new URL('/api/v1/auth/login',api);
   const response=await fetch(login,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:SEED_ACCOUNTS.STUDENT_1,password:SEED_PASSWORD}),redirect:'error',signal:AbortSignal.timeout(15000)});
   if(!response.ok)throw Error('HTTPS login control failed');
@@ -59,9 +65,9 @@ export function collectHeaders(){
   await response.body?.cancel();
   if(!raw)throw Error('HTTPS login did not set refreshToken cookie');
   const cookie={httpOnly:/;\s*HttpOnly(?:;|$)/i.test(raw),secure:/;\s*Secure(?:;|$)/i.test(raw),sameSite:/;\s*SameSite=(?:Strict|Lax|None)(?:;|$)/i.test(raw)};
-  const dir=path.resolve('reports/security/nfr-sec/evidence');mkdirSync(dir,{recursive:true});
-  // Store presence and policy checks, not raw header values (CSP can include nonces).
-  writeFileSync(path.join(dir,'https-headers-'+Date.now()+'.json'),JSON.stringify({observations:observations.map(o=>({surface:o.surface,status:o.status,headers:Object.fromEntries(names.map(n=>[n,o.headers[n]!==null])),alerts:o.alerts})),cookie},null,2)+'\n');
-  return {observations,cookie};
- })();
+ return cookie;
+}
+export function saveHeaderEvidence(caseId:string,observations:Observation[],cookie?:{httpOnly:boolean;secure:boolean;sameSite:boolean}){
+ const dir=path.resolve('reports/security/nfr-sec/evidence');mkdirSync(dir,{recursive:true});
+ writeFileSync(path.join(dir,caseId+'-'+Date.now()+'.json'),JSON.stringify({caseId,startedAt:new Date().toISOString(),observations:observations.map(o=>({surface:o.surface,status:o.status,headers:Object.fromEntries(names.map(n=>[n,o.headers[n]!==null])),alerts:o.alerts})),...(cookie?{cookie}:{})},null,2)+'\n');
 }

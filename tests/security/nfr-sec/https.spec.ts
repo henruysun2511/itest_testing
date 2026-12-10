@@ -1,7 +1,8 @@
-import { collectHeaders, httpsEnabled } from './https.security.helper';
+import { collectHeaders, collectCookie, saveHeaderEvidence, httpsEnabled } from './https.security.helper';
 describe('NFR-SEC - HTTPS và HTTP Security Headers (ZAP Baseline)',()=>{
  httpsEnabled('SEC-SEC003-03: HSTS trên HTTPS Frontend và API',async()=>{
   const {observations}=await collectHeaders();
+  saveHeaderEvidence('SEC-SEC003-03',observations);
   for(const o of observations){
    const h=o.headers['strict-transport-security'];
    expect(h).toBeTruthy();
@@ -12,7 +13,9 @@ describe('NFR-SEC - HTTPS và HTTP Security Headers (ZAP Baseline)',()=>{
   }
  },900000);
  httpsEnabled('SEC-SEC004-07: Security headers và thuộc tính cookie trên HTTPS',async()=>{
-  const {observations,cookie}=await collectHeaders();
+  const {observations}=await collectHeaders();
+  const cookie=await collectCookie();
+  saveHeaderEvidence('SEC-SEC004-07',observations,cookie);
   for(const o of observations){
    const h=o.headers;
    expect(h['content-security-policy']).toBeTruthy();

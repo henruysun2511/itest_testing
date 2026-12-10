@@ -4,7 +4,9 @@ import { ok, useFixture } from './sec.helper';
 describe('NFR-SEC005 - Integration: Tải tệp PDF đề thi tới Supabase & signed URL', () => {
   const fixture = useFixture();
 
-  it('IT-SEC005-01: Upload PDF đề thi tạo objectKey UUID và signedUrl trả về application/pdf', async () => {
+  const storage = process.env.SEC_STORAGE_INTEGRATION === 'yes' &&
+    process.env.INTEGRATION_ALLOW_EXTERNAL === 'yes' ? it : it.skip;
+  storage('IT-SEC005-01: Upload PDF đề thi tạo objectKey UUID và signedUrl trả về application/pdf', async () => {
     const f = fixture();
     const pdfBuffer = Buffer.from('%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF\n');
 

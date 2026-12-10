@@ -11,7 +11,9 @@ export class AdminExamCreatePage {
 
   async fillBasics(values: { title: string; codes: string[]; examSetName: string }) {
     await this.page.locator('.ant-form-item').filter({ hasText: 'Tiêu đề đề thi' }).locator('input').fill(values.title);
-    const codes = this.page.getByPlaceholder('Gõ hoặc dán mã đề rồi nhấn Enter');
+    const codes = this.page.locator('.ant-form-item')
+      .filter({ hasText: 'Mã đề (Nhiều mã)' })
+      .getByRole('combobox');
     for (const code of values.codes) {
       await codes.fill(code);
       await codes.press('Enter');
@@ -27,14 +29,15 @@ export class AdminExamCreatePage {
     await this.page.locator('input[type="file"]').first().setInputFiles(file);
     const response = await uploadResponse;
     expect(response.ok()).toBe(true);
-    await expect(this.page.getByText('Upload thành công', { exact: true })).toBeVisible();
+    // The upload produces both an Ant message and an inline success message.
+    await expect(this.page.getByText('Upload thành công', { exact: true }).first()).toBeVisible();
     return response.json();
   }
 
   async analyzePdf() {
     const response = this.page.waitForResponse(res => res.request().method() === 'POST'
       && new URL(res.url()).pathname.endsWith('/gemini/parse-exam'));
-    await this.page.getByRole('button', { name: 'Phân tích bằng AI', exact: true }).click();
+    await this.page.getByRole('button', { name: /Phân tích bằng AI/ }).click();
     const result = await response;
     expect(result.ok()).toBe(true);
     return result.json();
@@ -66,7 +69,8 @@ export class AdminExamCreatePage {
   async save() {
     const response = this.page.waitForResponse(res => res.request().method() === 'POST'
       && new URL(res.url()).pathname.endsWith('/exams'));
-    await this.page.getByRole('button', { name: 'Lưu toàn bộ đề thi', exact: true }).click();
+    // Ant Design includes the icon's accessible name ("save") in the button name.
+    await this.page.getByRole('button', { name: /Lưu toàn bộ đề thi/ }).click();
     return response;
   }
 }

@@ -39,9 +39,11 @@ describe('SES002 - tra cứu ca thi', () => {
       const dto = plainToInstance(ExamSessionSearchDto, { ...valid, [key]: value });
       expect(await validate(dto)).not.toHaveLength(0);
     }
-    // examSessionCode đã là bộ lọc hợp lệ; trường lạ vẫn bị từ chối
-    expect(await validate(plainToInstance(ExamSessionSearchDto, { ...valid, examSessionCode: 'KTPM' }), { whitelist: true, forbidNonWhitelisted: true })).toHaveLength(0);
-    expect(await validate(plainToInstance(ExamSessionSearchDto, { ...valid, unknownField: 'x' }), { whitelist: true, forbidNonWhitelisted: true })).not.toHaveLength(0);
+    // Search by session code is supported by FR-SES-002; unknown fields must still be rejected.
+    const options = { whitelist: true, forbidNonWhitelisted: true };
+    expect(await validate(plainToInstance(ExamSessionSearchDto, { ...valid, examSessionCode: 'KTPM' }), options)).toHaveLength(0);
+    expect(await validate(plainToInstance(ExamSessionSearchDto, { ...valid, examSessionCode: 42 }), options)).not.toHaveLength(0);
+    expect(await validate(plainToInstance(ExamSessionSearchDto, { ...valid, unexpectedField: 'KTPM' }), options)).not.toHaveLength(0);
     expect(await validate(plainToInstance(PaginationDto, { page: 1, limit: 1 }))).toHaveLength(0);
   });
   it('UT-SES002-04: tra cứu theo sinh viên và từ chối khi thiếu studentCode', async () => {

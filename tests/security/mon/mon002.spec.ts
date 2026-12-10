@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { makeRequest } from '@helpers/integration/http.helper';
-import { faceQueue, fakeJpeg } from '../../integration/mon/mon.helper';
+import { faceQueue } from '../../integration/mon/mon.helper';
 import { useSecurityMon, setup, snapshot, evidence, authorized } from './mon.security.helper';
 const faceEnabled=process.env.INTEGRATION_ALLOW_FACE_FIXTURES==='yes'?it:it.skip;
 describe('MON002 - Security: IDOR xác thực khuôn mặt',()=>{
@@ -19,7 +19,7 @@ describe('MON002 - Security: IDOR xác thực khuôn mặt',()=>{
     expect((await q.workers()).length).toBeGreaterThan(0);
     // Pause only the isolated queue so an unexpected authorization failure cannot send biometric bytes to AI.
     // Positive control confirms valid request shape and queue routing.
-    const positive=await upload(x.own.examAttemptId,fakeJpeg(30*1024));
+    const positive=await upload(x.own.examAttemptId,file);
     log.observe('STUDENT','POST',route,positive);authorized(positive);
     expect((await q.waiting()).filter((j:any)=>j.data?.examAttemptId===x.own.examAttemptId)).toHaveLength(1);
     const before=await snapshot(f,x.victim.examAttemptId),responses=[];

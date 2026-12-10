@@ -33,6 +33,7 @@
     "integration:fixtures:cloud": "node scripts/prepare-integration-cloud.cjs",
     "integration:fixtures:cloud:cleanup": "node scripts/prepare-integration-cloud.cjs --cleanup",
     "integration:ai:stub": "node scripts/face-ai-stub.cjs",
+    "test:security:all": "node scripts/run-security.cjs",
     "test:security:sync": "node scripts/check-security-sync.cjs",
     "test:security:browser": "playwright test --config config/playwright/security.config.ts",
     "test:security": "jest --config config/jest/jest.security.config.ts",
@@ -61,7 +62,12 @@
     "performance:check": "node scripts/performance/check.cjs",
     "test:performance:config": "node --test tests/performance/config/environment.test.cjs tests/performance/config/coverage.test.cjs",
     "test:performance:exam": "tsx scripts/performance/exam-run.ts",
-    "performance:exam-cleanup": "tsx scripts/performance/exam-run.ts cleanup"
+    "performance:exam-cleanup": "tsx scripts/performance/exam-run.ts cleanup",
+    "test:automation": "node scripts/run-automation.cjs",
+    "test:automation:check": "node --test tests/automation-runner/*.test.cjs",
+    "automation:report": "node scripts/automation-report.cjs",
+    "test:security:extended": "node scripts/run-security.cjs --profile=extended",
+    "test:security:profiles:check": "node --test tests/security-runner/profile.test.cjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.50.1",

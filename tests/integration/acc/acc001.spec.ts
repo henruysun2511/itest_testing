@@ -135,7 +135,7 @@ describe('ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất', () =
 
   dbFaultTest('IT-ACC001-05: Xử lý khi cơ sở dữ liệu lỗi trong lúc cấp token không trả accessToken hay cookie', async () => {
     const f = fixture();
-    // Chỉ đếm token tạo sau khi bắt đầu sự cố; token của các lần đăng nhập hợp lệ ngay trước đó (runner/fixture) không tính
+    // Count only tokens created after the fault test starts, not previous valid logins.
     const faultStartedAt = new Date();
     await withDatabasePaused(async () => {
       const res = await request(environment.backendUrl)

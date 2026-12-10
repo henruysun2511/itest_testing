@@ -55,10 +55,11 @@ describe('NFR-SEC008 - Security: Rà quét API chưa xác thực, ma trận phâ
     const f = fixture();
     const log = evidence('SEC-SEC008-03');
     try {
-      const { account: targetAcc, studentId: targetStuId } = await f.createAccount({
+      const { account: targetAcc, studentId: targetStuId, studentCode: targetStuCode } = await f.createAccount({
         suffix: 'sv904',
         roleName: 'STUDENT',
       });
+      if (!targetStuId || !targetStuCode) throw new Error('Missing student fixture identity');
       const teacherRole = await f.db.role.findUniqueOrThrow({ where: { roleName: 'TEACHER' } });
       const { session, exam } = await f.createInProgressSessionWithExam(f.teacherId, `${f.prefix}-reg`);
 
@@ -66,7 +67,7 @@ describe('NFR-SEC008 - Security: Rà quét API chưa xác thực, ma trận phâ
         method: 'post' | 'put' | 'patch' | 'delete';
         url: string;
         template: string;
-        body?: Record<string, unknown>;
+        body?: Record<string, unknown> | Record<string, unknown>[];
       }> = [
         {
           method: 'post',
@@ -106,20 +107,20 @@ describe('NFR-SEC008 - Security: Rà quét API chưa xác thực, ma trận phâ
           method: 'post',
           url: `/exam-registrations/${session.examSessionId}`,
           template: '/exam-registrations/:examsessionid',
-          body: { studentCode: `${f.prefix}-NEW`, fullName: 'Hack', candidateNumber: '999' },
+          body: [{ studentCode: targetStuCode, fullName: 'Test student', dateOfBirth: '2004-01-25', candidateNumber: '999' }],
         },
         { method: 'patch', url: `/exams/${exam.examId}`, template: '/exams/:examid', body: { status: 'ACCEPTED' } },
         {
           method: 'patch',
           url: '/exam-attempts/retake-permission',
           template: '/exam-attempts/retake-permission',
-          body: { examSessionId: session.examSessionId, studentId: targetStuId },
+          body: { examSessionId: session.examSessionId, studentId: targetStuId, studentCode: targetStuCode },
         },
         {
           method: 'post',
           url: `/exam-attempts/${session.examSessionId}/force-submit/selected`,
           template: '/exam-attempts/:examsessionid/force-submit/selected',
-          body: { studentIds: [targetStuId] },
+          body: { studentIds: [targetStuId], studentCodes: [targetStuCode] },
         },
       ];
 
@@ -134,6 +135,9 @@ describe('NFR-SEC008 - Security: Rà quét API chưa xác thực, ma trận phâ
           res.body?.success ?? null,
           res.body?.data != null
         );
+        if (res.status !== 403) {
+          throw new Error(`${call.method.toUpperCase()} ${call.template}: expected HTTP 403, received ${res.status}`);
+        }
         authorizationDenied(res);
       }
 

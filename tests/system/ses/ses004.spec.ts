@@ -53,7 +53,7 @@ test('ST-SES004-04 - Đóng ca, tự động thu ba bài và giữ hai kết qu�
     const response = await monitor.close(session.examSessionId);
     expect(response.ok()).toBe(true);
     expect((await response.json()).success).toBe(true);
-    await expect.soft(page.getByText('Đóng ca thi thành công', { exact: true })).toBeVisible({ timeout: 5000 });
+    await expect.soft(page.getByText('Đã kết thúc ca thi và thu bài thành công', { exact: true })).toBeVisible({ timeout: 5000 });
     await expect.soft(page.locator('header').getByText('FINISHED', { exact: true })).toBeVisible({ timeout: 20000 });
     await expect.soft(page.getByRole('button', { name: 'Kết thúc & Thu bài', exact: true })).toHaveCount(0);
   });

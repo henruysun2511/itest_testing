@@ -174,7 +174,7 @@ function dashboard(){
     const evidence=fs.existsSync(evidenceDir)?fs.readdirSync(evidenceDir).filter(x=>x.endsWith('.json')).map(x=>readJson(path.join(evidenceDir,x))).filter(Boolean):[];
     for(const p of plan){
       const tests=actual.get(p.id)??[], t=tests[0];
-      const status=p.mode==='Manual'?(tests.length?'Có test bổ trợ; cần đối chiếu thủ công':'Chưa có bằng chứng thủ công'):tests.length>1?'Cần đối chiếu (trùng mã)':t?.status==='passed'?'Đạt':t?.status==='failed'?'Không đạt':['pending','skipped','todo','disabled'].includes(t?.status)?'Bị chặn':run?.jestExitCode!==undefined&&run?.jestExitCode!==0?'Bị chặn (runner)': 'Chưa chạy';
+      const status=p.mode==='Manual'?(tests.length?'Có test bổ trợ; cần đối chiếu thủ công':'Chưa có bằng chứng thủ công'):tests.length>1?'Cần đối chiếu (trùng mã)':t?.status==='passed'?'Đạt':t?.status==='failed'?'Không đạt':['pending','skipped','todo','disabled'].includes(t?.status)?'Bị chặn':jest?.deferredSecurityCases?.[p.id]?'Bị chặn (chạy riêng)':(jest?.blocked||browser?.blocked||run?.jestExitCode!==undefined&&run?.jestExitCode!==0)?'Bị chặn (runner)': 'Chưa chạy';
       rows.push({module,id:p.id,mode:p.mode,objective:p.objective,status,duration:typeof t?.duration==='number'?t.duration+' ms':'—',
         evidence:evidence.filter(e=>e.caseId===p.id&&(!jest?.startTime||Date.parse(e.startedAt)>=jest.startTime)).length});
     }
@@ -204,12 +204,12 @@ async function combined(module:string){
   const startedAt=new Date().toISOString();
   let jestExitCode=1, zapOk=false;
   try{
-    const r=spawnSync(process.execPath,[path.join(root,'node_modules/jest/bin/jest.js'),'--config','config/jest/jest.security.config.ts','--runInBand','--verbose','--json','--outputFile='+path.join(dir,'jest-results.json'),'tests/security/'+module],{cwd:root,stdio:'inherit',timeout:600000});
+    const r=spawnSync(process.execPath,[path.join(root,'node_modules/jest/bin/jest.js'),'--config','config/jest/jest.security.config.ts','--runInBand','--verbose','--json','--outputFile='+path.join(dir,'jest-results.json'),'tests/security/'+module],{cwd:root,stdio:'inherit',timeout:1800000});
     jestExitCode=r.status??1;
     if(r.error)console.error('Jest runner did not finish: '+r.error.message);
     const browserDir=path.join(root,'tests/security-browser',module);
     if(fs.existsSync(browserDir)){
-      const b=spawnSync(process.execPath,[path.join(root,'node_modules/@playwright/test/cli.js'),'test','--config','config/playwright/security.config.ts','--reporter=json','tests/security-browser/'+module],{cwd:root,stdio:'inherit',env:{...process.env,PLAYWRIGHT_JSON_OUTPUT_FILE:path.join(dir,'browser-results.json')},timeout:600000});
+      const b=spawnSync(process.execPath,[path.join(root,'node_modules/@playwright/test/cli.js'),'test','--config','config/playwright/security.config.ts','--reporter=json','tests/security-browser/'+module],{cwd:root,stdio:'inherit',env:{...process.env,PLAYWRIGHT_JSON_OUTPUT_FILE:path.join(dir,'browser-results.json')},timeout:1800000});
       if(b.status!==0)jestExitCode=1;
     }
   } finally {

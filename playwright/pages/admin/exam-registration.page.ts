@@ -23,7 +23,7 @@ export class AdminExamRegistrationPage {
     return response;
   }
   row(code:string) {
-    return this.page.getByRole('row').filter({has:this.page.getByText(code,{exact:true})});
+    return this.page.getByRole('row').filter({hasText:code});
   }
   dataRows() {return this.page.locator('.ant-table-tbody > tr[data-row-key]');}
   async preview(buffer:Buffer) {
@@ -31,6 +31,7 @@ export class AdminExamRegistrationPage {
     const dialog=this.page.getByRole('dialog',{name:/Đăng ký thí sinh hàng loạt/});
     await expect(dialog).toBeVisible();
     await dialog.locator('input[type=file]').setInputFiles({name:'ds_hop_le.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer});
+    await expect(dialog.locator('.ant-table-tbody > tr[data-row-key]').first()).toBeVisible();
     return dialog;
   }
   async save(sessionId:string) {

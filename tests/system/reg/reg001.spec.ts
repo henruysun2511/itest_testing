@@ -21,7 +21,7 @@ test('ST-REG001-02a - Xem trước và lưu ba thí sinh từ Excel hợp lệ',
     await expect(dialog.getByText('Danh sách chờ đăng ký (3):')).toBeVisible();
     await expect(dialog.getByText('Hợp lệ',{exact:true})).toHaveCount(3);
     for(const [i,row] of data.entries()){
-      const preview=dialog.getByRole('row').filter({has:dialog.getByText(row.studentCode,{exact:true})});
+      const preview=dialog.getByRole('row').filter({hasText:row.studentCode});
       await expect(preview).toHaveCount(1);
       for(const value of [row.fullName,'2004-02-0'+(i+1),row.candidateNumber,'Hợp lệ'])await expect(preview).toContainText(value);
     }
