@@ -89,8 +89,7 @@ describe('ACC / 003 — Kiểm thử đơn vị tạo tài khoản cục bộ', 
 
     prisma.$transaction.mockClear();
     const student = { accountId: 'acc-sv01', roleName: 'STUDENT' } as any;
-    const result = await service.createByLocal(student, dto, 'es-01');
-    expect(result).toBeUndefined();
+    await expect(service.createByLocal(student, dto, 'es-01')).rejects.toThrow('Không có quyền tạo tài khoản');
     expect(prisma.$transaction).not.toHaveBeenCalled();
   });
 
