@@ -43,33 +43,63 @@ export async function monitoredExam(att: AttFixture, teacher: Page, student: Pag
   };
 }
 
-/** Actual browser focus/visibility changes; no synthetic events or direct violation API. */
+/** Actual Chromium focus/visibility changes; no synthetic events or direct violation API. */
 export async function observeRealFocus(student: Page, other: Page, kind: 'WINDOW_BLUR' | 'TAB_SWITCHING', attemptId: string) {
-  await student.bringToFront();
-  await expect.poll(() => student.evaluate(() => ({ visible: document.visibilityState, focused: document.hasFocus() })))
-    .toEqual({ visible: 'visible', focused: true });
-  const start = Date.now();
-  const [response] = await Promise.all([
-    student.waitForResponse(r => r.request().method() === 'POST'
+  // Playwright enables per-page focus emulation by default, which can keep
+  // background tabs visible/focused. Disable it only for this real-focus step.
+  const cdp = await student.context().newCDPSession(student);
+  try {
+    await student.bringToFront();
+    await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: false });
+    await expect.poll(() => student.evaluate(() => ({ visible: document.visibilityState, focused: document.hasFocus() })))
+      .toEqual({ visible: 'visible', focused: true });
+    const start = Date.now();
+    const responsePromise = student.waitForResponse(r => r.request().method() === 'POST'
       && new URL(r.url()).pathname.endsWith('/exam-attempts/' + attemptId + '/frauds')
-      && r.request().postDataJSON()?.fraudType === kind, { timeout: 70000 }),
-    (async () => {
-      console.log(`[focus] Switch to the about:blank tab now for ${kind}; return to the exam after about 3 seconds.`);
+      && r.request().postDataJSON()?.fraudType === kind, { timeout: 70000 });
+    // Attach a rejection handler immediately, even if native focus fails first.
+    void responsePromise.catch(() => {});
+    await student.evaluate(() => {
+      const w = window as any;
+      const events: string[] = [];
+      const blur = (e: Event) => { if (e.isTrusted) events.push('blur'); };
+      const visibility = (e: Event) => {
+        if (e.isTrusted && document.visibilityState === 'hidden') events.push('hidden');
+      };
+      window.addEventListener('blur', blur);
+      document.addEventListener('visibilitychange', visibility);
+      w.__itestRealFocus = { events, dispose: () => {
+        window.removeEventListener('blur', blur);
+        document.removeEventListener('visibilitychange', visibility);
+      } };
+    });
+    try {
+      console.log(`[focus] Activating other ${kind === 'TAB_SWITCHING' ? 'tab' : 'window'} for ${kind}. If OS activation is blocked, switch manually now.`);
       await other.bringToFront();
-      // A real browser input focuses the second page's window/tab on platforms
-      // where target activation alone does not transfer desktop focus.
       await other.mouse.click(100, 100);
-      try {
-        await expect.poll(() => student.evaluate(focusKind => focusKind === 'TAB_SWITCHING' ? document.visibilityState === 'hidden' : !document.hasFocus(), kind),
-          { timeout: 60000 }).toBe(true);
-        // The prescribed three seconds is a real hold, not a synchronization sleep.
-        await new Promise(r => setTimeout(r, 3000));
-      } finally { await student.bringToFront(); }
-    })(),
-  ]);
-  expect(response.ok()).toBe(true);
-  expect((await response.json()).success).toBe(true);
-  return start;
+      await expect.poll(() => student.evaluate(focusKind => {
+        const events: string[] = (window as any).__itestRealFocus.events;
+        return focusKind === 'TAB_SWITCHING'
+          ? events.includes('hidden') && document.visibilityState === 'hidden'
+          : events.includes('blur') && !document.hasFocus();
+      }, kind), { timeout: 60000, message: 'Expected trusted native Chromium focus/visibility event; use an unlocked headed desktop' }).toBe(true);
+      await new Promise(r => setTimeout(r, 3000));
+      const response = await responsePromise;
+      expect(response.ok()).toBe(true);
+      expect((await response.json()).success).toBe(true);
+      return start;
+    } finally {
+      await student.bringToFront();
+      await student.evaluate(() => {
+        const w = window as any;
+        w.__itestRealFocus?.dispose();
+        delete w.__itestRealFocus;
+      });
+    }
+  } finally {
+    try { await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: true }); }
+    finally { await cdp.detach(); }
+  }
 }
 
 /** Capture an actual rendered Ant message even if it disappears while the tab is hidden. */
