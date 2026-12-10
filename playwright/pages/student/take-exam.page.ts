@@ -71,6 +71,13 @@ export class TakeExamPage {
     return this.page.locator('.ant-tabs-tabpane-active').getByText(/Lựa chọn A câu \d+$/).allInnerTexts();
   }
 
+  draftSaveStatus() {
+    return this.page.locator('[data-draft-save-status]');
+  }
+  async assertDraftSaved(timeout=25000) {
+    await expect(this.draftSaveStatus()).toHaveAttribute('data-draft-save-status', 'saved', { timeout });
+    await expect(this.draftSaveStatus()).toHaveText('Đã lưu');
+  }
   waitDraftSaved() {
     return this.page.waitForResponse((res) => res.request().method() === 'POST' && new URL(res.url()).pathname.endsWith('/exam-attempts/draft'), { timeout: 20000 });
   }
