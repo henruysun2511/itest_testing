@@ -7,6 +7,8 @@ on:
       - 'config/performance/**'
       - 'helpers/automation/**'
       - 'scripts/run-automation.cjs'
+      - 'scripts/run-integration.cjs'
+      - 'scripts/performance/**'
       - 'scripts/automation-report.cjs'
       - 'tests/**'
       - '.github/workflows/automation-check.yml'
@@ -17,6 +19,8 @@ on:
       - 'config/performance/**'
       - 'helpers/automation/**'
       - 'scripts/run-automation.cjs'
+      - 'scripts/run-integration.cjs'
+      - 'scripts/performance/**'
       - 'scripts/automation-report.cjs'
       - 'tests/**'
       - '.github/workflows/automation-check.yml'
@@ -37,7 +41,10 @@ jobs:
         with:
           node-version: '22'
       - name: Validate source mappings and framework
-        run: npm run test:automation:check
+        run: |
+          npm run test:automation:check
+          npm run test:integration:check
+          npm run test:performance:config
       - name: Syntax check entry points
         run: |
           node --check scripts/run-automation.cjs
