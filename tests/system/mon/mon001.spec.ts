@@ -4,7 +4,8 @@ import { monitoredExam, observeRealFocus, captureTransientMessage } from './mon.
 test('ST-MON001-02c - WINDOW_BLUR cập nhật giám sát và nhật ký không reload', async ({ page, att, actorPage }) => {
   test.setTimeout(180000);
   test.skip(process.env.SYSTEM_REAL_FOCUS !== 'yes', 'Requires real desktop focus; run headed Chromium');
-  const student = await actorPage(), other = await student.context().newPage();
+  // A different browser context creates a separate Chromium window, not a sibling tab.
+  const student = await actorPage(), other = await actorPage();
   await other.goto('about:blank');
   const x = await monitoredExam(att, page, student, 1, 1);
   const before = await x.frauds(), ids = new Set(before.map(v => v.fraudDetailId));
