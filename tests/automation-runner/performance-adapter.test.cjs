@@ -46,3 +46,13 @@ test('collect only fresh matching performance evidence, not previous or unrelate
   assert.equal(P.assess(c,result,{status:0}).status,'BLOCKED');
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
+
+test('draft UI verdict requires 20-action evidence and preserves explicit review status',()=>{
+ const c=performance.find(x=>x.sourceCaseId==='PT-PERF003-04');
+ const row={caseId:c.sourceCaseId,assessment:'REVIEW_REQUIRED',exitCode:2,draftUi:{actions:20,missing:0,backgroundExitCode:0}};
+ assert.equal(P.assess(c,ev([row]),{status:2}).status,'BLOCKED');
+ assert.equal(P.assess(c,ev([{...row,draftUi:{...row.draftUi,missing:1},exitCode:1}]),{status:1}).status,'FAILED');
+ assert.equal(P.assess(c,ev([{...row,draftUi:null}]),{status:2}).status,'ERROR');
+ assert.equal(P.assess(c,ev([{...row,draftUi:{...row.draftUi,backgroundExitCode:99}}]),{status:99}).status,'FAILED');
+ assert.equal(P.assess(c,ev([{...row,draftUi:{...row.draftUi,backgroundExitCode:3}}]),{status:3}).status,'ERROR');
+});
