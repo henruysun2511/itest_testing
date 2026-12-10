@@ -2,6 +2,8 @@
 
 > **Tài liệu quy hoạch cấu trúc report** — Dựa trên phương án đã thống nhất trong trao đổi ngày 09/12/2026. Mốc mã nguồn được đối chiếu trong trao đổi: `7a9eb4e` trên nhánh `main` của `itest_testing`. Cấu trúc mục tiêu dưới đây bao gồm cả phần đã triển khai và phần cần hoàn thiện; không phải kết quả thực thi thực tế.
 
+**Cập nhật 10/12/2026:** Git chỉ giữ `.gitkeep` ở chín thư mục report cấp chính; các thư mục phân hệ và evidence bên dưới là cấu trúc đầu ra được tạo khi cần. Không xóa report/evidence đang có trên máy.
+
 ## 1. Mục đích và nguyên tắc
 
 - Tập trung báo cáo phát sinh trong `reports/`, tổ chức theo cấp độ kiểm thử, phân hệ hoặc loại kịch bản phù hợp.

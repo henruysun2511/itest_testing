@@ -2,6 +2,8 @@
 
 Đây là runbook thao tác dành cho thành viên làm việc trên repository **`itest_testing`**: từ chuẩn bị workspace, chạy môi trường kiểm thử, viết/chạy test đến commit và push thay đổi. Các repository `itest_fe`, `itest_be` và `itest_ai` chỉ được clone/chạy khi cần làm dịch vụ phụ trợ cho kiểm thử; phạm vi code của hướng dẫn này chỉ là `itest_testing`. Bốn thư mục là **bốn Git repository riêng**. Compose chung đặt trong `itest_testing/infrastructure` và cần đủ các thư mục cùng cấp.
 
+**Cập nhật 10/12/2026:** `.env.test` và `itest_face_fixtures.zip` không còn được Git theo dõi. Nếu cập nhật checkout cũ, sao lưu chúng ra ngoài repository trước khi pull/reset; xem [Repository Maintenance](REPOSITORY_MAINTENANCE.md). Các runner tạo thư mục reports khi cần. Hai lệnh Bootstrap cũ đã ngừng sử dụng.
+
 ## 1. Cài công cụ
 
 Cài Git, Node.js phiên bản tương thích với lockfile của dự án, Python 3.11 và Docker Desktop. Khởi động Docker Desktop rồi xác nhận:

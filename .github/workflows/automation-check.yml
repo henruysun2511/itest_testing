@@ -15,6 +15,10 @@ on:
       - 'scripts/performance/**'
       - 'scripts/automation-report.cjs'
       - 'tests/**'
+      - 'scripts/check-repository-layout.cjs'
+      - '.gitignore'
+      - '.env.example'
+      - 'package.json'
       - '.github/workflows/automation-check.yml'
   push:
     branches: [main]
@@ -31,6 +35,10 @@ on:
       - 'scripts/performance/**'
       - 'scripts/automation-report.cjs'
       - 'tests/**'
+      - 'scripts/check-repository-layout.cjs'
+      - '.gitignore'
+      - '.env.example'
+      - 'package.json'
       - '.github/workflows/automation-check.yml'
   workflow_dispatch:
 
@@ -50,6 +58,7 @@ jobs:
           node-version: '22'
       - name: Validate source mappings and framework
         run: |
+          node scripts/check-repository-layout.cjs
           npm run test:automation:check
           npm run test:integration:check
           npm run test:performance:config

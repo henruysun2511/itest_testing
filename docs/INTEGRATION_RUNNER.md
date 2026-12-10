@@ -81,7 +81,7 @@ Chỉ sử dụng ảnh synthetic hoặc đã được phép. Với AI thật tr
 
     npm run integration:fixtures
 
-Script dùng ba ảnh face_register.jpg, face_ok.jpg, face_other.jpg (nếu chưa có, tìm trong itest_face_fixtures.zip), yêu cầu JPEG phù hợp giới hạn 50 KiB, gọi AI thật trích embedding 128 phần tử; tạo PDF synthetic 1/20 trang bằng pdf-lib. Không tạo embedding ngẫu nhiên. Có thể dùng --face hoặc --pdf riêng. File cấu hình local fixtures/integration/.local/fixtures.env được runner đọc trước .env.test và terminal; các cấu hình rõ ràng của người dùng vẫn ưu tiên. Không commit ảnh, embedding, signed URL hay báo cáo có dữ liệu nhạy cảm.
+Script dùng ba ảnh face_register.jpg, face_ok.jpg, face_other.jpg (nếu chưa có, tìm trong `itest_face_fixtures.zip` do nhóm cấp và lưu local ở thư mục gốc; ZIP này không còn được commit), yêu cầu JPEG phù hợp giới hạn 50 KiB, gọi AI thật trích embedding 128 phần tử; tạo PDF synthetic 1/20 trang bằng pdf-lib. Không tạo embedding ngẫu nhiên. Có thể dùng --face hoặc --pdf riêng. File cấu hình local fixtures/integration/.local/fixtures.env được runner đọc trước .env.test và terminal; các cấu hình rõ ràng của người dùng vẫn ưu tiên. Không commit ảnh, embedding, signed URL hay báo cáo có dữ liệu nhạy cảm.
 
     npm run test:integration:ai
 

@@ -41,8 +41,6 @@ Backend, frontend và Prisma generated client phải được chuẩn bị theo 
 | Security Dashboard riêng | `npm run security:dashboard` |
 | Performance k6 smoke | `k6 run tests/performance/k6/smoke/smoke.js` |
 | Regression smoke/critical/full | `npm run test:regression -- full` (thay full bằng smoke hoặc critical) |
-| Bootstrap unit | `npm run test:bootstrap:unit` |
-| Bootstrap system | `npm run test:bootstrap:system` |
 | Allure | `npm run allure:generate`, `npm run allure:open` |
 | Tổng hợp Jest JSON | `npm run reports:generate` |
 
@@ -1184,11 +1182,9 @@ npm run test:regression -- full
 
 `full` hiện gồm unit SES, integration SES001 và toàn bộ 40 file System Test; không phải mọi unit/integration/security/performance. Runner tách System UI/API, dừng khi nhóm lỗi. Xem `tests/regression/{smoke,critical,full}.json` để biết phạm vi chính xác.
 
-## 7. Bootstrap và báo cáo chung
+## 7. Báo cáo chung
 
 ```powershell
-npm run test:bootstrap:unit
-npm run test:bootstrap:system
 New-Item -ItemType Directory -Force reports/unit
 npm run test:unit -- --runInBand --verbose --json --outputFile=reports/unit/jest-results.json
 npm run reports:generate
