@@ -1,6 +1,16 @@
 import { test, expect } from '../../../playwright/fixtures/mon.fixture';
 import { monitoredExam, observeRealFocus, captureTransientMessage } from './mon.system.helper';
 
+// Preserve native background/visibility behavior for this spec only.
+test.use({
+  launchOptions: {
+    ignoreDefaultArgs: [
+      '--disable-backgrounding-occluded-windows',
+      '--disable-renderer-backgrounding',
+    ],
+  },
+});
+
 test('ST-MON003-01a - Chuyển tab, cảnh báo sinh viên và ghi nhận TAB_SWITCHING', async ({ page, att, actorPage }) => {
   test.setTimeout(180000);
   test.skip(process.env.SYSTEM_REAL_FOCUS !== 'yes', 'Requires real tab visibility changes; run headed Chromium');
