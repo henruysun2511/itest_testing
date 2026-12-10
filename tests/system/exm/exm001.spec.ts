@@ -37,13 +37,17 @@ test('ST-EXM001-07 - Xóa bộ đề khỏi danh sách và selector nhưng giữ
   await page.getByRole('button', { name: 'Tạo ca thi mới', exact: true }).click();
   const sessionDialog = page.getByRole('dialog', { name: 'Tạo ca thi mới' });
   await sessionDialog.getByRole('combobox').click();
-  await expect(page.getByText(set.name, { exact: true })).toHaveCount(0);
+  const sessionOptions = page.getByRole('listbox');
+  await expect(sessionOptions).toHaveCount(1);
+  await expect(sessionOptions.getByRole('option', { name: set.name, exact: true })).toHaveCount(0);
   await sessionDialog.getByRole('button', { name: 'Hủy bỏ', exact: true }).click();
 
   await page.goto('/admin/exam/create');
   const setField = page.locator('.ant-form-item').filter({ hasText: 'Bộ đề thi' }).locator('.ant-select');
   await setField.click();
-  await expect(page.getByText(set.name, { exact: true })).toHaveCount(0);
+  const examOptions = page.getByRole('listbox');
+  await expect(examOptions).toHaveCount(1);
+  await expect(examOptions.getByRole('option', { name: set.name, exact: true })).toHaveCount(0);
 
   const token = await exm.token(SEED_ACCOUNTS.ADMIN);
   const [examResponse, sessionResponse] = await Promise.all([
