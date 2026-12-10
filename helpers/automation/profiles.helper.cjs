@@ -27,6 +27,7 @@ const flags = {
   'cloudinary-security': ['QST_CLOUDINARY_SECURITY'],
   'integration-storage': ['EXM_STORAGE_INTEGRATION'],
   'ai-fault': ['EXM_AI_FAULT'],
+  'real-face': ['ATT_REAL_FACE_INTEGRATION','INTEGRATION_ALLOW_FACE_FIXTURES'],
   'face-queue': ['INTEGRATION_ALLOW_FACE_FIXTURES'],
   'headed-focus': ['SYSTEM_REAL_FOCUS'],
   'https-zap': ['SECURITY_HTTPS_SCAN'],
@@ -61,6 +62,7 @@ function blockers(c, env, opts={}) {
   if(p==='performance'){
     need(opts.allowLoad&&env.PERF_ALLOW_LOAD==='YES','Performance requires --allow-load and PERF_ALLOW_LOAD=YES');
     need(opts.single,'Run exactly one performance case using --only=AT-PERF...');
+    need(be.PROJECT_STAGE==='test','Backend PROJECT_STAGE=test required for dedicated performance instrumentation');
     return reasons;
   }
   if(external.has(p)){
@@ -69,7 +71,7 @@ function blockers(c, env, opts={}) {
   }
   if(biometric.has(p))need(opts.allowFace&&flag('INTEGRATION_ALLOW_FACE_FIXTURES'),'Approved face fixtures require --allow-face and INTEGRATION_ALLOW_FACE_FIXTURES=yes');
   if(sensitive.has(p))need(opts.allowSecurity&&flag('AUTOMATION_ALLOW_SECURITY'),'Special security check requires --allow-security and AUTOMATION_ALLOW_SECURITY=yes');
-  for(const k of flags[p]||[])need(flag(k),'Set '+k+'=yes explicitly');
+  for(const k of flags[p]||[])if(k!=='ATT_REAL_FACE_INTEGRATION')need(flag(k),'Set '+k+'=yes explicitly');
   if(['gemini-storage','system-storage','integration-storage'].includes(p)){
     need(!!env.EXM_TEST_STORAGE_BUCKET&&env.EXM_TEST_STORAGE_BUCKET===be.SUPABASE_STORAGE_BUCKET_EXAM,'Backend must target the approved EXM_TEST_STORAGE_BUCKET');
     for(const k of ['SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY']){
@@ -92,7 +94,7 @@ function blockers(c, env, opts={}) {
   }
   if(p==='real-face'){
     const ai=env.AI_FACE_URL||'http://localhost:8000';
-    need(localUrl(ai,['http:'],true),'Real face test requires dedicated loopback AI service');
+    need(localUrl(ai,['http:'],true)&&(()=>{try{return new URL(ai).port==='8000'}catch{return false}})(),'Real face test requires dedicated loopback AI service on port 8000');
     need(be.PROJECT_STAGE==='test','Verify Backend test environment');
     need(env.AUTOMATION_REAL_FACE_AI==='yes','Confirm real AI, not the stub, using AUTOMATION_REAL_FACE_AI=yes');
     for(const f of ['face_register.jpg','face_other.jpg','face_ok.jpg'])need(fileExists(root,'fixtures/face/'+f),'Missing approved fixture '+f);
@@ -118,7 +120,7 @@ function blockers(c, env, opts={}) {
   }
   if(p==='parsed-exam-ui'){
     const t=env.SECURITY_EXAM_DETAIL_PATH_TEMPLATE||'';
-    need(/^\/(?!\/)[^\\?#]*$/.test(t),'Configure the actual local parsed-exam detail route template');
+    need(/^\/admin\/[a-zA-Z0-9/_-]+\{examId\}[a-zA-Z0-9/_-]*$/.test(t),'Configure the actual local /admin/ parsed-exam detail route template with {examId}');
   }
   return reasons;
 }

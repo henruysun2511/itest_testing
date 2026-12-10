@@ -23,6 +23,16 @@ test('ST-ATT004-01 - Tải lại trang giữa chừng khôi phục đáp án và
   const elapsed = Math.round((Date.now() - t0) / 1000);
   expect(Math.abs((await ui.remainingSeconds()) - (leftBefore - elapsed))).toBeLessThanOrEqual(5);
   await expect(page.getByRole('button', { name: /NỘP BÀI THI/ })).toBeEnabled();
+
+  // Preserve the original immediate-reload scenario above. Independently verify
+  // acknowledged server recovery with local answer storage cleared.
+  await ui.assertDraftSaved();
+  await page.evaluate(id => localStorage.removeItem('exam_progress_'+id),session.examSessionId);
+  const serverBefore=await ui.remainingSeconds(), t1=Date.now();
+  await ui.reload();
+  for (const [i,label] of labels.entries()) expect(await ui.isChosen(i+1,label)).toBe(true);
+  expect(Math.abs((await ui.remainingSeconds())-(serverBefore-Math.round((Date.now()-t1)/1000)))).toBeLessThanOrEqual(5);
+  await expect(page.getByRole('button',{name:/NỘP BÀI THI/})).toBeEnabled();
 });
 
 test('ST-ATT004-03 - Sửa exam_endtime trong localStorage không kéo dài được thời gian làm bài', async ({ page, att }) => {

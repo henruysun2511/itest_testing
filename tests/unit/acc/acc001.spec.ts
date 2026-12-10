@@ -1,3 +1,5 @@
+import { env } from 'config';
+import { AppConfig } from 'common/constants';
 import { BadRequestException, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
@@ -246,12 +248,23 @@ describe('ACC / 001 — Kiểm thử đơn vị đăng nhập & phiên', () => {
     const { service, authRepo } = createAuthService();
     const res = { clearCookie: jest.fn() } as any;
 
-    await service.logout('acc-1', 'rt-abc', res);
-    expect(authRepo.deleteTokenByAccountIdAndToken).toHaveBeenCalledWith('acc-1', hashToken('rt-abc'));
-    expect(res.clearCookie).toHaveBeenCalledWith(
-      'refreshToken',
-      expect.objectContaining({ httpOnly: true, sameSite: 'none' })
-    );
+    const previousStage = env.PROJECT_STAGE;
+    try {
+      for (const stage of ['test', AppConfig.STAGES.PRODUCTION]) {
+        env.PROJECT_STAGE = stage;
+        res.clearCookie.mockClear();
+        await service.logout('acc-1', 'rt-abc', res);
+        expect(authRepo.deleteTokenByAccountIdAndToken).toHaveBeenCalledWith('acc-1', hashToken('rt-abc'));
+        expect(res.clearCookie).toHaveBeenCalledTimes(1);
+        expect(res.clearCookie).toHaveBeenCalledWith('refreshToken', expect.objectContaining({
+          httpOnly: true,
+          sameSite: stage === AppConfig.STAGES.PRODUCTION ? 'none' : 'lax',
+          secure: stage === AppConfig.STAGES.PRODUCTION,
+        }));
+      }
+    } finally {
+      env.PROJECT_STAGE = previousStage;
+    }
 
     authRepo.deleteTokenByAccountIdAndToken.mockClear();
     res.clearCookie.mockClear();

@@ -75,6 +75,6 @@ export async function draftUi(out:string,base:string){
   const code=await load;
   const values=rows.filter(r=>r.latencyMs!==null).map(r=>r.latencyMs);
   writeFileSync(path.join(out,'draft-ui.json'),JSON.stringify({caseId:'PT-PERF003-04',actions:rows,requests:draftRequests,p95:percentile(values),max:values.length?Math.max(...values):null,missing:rows.filter(r=>!r.within1s).length,backgroundExitCode:code,assessment:'REVIEW_REQUIRED',note:'UI label absence is a failure observation; API cadence is separate. Verify label-to-ack causality for each action.'},null,2));
-  return code||rows.some(r=>!r.within1s)?1:2;
+  return code!==0?code:rows.some(r=>!r.within1s)?1:2;
  }finally{if(load)await load.catch(()=>2);await browser.close();try{if(created)await f.cleanup();}finally{await f.disconnect();}}
 }

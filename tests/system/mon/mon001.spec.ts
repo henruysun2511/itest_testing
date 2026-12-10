@@ -1,5 +1,5 @@
 import { test, expect } from '../../../playwright/fixtures/mon.fixture';
-import { monitoredExam, observeRealFocus } from './mon.system.helper';
+import { monitoredExam, observeRealFocus, captureTransientMessage } from './mon.system.helper';
 
 test('ST-MON001-02c - WINDOW_BLUR cập nhật giám sát và nhật ký không reload', async ({ page, att, actorPage }) => {
   test.setTimeout(180000);
@@ -11,7 +11,12 @@ test('ST-MON001-02c - WINDOW_BLUR cập nhật giám sát và nhật ký không 
   const nav: string[] = [];
   page.on('framenavigated', frame => { if (frame === page.mainFrame()) nav.push(frame.url()); });
   await test.step('Rời cửa sổ ba giây, phát sinh đúng một WINDOW_BLUR', async () => {
-    const start = await observeRealFocus(student, other, 'WINDOW_BLUR', x.attempt.examAttemptId);
+    const warning = await captureTransientMessage(page,'Giám sát vi phạm: ' + x.sv.studentCode + ' (WINDOW_BLUR)');
+    let start: number;
+    try {
+      start = await observeRealFocus(student, other, 'WINDOW_BLUR', x.attempt.examAttemptId);
+      await warning.assertSeen();
+    } finally { await warning.dispose(); }
     await expect.poll(async () => (await x.frauds()).filter(v => !ids.has(v.fraudDetailId)).length).toBe(1);
     const added = (await x.frauds()).filter(v => !ids.has(v.fraudDetailId));
     expect(added[0].fraudType).toBe('WINDOW_BLUR');
