@@ -8,7 +8,7 @@ import { test, expect } from '../../../playwright/fixtures/qst.fixture';
 import { installParsedDraft, tinyPdf } from './qst.system.helpers';
 
 test('ST-QST003-05a - Đổi loại câu hỏi nhiều đáp án, điền khuyết, tự luận rồi lưu', async ({ page, exm, actorPage }) => {
-  test.setTimeout(60000);
+  test.setTimeout(120000);
   test.skip(process.env.SYSTEM_STORAGE_INTEGRATION !== 'yes', 'Requires the isolated Supabase test bucket');
   const set = await exm.set();
   const title = `${exm.namespace}-question-type-editor`;

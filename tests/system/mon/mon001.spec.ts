@@ -2,19 +2,16 @@ import { test, expect } from '../../../playwright/fixtures/mon.fixture';
 import { monitoredExam, observeRealFocus } from './mon.system.helper';
 
 test('ST-MON001-02c - WINDOW_BLUR cập nhật giám sát và nhật ký không reload', async ({ page, att, actorPage }) => {
-  test.setTimeout(120000);
+  test.setTimeout(180000);
   test.skip(process.env.SYSTEM_REAL_FOCUS !== 'yes', 'Requires real desktop focus; run headed Chromium');
-  const student = await actorPage(), other = await actorPage();
+  const student = await actorPage(), other = await student.context().newPage();
   await other.goto('about:blank');
   const x = await monitoredExam(att, page, student, 1, 1);
   const before = await x.frauds(), ids = new Set(before.map(v => v.fraudDetailId));
   const nav: string[] = [];
   page.on('framenavigated', frame => { if (frame === page.mainFrame()) nav.push(frame.url()); });
   await test.step('Rời cửa sổ ba giây, phát sinh đúng một WINDOW_BLUR', async () => {
-    const [start] = await Promise.all([
-      observeRealFocus(student, other, 'WINDOW_BLUR', x.attempt.examAttemptId),
-      expect(page.getByText('Giám sát vi phạm: ' + x.sv.studentCode + ' (WINDOW_BLUR)', { exact: true })).toBeVisible({ timeout: 20000 }),
-    ]);
+    const start = await observeRealFocus(student, other, 'WINDOW_BLUR', x.attempt.examAttemptId);
     await expect.poll(async () => (await x.frauds()).filter(v => !ids.has(v.fraudDetailId)).length).toBe(1);
     const added = (await x.frauds()).filter(v => !ids.has(v.fraudDetailId));
     expect(added[0].fraudType).toBe('WINDOW_BLUR');

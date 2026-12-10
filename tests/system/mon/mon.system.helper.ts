@@ -15,7 +15,13 @@ export async function monitoredExam(att: AttFixture, teacher: Page, student: Pag
   const attempt = await att.db.examAttempt.findUniqueOrThrow({
     where: { studentId_examSessionId: { studentId: sv.studentId, examSessionId: session.examSessionId } },
   });
+  // Switching from the student context to the teacher page can emit one real
+  // blur report during setup. Wait for it before restoring the baseline so the
+  // request cannot race the baseline write.
+  const setupFocusReport = student.waitForResponse(r => r.request().method() === 'POST'
+    && new URL(r.url()).pathname.endsWith('/exam-attempts/' + attempt.examAttemptId + '/frauds'), { timeout: 5000 }).catch(() => null);
   await loginInBrowser(teacher, SEED_ACCOUNTS.TEACHER_1, SEED_PASSWORD, 'teacher');
+  await setupFocusReport;
   // Restore only the requested historical baseline after initial browser focus changes.
   await att.db.fraudDetail.deleteMany({ where: { examAttemptId: attempt.examAttemptId } });
   for (let i = 0; i < warningCount; i++) {
@@ -46,12 +52,16 @@ export async function observeRealFocus(student: Page, other: Page, kind: 'WINDOW
   const [response] = await Promise.all([
     student.waitForResponse(r => r.request().method() === 'POST'
       && new URL(r.url()).pathname.endsWith('/exam-attempts/' + attemptId + '/frauds')
-      && r.request().postDataJSON()?.fraudType === kind, { timeout: 20000 }),
+      && r.request().postDataJSON()?.fraudType === kind, { timeout: 70000 }),
     (async () => {
+      console.log(`[focus] Switch to the about:blank tab now for ${kind}; return to the exam after about 3 seconds.`);
       await other.bringToFront();
+      // A real browser input focuses the second page's window/tab on platforms
+      // where target activation alone does not transfer desktop focus.
+      await other.mouse.click(100, 100);
       try {
-        await expect.poll(() => student.evaluate(() => kind === 'TAB_SWITCHING' ? document.visibilityState === 'hidden' : !document.hasFocus()),
-          { timeout: 5000 }).toBe(true);
+        await expect.poll(() => student.evaluate(focusKind => focusKind === 'TAB_SWITCHING' ? document.visibilityState === 'hidden' : !document.hasFocus(), kind),
+          { timeout: 60000 }).toBe(true);
         // The prescribed three seconds is a real hold, not a synchronization sleep.
         await new Promise(r => setTimeout(r, 3000));
       } finally { await student.bringToFront(); }

@@ -7,7 +7,7 @@ export class AdminExamListPage {
     await expect(search).toBeVisible();
     const pending = this.page.waitForResponse(r => {
       const url = new URL(r.url());
-      return r.request().method() === 'GET' && url.pathname.endsWith('/exams') && url.searchParams.get('search') === title;
+      return r.request().method() === 'GET' && url.pathname.includes('/exams/exam-set/') && url.searchParams.get('search') === title;
     });
     await search.fill(title); await search.press('Enter');
     const response = await pending;
