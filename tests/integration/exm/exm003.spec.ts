@@ -1,4 +1,3 @@
-import { randomUUID } from 'node:crypto';
 import { denied, examApi, ok, useFixture } from './exm.helper';
 import { useAttFixture, answerKey, orderOf } from '../att/att.helper';
 import { createExamBody } from '@helpers/integration/exam-payload.helper';
@@ -36,12 +35,22 @@ describe('EXM003 - Integration: Đảo đề và chấm điểm',()=>{
   },120000);
   it('IT-EXM003-02: 40 câu nguyên vẹn, cùng lượt có thứ tự ổn định',async()=>{
     const f=fixture(),set=await f.set([{codes:['101','102'],layout:[[10,10],[10,10]]}]),e=set.exams[0];
-    const route='/exams/exam-content',att1=randomUUID(),att2=randomUUID();
-    // Current Backend controller consumes GET body, not query; retain this actual API contract.
-    const token=await f.token();
+    const route='/exams/exam-content',s=await f.session(set.examSetId);
+    const [student1,student2]=f.students;
+    await f.register(s.examSessionId,student1);
+    await f.register(s.examSessionId,student2);
+    const att1=await f.attempt(s.examSessionId,student1,e.examId,{examCode:'101',status:'IN_PROGRESS'});
+    const att2=await f.attempt(s.examSessionId,student2,e.examId,{examCode:'102',status:'IN_PROGRESS'});
+    // Protected content is accessible only with the matching student's real attempt.
+    // Current Backend controller consumes GET body, not query.
     const {makeRequest}=await import('@helpers/integration/http.helper');
-    const read=async(examAttemptId:string)=>ok(await makeRequest('get',route,token).send({examAttemptId,examId:e.examId}));
-    const a=await read(att1),b=await read(att1),c=await read(att2),d=ok(await f.http('get','/exams/'+e.examId+'/detail'));
+    const read=async(examAttemptId:string,username:string)=>ok(await makeRequest('get',route,await f.token(username)).send({examAttemptId,examId:e.examId}));
+    const a=await read(att1.examAttemptId,student1.username),b=await read(att1.examAttemptId,student1.username),c=await read(att2.examAttemptId,student2.username),d=ok(await f.http('get','/exams/'+e.examId+'/detail'));
+    // A real attempt ID still must not grant access to another student's content.
+    const unrelated=await makeRequest('get',route,await f.token(student1.username)).send({examAttemptId:att2.examAttemptId,examId:e.examId});
+    expect(unrelated.status).toBe(403);
+    expect(unrelated.body.success).toBe(false);
+    expect(unrelated.body.data??null).toBeNull();
     expect(orderOf(a.parts)).toEqual(orderOf(b.parts));
     for(const item of [a,b,c,d]){
       const rows=questionList(item.parts);
