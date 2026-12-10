@@ -56,8 +56,15 @@ describe("EXM001 - Security: exam set authorization and input handling", () => {
       log.observe("TEACHER", "POST", api, res);
       if (res.status >= 200 && res.status < 300 && res.body?.data?.examSetId)
         f.setIds.push(res.body.data.examSetId);
-      expect(res.status).toBeLessThan(500);
-      const saved = await f.db.examSet.findFirst({ where: { name } });
+      expect(res.status).toBe(400);
+      expect(res.body?.success).toBe(false);
+      const rejected = await f.db.examSet.findFirst({ where: { name } });
+      if (rejected) f.setIds.push(rejected.examSetId);
+      expect(rejected).toBeNull();
+      const validName = name + '-valid';
+      const positive = await f.http('post', api, SEED_ACCOUNTS.TEACHER_1).send({ name:validName, courseId:f.courseId });
+      expect(positive.status).toBe(201);
+      const saved = await f.db.examSet.findFirst({ where: { name:validName } });
       expect(saved).not.toBeNull();
       if (saved) {
         if (!f.setIds.includes(saved.examSetId)) f.setIds.push(saved.examSetId);
