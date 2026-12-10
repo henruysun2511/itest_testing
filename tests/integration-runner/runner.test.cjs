@@ -9,12 +9,12 @@ const report = (rows,success=true) => ({success,testResults:[{assertionResults:r
 const row = (id,status='passed') => ({fullName:'suite IT-'+id,status});
 test('manifest has unique cases and existing target suites',()=>{
   const ids=jobs.flatMap(j=>j.ids);
-  assert.equal(ids.length,50);
-  assert.equal(new Set(ids).size,50);
+  assert.equal(ids.length,52);
+  assert.equal(new Set(ids).size,52);
   assert.equal(hardBlocked.length,0);
   assert.equal(selected('harness').flatMap(j=>j.ids).length,7);
   assert.equal(selected('fault').flatMap(j=>j.ids).length,20);
-  assert.equal(selected('external').flatMap(j=>j.ids).length,13);
+  assert.equal(selected('external').flatMap(j=>j.ids).length,14);
   for(const j of jobs) {
     for(const id of j.ids) assert.match('suite IT-'+id,new RegExp(pattern(j)));
     for(const f of suitePaths(j)) assert.ok(fs.existsSync(path.join(root,f)),f);
@@ -58,4 +58,14 @@ test('all requires explicit permission for fault/load and external evidence',()=
   assert.ok(checks(selected('evidence')[0],{}, {},'evidence').some(x=>x.includes('INTEGRATION_ALLOW_EVIDENCE')));
   assert.equal(checks(selected('business')[0],{}, {},'business').length,0);
   assert.equal(childEnv({},selected('business')[0]).REG_REGISTERED_ONLY_CONFIRMED,'yes');
+});
+
+test('new real face and PDF jobs remain disabled by default and require explicit isolated prerequisites',()=>{
+ const f=selected('ai','face-att-join')[0],s=selected('storage','storage-security-pdf')[0];
+ assert.ok(checks(f,{}, {},'ai').some(x=>x.includes('INTEGRATION_ALLOW_FACE_FIXTURES')));
+ assert.ok(checks(s,{}, {},'storage').some(x=>x.includes('INTEGRATION_ALLOW_EXTERNAL')));
+ assert.equal(cleanEnv({ATT_REAL_FACE_INTEGRATION:'yes',SEC_STORAGE_INTEGRATION:'yes'}).ATT_REAL_FACE_INTEGRATION,'no');
+ assert.equal(cleanEnv({SEC_STORAGE_INTEGRATION:'yes'}).SEC_STORAGE_INTEGRATION,'no');
+ assert.equal(childEnv({},f).ATT_REAL_FACE_INTEGRATION,'yes');
+ assert.equal(childEnv({},s).SEC_STORAGE_INTEGRATION,'yes');
 });
