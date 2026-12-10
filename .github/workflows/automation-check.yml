@@ -58,7 +58,7 @@ jobs:
           node-version: '22'
       - name: Validate source mappings and framework
         run: |
-          node scripts/check-repository-layout.cjs
+          node scripts/check-repository-layout.cjs --audit-legacy
           npm run test:automation:check
           npm run test:integration:check
           npm run test:performance:config
