@@ -71,3 +71,28 @@ export async function observeRealFocus(student: Page, other: Page, kind: 'WINDOW
   expect((await response.json()).success).toBe(true);
   return start;
 }
+
+/** Capture an actual rendered Ant message even if it disappears while the tab is hidden. */
+export async function captureTransientMessage(page: Page, message: string) {
+  await expect(page.getByText(message,{exact:true})).toHaveCount(0,{timeout:20000});
+  await page.evaluate(text => {
+    const w=window as any;
+    w.__itestMessageObserver?.disconnect();
+    w.__itestMessageSeen=false;
+    const sample=()=>{
+      for(const element of document.querySelectorAll('.ant-message-notice, .ant-notification-notice')){
+        const html=element as HTMLElement;
+        const style=getComputedStyle(html);
+        if(html.innerText.trim()===text && html.getClientRects().length>0 &&
+           style.display!=='none' && style.visibility!=='hidden')w.__itestMessageSeen=true;
+      }
+    };
+    w.__itestMessageObserver=new MutationObserver(sample);
+    w.__itestMessageObserver.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true});
+    sample();
+  },message);
+  return {
+    assertSeen:()=>expect.poll(()=>page.evaluate(()=>Boolean((window as any).__itestMessageSeen)),{timeout:15000}).toBe(true),
+    dispose:()=>page.evaluate(()=>{(window as any).__itestMessageObserver?.disconnect();delete (window as any).__itestMessageObserver;delete (window as any).__itestMessageSeen;}),
+  };
+}
