@@ -123,6 +123,8 @@ node node_modules/jest/bin/jest.js --config config/jest/jest.security.config.ts 
 
 Các cờ `QST_CLOUDINARY_SECURITY=yes`, `QST_SECURITY_LARGE_PAYLOAD=yes` và `EXM_STORAGE_SECURITY=yes` bật các profile tương ứng. Storage security cần `EXM_SECURITY_DISPOSABLE_FILE_PATH` trỏ tới đúng một object synthetic trong bucket test. HTTPS runner tự bật cấu hình HTTPS trong tiến trình con; không đặt `SECURITY_HTTPS_SCAN=yes` thường trực khi chưa chạy proxy.
 
+Sau khi chạy cloud setup, Jest Security tự lấy object PDF đã ghi trong `fixtures/integration/.local/cloud-state.json` và `fixtures.env`, kể cả khi chạy trực tiếp một file Jest. Nếu fixture đã bị cleanup hoặc chưa tạo, chạy lại `node scripts/prepare-integration-cloud.cjs`. Biến `EXM_SECURITY_DISPOSABLE_FILE_PATH` đặt rõ trong môi trường hoặc `.env.test` được ưu tiên; chỉ trỏ tới object test dùng riêng.
+
 Sau bước cloud setup, đặt đường dẫn disposable object và chạy extended trong cùng cửa sổ PowerShell:
 
 ```powershell

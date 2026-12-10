@@ -18,6 +18,7 @@ jest.mock('cloudinary', () => ({
     },
     api: {
       resources: jest.fn(),
+      resource: jest.fn(),
     },
   },
 }));
@@ -207,11 +208,11 @@ describe('QST004 - Unit Tests (FR-QST-004: Upload & xóa tài nguyên media)', (
     const dto = { publicId: 'itest/abc', resourceType: 'image' } as DeleteMediaDto;
 
     (cloudinary.uploader.destroy as jest.Mock).mockResolvedValueOnce({ result: 'ok' });
-    await expect(service.deleteMedia(dto)).resolves.toEqual({ data: { result: 'ok' } });
+    await expect(service.deleteMedia(dto, 'admin', true)).resolves.toEqual({ data: { result: 'ok' } });
     expect(cloudinary.uploader.destroy).toHaveBeenCalledWith('itest/abc', { resource_type: 'image' });
 
     (cloudinary.uploader.destroy as jest.Mock).mockResolvedValueOnce({ result: 'not_found' });
-    await expect(service.deleteMedia(dto)).rejects.toThrow(
+    await expect(service.deleteMedia(dto, 'admin', true)).rejects.toThrow(
       new BadRequestException('Lỗi khi xoá file: File không tồn tại'),
     );
 
@@ -223,15 +224,15 @@ describe('QST004 - Unit Tests (FR-QST-004: Upload & xóa tài nguyên media)', (
     (cloudinary.uploader.destroy as jest.Mock).mockClear();
     prisma.part.findMany.mockResolvedValue([{mediaUrls:[referenced]}]);
     prisma.questionGroup.findMany.mockResolvedValue([]);
-    await expect(controller.deleteMedia(dto)).rejects.toThrow('Không thể xóa tài nguyên đang được đề thi sử dụng');
+    await expect(controller.deleteMedia(dto, { accountId: 'admin', roleName: 'ADMIN' } as any)).rejects.toThrow('Không thể xóa tài nguyên đang được đề thi sử dụng');
     expect(cloudinary.uploader.destroy).not.toHaveBeenCalled();
     prisma.part.findMany.mockResolvedValue([{mediaUrls:[unrelated]}]);
     prisma.questionGroup.findMany.mockResolvedValue([{mediaUrls:[referenced]}]);
-    await expect(controller.deleteMedia(dto)).rejects.toThrow('Không thể xóa tài nguyên đang được đề thi sử dụng');
+    await expect(controller.deleteMedia(dto, { accountId: 'admin', roleName: 'ADMIN' } as any)).rejects.toThrow('Không thể xóa tài nguyên đang được đề thi sử dụng');
     expect(cloudinary.uploader.destroy).not.toHaveBeenCalled();
     prisma.questionGroup.findMany.mockResolvedValue([]);
     (cloudinary.uploader.destroy as jest.Mock).mockResolvedValueOnce({result:'ok'});
-    await expect(controller.deleteMedia(dto)).resolves.toEqual({data:{result:'ok'}});
+    await expect(controller.deleteMedia(dto, { accountId: 'admin', roleName: 'ADMIN' } as any)).resolves.toEqual({data:{result:'ok'}});
     expect(cloudinary.uploader.destroy).toHaveBeenCalledTimes(1);
   });
 
@@ -263,7 +264,7 @@ describe('QST004 - Unit Tests (FR-QST-004: Upload & xóa tài nguyên media)', (
     (cloudinary.uploader.destroy as jest.Mock).mockRejectedValue(new Error('ETIMEDOUT'));
 
     await expect(
-      service.deleteMedia({ publicId: 'itest/abc', resourceType: 'image' }),
+      service.deleteMedia({ publicId: 'itest/abc', resourceType: 'image' }, 'admin', true),
     ).rejects.toThrow(new BadRequestException('Lỗi khi xoá file: ETIMEDOUT'));
   });
 

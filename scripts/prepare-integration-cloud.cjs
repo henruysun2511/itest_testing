@@ -84,7 +84,8 @@ async function main(){
   if(body.success!==true||!Array.isArray(body.data?.parts)||!body.data.parts.length)throw Error('Actual Gemini response has no exam parts');
   fs.writeFileSync(path.join(dir,'parsed.json'),JSON.stringify(body.data,null,2),{mode:0o600});
   settings.EXM_PARSED_JSON='fixtures/integration/.local/parsed.json';
-  settings.EXM_PARSED_OBJECT_KEY=state.keys[0];saveSettings();
+  settings.EXM_PARSED_OBJECT_KEY=state.keys[0];
+  settings.EXM_SECURITY_DISPOSABLE_FILE_PATH=state.keys[0];saveSettings();
   console.log('Prepared actual Supabase signed URLs and real Gemini parse output. No provider error response has been fabricated.');
 }
 main().catch(e=>{console.error('Cloud fixture preparation failed: '+e.message);process.exitCode=2;});

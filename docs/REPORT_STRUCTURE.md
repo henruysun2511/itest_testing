@@ -190,35 +190,24 @@ Lưu ý: ca ST-MON003-01a có kết quả Failed đã trao đổi do không kíc
 
 ```text
 reports/security/
-├── runs/
-│   └── <run-id>/
-│       ├── jest-results.json
-│       ├── browser-results.json
-│       └── summary.json
-├── jest-results.json
-├── browser-results.json
-├── <module>/
-│   ├── jest-results.json
-│   ├── browser-results.json
-│   ├── zap-report.json
-│   ├── run-status.json
-│   ├── evidence/
-│   └── archive/
+├── runs/<run-id>/             # summary và kết quả Jest/Playwright theo từng lượt
+├── <module>/                  # report phân hệ, ZAP, evidence và archive khi chạy riêng
+├── jest-results.json          # bản mới nhất dùng cho dashboard
+├── browser-results.json       # bản mới nhất dùng cho dashboard
 ├── dashboard.html
-├── npm-audit-testing.json     # xuất thêm
-├── manual-evidence/
-└── security-summary.json      # tổng hợp
+└── manual-evidence/           # chỉ khi có bằng chứng thủ công
 ```
 
-Module report, ZAP và dashboard đã có script; browser JSON chỉ khi module có ca tương ứng. Extended runner có profile riêng. ZAP là nguồn cảnh báo cần xác minh; scan thiếu hoặc bị chặn không có nghĩa là không có lỗ hổng. Chỉ scan môi trường được phép, không công bố raw token hoặc dữ liệu nhạy cảm.
+Runner ghi `summary.json`, `jest-results.json` và `browser-results.json` theo run ID; hai JSON ở gốc là bản mới nhất cho dashboard, không tính là lượt chạy bổ sung. Report phân hệ có thể chứa `zap-report.json`, `run-status.json`, evidence và archive; browser JSON chỉ có khi phân hệ có ca browser. Bằng chứng thủ công và npm audit chỉ bổ sung khi thực sự thực hiện. Không cộng trùng các lượt chạy hoặc coi ca chưa chạy là pass.
+
+Extended runner để riêng rate-limit và HTTPS/ZAP; dùng lệnh tương ứng trong `TEST_RUN_COMMANDS.md` và ghi rõ kết quả các lượt riêng khi tổng hợp. Dashboard và summary của runner không tự gộp các lượt riêng đó. ZAP là nguồn cảnh báo cần xác minh; scan thiếu hoặc bị chặn không có nghĩa là không có lỗ hổng. Chỉ scan môi trường được phép, không công bố raw token hoặc dữ liệu nhạy cảm.
 
 ```powershell
-npm run test:security:all
+npm run test:security:extended
 npm run security:report -- ses
 npm run security:zap -- ses
 npm run security:dashboard
 Invoke-Item reports/security/dashboard.html
-npm audit --json | Out-File -Encoding utf8 reports/security/npm-audit-testing.json
 ```
 
 Thay ses bằng module phù hợp; xem điều kiện HTTPS, cloud, face, rate-limit trong handbook/catalog trước khi thực thi.

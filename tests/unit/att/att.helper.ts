@@ -131,7 +131,7 @@ export function createExamAttemptService(opts: { realDraftService?: boolean; red
   const log = logger();
   const examDraftService: any = opts.realDraftService
     ? new ExamDraftService(redisService as any, logger() as any)
-    : { saveDraft: jest.fn(), getDraftAnswersByKey: jest.fn(), deleteDraft: jest.fn() };
+    : { saveDraft: jest.fn(), getDraftAnswersByKey: jest.fn(), getCachedSubmission: jest.fn(), deleteDraft: jest.fn() };
 
   const service = new ExamAttemptService(
     examAttemptRepo as any,

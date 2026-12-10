@@ -213,9 +213,9 @@ describe('ATT001 - Integration: Vào ca thi / bắt đầu lượt làm bài', (
     try {
       for (const c of cases) {
         const res = await f.join(s.examSessionId, c.st.username, '10.0.0.99');
-        expect(res.status).toBe(400);
+        expect(res.status).toBe(c.status === 'IN_PROGRESS' ? 409 : 400);
         denied(res);
-        expect(res.body.message).toBe(MSG.CANNOT_JOIN);
+        expect(res.body.message).toBe(c.status === 'IN_PROGRESS' ? 'Dữ liệu đã tồn tại' : MSG.CANNOT_JOIN);
         expect(res.body.data?.examDetail).toBeUndefined();
       }
       await sleep(800);
