@@ -48,6 +48,24 @@ test('ST-ATT003-01 - Tự động lưu bản nháp khi chọn hoặc nhập đá
   expect(await ui.isChosen(2, 'C')).toBe(true);
   await page.getByRole('tab', { name: /TỰ LUẬN/ }).click();
   await expect(page.locator('textarea').first()).toHaveValue('Kiểm thử hộp đen là...');
+
+  await test.step('Lưu lỗi mạng một lần, không báo đã lưu trước khi retry thành công',async()=>{
+    const pattern='**/exam-attempts/draft';
+    let aborted=false;
+    const failOnce=async(route: import('@playwright/test').Route)=>{
+      if(route.request().method()==='POST'&&!aborted){aborted=true;await route.abort('failed');}
+      else await route.continue();
+    };
+    await page.route(pattern,failOnce);
+    try{
+      await page.locator('textarea').first().fill('Kiểm thử lại sau lỗi mạng');
+      await expect(ui.draftSaveStatus()).toHaveAttribute('data-draft-save-status','error',{timeout:15000});
+      expect(aborted).toBe(true);
+      expect((await readDraft(att,session.examSessionId,sv.studentId))[`qid:${q[9]}`]?.content).toBe('Kiểm thử hộp đen là...');
+      await ui.assertDraftSaved(30000);
+      await expect.poll(async()=>(await readDraft(att,session.examSessionId,sv.studentId))[`qid:${q[9]}`]?.content).toBe('Kiểm thử lại sau lỗi mạng');
+    }finally{await page.unroute(pattern,failOnce);}
+  });
 });
 
 test('ST-ATT003-02 - Bản nháp được ghi đè theo từng câu khi đổi đáp án', async ({ page, att }) => {
@@ -77,7 +95,9 @@ test('ST-ATT003-02 - Bản nháp được ghi đè theo từng câu khi đổi �
   await page.route(routePattern,holdFirst);
   try {
     await ui.choose(1, 'B');
-    await Promise.race([inFlight, new Promise<never>((_,reject)=>setTimeout(()=>reject(Error('No draft request started')),15000))]);
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+    try { await Promise.race([inFlight, new Promise<never>((_,reject)=>{timeout=setTimeout(()=>reject(Error('No draft request started')),15000);})]); }
+    finally { clearTimeout(timeout); }
     await expect(ui.draftSaveStatus()).toHaveAttribute('data-draft-save-status','saving');
     await ui.choose(1,'D');
     await expect(ui.draftSaveStatus()).toHaveAttribute('data-draft-save-status','saving');
