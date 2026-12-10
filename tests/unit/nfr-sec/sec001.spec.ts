@@ -1,3 +1,5 @@
+import { env } from 'config';
+import { AppConfig } from 'common/constants';
 import { BadRequestException, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { JwtAuthGuard } from 'modules/auth/guards/jwt-auth.guard';
@@ -122,12 +124,23 @@ describe('NFR-SEC / 001 — Kiểm thử đơn vị xác thực JWT, Google OAut
     const { service, authRepo } = createAuthService();
     const res = { clearCookie: jest.fn() } as any;
 
-    await service.logout('a1', 'rt-raw', res);
-    expect(authRepo.deleteTokenByAccountIdAndToken).toHaveBeenCalledWith('a1', hashToken('rt-raw'));
-    expect(res.clearCookie).toHaveBeenCalledWith(
-      'refreshToken',
-      expect.objectContaining({ httpOnly: true, sameSite: 'none', secure: expect.any(Boolean) })
-    );
+    const previousStage = env.PROJECT_STAGE;
+    try {
+      for (const stage of ['test', AppConfig.STAGES.PRODUCTION]) {
+        env.PROJECT_STAGE = stage;
+        res.clearCookie.mockClear();
+        await service.logout('a1', 'rt-raw', res);
+        expect(authRepo.deleteTokenByAccountIdAndToken).toHaveBeenCalledWith('a1', hashToken('rt-raw'));
+        expect(res.clearCookie).toHaveBeenCalledTimes(1);
+        expect(res.clearCookie).toHaveBeenCalledWith('refreshToken', expect.objectContaining({
+          httpOnly: true,
+          sameSite: stage === AppConfig.STAGES.PRODUCTION ? 'none' : 'lax',
+          secure: stage === AppConfig.STAGES.PRODUCTION,
+        }));
+      }
+    } finally {
+      env.PROJECT_STAGE = previousStage;
+    }
 
     authRepo.deleteTokenByAccountIdAndToken.mockClear();
     res.clearCookie.mockClear();
