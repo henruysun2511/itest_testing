@@ -89,7 +89,8 @@ describe('ROM / 002 — Kiểm thử đơn vị', () => {
     const draftKey = getCacheExamDraftKey(sessionId, studentId);
     expect(redis.hgetall).toHaveBeenCalledWith(draftKey);
     expect(answers.getAnswersByExamIds).toHaveBeenCalledWith(['exam-A']);
-    expect(finalize).toHaveBeenCalledWith({ examSessionId: sessionId, studentId, examId: 'exam-A', examAttemptId: 'att-1', answers: [{ questionId: 'q1', answer: 'A' }], questionAnswers: [], consumedTime: 1500 });
+    // Thu nhiều bài chạy trong một transaction chung (tham số thứ hai là transaction client)
+    expect(finalize).toHaveBeenCalledWith({ examSessionId: sessionId, studentId, examId: 'exam-A', examAttemptId: 'att-1', answers: [{ questionId: 'q1', answer: 'A' }], questionAnswers: [], consumedTime: 1500 }, expect.anything());
     expect(sse.notifyTeacherCollected).toHaveBeenCalledWith(sessionId, { studentId, status: 'COMPLETED', score, submitTime: expect.any(Date) });
     expect(redis.delete).toHaveBeenCalledWith(draftKey);
     expect(result).toEqual([{ studentId, examId: 'exam-A', score }]);
