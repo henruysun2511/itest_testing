@@ -70,8 +70,8 @@ test('all conditional cases remain gated by default; no performance or cloud sid
 });
 test('explicit performance permission never selects a batch',()=>{
  const c=H.select(P.cases,'nfr-perf')[0];
- assert.equal(X.caseBlockers(c,{PERF_ALLOW_LOAD:'YES'},{allowLoad:true,single:false}).length,1);
- assert.deepEqual(X.caseBlockers(c,{PERF_ALLOW_LOAD:'YES'},{allowLoad:true,single:true}),[]);
+ assert.equal(X.caseBlockers(c,{PERF_ALLOW_LOAD:'YES'},{allowLoad:true,single:false,backendEnv:{PROJECT_STAGE:'test'}}).length,1);
+ assert.deepEqual(X.caseBlockers(c,{PERF_ALLOW_LOAD:'YES'},{allowLoad:true,single:true,backendEnv:{PROJECT_STAGE:'test'}}),[]);
  const g=X.groupsFor([c])[0];
  assert.deepEqual(X.argvFor(g,'reports','perf',H.sourcePattern).argv,['scripts/performance/run.cjs','--case',c.sourceCaseId]);
 });
@@ -84,4 +84,15 @@ test('dashboard and CSV expose results by module without unsafe evidence links o
  assert.ok(H.csv(summary).includes("=\"")===false);
  assert.ok(H.csv(summary).includes("\"'=2+2\""));
  assert.ok(H.csv(summary).includes('Cần rà soát'));
+});
+
+test('performance and real-face profiles retain source permissions',()=>{
+ const performance=H.select(P.cases,'nfr-perf')[0];
+ assert.ok(X.caseBlockers(performance,{PERF_ALLOW_LOAD:'YES'},{allowLoad:true,single:true,backendEnv:{PROJECT_STAGE:'production'}}).some(x=>x.includes('PROJECT_STAGE=test')));
+ const g=X.groupsFor(H.select(P.cases,'att')).find(x=>x.profile==='real-face');
+ const e=X.childEnvironment(g,{},v=>({...v}));
+ assert.equal(e.ATT_REAL_FACE_INTEGRATION,'yes');
+ assert.equal(e.INTEGRATION_ALLOW_FACE_FIXTURES,'yes');
+ const standard=X.groupsFor(H.select(P.cases,'att')).find(x=>x.profile==='standard');
+ assert.equal(X.childEnvironment(standard,{ATT_REAL_FACE_INTEGRATION:'yes'},v=>({...v})).ATT_REAL_FACE_INTEGRATION,'no');
 });
