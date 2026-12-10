@@ -29,12 +29,12 @@ async function cleanup(){
   if(!fs.existsSync(stateFile)){console.log('No tracked cloud fixture');return;}
   const state=JSON.parse(fs.readFileSync(stateFile,'utf8'));
   const legacy=typeof state.prefix==='string'&&/^itest-integration-fixtures\/[0-9a-f-]{36}\/$/.test(state.prefix)&&Array.isArray(state.keys)&&state.keys.every(k=>typeof k==='string'&&k.startsWith(state.prefix)&&['small.pdf','long.pdf'].includes(k.slice(state.prefix.length)));
-  const current=state.version===2&&state.prefix==='exams/'&&Array.isArray(state.keys)&&state.keys.length<=2&&state.keys.every(k=>typeof k==='string'&&/^exams\/[0-9a-f-]{36}\.pdf$/i.test(k));
+  const current=state.version===2&&state.prefix==='exams/'&&Array.isArray(state.keys)&&state.keys.length<=3&&state.keys.every(k=>typeof k==='string'&&/^exams\/[0-9a-f-]{36}\.pdf$/i.test(k));
   if(state.bucket!==bucket||state.url!==be.SUPABASE_URL||(!legacy&&!current))
     throw Error('Refusing cleanup: fixture state does not match dedicated cloud configuration');
   if(state.keys.length){const {error}=await storage.remove(state.keys);if(error)throw Error('Could not remove tracked fixture objects');}
   fs.rmSync(stateFile,{force:true});
-  for(const k of ['EXM_LONG_PDF_URL','EXM_EXPIRED_PDF_URL','EXM_PARSED_JSON','EXM_CLOUD_VALID_PDF_URL','EXM_PARSED_OBJECT_KEY'])delete settings[k];
+  for(const k of ['EXM_LONG_PDF_URL','EXM_EXPIRED_PDF_URL','EXM_PARSED_JSON','EXM_CLOUD_VALID_PDF_URL','EXM_PARSED_OBJECT_KEY','EXM_AI_FAULT_URL','EXM_SECURITY_DISPOSABLE_FILE_PATH'])delete settings[k];
   saveSettings();
   console.log('Removed only recorded test cloud fixture objects.');
 }
@@ -53,9 +53,17 @@ async function main(){
     const {error}=await storage.upload(key,fs.readFileSync(path.join(dir,n)),{contentType:'application/pdf',upsert:false});
     if(error)throw Error('Test PDF upload failed; run tracked cleanup');
   }
+  // A truncated synthetic PDF produces an actual parser/provider error while
+  // keeping the input inside the allowlisted, dedicated test bucket.
+  const faultKey=state.prefix+randomUUID()+'.pdf';
+  state.keys.push(faultKey);save();
+  const faultBytes=Buffer.from('%PDF-1.4\n% Controlled truncated integration fault fixture\n', 'ascii');
+  const faultUpload=await storage.upload(faultKey,faultBytes,{contentType:'application/pdf',upsert:false});
+  if(faultUpload.error)throw Error('Test PDF fault fixture upload failed; run tracked cleanup');
   settings.EXM_LONG_PDF_URL=await signed(state.keys[1],3600);
   settings.EXM_CLOUD_VALID_PDF_URL=await signed(state.keys[0],3600);
   settings.EXM_EXPIRED_PDF_URL=await signed(state.keys[0],1);
+  settings.EXM_AI_FAULT_URL=await signed(faultKey,3600);
   await new Promise(r=>setTimeout(r,2500));
   const expired=await fetch(settings.EXM_EXPIRED_PDF_URL,{signal:AbortSignal.timeout(10000)});
   if(expired.ok)throw Error('Signed URL did not expire as expected');

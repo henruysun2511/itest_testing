@@ -61,7 +61,14 @@ class ExmHttpRequest implements PromiseLike<request.Response> {
   }
 
   private async execute(): Promise<request.Response> {
-    let req = makeRequest(this.method, this.route, await this.fixture.token(this.user));
+    const isGeminiParse = this.route.includes('/gemini/parse-exam');
+    let req = makeRequest(
+      this.method,
+      this.route,
+      await this.fixture.token(this.user),
+      isGeminiParse ? 180000 : 10000,
+      isGeminiParse ? 190000 : 15000,
+    );
     for (const operation of this.operations) req = operation(req);
     return req;
   }

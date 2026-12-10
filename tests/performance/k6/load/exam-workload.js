@@ -147,6 +147,9 @@ function submitAt(i,state){
 }
 export function oneSubmit(state){
   const i=exec.scenario.iterationInTest+(kind==='mixed'?200:0);
+  // Constant-arrival-rate can schedule one boundary iteration at t=duration.
+  // Do not index past the exact actor set when all expected submissions ran.
+  if(i>=actors.length)return;
   submitAt(i,state);
 }
 export function closeSession(state){

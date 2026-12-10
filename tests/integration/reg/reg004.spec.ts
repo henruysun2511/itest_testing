@@ -63,7 +63,9 @@ describe('REG004 - Integration: Quyền vào thi và giám sát', () => {
     }finally{await f.db.question.deleteMany({where:{questionId:{in:extraIds}}});}
   });
   it('IT-REG004-05: Quyền giám sát trước và sau phân công (FR-REG-003)', async () => {
-    const f = fixture();const set=await f.set(1);const s=await f.session(set.examSetId,undefined,{status:'IN_PROGRESS',date:new Date(Date.now()-300000)});const id=s.examSessionId;
+    // Keep this assignment outside seeded/current sessions; the Backend correctly
+    // rejects an invigilator who already has an overlapping assignment.
+    const f = fixture();const set=await f.set(1);const s=await f.session(set.examSetId,undefined,{status:'IN_PROGRESS',date:new Date(Date.UTC(2001,0,1))});const id=s.examSessionId;
     await f.register(id,0);const a=await f.attempt(id,0,set.exams[0].examId);
     const route='/exam-attempts/exam-sessions/'+id;const user=SEED_ACCOUNTS.TEACHER_2;
     const before=await (await f.http('get',route,user)).req.query({page:1,limit:10});
