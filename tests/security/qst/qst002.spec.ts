@@ -127,6 +127,7 @@ describe("QST002 - Security: exam creation, review, and mass assignment", () => 
       // Check denial and then prove that legitimate teacher creation still works.
       expect(res.status).toBe(400);
       expect(res.body?.success).toBe(false);
+      if (created) f.examIds.push(created.examId);
       expect(created).toBeNull();
       const clean = createExamBody(set.examSetId, `${f.namespace}-mass-valid`, 1);
       const positive = await f.http('post', examApi, SEED_ACCOUNTS.TEACHER_1).send(clean);
@@ -135,15 +136,7 @@ describe("QST002 - Security: exam creation, review, and mass assignment", () => 
       f.examIds.push(valid.examId);
       expect(valid).toMatchObject({status:'PENDING',deletedAt:null});
       expect(valid.createdBy).toBe((await f.db.account.findUniqueOrThrow({where:{username:SEED_ACCOUNTS.TEACHER_1}})).accountId);
-      if (created) {
-        f.examIds.push(created.examId);
-        expect(created).toMatchObject({
-          status: "PENDING",
-          createdBy: expect.not.stringMatching(/^$/),
-          deletedAt: null,
-        });
-        expect(created.createdBy).not.toBe(f.adminId);
-      }
+
     } finally {
       log.save();
     }
