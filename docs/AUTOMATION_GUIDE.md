@@ -12,8 +12,8 @@ From the dedicated Testing checkout (PowerShell):
 
 ```powershell
 git fetch origin
-git switch feat/automation-core-acc
-git pull origin feat/automation-core-acc
+git switch main
+git pull --ff-only origin main
 npm ci
 npm run test:automation:check
 npm run test:automation -- all --list
@@ -29,7 +29,7 @@ npm run automation:report -- all
 start reports/automation/all/dashboard.html
 ```
 
-After review/merge use main instead. Full/critical/regression selection includes conditional cases; they are reported BLOCKED unless all explicit permissions and prerequisites are satisfied. Performance always requires a single AT ID and must never run as an unattended batch. Do not execute against production. Standard readiness verifies local PostgreSQL 5433/itest_test, Redis 6380, BE 3000/api/v1, and Chromium/FE 3001 where needed. Verify the actual running service configuration matches its checkout; preflight is not proof of that configuration.
+For the latest synchronization and targeted retest commands see [AUTOMATION_SYNC_2026-12-10.md](AUTOMATION_SYNC_2026-12-10.md). Full/critical/regression selection includes conditional cases; they are reported BLOCKED unless all explicit permissions and prerequisites are satisfied. Performance always requires a single AT ID and must never run as an unattended batch. Do not execute against production. Standard readiness verifies local PostgreSQL 5433/itest_test, Redis 6380, BE 3000/api/v1, and Chromium/FE 3001 where needed. Verify the actual running service configuration matches its checkout; preflight is not proof of that configuration.
 
 ## Special execution profiles
 
@@ -50,7 +50,7 @@ Set environment variables only after verifying the designated test resource and 
 | AT-SEC002-03 | --allow-security | AUTOMATION_ALLOW_SECURITY=yes; AUTOMATION_RATE_LIMIT_READY=yes; isolated cleared counters; select this case alone; no preflight login |
 | AT-SEC003-01, AT-SEC004-01 | --allow-security | AUTOMATION_ALLOW_SECURITY=yes; SECURITY_HTTPS_SCAN=yes; SECURITY_HTTPS_FE_URL and SECURITY_HTTPS_API_URL are local HTTPS proxies; NODE_EXTRA_CA_CERTS test CA; Docker ZAP; one case at a time |
 | AT-SEC004-04 | --allow-security | AUTOMATION_ALLOW_SECURITY=yes; SECURITY_EXAM_DETAIL_PATH_TEMPLATE actual local parsed-exam UI |
-| All 12 AT-PERF IDs | --allow-load | PERF_ALLOW_LOAD=YES; select exactly one AT ID; dedicated local performance environment and required seed/workload profile |
+| All 12 AT-PERF IDs | --allow-load | PERF_ALLOW_LOAD=YES; select exactly one AT ID; dedicated local performance environment, Backend PROJECT_STAGE=test, and required seed/workload profile |
 
 The profile checks read sibling itest_be/.env without logging values. For Docker deployments confirm the running container actually uses matching isolated values. Missing profiles or configuration are BLOCKED; a failed assertion is not changed to pass. The default runner cleans opt-in flags before launching standard groups.
 
