@@ -48,9 +48,11 @@ export async function observeRealFocus(student: Page, other: Page, kind: 'WINDOW
   // Playwright enables per-page focus emulation by default, which can keep
   // background tabs visible/focused. Disable it only for this real-focus step.
   const cdp = await student.context().newCDPSession(student);
+  const otherCdp = await other.context().newCDPSession(other);
   try {
     await student.bringToFront();
     await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: false });
+    await otherCdp.send('Emulation.setFocusEmulationEnabled', { enabled: false });
     await expect.poll(() => student.evaluate(() => ({ visible: document.visibilityState, focused: document.hasFocus() })))
       .toEqual({ visible: 'visible', focused: true });
     const start = Date.now();
@@ -75,19 +77,32 @@ export async function observeRealFocus(student: Page, other: Page, kind: 'WINDOW
     });
     try {
       console.log(`[focus] Activating other ${kind === 'TAB_SWITCHING' ? 'tab' : 'window'} for ${kind}. If OS activation is blocked, switch manually now.`);
-      await other.bringToFront();
-      await other.mouse.click(100, 100);
+      await otherCdp.send('Page.bringToFront');
+      // Avoid clicking inside the target or polling through the test runner's
+      // locator actions; inspect the native event history directly.
+      if (kind === 'WINDOW_BLUR') await other.mouse.click(100, 100);
       await expect.poll(() => student.evaluate(focusKind => {
         const events: string[] = (window as any).__itestRealFocus.events;
         return focusKind === 'TAB_SWITCHING'
-          ? events.includes('hidden') && document.visibilityState === 'hidden'
+          ? events.includes('hidden')
           : events.includes('blur') && !document.hasFocus();
       }, kind), { timeout: 60000, message: 'Expected trusted native Chromium focus/visibility event; use an unlocked headed desktop' }).toBe(true);
       await new Promise(r => setTimeout(r, 3000));
+      if (kind === 'TAB_SWITCHING') {
+        expect(await student.evaluate(() => document.visibilityState)).toBe('hidden');
+      }
       const response = await responsePromise;
       expect(response.ok()).toBe(true);
       expect((await response.json()).success).toBe(true);
       return start;
+    } catch (error) {
+      console.log('[focus diagnostic]', JSON.stringify(await student.evaluate(() => ({
+        events: (window as any).__itestRealFocus?.events,
+        visibility: document.visibilityState,
+        focused: document.hasFocus(),
+        fullscreen: Boolean(document.fullscreenElement),
+      })).catch(() => null)));
+      throw error;
     } finally {
       await student.bringToFront();
       await student.evaluate(() => {
@@ -97,8 +112,12 @@ export async function observeRealFocus(student: Page, other: Page, kind: 'WINDOW
       });
     }
   } finally {
-    try { await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: true }); }
-    finally { await cdp.detach(); }
+    try {
+      await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: true });
+      await otherCdp.send('Emulation.setFocusEmulationEnabled', { enabled: true });
+    } finally {
+      await Promise.allSettled([cdp.detach(), otherCdp.detach()]);
+    }
   }
 }
 
