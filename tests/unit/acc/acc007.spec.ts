@@ -4,7 +4,7 @@ jest.mock('shared/utils', () => ({
   hashPassword: jest.fn().mockResolvedValue('$2b$10$hashed'),
 }));
 
-import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { AccountService } from 'modules/account/services/account.service';
@@ -206,9 +206,11 @@ describe('ACC / 007 — Kiểm thử đơn vị tạo tài khoản hàng loạt 
     );
 
     examSessionTeacherService.validateNotFinishedInvigilatorAssignment.mockRejectedValueOnce(
-      new BadRequestException('Giám thị không thuộc ca thi này')
+      new ForbiddenException('Giám thị không thuộc ca thi này')
     );
-    await expect(service.createByLocal(teacher, dto, 'es-01')).rejects.toThrow('Giám thị không thuộc ca thi này');
+    const unassigned = service.createByLocal(teacher, dto, 'es-01');
+    await expect(unassigned).rejects.toThrow(ForbiddenException);
+    await expect(unassigned).rejects.toMatchObject({ status: 403, message: 'Giám thị không thuộc ca thi này' });
 
     examSessionTeacherService.validateNotFinishedInvigilatorAssignment.mockRejectedValueOnce(
       new BadRequestException('Yêu cầu không hợp lệ hoặc không được phép truy cập')
@@ -218,8 +220,9 @@ describe('ACC / 007 — Kiểm thử đơn vị tạo tài khoản hàng loạt 
     );
 
     const student = { accountId: 'acc-sv01', roleName: 'STUDENT' } as any;
-    const res = await service.createByLocal(student, dto, 'es-01');
-    expect(res).toBeUndefined();
+    const denied = service.createByLocal(student, dto, 'es-01');
+    await expect(denied).rejects.toThrow(ForbiddenException);
+    await expect(denied).rejects.toMatchObject({ status: 403, message: 'Không có quyền tạo tài khoản' });
     expect(prisma.$transaction).not.toHaveBeenCalled();
   });
 });
