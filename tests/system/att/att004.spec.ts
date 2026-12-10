@@ -14,6 +14,10 @@ test('ST-ATT004-01 - Tải lại trang giữa chừng khôi phục đáp án và
   const labels = ['A', 'B', 'C', 'D', 'A'];
   for (const [i, label] of labels.entries()) await ui.choose(i + 1, label);
 
+  // Verify the acknowledged save before reload, then clear the local answer cache
+  // so recovery is independently verified from the backend/Redis draft.
+  await ui.assertDraftSaved();
+  await page.evaluate(id => localStorage.removeItem('exam_progress_'+id),session.examSessionId);
   const leftBefore = await ui.remainingSeconds();
   expect(Math.abs(leftBefore - 40 * 60)).toBeLessThanOrEqual(30);
   const t0 = Date.now();
