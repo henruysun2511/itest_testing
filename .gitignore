@@ -35,7 +35,7 @@ fixtures/performance/.local/
 
 # Generated Integration fixtures, embeddings and signed URL settings
 fixtures/integration/.local/
-
 # Private local biometric archive and environment backups
 /itest_face_fixtures.zip
 .env.test.*
+fixtures/security-https/.local/

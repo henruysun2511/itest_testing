@@ -1,7 +1,12 @@
 import type request from 'supertest';
 export function ok(res: request.Response) {
+  const detail = [res.body?.message, res.body?.error, res.body?.statusCode]
+    .filter((value) => typeof value === 'string' || typeof value === 'number')
+    .join(' | ');
   expect(res.status).toBeGreaterThanOrEqual(200);
-  expect(res.status).toBeLessThan(300);
+  if (res.status >= 300) {
+    throw new Error(detail ? `Unexpected HTTP ${res.status}: ${detail}` : `Unexpected HTTP ${res.status}`);
+  }
   expect(res.body.success).toBe(true);
   return res.body.data;
 }

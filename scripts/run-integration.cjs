@@ -135,6 +135,16 @@ function checks(j, env, be, group) {
   if (j.external) need(yes(env,'INTEGRATION_ALLOW_EXTERNAL'),'Set INTEGRATION_ALLOW_EXTERNAL=yes only after verifying dedicated cloud credentials/resources.');
   // BR-REG-004-04 was confirmed by the project requester; the business job opts in automatically.
   for (const key of j.required || []) need(Boolean(env[key]),'Missing '+key);
+  if(j.name==='gemini-long'&&env.EXM_LONG_PDF_URL){
+    try{
+      const url=new URL(env.EXM_LONG_PDF_URL),storage=new URL(be.SUPABASE_URL||'');
+      const prefix='/storage/v1/object/sign/'+encodeURIComponent(be.SUPABASE_STORAGE_BUCKET_EXAM||'')+'/exams/';
+      const key=url.pathname.slice(prefix.length);
+      need(['http:','https:'].includes(url.protocol)&&url.origin===storage.origin&&!url.username&&!url.password&&!url.hash&&
+        url.pathname.startsWith(prefix)&&/^[0-9a-f-]{36}\.pdf$/i.test(key)&&Boolean(url.searchParams.get('token')),
+        'EXM_LONG_PDF_URL must be a signed URL for the dedicated Backend exam bucket at exams/<uuid>.pdf; regenerate it with integration:fixtures:cloud');
+    }catch{need(false,'EXM_LONG_PDF_URL is not a valid signed URL for the configured Backend exam bucket');}
+  }
   for (const key of j.evidence && yes(env,'INTEGRATION_GENERATE_K6_EVIDENCE') ? [] : j.files || []) need(fileExists(env[key]),'Missing/unreadable file '+key);
   if(j.evidence&&yes(env,'INTEGRATION_GENERATE_K6_EVIDENCE')) {
     need(env.PERF_ALLOW_LOAD==='YES','Set PERF_ALLOW_LOAD=YES only for dedicated test workloads');

@@ -36,6 +36,7 @@
     "test:security:all": "node scripts/run-security.cjs",
     "test:security:sync": "node scripts/check-security-sync.cjs",
     "test:security:browser": "playwright test --config config/playwright/security.config.ts",
+    "test:security:https": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-security-https.ps1",
     "test:security": "jest --config config/jest/jest.security.config.ts",
     "test:system": "playwright test --config config/playwright/playwright.config.ts",
     "test:system:all": "node scripts/run-system-extended.cjs all",

@@ -7,9 +7,7 @@ export async function selectAntOption(page: Page, label: string | RegExp) {
   const options = dropdown.locator('.ant-select-item-option:not(.ant-select-item-option-disabled):visible');
   const target = options.filter({has: page.getByText(label, {exact: typeof label === 'string'})});
   await expect(target, 'Expected one visible dropdown option: ' + label).toHaveCount(1, {timeout: 20000});
-  await target.scrollIntoViewIfNeeded();
-  // Ant Design virtualizes its menu; a normal actionability click can lose the
-  // option while the list updates its active item. Click the verified visible
-  // option directly so React handles the same click event without a stale hit test.
-  await target.evaluate((option) => (option as HTMLElement).click());
+  // Ant Design can replace a virtual option between the count check and action.
+  // Locator.click re-resolves it and waits for the refreshed option to stabilize.
+  await target.click({ timeout: 10000 });
 }

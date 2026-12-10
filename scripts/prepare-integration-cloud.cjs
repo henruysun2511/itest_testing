@@ -67,7 +67,11 @@ async function main(){
   const loginBody=await login.json(),token=loginBody.data?.accessToken??loginBody.accessToken;
   if(!token)throw Error('Test Backend did not issue access token');
   const response=await fetch(api+'/gemini/parse-exam',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({signedUrl:settings.EXM_CLOUD_VALID_PDF_URL}),redirect:'error',signal:AbortSignal.timeout(120000)});
-  if(!response.ok)throw Error('Actual Gemini parse failed HTTP '+response.status+'; signed test URLs retained for diagnosis');
+  if(!response.ok){
+    const failure=await response.json().catch(()=>({}));
+    const reason=String(failure.message||failure.error||'').replace(/https?:\/\/\S+/g,'[redacted-url]').slice(0,240);
+    throw Error('Actual Gemini parse failed HTTP '+response.status+(reason?': '+reason:'')+'; signed test URLs retained for diagnosis');
+  }
   const body=await response.json();
   if(body.success!==true||!Array.isArray(body.data?.parts)||!body.data.parts.length)throw Error('Actual Gemini response has no exam parts');
   fs.writeFileSync(path.join(dir,'parsed.json'),JSON.stringify(body.data,null,2),{mode:0o600});

@@ -69,3 +69,11 @@ test('new real face and PDF jobs remain disabled by default and require explicit
  assert.equal(childEnv({},f).ATT_REAL_FACE_INTEGRATION,'yes');
  assert.equal(childEnv({},s).SEC_STORAGE_INTEGRATION,'yes');
 });
+test('long Gemini PDF fixture must match the Backend signed exam-bucket allowlist',()=>{
+ const j=selected('gemini','gemini-long')[0];
+ const be={SUPABASE_URL:'https://project.supabase.co',SUPABASE_STORAGE_BUCKET_EXAM:'exam-test'};
+ const good={INTEGRATION_ALLOW_EXTERNAL:'yes',EXM_LONG_PDF_URL:'https://project.supabase.co/storage/v1/object/sign/exam-test/exams/123e4567-e89b-12d3-a456-426614174000.pdf?token=opaque'};
+ assert.equal(checks(j,good,be,'gemini').length,0);
+ const stale={...good,EXM_LONG_PDF_URL:'https://project.supabase.co/storage/v1/object/sign/exam-test/itest-integration-fixtures/123e4567-e89b-12d3-a456-426614174000/long.pdf?token=opaque'};
+ assert.ok(checks(j,stale,be,'gemini').some(x=>x.includes('regenerate it with integration:fixtures:cloud')));
+});
