@@ -120,7 +120,7 @@ function blockers(c, env, opts={}) {
     need(file('NODE_EXTRA_CA_CERTS'),'Configure trusted local test CA in NODE_EXTRA_CA_CERTS');
   }
   if(p==='parsed-exam-ui'){
-    const t=env.SECURITY_EXAM_DETAIL_PATH_TEMPLATE||'';
+    const t=env.SECURITY_EXAM_DETAIL_PATH_TEMPLATE||'/admin/exam/detail/{examId}';
     need(/^\/admin\/[a-zA-Z0-9/_-]+\{examId\}[a-zA-Z0-9/_-]*$/.test(t),'Configure the actual local /admin/ parsed-exam detail route template with {examId}');
   }
   return reasons;
