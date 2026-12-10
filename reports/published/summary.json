@@ -1,0 +1,701 @@
+{
+  "generatedAt": "2026-12-10T19:12:21.796Z",
+  "description": "Sanitized local snapshot; individual runs and evidence are not included.",
+  "unit": {
+    "generatedAt": "2026-12-10T15:54:19.006Z",
+    "total": {
+      "module": "all",
+      "status": "PASSED",
+      "total": 374,
+      "passed": 374,
+      "failed": 0,
+      "skipped": 0,
+      "coverage": {
+        "statements": 98.94,
+        "branches": 85,
+        "functions": 96.42,
+        "lines": 98.71
+      }
+    },
+    "modules": [
+      {
+        "module": "acc",
+        "status": "PASSED",
+        "total": 58,
+        "passed": 58,
+        "failed": 0,
+        "skipped": 0,
+        "coverage": {
+          "statements": 50,
+          "branches": 100,
+          "functions": 0,
+          "lines": 50
+        }
+      },
+      {
+        "module": "qst",
+        "status": "PASSED",
+        "total": 30,
+        "passed": 30,
+        "failed": 0,
+        "skipped": 0,
+        "coverage": {
+          "statements": 50,
+          "branches": 100,
+          "functions": 0,
+          "lines": 50
+        }
+      },
+      {
+        "module": "exm",
+        "status": "PASSED",
+        "total": 29,
+        "passed": 29,
+        "failed": 0,
+        "skipped": 0,
+        "coverage": {
+          "statements": 50,
+          "branches": 100,
+          "functions": 0,
+          "lines": 50
+        }
+      },
+      {
+        "module": "ses",
+        "status": "PASSED",
+        "total": 35,
+        "passed": 35,
+        "failed": 0,
+        "skipped": 0,
+        "coverage": {
+          "statements": 50,
+          "branches": 100,
+          "functions": 0,
+          "lines": 50
+        }
+      },
+      {
+        "module": "reg",
+        "status": "PASSED",
+        "total": 27,
+        "passed": 27,
+        "failed": 0,
+        "skipped": 0,
+        "coverage": {
+          "statements": 50,
+          "branches": 100,
+          "functions": 0,
+          "lines": 50
+        }
+      },
+      {
+        "module": "rom",
+        "status": "PASSED",
+        "total": 27,
+        "passed": 27,
+        "failed": 0,
+        "skipped": 0,
+        "coverage": {
+          "statements": 50,
+          "branches": 100,
+          "functions": 0,
+          "lines": 50
+        }
+      },
+      {
+        "module": "att",
+        "status": "PASSED",
+        "total": 65,
+        "passed": 65,
+        "failed": 0,
+        "skipped": 0,
+        "coverage": {
+          "statements": 98.43,
+          "branches": 80,
+          "functions": 95,
+          "lines": 98.11
+        }
+      },
+      {
+        "module": "mon",
+        "status": "PASSED",
+        "total": 40,
+        "passed": 40,
+        "failed": 0,
+        "skipped": 0,
+        "coverage": {
+          "statements": 51.56,
+          "branches": 13.33,
+          "functions": 15,
+          "lines": 52.83
+        }
+      },
+      {
+        "module": "res",
+        "status": "PASSED",
+        "total": 32,
+        "passed": 32,
+        "failed": 0,
+        "skipped": 0,
+        "coverage": {
+          "statements": 96.96,
+          "branches": 100,
+          "functions": 88.88,
+          "lines": 96.29
+        }
+      },
+      {
+        "module": "nfr-sec",
+        "status": "PASSED",
+        "total": 27,
+        "passed": 27,
+        "failed": 0,
+        "skipped": 0,
+        "coverage": {
+          "statements": 50,
+          "branches": 100,
+          "functions": 0,
+          "lines": 50
+        }
+      },
+      {
+        "module": "nfr-perf",
+        "status": "PASSED",
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "coverage": {
+          "statements": 51.56,
+          "branches": 13.33,
+          "functions": 15,
+          "lines": 52.83
+        }
+      }
+    ],
+    "coverageScope": "Jest collected files only; backend coverage is not established."
+  },
+  "integration": {
+    "generatedAt": "2026-12-10T18:49:20.561Z",
+    "default": [
+      {
+        "status": "PASSED",
+        "passed": 200,
+        "failed": 0,
+        "skipped": 52
+      }
+    ],
+    "jobs": [
+      {
+        "name": "postgres",
+        "status": "PASSED",
+        "ids": [
+          "IT-ACC001-05",
+          "IT-ACC002-05",
+          "IT-ACC005-05",
+          "IT-ACC006-05",
+          "IT-ACC008-05",
+          "IT-SES002-05",
+          "IT-SES003-05",
+          "IT-QST001-05",
+          "IT-QST002-05",
+          "IT-QST003-05",
+          "IT-EXM001-05"
+        ],
+        "runComplete": false
+      },
+      {
+        "name": "redis",
+        "status": "PASSED",
+        "ids": [
+          "IT-ATT003-04",
+          "IT-ATT007-05",
+          "IT-MON002-03"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "redis-draft-log",
+        "status": "PASSED",
+        "ids": [
+          "IT-ATT004-04"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "redis-room",
+        "status": "PASSED",
+        "ids": [
+          "IT-ROM003-06"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "transaction",
+        "status": "PASSED",
+        "ids": [
+          "IT-ROM002-05",
+          "IT-RES001-05",
+          "IT-RES003-04"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "face-att-join",
+        "status": "PASSED",
+        "ids": [
+          "IT-ATT001-03"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "storage-security-pdf",
+        "status": "PASSED",
+        "ids": [
+          "IT-SEC005-01"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "face-join",
+        "status": "PASSED",
+        "ids": [
+          "IT-SES003-01"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "face-mismatch",
+        "status": "PASSED",
+        "ids": [
+          "IT-MON002-02"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "face-retention",
+        "status": "PASSED",
+        "ids": [
+          "IT-SEC007-01"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "face-ai-500",
+        "status": "BLOCKED",
+        "ids": [
+          "IT-ROM001-04"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "storage-pdf",
+        "status": "PASSED",
+        "ids": [
+          "IT-EXM002-02"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "storage-validation",
+        "status": "PASSED",
+        "ids": [
+          "IT-EXM002-03"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "storage-expiry",
+        "status": "BLOCKED",
+        "ids": [
+          "IT-EXM002-04"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "storage-missing",
+        "status": "PASSED",
+        "ids": [
+          "IT-EXM002-05"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "gemini-small",
+        "status": "PASSED",
+        "ids": [
+          "IT-EXM004-01"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "gemini-long",
+        "status": "PASSED",
+        "ids": [
+          "IT-EXM004-02"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "gemini-expired",
+        "status": "PASSED",
+        "ids": [
+          "IT-EXM004-03"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "gemini-fault",
+        "status": "PASSED",
+        "ids": [
+          "IT-EXM004-04"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "gemini-save",
+        "status": "PASSED",
+        "ids": [
+          "IT-EXM004-05"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "cloudinary",
+        "status": "PASSED",
+        "ids": [
+          "IT-QST004-01",
+          "IT-QST004-03"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "cloudinary-fault",
+        "status": "PASSED",
+        "ids": [
+          "IT-QST004-05",
+          "IT-QST004-06"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "load-room",
+        "status": "PASSED",
+        "ids": [
+          "IT-ROM003-05"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "load-bulk",
+        "status": "PASSED",
+        "ids": [
+          "IT-PERF001-02"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "load-close",
+        "status": "PASSED",
+        "ids": [
+          "IT-PERF004-02"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "evidence-draft",
+        "status": "PASSED",
+        "ids": [
+          "IT-PERF002-02"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "evidence-submit",
+        "status": "PASSED",
+        "ids": [
+          "IT-PERF004-01"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "oauth",
+        "status": "PASSED",
+        "ids": [
+          "IT-ACC001-02",
+          "IT-ACC004-01",
+          "IT-ACC004-02",
+          "IT-ACC004-03"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "count-failure",
+        "status": "PASSED",
+        "ids": [
+          "IT-RES004-04"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "sse-browser",
+        "status": "PASSED",
+        "ids": [
+          "IT-MON001-04",
+          "IT-MON001-05"
+        ],
+        "runComplete": true
+      },
+      {
+        "name": "registered-only",
+        "status": "PASSED",
+        "ids": [
+          "IT-REG004-02"
+        ],
+        "runComplete": true
+      }
+    ],
+    "manual": "NOT_ASSESSED"
+  },
+  "system": {
+    "generatedAt": "2026-12-10T18:49:35.949Z",
+    "status": "FAILED",
+    "main": [
+      {
+        "name": "browser-default",
+        "status": "PASSED",
+        "passed": 36,
+        "failed": 0,
+        "skipped": 5
+      },
+      {
+        "name": "api-default",
+        "status": "PASSED",
+        "passed": 2,
+        "failed": 0,
+        "skipped": 1
+      },
+      {
+        "name": "focus",
+        "status": "FAILED",
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0
+      },
+      {
+        "name": "browser-external",
+        "status": "FAILED",
+        "passed": 2,
+        "failed": 1,
+        "skipped": 0
+      },
+      {
+        "name": "api-storage",
+        "status": "PASSED",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      }
+    ],
+    "retests": [
+      {
+        "status": "FAILED",
+        "results": [
+          {
+            "name": "focus",
+            "status": "FAILED",
+            "passed": 1,
+            "failed": 1
+          }
+        ]
+      },
+      {
+        "status": "PASSED",
+        "results": [
+          {
+            "name": "browser-external",
+            "status": "PASSED",
+            "passed": 3,
+            "failed": 0
+          },
+          {
+            "name": "api-storage",
+            "status": "PASSED",
+            "passed": 1,
+            "failed": 0
+          }
+        ]
+      }
+    ],
+    "manual": "NOT_ASSESSED"
+  },
+  "security": {
+    "profile": "extended",
+    "status": "BLOCKED",
+    "counts": {
+      "passed": 48,
+      "failed": 0,
+      "blocked": 3
+    },
+    "deferred": [
+      "SEC-SEC002-05",
+      "SEC-SEC003-03",
+      "SEC-SEC004-07"
+    ],
+    "zap": [
+      {
+        "module": "acc",
+        "status": "COMPLETED",
+        "endedAt": "2026-12-10T19:04:06.777Z",
+        "counts": {
+          "High": 0,
+          "Medium": 0,
+          "Low": 3,
+          "Informational": 0,
+          "Unknown": 0
+        }
+      },
+      {
+        "module": "qst",
+        "status": "COMPLETED",
+        "endedAt": "2026-12-10T19:04:54.995Z",
+        "counts": {
+          "High": 0,
+          "Medium": 0,
+          "Low": 1,
+          "Informational": 0,
+          "Unknown": 0
+        }
+      },
+      {
+        "module": "exm",
+        "status": "COMPLETED",
+        "endedAt": "2026-12-10T19:05:19.755Z",
+        "counts": {
+          "High": 0,
+          "Medium": 0,
+          "Low": 2,
+          "Informational": 0,
+          "Unknown": 0
+        }
+      },
+      {
+        "module": "ses",
+        "status": "COMPLETED",
+        "endedAt": "2026-12-10T19:05:44.117Z",
+        "counts": {
+          "High": 0,
+          "Medium": 0,
+          "Low": 4,
+          "Informational": 0,
+          "Unknown": 0
+        }
+      },
+      {
+        "module": "reg",
+        "status": "COMPLETED",
+        "endedAt": "2026-12-10T19:06:07.572Z",
+        "counts": {
+          "High": 0,
+          "Medium": 0,
+          "Low": 2,
+          "Informational": 0,
+          "Unknown": 0
+        }
+      },
+      {
+        "module": "rom",
+        "status": "COMPLETED",
+        "endedAt": "2026-12-10T19:06:35.343Z",
+        "counts": {
+          "High": 0,
+          "Medium": 0,
+          "Low": 1,
+          "Informational": 0,
+          "Unknown": 0
+        }
+      },
+      {
+        "module": "att",
+        "status": "COMPLETED",
+        "endedAt": "2026-12-10T19:06:59.635Z",
+        "counts": {
+          "High": 0,
+          "Medium": 0,
+          "Low": 1,
+          "Informational": 0,
+          "Unknown": 0
+        }
+      },
+      {
+        "module": "mon",
+        "status": "COMPLETED",
+        "endedAt": "2026-12-10T19:07:22.885Z",
+        "counts": {
+          "High": 0,
+          "Medium": 0,
+          "Low": 3,
+          "Informational": 0,
+          "Unknown": 0
+        }
+      },
+      {
+        "module": "res",
+        "status": "COMPLETED",
+        "endedAt": "2026-12-10T19:07:50.246Z",
+        "counts": {
+          "High": 0,
+          "Medium": 0,
+          "Low": 4,
+          "Informational": 0,
+          "Unknown": 0
+        }
+      },
+      {
+        "module": "nfr-sec",
+        "status": "COMPLETED",
+        "endedAt": "2026-12-10T19:08:14.924Z",
+        "counts": {
+          "High": 0,
+          "Medium": 0,
+          "Low": 3,
+          "Informational": 0,
+          "Unknown": 0
+        }
+      }
+    ],
+    "zapScope": "Passive unauthenticated GET to selected local API routes; alerts require review."
+  },
+  "automation": {
+    "status": "BLOCKED",
+    "counts": {
+      "PASSED": 72,
+      "FAILED": 0,
+      "BLOCKED": 28,
+      "SKIPPED": 0,
+      "ERROR": 0
+    },
+    "note": "Latest all-scope report; excludes independent retests."
+  },
+  "performance": {
+    "registered": 28,
+    "observed": [
+      {
+        "id": "PT-PERF002-06",
+        "latestRun": "2026-12-10T16-56-15-716Z-PT-PERF002-06",
+        "review": "REVIEW_REQUIRED"
+      },
+      {
+        "id": "PT-PERF004-02",
+        "latestRun": "2026-12-10T17-10-12-086Z-PT-PERF004-02",
+        "review": "REVIEW_REQUIRED"
+      }
+    ],
+    "note": "Run directory inventory only; completeness, thresholds and topology require review."
+  },
+  "notes": [
+    "Raw reports, screenshots, traces, credentials and biometric fixtures are excluded.",
+    "Retests and default suites may overlap; do not add their counts.",
+    "Unassessed manual cases are not passes."
+  ]
+}

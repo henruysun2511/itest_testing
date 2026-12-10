@@ -17,6 +17,10 @@ coverage/
 reports/**/*
 !reports/**/
 !reports/**/.gitkeep
+!reports/published/
+!reports/published/*.json
+!reports/published/*.html
+!reports/published/*.md
 
 *.log
 .DS_Store
