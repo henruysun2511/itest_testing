@@ -79,7 +79,7 @@ describe('ROM / 002 — Kiểm thử đơn vị', () => {
   });
 
   it('UT-ROM002-05: thu bài đang tạm dừng, phát kết quả và xóa bài nháp', async () => {
-    const { service, repo, registrations, redis, sse, answers } = setup();
+    const { service, repo, registrations, redis, sse, answers, tx } = setup();
     const score = { totalScore: 1 };
     const finalize = jest.spyOn(service, 'finalizeExamAttemptSubmission').mockResolvedValue(score as any);
     registrations.findManyByExamSessionIdAndStudentCodes.mockResolvedValue([{ studentCode }]);
@@ -89,7 +89,7 @@ describe('ROM / 002 — Kiểm thử đơn vị', () => {
     const draftKey = getCacheExamDraftKey(sessionId, studentId);
     expect(redis.hgetall).toHaveBeenCalledWith(draftKey);
     expect(answers.getAnswersByExamIds).toHaveBeenCalledWith(['exam-A']);
-    expect(finalize).toHaveBeenCalledWith({ examSessionId: sessionId, studentId, examId: 'exam-A', examAttemptId: 'att-1', answers: [{ questionId: 'q1', answer: 'A' }], questionAnswers: [], consumedTime: 1500 });
+    expect(finalize).toHaveBeenCalledWith({ examSessionId: sessionId, studentId, examId: 'exam-A', examAttemptId: 'att-1', answers: [{ questionId: 'q1', answer: 'A' }], questionAnswers: [], consumedTime: 1500 }, tx);
     expect(sse.notifyTeacherCollected).toHaveBeenCalledWith(sessionId, { studentId, status: 'COMPLETED', score, submitTime: expect.any(Date) });
     expect(redis.delete).toHaveBeenCalledWith(draftKey);
     expect(result).toEqual([{ studentId, examId: 'exam-A', score }]);

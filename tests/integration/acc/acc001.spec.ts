@@ -135,6 +135,8 @@ describe('ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất', () =
 
   dbFaultTest('IT-ACC001-05: Xử lý khi cơ sở dữ liệu lỗi trong lúc cấp token không trả accessToken hay cookie', async () => {
     const f = fixture();
+    // Count only tokens created after the fault test starts, not previous valid logins.
+    const faultStartedAt = new Date();
     await withDatabasePaused(async () => {
       const res = await request(environment.backendUrl)
         .post('/auth/login')
@@ -143,6 +145,6 @@ describe('ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất', () =
       expect(res.body.data?.accessToken).toBeUndefined();
       expect(extractCookie(res, 'refreshToken')).toBeNull();
     });
-    expect(await f.db.token.count({ where: { accountId: f.adminId, createdAt: { gte: new Date(Date.now() - 5000) } } })).toBe(0);
+    expect(await f.db.token.count({ where: { accountId: f.adminId, createdAt: { gte: faultStartedAt } } })).toBe(0);
   });
 });
