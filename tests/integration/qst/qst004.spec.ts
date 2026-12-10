@@ -59,11 +59,27 @@ describe('QST004 - Integration: Media của câu hỏi', () => {
     const f = fixture(); const set = await f.set(); const body = createExamBody(set.examSetId, `${f.namespace}-referenced-media`, 1);
     const uploaded = ok(await f.http('post', '/cloudinaries/media').field('folder', f.namespace)
       .attach('file', tinyPng, { filename: 'referenced.png', contentType: 'image/png' }));
-    const created = ok(await f.http('post', examApi).send(body)); f.examIds.push(created.examId);
-    const part = await f.db.part.findFirstOrThrow({ where: { examId: created.examId } });
-    await f.db.part.update({ where: { partId: part.partId }, data: { mediaUrls: [uploaded.secure_url] } });
-    const response = await f.http('delete', '/cloudinaries/media').send({ publicId: uploaded.public_id, resourceType: 'image' });
-    denied(response);
-    expect(await f.db.part.findUniqueOrThrow({ where: { partId: part.partId } })).toMatchObject({ mediaUrls: [uploaded.secure_url] });
+    const dto={publicId:uploaded.public_id,resourceType:'image'};
+    let partId:string|undefined, deleted=false;
+    try {
+      const created = ok(await f.http('post', examApi).send(body)); f.examIds.push(created.examId);
+      const part = await f.db.part.findFirstOrThrow({ where: { examId: created.examId } });
+      partId=part.partId;
+      const questions=await f.db.question.findMany({where:{group:{part:{examId:created.examId}}},select:{questionId:true}});
+      f.questionIds.push(...questions.map(q=>q.questionId));
+      await f.db.part.update({ where: { partId }, data: { mediaUrls: [uploaded.secure_url] } });
+      const response = await f.http('delete', '/cloudinaries/media').send(dto);
+      denied(response);
+      expect(response.status).toBeLessThan(500);
+      expect(await f.db.part.findUniqueOrThrow({ where: { partId } })).toMatchObject({ mediaUrls: [uploaded.secure_url] });
+      // Positive control: removal of the reference makes the same asset deletable.
+      await f.db.part.update({where:{partId},data:{mediaUrls:[]}});
+      const removal=ok(await f.http('delete','/cloudinaries/media').send(dto));
+      expect(removal.data?.result??removal.result).toBe('ok');
+      deleted=true;
+    } finally {
+      if(partId)await f.db.part.update({where:{partId},data:{mediaUrls:[]}});
+      if(!deleted)await f.http('delete','/cloudinaries/media').send(dto).catch(()=>undefined);
+    }
   }, 60000);
 });
