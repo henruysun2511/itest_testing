@@ -14,6 +14,7 @@ test.use({
 test('ST-MON003-01a - Chuyển tab, cảnh báo sinh viên và ghi nhận TAB_SWITCHING', async ({ page, att, actorPage }) => {
   test.setTimeout(180000);
   test.skip(process.env.SYSTEM_REAL_FOCUS !== 'yes', 'Requires real tab visibility changes; run headed Chromium');
+  test.skip(test.info().project.use.headless !== false, 'Requires headed Chromium; run npm run test:system:focus');
   const student = await actorPage();
   // Open a real sibling tab from the browser, not a new automation target.
   const [other] = await Promise.all([

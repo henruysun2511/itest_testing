@@ -226,16 +226,19 @@ reports/performance/
 │   ├── resource-metrics.jsonl
 │   ├── integrity.json
 │   └── ...                    # evidence/HTML/metrics tùy ca
-└── performance-summary.json   # tổng hợp
+├── performance-summary.json   # tổng hợp lượt mới nhất theo PT ID
+└── dashboard.html             # bảng tra trạng thái và evidence
 ```
 
-Các file phụ chỉ xuất khi workload tương ứng tạo được; không yêu cầu Lighthouse cho mọi ca. Chưa có npm script dashboard Performance tổng hợp được xác minh. Trình bày chỉ số/đơn vị, ngưỡng đã đặt, số đo, điều kiện tải, kết quả và evidence; REVIEW_REQUIRED không phải Passed. Không dùng smoke 401 thay cho tải nghiệp vụ. Chỉ chạy trên môi trường cô lập được phép, profile seed/metrics đúng ca; cleanup giữa các workload.
+Các file phụ chỉ xuất khi workload tương ứng tạo được; không yêu cầu Lighthouse cho mọi ca. Dashboard đọc evidence từng run; không tự xác nhận đạt ngưỡng hoặc thay cho đối chiếu Sheet 06. Trình bày chỉ số/đơn vị, ngưỡng đã đặt, số đo, điều kiện tải, kết quả và evidence; REVIEW_REQUIRED không phải Passed. Không dùng smoke 401 thay cho tải nghiệp vụ. Chỉ chạy trên môi trường cô lập được phép, profile seed/metrics đúng ca; cleanup giữa các workload.
 
 ```powershell
 npm run test:performance -- --list
 # Sau khi chuẩn bị profile, dữ liệu, nguồn metrics và quyền tạo tải:
 npm run test:performance -- --case PT-PERF001-01
 Get-ChildItem reports/performance -Recurse -Filter execution.json
+npm run performance:dashboard
+Invoke-Item reports/performance/dashboard.html
 ```
 
 ## 8. Automation Testing — mục 3.2.6
