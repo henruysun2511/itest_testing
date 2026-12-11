@@ -1,0 +1,775 @@
+{
+  "caseId": "PT-PERF001-02",
+  "runId": "2026-12-10T12-29-40-433Z-PT-PERF001-02",
+  "variants": {
+    "main": {
+      "caseId": "PT-PERF001-02",
+      "steadySeconds": 900,
+      "throughput": {
+        "perf_exams_requests": 2.5877777777777777,
+        "perf_sessions_requests": 5.317777777777778,
+        "perf_registrations_requests": 2.63,
+        "perf_results_requests": 5.102222222222222,
+        "perf_accounts_requests": 10.394444444444444
+      },
+      "successThroughput": {
+        "perf_results_success": 5.102222222222222,
+        "perf_sessions_success": 5.317777777777778,
+        "perf_exams_success": 2.5877777777777777,
+        "perf_registrations_success": 2.63,
+        "perf_accounts_success": 10.394444444444444
+      },
+      "metrics": {
+        "perf_registrations_requests": {
+          "contains": "default",
+          "values": {
+            "rate": 1.9112100108991752,
+            "count": 2367
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          },
+          "type": "counter"
+        },
+        "perf_results_requests": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 4592,
+            "rate": 3.707763569940436
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_accounts_invalid": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 9355
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "data_received": {
+          "type": "counter",
+          "contains": "data",
+          "values": {
+            "count": 153223633,
+            "rate": 123718.85986309304
+          }
+        },
+        "perf_registrations_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 5557.221637896074,
+            "min": 1649.9831,
+            "med": 5247.874,
+            "max": 13666.4743,
+            "p(90)": 7957.5329600000005,
+            "p(95)": 8978.980469999999,
+            "p(99)": 10871.320354000007
+          },
+          "thresholds": {
+            "p(99)<=2000": {
+              "ok": false
+            },
+            "p(95)<=1000": {
+              "ok": false
+            }
+          }
+        },
+        "perf_results_5xx": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 4592
+          },
+          "thresholds": {
+            "rate<0.005": {
+              "ok": true
+            }
+          }
+        },
+        "perf_results_invalid": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "fails": 4592,
+            "rate": 0,
+            "passes": 0
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_exams_unexpected_status": {
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 2329
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate"
+        },
+        "http_req_connecting": {
+          "values": {
+            "avg": 0.006325480477803529,
+            "min": 0,
+            "med": 0,
+            "max": 2.083,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0
+          },
+          "type": "trend",
+          "contains": "time"
+        },
+        "perf_accounts_success": {
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          },
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 9355,
+            "rate": 7.55359934599146
+          }
+        },
+        "http_req_blocked": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0.5248560000000002,
+            "avg": 0.012362150115885186,
+            "min": 0,
+            "med": 0,
+            "max": 5.6252
+          }
+        },
+        "perf_accounts_requests": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 9355,
+            "rate": 7.55359934599146
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_registrations_timeouts": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 0,
+            "rate": 0
+          }
+        },
+        "perf_registrations_invalid": {
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 2367
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate",
+          "contains": "default"
+        },
+        "perf_exams_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "med": 1787.4723,
+            "max": 5352.7748,
+            "p(90)": 2983.1521600000024,
+            "p(95)": 3559.0471399999997,
+            "p(99)": 4338.509151999997,
+            "avg": 1928.52385010734,
+            "min": 243.0682
+          },
+          "thresholds": {
+            "p(99)<=2000": {
+              "ok": false
+            },
+            "p(95)<=1000": {
+              "ok": false
+            }
+          }
+        },
+        "perf_results_timeouts": {
+          "values": {
+            "count": 0,
+            "rate": 0
+          },
+          "type": "counter",
+          "contains": "default"
+        },
+        "perf_results_success": {
+          "values": {
+            "count": 4592,
+            "rate": 3.707763569940436
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          },
+          "type": "counter",
+          "contains": "default"
+        },
+        "perf_exams_timeouts": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 0,
+            "rate": 0
+          }
+        },
+        "http_req_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "min": 4.242,
+            "med": 2918.8104,
+            "max": 19046.189,
+            "p(90)": 7693.421940000001,
+            "p(95)": 9228.83024,
+            "p(99)": 13182.710592000012,
+            "avg": 3711.4780498983628
+          }
+        },
+        "http_req_tls_handshaking": {
+          "values": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0
+          },
+          "type": "trend",
+          "contains": "time"
+        },
+        "perf_accounts_auth_error": {
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 9355
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate",
+          "contains": "default"
+        },
+        "http_req_sending": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(99)": 0.5314680000000004,
+            "avg": 0.01998979497236584,
+            "min": 0,
+            "med": 0,
+            "max": 13.9958,
+            "p(90)": 0,
+            "p(95)": 0
+          }
+        },
+        "perf_sessions_invalid": {
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 4786
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate"
+        },
+        "http_reqs": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 28045,
+            "rate": 22.64464924193805
+          }
+        },
+        "perf_results_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "med": 7779.0415,
+            "max": 19046.189,
+            "p(90)": 12151.681110000001,
+            "p(95)": 13420.394329999996,
+            "p(99)": 16938.810046000002,
+            "avg": 8278.135540396359,
+            "min": 2060.4875
+          },
+          "thresholds": {
+            "p(95)<=1000": {
+              "ok": false
+            },
+            "p(99)<=2000": {
+              "ok": false
+            }
+          }
+        },
+        "perf_accounts_unexpected_status": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 9355
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_exams_requests": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 2329,
+            "rate": 1.880527298430156
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "http_req_failed": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "passes": 0,
+            "fails": 28045,
+            "rate": 0
+          }
+        },
+        "perf_registrations_auth_error": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "fails": 2367,
+            "rate": 0,
+            "passes": 0
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "iteration_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "min": 2014.5299,
+            "med": 6719.9564,
+            "max": 23029.8865,
+            "p(90)": 11372.292559999998,
+            "p(95)": 12977.076529999998,
+            "p(99)": 16942.90454799999,
+            "avg": 7378.715351925369
+          }
+        },
+        "vus_max": {
+          "type": "gauge",
+          "contains": "default",
+          "values": {
+            "min": 200,
+            "max": 200,
+            "value": 200
+          }
+        },
+        "http_req_waiting": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(95)": 9228.83024,
+            "p(99)": 13182.710592000012,
+            "avg": 3711.172084342998,
+            "min": 3.5516,
+            "med": 2918.4497,
+            "max": 19045.2513,
+            "p(90)": 7692.786760000002
+          }
+        },
+        "perf_exams_5xx": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 2329
+          },
+          "thresholds": {
+            "rate<0.005": {
+              "ok": true
+            }
+          }
+        },
+        "perf_results_unexpected_status": {
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 4592
+          }
+        },
+        "perf_sessions_success": {
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          },
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 4786,
+            "rate": 3.864406891492798
+          }
+        },
+        "perf_accounts_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(95)": 5534.154529999995,
+            "p(99)": 7031.910255999983,
+            "avg": 3053.1265033671757,
+            "min": 448.1439,
+            "med": 2820.8062,
+            "max": 9308.7905,
+            "p(90)": 4708.03738
+          },
+          "thresholds": {
+            "p(95)<=1000": {
+              "ok": false
+            },
+            "p(99)<=2000": {
+              "ok": false
+            }
+          }
+        },
+        "perf_exams_invalid": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 2329
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_accounts_5xx": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 9355
+          },
+          "thresholds": {
+            "rate<0.005": {
+              "ok": true
+            }
+          }
+        },
+        "iterations": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 26723,
+            "rate": 21.57721382393691
+          }
+        },
+        "http_req_duration{expected_response:true}": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(95)": 9228.83024,
+            "p(99)": 13182.710592000012,
+            "avg": 3711.4780498983628,
+            "min": 4.242,
+            "med": 2918.8104,
+            "max": 19046.189,
+            "p(90)": 7693.421940000001
+          }
+        },
+        "checks": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "fails": 0,
+            "rate": 1,
+            "passes": 26845
+          }
+        },
+        "perf_exams_success": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 2329,
+            "rate": 1.880527298430156
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_registrations_unexpected_status": {
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 2367
+          }
+        },
+        "perf_sessions_timeouts": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 0,
+            "rate": 0
+          }
+        },
+        "perf_results_auth_error": {
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 4592
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate",
+          "contains": "default"
+        },
+        "perf_registrations_success": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 2367,
+            "rate": 1.9112100108991752
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_sessions_5xx": {
+          "thresholds": {
+            "rate<0.005": {
+              "ok": true
+            }
+          },
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 4786
+          }
+        },
+        "vus": {
+          "type": "gauge",
+          "contains": "default",
+          "values": {
+            "value": 3,
+            "min": 0,
+            "max": 200
+          }
+        },
+        "perf_sessions_auth_error": {
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 4786
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate"
+        },
+        "perf_sessions_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "min": 388.8421,
+            "med": 2678.5083999999997,
+            "max": 9124.4649,
+            "p(90)": 4482.119049999999,
+            "p(95)": 5333.9401,
+            "p(99)": 6864.135084999994,
+            "avg": 2911.6210377768507
+          },
+          "thresholds": {
+            "p(95)<=1000": {
+              "ok": false
+            },
+            "p(99)<=2000": {
+              "ok": false
+            }
+          }
+        },
+        "data_sent": {
+          "type": "counter",
+          "contains": "data",
+          "values": {
+            "rate": 9592.6028543241,
+            "count": 11880270
+          }
+        },
+        "perf_scenario_start_epoch_ms": {
+          "type": "gauge",
+          "contains": "default",
+          "values": {
+            "value": 1796905940638,
+            "min": 1796905940638,
+            "max": 1796905940638
+          }
+        },
+        "perf_accounts_timeouts": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 0,
+            "rate": 0
+          }
+        },
+        "http_req_receiving": {
+          "values": {
+            "avg": 0.28597576038509565,
+            "min": 0,
+            "med": 0,
+            "max": 14.5282,
+            "p(90)": 0.9460600000000002,
+            "p(95)": 1.0289799999999998,
+            "p(99)": 1.7109960000000022
+          },
+          "type": "trend",
+          "contains": "time"
+        },
+        "perf_exams_auth_error": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 2329
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_registrations_5xx": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "passes": 0,
+            "fails": 2367,
+            "rate": 0
+          },
+          "thresholds": {
+            "rate<0.005": {
+              "ok": true
+            }
+          }
+        },
+        "perf_sessions_requests": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 4786,
+            "rate": 3.864406891492798
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_sessions_unexpected_status": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 4786
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

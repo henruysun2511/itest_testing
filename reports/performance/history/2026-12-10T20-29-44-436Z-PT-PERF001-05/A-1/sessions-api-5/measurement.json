@@ -1,0 +1,11 @@
+{
+  "kind": "sessions",
+  "method": "api",
+  "repeat": 5,
+  "exitCode": 0,
+  "apiMs": 79,
+  "ok": true,
+  "status": 201,
+  "mismatches": [],
+  "verifiedRows": 500
+}

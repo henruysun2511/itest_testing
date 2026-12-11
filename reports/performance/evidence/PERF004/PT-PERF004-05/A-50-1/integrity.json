@@ -1,0 +1,604 @@
+{
+  "assessment": "BLOCKED_EVIDENCE",
+  "operations": {
+    "submit": {
+      "count": 50,
+      "ok": 50,
+      "failed": 0,
+      "first": 1796914239698,
+      "last": 1796914242070
+    },
+    "result": {
+      "count": 50,
+      "ok": 50,
+      "failed": 0,
+      "first": 1796914239825,
+      "last": 1796914242082
+    },
+    "grade-visible": {
+      "count": 50,
+      "ok": 50,
+      "failed": 0,
+      "first": 1796914239698,
+      "last": 1796914242082
+    }
+  },
+  "checkedAnswers": 0,
+  "checkedSubmissions": 50,
+  "expectedSubmit": 50,
+  "mismatches": [],
+  "unexpectedFrauds": [],
+  "heartbeatMaxGapMs": 0,
+  "server": {
+    "draft": {
+      "count": 0,
+      "p95": null,
+      "complete": false
+    },
+    "submit": {
+      "count": 0,
+      "p95": null,
+      "complete": false
+    }
+  },
+  "submitStart": 1796914239698,
+  "completedAt": 1796914242537,
+  "completionUpperBoundMs": 2839,
+  "gradeEvents": [
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "34f6ea25-dc41-4a3c-b652-9e7e9de75d17",
+      "studentId": "a79e52ee-d11d-4861-a947-79652d5a5d1d",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914239698,
+      "end": 1796914239855,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "312cb9a8-6605-4354-8439-0ba237b0f9a7",
+      "studentId": "c3d50cab-63be-44bc-9025-5f1b1d78c2c5",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914239855,
+      "end": 1796914239930,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "5466e643-e26d-4295-ae69-4e5e15a4ee06",
+      "studentId": "a514031d-d163-4e39-b8a8-337a7dda24a6",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914239930,
+      "end": 1796914239995,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "7e464da7-cd69-49ad-b49d-327674369bf9",
+      "studentId": "64895cd6-041b-4b56-af35-15ca0ea6d394",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914239995,
+      "end": 1796914240065,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "347003a7-48d7-4e5a-bf26-394b89680242",
+      "studentId": "c53e3d80-1eab-4764-a11b-c561e24f87e7",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240065,
+      "end": 1796914240126,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "59b15f3b-5bb8-4a2c-a8a0-cfb7c58d0718",
+      "studentId": "b7360fd4-368e-4b10-af0d-8d453b7b0aa5",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240127,
+      "end": 1796914240183,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "d0970162-2e74-4e61-9e79-55976a740d04",
+      "studentId": "d2eb0030-6b67-4d91-b990-72e6bb01e619",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240183,
+      "end": 1796914240241,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "2a7b951a-124d-47f1-ae2c-8e910b833c90",
+      "studentId": "a72f8ee4-67cf-4753-a42a-d40abf5fe1ad",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240241,
+      "end": 1796914240301,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "41bc876e-64f8-4a94-9e76-87c480ea112e",
+      "studentId": "a0d10fcd-3664-4309-8eea-d01abf100ada",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240301,
+      "end": 1796914240365,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "bad388fe-d80b-46bf-a590-42755d5d1491",
+      "studentId": "04b27a7e-88fc-48a9-abaa-fb10a7724cc6",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240366,
+      "end": 1796914240426,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "80cc9261-47aa-4aa3-8564-d19653317fe3",
+      "studentId": "79ba9df3-fb0b-4a3a-bc12-f612edcd3758",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240426,
+      "end": 1796914240486,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "51a2772c-63c8-4082-9994-7a6993e80885",
+      "studentId": "e4f4a366-cc15-4518-b81b-637d12465ddd",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240486,
+      "end": 1796914240538,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "89e12eb0-e27a-4b91-b4a5-361d0fea0153",
+      "studentId": "28f39706-1fc4-48ba-ab7f-5724270451da",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240538,
+      "end": 1796914240594,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "723185f5-c224-4037-a260-a8fd023dd85e",
+      "studentId": "78fb0cc2-af79-4d58-a8b5-5d856e10a0da",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240594,
+      "end": 1796914240642,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "63d0f713-3929-4d7f-a843-9cbc8efb347e",
+      "studentId": "64b7e9fb-d859-4ba6-813c-4d5eca8ac95f",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240642,
+      "end": 1796914240678,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "6ea46532-1cd2-40ec-b27e-fa396b133a9c",
+      "studentId": "3b3ba0ab-fb4f-40ce-b730-69a0c8f51de1",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240679,
+      "end": 1796914240713,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "a06d8ee7-5d92-4306-b9de-14ed84d87f9f",
+      "studentId": "b336c7ac-2e25-459f-9d9d-062f5ffe40b8",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240713,
+      "end": 1796914240747,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "24ef43f7-5742-4f34-bcfb-40b28d3397f7",
+      "studentId": "f8a367c9-0cbe-4162-b129-2071f49c6847",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240747,
+      "end": 1796914240780,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "59dde4bf-e475-47f9-a917-70dc0ed1875c",
+      "studentId": "c0bf8df9-7b53-4ee3-a576-d6f4b7a9427c",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240780,
+      "end": 1796914240811,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "c9fc209e-1dad-4454-b908-01debfc58d9a",
+      "studentId": "64a83c71-3127-4eb3-9904-0537da6a76b3",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240811,
+      "end": 1796914240844,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "59e83ef7-65ff-435d-a5a4-584a168eda74",
+      "studentId": "786f1667-973c-4f8d-8806-a09a88258997",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240844,
+      "end": 1796914240874,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "32c745da-e298-4aa3-90fd-104894b82f70",
+      "studentId": "21319c6c-7f5a-4658-b64e-e78869ba8aef",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240874,
+      "end": 1796914240905,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "faf1eb3d-6ec9-47c9-a753-4ddc447a928f",
+      "studentId": "f26a8921-094b-4f6f-83a7-2671d4b67491",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240905,
+      "end": 1796914240933,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "97797f02-bb83-4e95-b33c-906d6f6e44f4",
+      "studentId": "8aedbfb0-1c5b-4705-ac5c-471fb94c1f36",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240933,
+      "end": 1796914240962,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "f126f33d-9dac-457a-a41a-74dbbc02361a",
+      "studentId": "a6f5c38c-ad1d-4027-823c-fc7869f234c1",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240962,
+      "end": 1796914240992,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "d36d833b-40ee-4a7d-9628-500674a8181c",
+      "studentId": "6787e0ec-1408-4600-836b-0fe6055e90bc",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914240992,
+      "end": 1796914241025,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "f879b1f7-038a-4117-be84-bacf8d6fe81c",
+      "studentId": "34affddc-bf47-4577-b9f2-fd39c51a5ea9",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241025,
+      "end": 1796914241086,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "29a261f1-f1b9-4591-9541-90f341b33d9c",
+      "studentId": "c1db13f2-62b4-4413-9a06-239cbbbf9864",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241086,
+      "end": 1796914241116,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "6edc732a-e86e-4384-953d-1b94c71b0cca",
+      "studentId": "0bc2f269-7615-4367-b5bd-9e0be8c74005",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241116,
+      "end": 1796914241146,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "31b45c3a-f55b-48de-8e87-09a9129b2335",
+      "studentId": "53944852-e42d-4a91-8d6a-ee64eb2693b8",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241146,
+      "end": 1796914241191,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "68d1ac83-e464-4f78-9f5d-fb7eea77aaf5",
+      "studentId": "608fe167-8d34-494c-adb6-e757e140f153",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241191,
+      "end": 1796914241229,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "8e71d911-cd40-44d6-8adb-2a3dbfbb0504",
+      "studentId": "cde3fbd4-4ee3-4389-ba61-1d8d6ee08a64",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241229,
+      "end": 1796914241273,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "35d8543f-e408-41ab-abca-1ef10d9334c4",
+      "studentId": "5013c250-5e90-44d7-8c7b-c54bba840189",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241273,
+      "end": 1796914241319,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "b7bac2c1-d41f-4a76-9548-d770058510db",
+      "studentId": "9f441abb-f2fb-4834-a5a2-0582c3be8db5",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241319,
+      "end": 1796914241370,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "f39d4670-9b4e-4cff-ada6-8a7f7472aeec",
+      "studentId": "fde84344-0457-45d5-9885-55e025c5332a",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241371,
+      "end": 1796914241412,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "c1e68030-ac0b-4338-b250-400ff32eb572",
+      "studentId": "34f855bb-3683-4490-b042-518e0c7e2405",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241412,
+      "end": 1796914241449,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "8eca3032-0945-4bc0-b6ea-2ac58a5bd6c7",
+      "studentId": "8574c4a1-8ffe-49f3-8547-964109d2d82f",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241449,
+      "end": 1796914241496,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "e49b50dd-3e0f-47dd-b798-2fba6021af9f",
+      "studentId": "e47582b0-7732-46e5-9b5b-af209b5a67b8",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241496,
+      "end": 1796914241540,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "f489b7c7-fb87-4cdf-aa03-6275a3ddf8de",
+      "studentId": "4311bb7b-4e28-4688-81b2-039029130359",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241541,
+      "end": 1796914241587,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "a0594daa-d8e9-4e95-8a60-1f845f555597",
+      "studentId": "05ca35c3-2f09-427a-afa3-23ffe8090b65",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241588,
+      "end": 1796914241625,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "ed8e46bd-bf9d-4859-ba90-7f77742f2c79",
+      "studentId": "771fff23-53fb-4141-9cb5-fa52cf59426c",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241626,
+      "end": 1796914241671,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "358b7787-ca2d-4d82-8e1d-8ee4261b8450",
+      "studentId": "5c0852f6-0ab7-4a28-aca4-39aa3d8b4502",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241672,
+      "end": 1796914241726,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "e797920f-99ca-41c6-b164-e941ab3f31da",
+      "studentId": "27482945-a8a0-4e7d-a048-3259ad7c6666",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241727,
+      "end": 1796914241771,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "367a1285-61a1-4634-b510-ca7cb100d100",
+      "studentId": "742c29dd-e848-4e7d-be71-dca422c58d2e",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241772,
+      "end": 1796914241839,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "10d2e348-ff2a-4ed2-8ef9-c8749f6bf03f",
+      "studentId": "cc707cd0-a489-423c-b1f5-d814db07b3da",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241840,
+      "end": 1796914241881,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "ede95b91-875b-41dc-82a6-35de5195f72a",
+      "studentId": "ec6b2278-6e5e-4ca9-9850-f0ec5ad92331",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241881,
+      "end": 1796914241919,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "e1d14dc7-7fdc-40a0-8fa8-2fb083a60453",
+      "studentId": "c48bf925-764f-40eb-8bfc-56dd95bacc4b",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241919,
+      "end": 1796914241956,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "e1f2768d-f122-4b03-8bd2-ef464b10e463",
+      "studentId": "8c32e00d-d656-4e85-b158-4085319ef131",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241956,
+      "end": 1796914241992,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "2cce0e3b-f9f1-4fae-af6f-cc4f418081ad",
+      "studentId": "56233b32-f81b-4668-9eae-94d4eb471c47",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914241993,
+      "end": 1796914242038,
+      "expected": 2.5
+    },
+    {
+      "op": "grade-visible",
+      "caseId": "PT-PERF004-05",
+      "attemptId": "6b8de489-1223-4a54-ab2a-3214826a58ef",
+      "studentId": "41ea272c-b1cc-463c-aca7-915d85df22c5",
+      "sessionId": "fc339926-b0f7-4610-bb5c-e954b5e9a121",
+      "ok": true,
+      "start": 1796914242038,
+      "end": 1796914242082,
+      "expected": 2.5
+    }
+  ],
+  "mandatoryFailures": [],
+  "missing": [
+    "Correlated server submit processing metric",
+    "Exact server grading timestamps; polling is an upper bound"
+  ]
+}

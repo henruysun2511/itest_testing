@@ -1,0 +1,45 @@
+{
+  "assessment": "BLOCKED_EVIDENCE",
+  "operations": {
+    "heartbeat": {
+      "count": 69244,
+      "ok": 69244,
+      "failed": 0,
+      "first": 1796917385549,
+      "last": 1796918163677
+    },
+    "draft": {
+      "count": 23005,
+      "ok": 23005,
+      "failed": 0,
+      "first": 1796917385558,
+      "last": 1796918163960
+    }
+  },
+  "checkedAnswers": 19500,
+  "checkedSubmissions": 0,
+  "expectedSubmit": 0,
+  "mismatches": [],
+  "unexpectedFrauds": [],
+  "heartbeatMaxGapMs": 5151,
+  "server": {
+    "draft": {
+      "count": 0,
+      "p95": null,
+      "complete": false
+    },
+    "submit": {
+      "count": 0,
+      "p95": null,
+      "complete": false
+    }
+  },
+  "completedAt": null,
+  "completionUpperBoundMs": null,
+  "gradeEvents": [],
+  "mandatoryFailures": [],
+  "missing": [
+    "Correlated server draft processing metric",
+    "Recovered-draft API/browser evidence, not merely Redis comparison"
+  ]
+}

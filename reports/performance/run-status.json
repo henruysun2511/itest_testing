@@ -1,0 +1,266 @@
+{
+  "generatedAt": "2026-12-10T20:47:54.770913+00:00",
+  "runner": "node scripts/performance/run.cjs --case <ID> (chạy tuần tự từng ca)",
+  "totals": {
+    "PASSED": 10,
+    "FAILED": 12,
+    "BLOCKED": 6,
+    "NOT_RUN": 0,
+    "PENDING": 0
+  },
+  "incidents": [
+    {
+      "at": "2026-12-10T19:14+07:00",
+      "type": "environment",
+      "detail": "PostgreSQL container dùng /dev/shm mặc định 64 MB → lỗi 53100 'could not resize shared memory segment' (75% /results/search trả 500) ở lượt đầu PT-PERF001-01/02. Đã tạo lại container với shm_size 1 GB (override cục bộ, không sửa repo) và chạy lại từ đầu; lượt cũ bị loại.",
+      "affected": [
+        "PT-PERF001-01",
+        "PT-PERF001-02"
+      ]
+    },
+    {
+      "at": "2026-12-10T20:12+07:00",
+      "type": "environment",
+      "detail": "Docker Desktop/WSL treo khi dọn bộ dữ liệu large-100000 (ổ C: còn ~1,9 GB). Khởi động lại máy, chạy tiếp từ PT-PERF002-01; các ca chạy lướt trong lúc Docker sập bị loại.",
+      "affected": []
+    },
+    {
+      "at": "2026-12-10T21:50+07:00",
+      "type": "tooling",
+      "detail": "Lighthouse: lhci nối puppeteerScript với cwd nên đường dẫn tuyệt đối trên Windows bị sai ('Cannot find module'). Sửa cục bộ config/lighthouse/performance.cjs dùng path.relative(process.cwd(), ...) rồi chạy lại.",
+      "affected": [
+        "PT-PERF001-07",
+        "PT-PERF002-07",
+        "PT-PERF005-05"
+      ]
+    },
+    {
+      "at": "2026-12-10T22:14+07:00",
+      "type": "tooling",
+      "detail": "Playwright qua tsx: callback page.evaluate chứa helper __name của esbuild → 'ReferenceError: __name is not defined'. Sửa cục bộ helpers/performance/browser.ts (addInitScript định nghĩa __name) rồi chạy lại.",
+      "affected": [
+        "PT-PERF003-04",
+        "PT-PERF005-02",
+        "PT-PERF005-03",
+        "PT-PERF005-04",
+        "PT-PERF001-05"
+      ]
+    },
+    {
+      "at": "2026-12-10T23:15+07:00",
+      "type": "tooling",
+      "detail": "PT-PERF004-04: script k6 ném 'Invalid VU mapping' liên tục (exec.vu.idInTest dùng chung giữa scenario) làm log phình 2,7 GB và đầy ổ C:. Log chuyển sang E:\\itest-perf-logs, giới hạn 100 MB/ca; ca ghi Bị chặn.",
+      "affected": [
+        "PT-PERF004-04"
+      ]
+    },
+    {
+      "at": "2026-12-11T01:22+07:00",
+      "type": "defect",
+      "detail": "10 kết nối PostgreSQL của backend ở trạng thái 'idle in transaction' ~39 phút sau đợt nộp bài/đóng ca (PT-PERF002-04), giữ khóa làm DELETE dọn dữ liệu bị chặn; sau khi ngắt, pool Prisma vẫn coi 10 kết nối đang bận → mọi truy vấn DB treo (đăng nhập timeout). Khởi động lại backend; các lượt chạy trong khoảng 01:22–01:29 bị loại và chạy lại.",
+      "affected": [
+        "PT-PERF002-04",
+        "PT-PERF003-02",
+        "PT-PERF004-04"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "caseId": "PT-PERF001-01",
+      "status": "FAILED",
+      "exitCode": 99,
+      "durationSec": 697,
+      "runId": "2026-12-10T12-18-03-056Z-PT-PERF001-01"
+    },
+    {
+      "caseId": "PT-PERF001-02",
+      "status": "FAILED",
+      "exitCode": 99,
+      "durationSec": 1245,
+      "runId": "2026-12-10T12-29-40-433Z-PT-PERF001-02"
+    },
+    {
+      "caseId": "PT-PERF001-03",
+      "status": "FAILED",
+      "exitCode": 99,
+      "durationSec": 737,
+      "runId": "2026-12-10T12-53-36-006Z-PT-PERF001-03"
+    },
+    {
+      "caseId": "PT-PERF001-04",
+      "status": "BLOCKED",
+      "exitCode": 2,
+      "durationSec": 3,
+      "runId": "2026-12-10T14-42-15-908Z-PT-PERF001-04"
+    },
+    {
+      "caseId": "PT-PERF001-05",
+      "status": "BLOCKED",
+      "exitCode": 1,
+      "durationSec": 299,
+      "runId": "2026-12-10T20-29-44-436Z-PT-PERF001-05"
+    },
+    {
+      "caseId": "PT-PERF001-06",
+      "status": "BLOCKED",
+      "exitCode": 2,
+      "durationSec": 5,
+      "runId": null
+    },
+    {
+      "caseId": "PT-PERF001-07",
+      "status": "BLOCKED",
+      "exitCode": 1,
+      "durationSec": 253,
+      "runId": "2026-12-10T18-32-38-273Z-PT-PERF001-07"
+    },
+    {
+      "caseId": "PT-PERF002-01",
+      "status": "PASSED",
+      "exitCode": 0,
+      "durationSec": 395,
+      "runId": "2026-12-10T14-35-34-973Z-PT-PERF002-01"
+    },
+    {
+      "caseId": "PT-PERF002-02",
+      "status": "PASSED",
+      "exitCode": 0,
+      "durationSec": 324,
+      "runId": "2026-12-10T15-03-32-630Z-PT-PERF002-02"
+    },
+    {
+      "caseId": "PT-PERF002-03",
+      "status": "BLOCKED",
+      "exitCode": 2,
+      "durationSec": 2,
+      "runId": "2026-12-10T15-08-56-459Z-PT-PERF002-03"
+    },
+    {
+      "caseId": "PT-PERF002-04",
+      "status": "FAILED",
+      "exitCode": 1,
+      "durationSec": 1440,
+      "runId": "2026-12-10T19-51-26-814Z-PT-PERF002-04"
+    },
+    {
+      "caseId": "PT-PERF002-05",
+      "status": "FAILED",
+      "exitCode": 2,
+      "durationSec": 993,
+      "runId": "2026-12-10T15-26-20-929Z-PT-PERF002-05"
+    },
+    {
+      "caseId": "PT-PERF002-06",
+      "status": "PASSED",
+      "exitCode": 2,
+      "durationSec": 680,
+      "runId": "2026-12-10T15-15-00-397Z-PT-PERF002-06"
+    },
+    {
+      "caseId": "PT-PERF002-07",
+      "status": "FAILED",
+      "exitCode": 1,
+      "durationSec": 390,
+      "runId": "2026-12-10T18-36-51-207Z-PT-PERF002-07"
+    },
+    {
+      "caseId": "PT-PERF003-01",
+      "status": "PASSED",
+      "exitCode": 2,
+      "durationSec": 1594,
+      "runId": "2026-12-10T15-42-53-430Z-PT-PERF003-01"
+    },
+    {
+      "caseId": "PT-PERF003-02",
+      "status": "PASSED",
+      "exitCode": 2,
+      "durationSec": 3860,
+      "runId": "2026-12-10T18-47-06-492Z-PT-PERF003-02"
+    },
+    {
+      "caseId": "PT-PERF003-03",
+      "status": "FAILED",
+      "exitCode": 2,
+      "durationSec": 338,
+      "runId": "2026-12-10T15-08-57-878Z-PT-PERF003-03"
+    },
+    {
+      "caseId": "PT-PERF003-04",
+      "status": "PASSED",
+      "exitCode": 2,
+      "durationSec": 312,
+      "runId": "2026-12-10T16-22-18-107Z-PT-PERF003-04"
+    },
+    {
+      "caseId": "PT-PERF004-01",
+      "status": "PASSED",
+      "exitCode": 2,
+      "durationSec": 13,
+      "runId": "2026-12-10T14-50-45-295Z-PT-PERF004-01"
+    },
+    {
+      "caseId": "PT-PERF004-02",
+      "status": "PASSED",
+      "exitCode": 2,
+      "durationSec": 77,
+      "runId": "2026-12-10T14-50-58-389Z-PT-PERF004-02"
+    },
+    {
+      "caseId": "PT-PERF004-03",
+      "status": "FAILED",
+      "exitCode": 1,
+      "durationSec": 677,
+      "runId": "2026-12-10T14-52-15-630Z-PT-PERF004-03"
+    },
+    {
+      "caseId": "PT-PERF004-04",
+      "status": "BLOCKED",
+      "exitCode": 1,
+      "durationSec": 162,
+      "runId": "2026-12-10T18-29-56-363Z-PT-PERF004-04"
+    },
+    {
+      "caseId": "PT-PERF004-05",
+      "status": "PASSED",
+      "exitCode": 2,
+      "durationSec": 8,
+      "runId": "2026-12-10T14-50-37-742Z-PT-PERF004-05"
+    },
+    {
+      "caseId": "PT-PERF005-01",
+      "status": "FAILED",
+      "exitCode": 2,
+      "durationSec": 1273,
+      "runId": "2026-12-10T17-00-00-200Z-PT-PERF005-01"
+    },
+    {
+      "caseId": "PT-PERF005-02",
+      "status": "FAILED",
+      "exitCode": 1,
+      "durationSec": 913,
+      "runId": "2026-12-10T16-27-30-658Z-PT-PERF005-02"
+    },
+    {
+      "caseId": "PT-PERF005-03",
+      "status": "PASSED",
+      "exitCode": 0,
+      "durationSec": 122,
+      "runId": "2026-12-10T16-42-43-758Z-PT-PERF005-03"
+    },
+    {
+      "caseId": "PT-PERF005-04",
+      "status": "FAILED",
+      "exitCode": 1,
+      "durationSec": 915,
+      "runId": "2026-12-10T16-44-45-117Z-PT-PERF005-04"
+    },
+    {
+      "caseId": "PT-PERF005-05",
+      "status": "FAILED",
+      "exitCode": 2,
+      "durationSec": 225,
+      "runId": "2026-12-10T18-43-21-245Z-PT-PERF005-05"
+    }
+  ]
+}

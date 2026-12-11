@@ -1,0 +1,6 @@
+{
+  "caseId": "PT-PERF001-04",
+  "model": "A",
+  "assessment": "BLOCKED",
+  "error": "Explicit PERF_ALLOW_TEST_STORAGE=YES required: dedicated non-production Cloudinary and Supabase storage only"
+}

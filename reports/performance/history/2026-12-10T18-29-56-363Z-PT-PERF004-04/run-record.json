@@ -1,0 +1,22 @@
+{
+ "runId": "2026-12-10T18-29-56-363Z-PT-PERF004-04",
+ "caseId": "PT-PERF004-04",
+ "startedAt": "2026-12-11T01:29:56+07:00",
+ "exitCode": 1,
+ "durationSec": 162,
+ "role": "final",
+ "status": "BLOCKED",
+ "supersededBy": null,
+ "artifacts": [
+  "A-200_500-1/environment.json",
+  "A-200_500-1/events.log",
+  "A-200_500-1/execution.json",
+  "A-200_500-1/integrity.json",
+  "B-200_500-1/environment.json",
+  "B-200_500-1/events.log",
+  "B-200_500-1/execution.json",
+  "B-200_500-1/integrity.json"
+ ],
+ "lostArtifacts": [],
+ "note": "Lượt chính thức dùng cho kết luận. Dựng lại từ bản sao trong evidence/, k6/, lighthouse/ (file < 5 MB). "
+}

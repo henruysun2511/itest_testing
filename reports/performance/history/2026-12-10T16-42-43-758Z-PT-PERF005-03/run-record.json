@@ -1,0 +1,20 @@
+{
+ "runId": "2026-12-10T16-42-43-758Z-PT-PERF005-03",
+ "caseId": "PT-PERF005-03",
+ "startedAt": "2026-12-10T23:42:43+07:00",
+ "exitCode": 0,
+ "durationSec": 122,
+ "role": "final",
+ "status": "PASSED",
+ "supersededBy": null,
+ "artifacts": [
+  "A-1/disconnect.json",
+  "A-1/execution.json",
+  "A-2/disconnect.json",
+  "A-2/execution.json",
+  "A-3/disconnect.json",
+  "A-3/execution.json"
+ ],
+ "lostArtifacts": [],
+ "note": "Lượt chính thức dùng cho kết luận. Dựng lại từ bản sao trong evidence/, k6/, lighthouse/ (file < 5 MB). "
+}

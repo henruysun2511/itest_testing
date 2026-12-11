@@ -1,0 +1,508 @@
+{
+ "generatedAt": "2026-12-11T04:04:13+07:00",
+ "restoreNote": "Mất: thư mục run thô bị xoá nhầm ngày 11/12/2026 ~04:00; ổ SSD đã TRIM nên Windows File Recovery chỉ cứu được tên file, không cứu được nội dung.",
+ "runs": [
+  {
+   "runId": "2026-12-10T06-51-33-991Z-PT-PERF002-06",
+   "caseId": "PT-PERF002-06",
+   "startedAt": "2026-12-10T13:51:33+07:00",
+   "exitCode": 2,
+   "durationSec": 1,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T15-15-00-397Z-PT-PERF002-06"
+  },
+  {
+   "runId": "2026-12-10T07-03-48-187Z-PT-PERF004-02",
+   "caseId": "PT-PERF004-02",
+   "startedAt": "2026-12-10T14:03:48+07:00",
+   "exitCode": 2,
+   "durationSec": 1,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T14-50-58-389Z-PT-PERF004-02"
+  },
+  {
+   "runId": "2026-12-10T12-03-13-850Z-PT-PERF001-01",
+   "caseId": "PT-PERF001-01",
+   "startedAt": "2026-12-10T19:03:13+07:00",
+   "exitCode": null,
+   "durationSec": null,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T12-18-03-056Z-PT-PERF001-01"
+  },
+  {
+   "runId": "2026-12-10T12-14-57-821Z-PT-PERF001-02",
+   "caseId": "PT-PERF001-02",
+   "startedAt": "2026-12-10T19:14:57+07:00",
+   "exitCode": null,
+   "durationSec": null,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T12-29-40-433Z-PT-PERF001-02"
+  },
+  {
+   "runId": "2026-12-10T12-18-03-056Z-PT-PERF001-01",
+   "caseId": "PT-PERF001-01",
+   "startedAt": "2026-12-10T19:18:03+07:00",
+   "exitCode": 99,
+   "durationSec": 697,
+   "role": "final",
+   "status": "FAILED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T12-29-40-433Z-PT-PERF001-02",
+   "caseId": "PT-PERF001-02",
+   "startedAt": "2026-12-10T19:29:40+07:00",
+   "exitCode": 99,
+   "durationSec": 1245,
+   "role": "final",
+   "status": "FAILED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T12-53-36-006Z-PT-PERF001-03",
+   "caseId": "PT-PERF001-03",
+   "startedAt": "2026-12-10T19:53:36+07:00",
+   "exitCode": 99,
+   "durationSec": 737,
+   "role": "final",
+   "status": "FAILED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T14-35-34-973Z-PT-PERF002-01",
+   "caseId": "PT-PERF002-01",
+   "startedAt": "2026-12-10T21:35:34+07:00",
+   "exitCode": 0,
+   "durationSec": 395,
+   "role": "final",
+   "status": "PASSED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T14-42-15-908Z-PT-PERF001-04",
+   "caseId": "PT-PERF001-04",
+   "startedAt": "2026-12-10T21:42:15+07:00",
+   "exitCode": 2,
+   "durationSec": 3,
+   "role": "final",
+   "status": "BLOCKED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T14-42-19-031Z-PT-PERF001-05",
+   "caseId": "PT-PERF001-05",
+   "startedAt": "2026-12-10T21:42:19+07:00",
+   "exitCode": 1,
+   "durationSec": 387,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T20-29-44-436Z-PT-PERF001-05"
+  },
+  {
+   "runId": "2026-12-10T14-48-46-775Z-PT-PERF001-07",
+   "caseId": "PT-PERF001-07",
+   "startedAt": "2026-12-10T21:48:46+07:00",
+   "exitCode": 2,
+   "durationSec": 1,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T18-32-38-273Z-PT-PERF001-07"
+  },
+  {
+   "runId": "2026-12-10T14-49-53-376Z-PT-PERF002-07",
+   "caseId": "PT-PERF002-07",
+   "startedAt": "2026-12-10T21:49:53+07:00",
+   "exitCode": 2,
+   "durationSec": 1,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T18-36-51-207Z-PT-PERF002-07"
+  },
+  {
+   "runId": "2026-12-10T14-50-13-531Z-PT-PERF005-05",
+   "caseId": "PT-PERF005-05",
+   "startedAt": "2026-12-10T21:50:13+07:00",
+   "exitCode": 2,
+   "durationSec": 1,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T18-43-21-245Z-PT-PERF005-05"
+  },
+  {
+   "runId": "2026-12-10T14-50-37-742Z-PT-PERF004-05",
+   "caseId": "PT-PERF004-05",
+   "startedAt": "2026-12-10T21:50:37+07:00",
+   "exitCode": 2,
+   "durationSec": 8,
+   "role": "final",
+   "status": "PASSED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T14-50-45-295Z-PT-PERF004-01",
+   "caseId": "PT-PERF004-01",
+   "startedAt": "2026-12-10T21:50:45+07:00",
+   "exitCode": 2,
+   "durationSec": 13,
+   "role": "final",
+   "status": "PASSED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T14-50-58-389Z-PT-PERF004-02",
+   "caseId": "PT-PERF004-02",
+   "startedAt": "2026-12-10T21:50:58+07:00",
+   "exitCode": 2,
+   "durationSec": 77,
+   "role": "final",
+   "status": "PASSED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T14-52-15-630Z-PT-PERF004-03",
+   "caseId": "PT-PERF004-03",
+   "startedAt": "2026-12-10T21:52:15+07:00",
+   "exitCode": 1,
+   "durationSec": 677,
+   "role": "final",
+   "status": "FAILED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T15-03-32-630Z-PT-PERF002-02",
+   "caseId": "PT-PERF002-02",
+   "startedAt": "2026-12-10T22:03:32+07:00",
+   "exitCode": 0,
+   "durationSec": 324,
+   "role": "final",
+   "status": "PASSED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T15-08-56-459Z-PT-PERF002-03",
+   "caseId": "PT-PERF002-03",
+   "startedAt": "2026-12-10T22:08:56+07:00",
+   "exitCode": 2,
+   "durationSec": 2,
+   "role": "final",
+   "status": "BLOCKED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T15-08-57-878Z-PT-PERF003-03",
+   "caseId": "PT-PERF003-03",
+   "startedAt": "2026-12-10T22:08:57+07:00",
+   "exitCode": 2,
+   "durationSec": 338,
+   "role": "final",
+   "status": "FAILED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T15-14-36-156Z-PT-PERF003-04",
+   "caseId": "PT-PERF003-04",
+   "startedAt": "2026-12-10T22:14:36+07:00",
+   "exitCode": 2,
+   "durationSec": 1,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T16-22-18-107Z-PT-PERF003-04"
+  },
+  {
+   "runId": "2026-12-10T15-14-45-247Z-PT-PERF005-03",
+   "caseId": "PT-PERF005-03",
+   "startedAt": "2026-12-10T22:14:45+07:00",
+   "exitCode": 2,
+   "durationSec": 0,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T16-42-43-758Z-PT-PERF005-03"
+  },
+  {
+   "runId": "2026-12-10T15-14-53-734Z-PT-PERF005-02",
+   "caseId": "PT-PERF005-02",
+   "startedAt": "2026-12-10T22:14:53+07:00",
+   "exitCode": 2,
+   "durationSec": 1,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T16-27-30-658Z-PT-PERF005-02"
+  },
+  {
+   "runId": "2026-12-10T15-14-56-586Z-PT-PERF005-04",
+   "caseId": "PT-PERF005-04",
+   "startedAt": "2026-12-10T22:14:56+07:00",
+   "exitCode": 2,
+   "durationSec": 1,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T16-44-45-117Z-PT-PERF005-04"
+  },
+  {
+   "runId": "2026-12-10T15-15-00-397Z-PT-PERF002-06",
+   "caseId": "PT-PERF002-06",
+   "startedAt": "2026-12-10T22:15:00+07:00",
+   "exitCode": 2,
+   "durationSec": 680,
+   "role": "final",
+   "status": "PASSED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T15-26-20-929Z-PT-PERF002-05",
+   "caseId": "PT-PERF002-05",
+   "startedAt": "2026-12-10T22:26:20+07:00",
+   "exitCode": 2,
+   "durationSec": 993,
+   "role": "final",
+   "status": "FAILED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T15-42-53-430Z-PT-PERF003-01",
+   "caseId": "PT-PERF003-01",
+   "startedAt": "2026-12-10T22:42:53+07:00",
+   "exitCode": 2,
+   "durationSec": 1594,
+   "role": "final",
+   "status": "PASSED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T16-09-27-346Z-PT-PERF004-04",
+   "caseId": "PT-PERF004-04",
+   "startedAt": "2026-12-10T23:09:27+07:00",
+   "exitCode": 1,
+   "durationSec": 449,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T18-29-56-363Z-PT-PERF004-04"
+  },
+  {
+   "runId": "2026-12-10T16-21-17-469Z-PT-PERF004-04",
+   "caseId": "PT-PERF004-04",
+   "startedAt": "2026-12-10T23:21:17+07:00",
+   "exitCode": 2,
+   "durationSec": 1,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T18-29-56-363Z-PT-PERF004-04"
+  },
+  {
+   "runId": "2026-12-10T16-21-18-514Z-PT-PERF003-02",
+   "caseId": "PT-PERF003-02",
+   "startedAt": "2026-12-10T23:21:18+07:00",
+   "exitCode": 2,
+   "durationSec": 1,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T18-47-06-492Z-PT-PERF003-02"
+  },
+  {
+   "runId": "2026-12-10T16-21-33-554Z-PT-PERF001-07",
+   "caseId": "PT-PERF001-07",
+   "startedAt": "2026-12-10T23:21:33+07:00",
+   "exitCode": 2,
+   "durationSec": 1,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T18-32-38-273Z-PT-PERF001-07"
+  },
+  {
+   "runId": "2026-12-10T16-21-44-808Z-PT-PERF002-07",
+   "caseId": "PT-PERF002-07",
+   "startedAt": "2026-12-10T23:21:44+07:00",
+   "exitCode": 2,
+   "durationSec": 1,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T18-36-51-207Z-PT-PERF002-07"
+  },
+  {
+   "runId": "2026-12-10T16-21-55-234Z-PT-PERF005-05",
+   "caseId": "PT-PERF005-05",
+   "startedAt": "2026-12-10T23:21:55+07:00",
+   "exitCode": 2,
+   "durationSec": 1,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T18-43-21-245Z-PT-PERF005-05"
+  },
+  {
+   "runId": "2026-12-10T16-22-18-107Z-PT-PERF003-04",
+   "caseId": "PT-PERF003-04",
+   "startedAt": "2026-12-10T23:22:18+07:00",
+   "exitCode": 2,
+   "durationSec": 312,
+   "role": "final",
+   "status": "PASSED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T16-27-30-658Z-PT-PERF005-02",
+   "caseId": "PT-PERF005-02",
+   "startedAt": "2026-12-10T23:27:30+07:00",
+   "exitCode": 1,
+   "durationSec": 913,
+   "role": "final",
+   "status": "FAILED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T16-42-43-758Z-PT-PERF005-03",
+   "caseId": "PT-PERF005-03",
+   "startedAt": "2026-12-10T23:42:43+07:00",
+   "exitCode": 0,
+   "durationSec": 122,
+   "role": "final",
+   "status": "PASSED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T16-44-45-117Z-PT-PERF005-04",
+   "caseId": "PT-PERF005-04",
+   "startedAt": "2026-12-10T23:44:45+07:00",
+   "exitCode": 1,
+   "durationSec": 915,
+   "role": "final",
+   "status": "FAILED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T17-00-00-200Z-PT-PERF005-01",
+   "caseId": "PT-PERF005-01",
+   "startedAt": "2026-12-11T00:00:00+07:00",
+   "exitCode": 2,
+   "durationSec": 1273,
+   "role": "final",
+   "status": "FAILED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T17-21-13-419Z-PT-PERF002-04",
+   "caseId": "PT-PERF002-04",
+   "startedAt": "2026-12-11T00:21:13+07:00",
+   "exitCode": 2,
+   "durationSec": 3716,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T19-51-26-814Z-PT-PERF002-04"
+  },
+  {
+   "runId": "2026-12-10T18-23-11-313Z-PT-PERF004-04",
+   "caseId": "PT-PERF004-04",
+   "startedAt": "2026-12-11T01:23:11+07:00",
+   "exitCode": 1,
+   "durationSec": 253,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T18-29-56-363Z-PT-PERF004-04"
+  },
+  {
+   "runId": "2026-12-10T18-27-22-830Z-PT-PERF003-02",
+   "caseId": "PT-PERF003-02",
+   "startedAt": "2026-12-11T01:27:22+07:00",
+   "exitCode": 1,
+   "durationSec": 93,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T18-47-06-492Z-PT-PERF003-02"
+  },
+  {
+   "runId": "2026-12-10T18-29-56-363Z-PT-PERF004-04",
+   "caseId": "PT-PERF004-04",
+   "startedAt": "2026-12-11T01:29:56+07:00",
+   "exitCode": 1,
+   "durationSec": 162,
+   "role": "final",
+   "status": "BLOCKED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T18-32-38-273Z-PT-PERF001-07",
+   "caseId": "PT-PERF001-07",
+   "startedAt": "2026-12-11T01:32:38+07:00",
+   "exitCode": 1,
+   "durationSec": 253,
+   "role": "final",
+   "status": "BLOCKED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T18-36-51-207Z-PT-PERF002-07",
+   "caseId": "PT-PERF002-07",
+   "startedAt": "2026-12-11T01:36:51+07:00",
+   "exitCode": 1,
+   "durationSec": 390,
+   "role": "final",
+   "status": "FAILED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T18-43-21-245Z-PT-PERF005-05",
+   "caseId": "PT-PERF005-05",
+   "startedAt": "2026-12-11T01:43:21+07:00",
+   "exitCode": 2,
+   "durationSec": 225,
+   "role": "final",
+   "status": "FAILED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T18-47-06-492Z-PT-PERF003-02",
+   "caseId": "PT-PERF003-02",
+   "startedAt": "2026-12-11T01:47:06+07:00",
+   "exitCode": 2,
+   "durationSec": 3860,
+   "role": "final",
+   "status": "PASSED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T19-51-26-814Z-PT-PERF002-04",
+   "caseId": "PT-PERF002-04",
+   "startedAt": "2026-12-11T02:51:26+07:00",
+   "exitCode": 1,
+   "durationSec": 1440,
+   "role": "final",
+   "status": "FAILED",
+   "supersededBy": null
+  },
+  {
+   "runId": "2026-12-10T20-16-46-145Z-PT-PERF001-05",
+   "caseId": "PT-PERF001-05",
+   "startedAt": "2026-12-11T03:16:46+07:00",
+   "exitCode": 1,
+   "durationSec": 392,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T20-29-44-436Z-PT-PERF001-05"
+  },
+  {
+   "runId": "2026-12-10T20-23-38-521Z-PT-PERF001-05",
+   "caseId": "PT-PERF001-05",
+   "startedAt": "2026-12-11T03:23:38+07:00",
+   "exitCode": 1,
+   "durationSec": 297,
+   "role": "superseded",
+   "status": null,
+   "supersededBy": "2026-12-10T20-29-44-436Z-PT-PERF001-05"
+  },
+  {
+   "runId": "2026-12-10T20-29-44-436Z-PT-PERF001-05",
+   "caseId": "PT-PERF001-05",
+   "startedAt": "2026-12-11T03:29:44+07:00",
+   "exitCode": 1,
+   "durationSec": 299,
+   "role": "final",
+   "status": "BLOCKED",
+   "supersededBy": null
+  }
+ ],
+ "final": 27,
+ "superseded": 23
+}

@@ -1,0 +1,2035 @@
+{
+  "assessment": "FAILURE_EVIDENCE",
+  "operations": {},
+  "checkedAnswers": 0,
+  "checkedSubmissions": 0,
+  "expectedSubmit": 500,
+  "mismatches": [
+    {
+      "attemptId": "7617b510-9ad5-4d05-8666-90db3516856e",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "bca3794c-6227-4890-9df5-2cc14dace71a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ea75a9a4-8c9e-4330-ade1-28da11b4f4a3",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "aa589b6a-dec4-4e1e-bb22-bbbca3c04bb5",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "9d782198-138c-4f90-ace0-309b54610de2",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "9131f0d2-ff4a-44ab-83bb-1d8cd09a8a0d",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "210468ee-d834-4f83-b478-b428dd741391",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5da9a75e-d4a0-4b65-bada-956590ff99f7",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "0deb1bb8-e437-42cb-ae16-60f653ee11ee",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "4d8393d6-3b5a-4bb6-a62a-97b55b61ec81",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "615834a7-7853-47bb-a937-9e488e9bb829",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "302968cb-bd48-47d2-889e-680d37f6e068",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "8cb5a095-490d-4b52-b1a8-e54579635f91",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ee8146d0-7604-4e05-b0f5-d204dc4a9552",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "e343833d-6840-416e-bf20-5b6374dee2aa",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "19abfaee-7e01-4574-bc06-7d667c3ea45b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "040e8a5e-e673-4b52-970e-d2890bf7e503",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a24d3d86-7a66-476c-90b1-7de5675e93f7",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b89a8b82-e45b-4e9b-8004-bf8a878e2dce",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "08337387-6e0c-45ae-9c7a-c6b455f4b790",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "700aa205-1c1e-4996-a4a9-d2ff84524f47",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5087fedb-1b34-494b-b960-66feba4d4d95",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "153a7f7f-354f-4590-80a6-4ee63b7efebe",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d657d6df-43d1-4626-8b69-897f12975ad7",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "152188c6-08c3-4dd1-90b1-c27a13a50712",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a40202fc-5ad7-47c5-8474-bdee730b318a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5302f253-f618-4cad-946e-4baefa086977",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "8e3fe50c-8ca5-45ed-8676-0d1873ec5921",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "39fa04fc-3a32-44d4-b7b5-31ad33127a43",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "bd13c012-d358-409a-8f7f-aaaf72b011a2",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "80a7d87c-92e7-4306-b166-600c7c703d7b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "e68cc9d5-9472-4f57-b6d5-5e83c36b0990",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b83b0eae-62be-4fae-b466-b0916be36e13",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "987ce60e-b102-49d1-86a5-6f269e77030a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b12164f4-d99b-4526-80e2-ff1bdfb1c9c8",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "3471fdf1-5c4d-407c-9436-89ea23cc0770",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "11a21919-1a8c-4d83-8271-26eb6bc454d1",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d727f7c1-27cd-4407-8abf-b0d6b7f7a43e",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "40159614-1a16-499d-a86e-889cd5a72bd2",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "8eeb0fbd-8dbd-42ab-9028-87fe7f358393",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "3290665b-ed95-43f7-a1d6-1958c3db4a9e",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "04ffa81c-62c0-494d-9169-60f5eab2171c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "0cd3b608-ba8b-4037-9318-87c618a7fb08",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "8bef795e-7a42-4271-9a6f-d007d95aea09",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a2e08664-993d-4b8f-be19-63e65b29e8a6",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "7386d8d8-be07-45e6-bfc2-b2a6f70e27db",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "8d14f227-60dc-4f01-baa1-7aca30dcd8f6",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "33c2a3d5-ddd9-4d72-afb2-30cecbb4a2fc",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a85faa90-68f6-4d1d-a0af-87aa3969e87a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "416b72f0-1f19-4cc4-8444-aacd204e7fe1",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "96e71716-d4f8-483d-b0b2-ecc6fb1cfa11",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "10331339-bb8c-4a57-ab52-0ef67ee12a20",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "19d22bb6-ec59-4480-9ed6-50ccffd65665",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a9731b2c-8d03-4d2b-85b4-024f36c92083",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "7c9cd5ab-404b-4b82-9f70-adbeb7b49f96",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "e32b6dfc-53cd-477d-81c2-030d82046248",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b3452caa-385b-4621-89e1-02df33c891e4",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "837c8982-a0de-4662-92a1-e60954778942",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "97e66933-1c8e-48e3-a33b-e2b5109465a8",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ec8505e0-0b38-458b-8161-f2313e95ac37",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "9a1f791f-95a2-4821-8f78-1478e401bc00",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "707ddfe9-9f2e-4a6c-9a03-44f477c9e707",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c27280da-4829-4c7a-9432-b661e1ae3b46",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "139df79f-da46-4fae-88a1-e8eeda913d41",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ec8678ae-6af8-43ec-9af6-fb0b807f70df",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c6057532-bd24-4530-ad43-59d069646cce",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "3fbb021b-ca2b-46ef-897d-a909043c31d5",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "78d3371c-e10b-4e03-af38-59cda8a635c3",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "bfd63105-4a43-46a5-8907-a8b494a19b2c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5f1b8939-476f-406c-b4b0-fd216bd2c7fe",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "9849e803-8c10-4444-8b7a-50227b346863",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d1dab0d4-5592-489c-94fc-ff46b0aa986c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "04e008b7-9442-4eab-828f-7de46cafadcf",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a5c9ddbc-6b3e-4999-a188-d1dde088b9d6",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "180c0bf6-8427-4e60-93a6-d9ebd2644f8f",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "f56b3054-ef6b-4ebb-b72d-2015017a864a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b1108bb6-f67f-4916-b4d9-f6afc6657571",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5958fa1e-090a-429f-bf7d-72881b8314c4",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b3f77acf-1a46-4dea-a1f5-85ddb3f6bfe8",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b02a6f47-2c62-47a9-9f96-7024267f0f5f",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d4d76ad0-ffd9-4720-a91a-9f4c1fb1f191",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "e7e21282-2a74-4faf-9468-6c6b03dc3035",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "8e3b928a-a768-48a9-abd5-0e2867853738",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "610a925a-5c4e-4433-bbaf-f63e20dbd725",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ef2c4d03-6a2f-46d0-8db3-e0a679c2e878",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "7d6d901e-2646-4003-904b-62e38fb60069",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "eec2d219-dd08-4803-a621-57cd6dc9e393",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5fce3a4d-7a82-4fbc-8a1a-f36f4faa4ea8",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "87816919-615f-44b4-b7ab-50eea55ea772",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "6b7d3945-b253-4c18-b0ce-17e2ef71dba9",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ca01c462-d541-4eee-845b-4651b731bd84",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "507d1512-3f13-4aaf-a255-e77f6edfef7d",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "925b58f0-d8f6-4017-8a8e-a9004b1746c1",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "cdc80b7f-19ea-48a0-82c7-4ee3d2f84645",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "001b7b0a-6bc5-4c98-9297-db9a885d58d3",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5ae32ff7-51d3-411f-bd44-bca36be45f22",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "bdbf3656-fafb-42cd-bcbc-9b981098ffcb",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b4575d24-809c-4b76-9519-0b0c3c17c585",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "be704184-ec47-42e3-930f-02431900428f",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5f1ee619-d807-480b-8794-953fff3487d3",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "e8fab859-df30-4e09-96a0-4e544cd3bfe5",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "095094fc-19d1-4467-82dd-df90bc630f4b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "94baf3d4-43c8-4d8c-80e9-188282e8909f",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "41da9d33-b9e4-4942-8ad6-7b1472cb1537",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "55030a3e-8f46-4bd2-8fe0-16a36802ef95",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "88b5f8a2-e38c-46ce-a2fe-ab19b95fbc7e",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b53e1dfa-380f-4a0b-8b78-5e462420bcef",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a84d8288-3d33-44d9-a1cd-8b21112436cf",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "12d82e9f-f01b-4076-9c65-6553c4a899d3",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "212970d5-8613-418d-851c-54e0e457909b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "476c1ebe-e98c-41c4-882c-0922f8168a6b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5dee9ad3-427e-4223-b545-e154418a6e3e",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "97a4a43e-4d31-4641-9105-fa50521e9c18",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "11741d54-2a6f-4973-85fd-43b9d8431c51",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5a77252d-6eeb-4090-8464-1767706417a7",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5acbe7fe-ce87-4374-ad9c-575e9798b17e",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "700ed0a6-6583-438f-ab8e-98d73079be8c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "de5ac54f-50f4-4c14-aae8-93f3d560bb77",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "98ac0fb2-259c-4076-922a-dc8b200b5a2c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a73047a0-72c8-4175-9bbd-5f4237fff00c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "f7d8e176-e2cb-4fa7-87bd-7ec4120a8e51",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "2b622e55-e31c-4d8d-93d7-ead62b0433c2",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "34b919cb-d12a-422e-a442-30bd0a0c57a4",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "17cf4876-8ef8-4e20-a979-2a03f92456be",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "da4cdaf1-72b4-4f68-9940-6b186ffa969e",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "1a1c8e42-d0a7-4e56-91ce-1c74262480b0",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "295ae3df-dce3-4fa6-af8e-bafc39c6d47f",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "817d4e17-1231-4528-96f4-1db5bbb09710",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "661a7fc2-a4d8-493a-90d5-aa029e2a2b3d",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "9666314c-e057-43c4-9513-c305c2661611",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "7cddb08e-9349-405a-82f1-6fa1428e6c7a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c43b41a6-045d-485a-9204-4c1dcffc9ba5",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "66dbec9f-6da6-46f0-a132-b9caa09a8d5d",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "6e1013ef-3bec-4b74-8556-9b8eb8353e9b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "60cca43b-f5b4-44cd-a720-ac809f8c1eec",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "771191b0-a262-480f-9530-c3d9304933b2",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b48ebad9-a7c6-4b35-a631-b00ce044fa9e",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "37795b99-c618-4848-8c0d-8874893774c7",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "50aecb7c-e308-476b-a950-0c0eb437a04c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b689bf64-6164-4424-878a-816e65126996",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ad24c8c8-71ae-44fa-9b21-abac7ff5534c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ef95e24b-b29b-443e-a9e3-7d1d816a5991",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "552efba7-a477-4902-ae59-65cde80bcd15",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "81a94917-48d2-4fb7-b751-f0415d3e1319",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "53c10f89-e17b-4f48-93b6-727ec068a3a2",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "1c09bb0e-8362-4fce-9507-8c80530cd581",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "92a25823-4563-4c14-9921-99007946566f",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b5382e60-6aa1-4675-90b7-5455ffb6b5eb",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "7ce7ef7f-af44-4f67-b862-539d23f906c9",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "f261dd43-c579-4385-b927-b15bf1efda45",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "da4708fc-7721-4145-a936-ab80a4a72d7f",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "4289d2bc-7d05-417a-8481-79afd02de546",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "01271d3e-b573-4961-a4e3-ccb5df1488b2",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "e2287c8f-01da-44ca-86b8-701a6ce4f8ea",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "495bc787-e207-4cb7-92fe-98090e638d41",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "790885fb-74a6-4057-8557-e55bfeb74091",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c44792a5-6f1e-4428-a0e4-e2a99d15ea5e",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "6eade81f-63c9-4f6d-9696-64dea9b822c4",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "2d256413-ae0b-4baf-ac9e-c1d15bd41a81",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "4463aa34-7c04-49bf-9aea-4215110e2602",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5fd2bae0-2d21-4e54-a8b8-363cde889a9b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "142473ad-1a42-4c2f-81ee-1ab7e905d961",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c6f87f6a-17ac-40d2-919f-d9a5abc87aea",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d97430aa-72cb-47c8-80c6-cb55088a008a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b80091f6-bc6a-4fa6-a3de-52c9394ef49f",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d75f805c-411f-422f-89cf-ecdb599a77af",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "f2357dba-4b73-4920-acd4-9d210844531a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "20c65fce-f4d1-43e3-9c1b-51d843b4a58f",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "f8dc5107-2b6a-472f-a911-3c5fc6b0772c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "085f1f24-446c-49ff-9948-0d24de812098",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "1a6557a3-da58-4ac1-8338-6681fa86f020",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "250bf0bf-1fee-4bfd-ac9a-895e02d84c2d",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ae77f71e-b709-48e3-ba12-c30600479fb9",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b5e9d36a-71fa-4d38-9180-c8e05d059cb1",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "67cf885f-7447-4f5f-b113-76446d3931db",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "9f7b16f5-3cb0-4991-a867-86df3504494e",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "0ad9a9bd-60a1-467c-af6a-4c34f862eba8",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "2a687cfe-0ba6-44a5-84b5-b7a7cc0bad3b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "3c198399-d836-45f9-8b8e-dca210f7e460",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "f8a07f28-504b-45ae-8f04-d4a9581a3677",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a36d3c13-0784-4cb2-a0f7-041805b7f607",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "0fe2ca50-3b3e-4c5a-b1f5-e7fd2b58ca26",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "e21390b2-a1c9-4b60-8292-ac9052ce2fd6",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a6c881b9-664e-4b91-a90c-07f78bbea61b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "6487c2fb-0fd9-493a-a526-9984baaa6253",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "e880f162-ee9b-449b-9cb4-f13081a85877",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c8fac30f-361e-4e2c-965e-71ecd5d9da71",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5480dfd7-7549-4d2a-97d0-7f9f53008e96",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "dbea582f-141f-4815-8512-c59fce6e27ef",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "94e6dca8-c1d8-4122-bb84-0e280f98ce58",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "94de6cf8-608c-4723-b435-208aa6eebc2c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "3859d924-7c0f-41a2-86dd-38a68e1d5107",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "0b72ab42-934a-4963-abb6-4316829c8698",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "64af9679-a842-4e75-97d3-4f59da0cbbe5",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "49b94c8f-50f5-46d9-9893-38c2863c37f1",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "37def5da-65e4-498d-9d93-23f3b61c8910",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "de3dcc17-fb2f-4b25-ba9b-21d9f7810fa1",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "f7b932c3-aad0-4233-b03f-64076452658a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b048ac8f-0eaa-42e6-ae4f-cb68093b6121",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "9ea8234f-91d4-4741-a9ed-53377d52bbdb",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "8d6d65b2-8648-4b45-83e2-1c88cc64e1e2",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "61ecd405-5b04-4919-9f9d-5cfd55d4158b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "703f602a-7d02-4470-875b-e9d0945bf679",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d3797dc3-7c20-4cd8-8a2f-deae7a3d6347",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "e914ea52-e490-4d69-90d5-200a3121a81e",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c7041387-84d8-4843-9af1-cf200b9de555",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5db1cb69-90c6-45e3-9377-7d2268a68524",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "89a9d490-49f4-4491-a69d-7b7db55af7c1",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "356ed546-6295-4c2f-9874-da21cbe7b07a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "980bf127-16d8-47c5-ae7a-b65ca0b3265e",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "103936f6-047f-486d-95fe-0cd606e84096",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "6de3b04e-e168-4bcc-8b3b-5c21324a8477",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "4e7630b5-b7d3-44eb-a1d3-458a119f918d",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "9f50c44c-bb95-440b-8037-982f6d856b0a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "aa2643f6-ebbd-4fec-a81a-a676c8bc48b9",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "8452bc26-e1ff-490b-9638-38e88da97b40",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "24f4d98e-415a-44e0-aced-06972b745a04",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "4d9704b4-455e-40ae-ad7d-b1448086adaa",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "184a58c0-c9b4-4ada-990b-0d2add922ca7",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "0dc54612-9ff1-4459-b3e0-dc05dd4383a7",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "75b15751-895f-44b8-9f28-41e921ae71e5",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "e9423183-ad17-4f04-8a05-84e075cf61a4",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d1d2b6cb-040e-490d-88f2-10481cf43f1c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "10beee78-1218-4a91-828c-5a16cfe86018",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b1b614f4-6cd8-4cd2-a832-a9cdc4ed11d5",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "7975120c-4d2a-42fe-921f-c8096c63c8e3",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "3e5b747f-3a27-41a9-875f-270320b5f7a0",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d29de695-2ae6-440e-bdff-cb1c0457787f",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "14e2b13c-7df1-4af1-b0d0-a68b0c4d5494",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "960683e1-bb4d-4f8b-8fb9-86767c2ec463",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d31bdcdb-64ac-4f28-b61f-dfe186691fdb",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "1ba9fd91-d2a0-4b16-bed7-678ae844ebe9",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "cc261fd4-3827-4790-b242-701c8735997b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c1100a43-7a2a-4283-a7fc-c4d2b08fdf45",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "57cc8cf1-38f1-4299-87fe-4376049eb84c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "21d7e136-cfcf-424c-a4f0-960b621dfc39",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "0c20728e-95de-4aec-bf7d-6bf34dff46ac",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "950a9391-c22b-4086-bd1e-0afa1abc44f9",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "e6d21d8f-25d9-4b3a-b8d0-214e5e2bbafb",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "2bd651f9-d714-41be-b882-3503683735c4",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "8e54e3bc-1d97-46ed-b9c8-04e28077880d",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "6d4cefb7-4986-4643-ba3d-e26a86e4a0ac",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c15097e7-e10b-4ffe-926c-59993f3fbf75",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a33bd192-ab14-47a4-a67e-e4c8feb99025",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "8c2b19d3-8788-4ba7-803d-0f24118b477b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "09b12fd1-a527-4220-b1a0-1404d12dfc1c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "6ce7afdf-130f-4421-9926-e5e63d9053a3",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "3585805c-81dc-4899-b66d-bdb982588d23",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "4abd179c-b382-433b-97fd-80030ded8f28",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "1981604f-693d-41e0-98f2-e7c1f2c8473a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "1774511f-cecc-4426-9942-e092f6cb9d02",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a39dc73b-e9ee-4c6a-ae77-4db9447ec969",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "44a6785d-c9a3-4eb0-80a8-525620762d90",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ffd5d6a1-9d5d-44f9-9aa3-3fe2a19002e0",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "afd8636d-25cf-4321-966a-629d4ff81ba7",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "8fc94d58-4578-421a-9871-0d3e380b9282",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "1035c0f0-5acc-464f-a19f-55d9f4d3fcd3",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "726ffbfc-5a06-4846-a821-75074a52ae8b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "54f42117-89f4-41dc-a0e2-ad3d937a361b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "92d04166-26a1-4ce1-a4a1-7326eb5d482c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "0950ef54-e5ac-41ff-b94f-7a4d1ccd9fd8",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "201aace2-f6bd-4f68-8a3b-62b97eb5ac08",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d6194488-e23e-4c23-bac2-b259fd6dbc1c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "fb8b6b70-0c49-4e4e-835b-ada060c84b8a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "6a3013af-53c6-4628-a9a2-395d2165270f",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c3c4f2e1-b907-4df4-a380-59a3416564b0",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "95438b5c-0a7e-46a6-9014-0bf66ed00cb6",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c251c627-1af0-4b2c-82df-de48bc68af4f",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "9fccf0c3-161b-4ec5-935b-afd94af65002",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d52ca9af-4fd8-417f-9948-ba422761cff8",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "1e0a0a75-bee6-4300-bd7a-9070bf3f3ca3",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "1c838cce-acec-429a-beaa-16f907b5580c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "cdb9ab2c-4163-492b-8e15-a2faf231fc6b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "9ea25f86-9393-4ef2-88a7-0c386c993ca7",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "de03b3a0-484b-47b5-be5f-39101871b20c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "55a49cbc-11b6-4991-99e4-30b617eb0bbf",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "deedcb46-e6f7-4624-9f66-7276ce05a8c5",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "2b3d51f4-9e67-4419-99a7-f3dc5d84a8b4",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "e6d7e882-62d2-4de9-aa72-1bbbc22b4b94",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "21467ba8-75a9-460f-82c8-c085471f23a5",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "0c337dc5-1f36-48cc-91c2-51182c97520c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "59e92dd3-ba2a-4511-adf5-3fb19357fe78",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "1b271fce-86b0-4b8e-9148-6eca995526e3",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "1c4ebd41-93a0-4c5b-9d9d-156800dced30",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "46927f54-a24e-49fd-baa9-b03f0a0c84cf",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d69a87df-a059-43a9-8b59-ac431cd9a077",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "dee3c4e9-60df-44b7-8054-2e738bea651f",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "dda79865-7141-43de-878e-6c254c9e3c1c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "16a01e7f-699f-4c4c-b70f-64ca99674972",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ce03ec97-386d-44bc-9341-1c4f6a54b6fa",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "4b2e59a7-f567-487f-ab61-33cadfd4d319",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c472d61a-fe81-456c-ae95-35884f40a102",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "9121569d-0ebb-47b1-8f49-c7bd7726feca",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "7c8bbc0d-34db-4477-a2b7-c6bf2ec36df5",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "e4d3890e-2fdf-4d6d-8ff4-7afc0ac87278",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "db55f8bd-0b78-4a5b-a73e-085f1e4db74a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a2380f23-db1d-4707-a522-51ca78788227",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "1251e27d-98c4-4378-889f-c3cd1db29563",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "3f86e7b9-297d-434b-88ee-5b997883081b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "e2f60f10-712b-43b8-b7f6-686a98a2ea48",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b67bd46c-9853-4099-bfc1-fad71e4e7ea4",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "3e021dfb-b697-40a5-90d6-332ad6e98c2a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a7907a7a-8534-4046-adf0-babb9acaf940",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "6087633c-4e02-402d-994f-d4a19f7e581f",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "073e147c-09c1-4dde-aa72-ff2e9d0051e3",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "6d05480f-50b3-4e6f-93e1-9fe366d11bd3",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "64343c3e-044f-4df8-baad-9a61de1b7d96",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "fa46407b-ab92-4ebd-a237-1bae07848f51",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "198eb9aa-2840-47a9-b35e-940a4e6ccabf",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "614bab94-23d4-4d56-90e8-be34c84d9862",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "924a1ced-18df-477d-ae43-ffe73fa710a5",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b566936a-10e5-475c-8864-7928fef2519f",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ed91fae9-a7cf-4e03-bba0-e0b25c13544a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "f6c8eed7-7080-4471-9217-9f6a88f3b0c9",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "59208914-9bb6-4c3a-9ba9-4c2e7ee23fc6",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "31c453f7-4140-4890-9078-24a52f6cf946",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b6189c37-5891-4e4f-97b1-b00cf2f74b38",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "aa529390-47ba-45d8-be4c-2ed2557c5009",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ccdca488-65b4-4b3a-a0ea-98dbed4381d4",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "dc24ca51-a1fb-41db-9d10-b109dabbc58c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "1b7e8de1-a0b9-4d37-9e72-e48d33a07b60",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "953e7f71-528c-4d42-b15b-617632cd550b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5aa400f1-ef0e-4254-8611-af31db64a17e",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ff09f4e2-ace9-4c26-a21f-6e2944551fd3",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5d11fcb6-fc7b-4cf4-9e83-3ce9e72be1bc",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "62362475-81c1-4bf8-aa72-50dbbb03267e",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "43eb9a82-ca4a-4bdd-b0a2-206358b9231f",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "15f24646-e31a-4058-a8a9-da136c5731e1",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a7e3e928-b7e5-4ce8-a879-c88147859c73",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "426702aa-ddea-4ea4-862d-6d2e7c8e8928",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "6de4ed6b-af7d-49fd-9054-63f9a8b7c347",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d096ff69-40eb-40aa-8f5c-b985569b40d1",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "3a21e0ee-a01f-410b-9f4a-e3d70af42511",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a2043067-5218-4fff-87a3-9d201b53fbf5",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c4c7c78e-9fc0-411c-b13d-c70d3ca40b05",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "2ed42669-1d5f-45ea-82b5-31236245af45",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "edeff6f4-1f0d-4905-afc7-1964921b94cb",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "f56fa19c-23d1-4ba2-b845-c484ad850718",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "db9e796d-d879-4a30-b9f9-5e3317d63f2a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "8ba7152c-e78d-4a45-a20f-1aecad65ac15",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "743d505f-d017-45b2-9a45-d85f801a8d83",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a5e899e8-3cfc-4094-94c3-d9d030b6ba2b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a083bc49-c3e7-40bf-944f-7bfb1c5bd148",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d8cc4f46-50d8-4e23-8a42-424014fdd96d",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "258417c1-6cfa-4bbf-bf01-dc2634e2cfab",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ec7e782f-02d2-4ca0-aeb2-44473df88bd6",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "4af460ed-ccf2-4c34-b28a-1b56888e02fa",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "66f8c5a2-2ce0-4936-8a6e-47400a945abd",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "2921e4e9-f6fb-4374-b7cd-1da2cf8e121a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "405555a7-7247-41cc-be97-26e8cf03d853",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "10d34bad-7ba4-4454-a1f7-077f4d24c639",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "4454019b-0f4f-4007-a3dd-9193beaab1e6",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "deb06677-cc95-454d-afaf-ab611cee48d2",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c839d165-a2a0-4ee6-a4f4-e43963f12279",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "bbce70d5-3aa3-47b1-8ab2-6fd37ff2c8e2",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "9e5bf109-8bda-46c8-8b88-4c500f725477",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "e82808eb-eb18-44b3-b23f-6ec449660a67",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "4c8266ff-9afa-4d71-b208-8a4a494de2f5",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "4f79235f-3d8d-48ff-80da-ad94b28684a9",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "dc44f5de-7c15-4f1b-b212-e0ff7b09cb6e",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "4d24945e-ea50-4c46-8c66-beea347429e9",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "3228da5c-5f5c-4813-941c-20640e0e51ac",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "3196ac5e-fecf-40c1-8fa5-172786de9bea",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d897f2ec-d9b7-4446-830a-efbc9c72ca91",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "35d4bbcb-da8a-4c69-a316-d4277f38dbab",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "2a9de277-f061-4754-91fa-bb630e83f25b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ad18ad69-c442-403b-bc06-fed9c47e4b72",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "f5b90eaa-58aa-4905-832e-4e78340d49db",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b5381fab-9f7f-4cba-9312-db7afa5b1508",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "e9f00851-f8bd-4593-afa0-5834f5b7e764",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a5ec1941-44f8-402b-9c5c-73d9f22876f8",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "eecc26e1-6cbc-4b68-b470-d1e406f4b6d7",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "da476361-8391-426b-9017-a32a8bbec5f5",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "011e121a-10d8-4036-b862-987dd4f8c552",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d3ca8c5d-c193-4536-80a1-9f1c0a424d5e",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ef84f36e-b7fc-4818-a219-072033e1ae66",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "3a28755f-698f-4e70-bdd5-e824724a5722",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "39d070a4-fccf-4d9f-9caa-afb2c8f2f55a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5ba9ea41-66a4-4ee3-9905-b8abd6248502",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "0368d41d-fcd1-454e-b09c-36457f8ed05e",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "88cf5264-712a-4acf-b463-86b0419de21a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a96ed033-08cc-4e1b-986f-c842f0fb2a4a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b2d9eaf9-8b5d-4f48-b702-574d804dcf17",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "0f70b3cf-cae1-4eb4-be15-c36a712c2493",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "f816886d-b575-476c-9445-5b5af0591eef",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c188a720-67da-4b80-93a3-57cca4e82b98",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "8d407463-c97d-4ea7-b68c-ea12ef9cd536",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ab3f8013-7449-40ee-a0a2-f778a16a4854",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "4168b346-9af1-4878-ab83-079dc9de176b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a5eed36e-ed57-4dfa-8ad4-ddc36437279b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "3f02aa0a-88fc-4833-8037-327f9d759a75",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "0a6a5edf-48fd-4292-93bb-0d23d91606c6",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "cea1d73d-3cc1-4530-9570-f98990ad839a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "2af997f7-d6dd-40af-9ddd-363ff4f281e9",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "84cec7f1-71f4-42ca-bcaf-1fd430a6dfc4",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5692f005-382c-4437-8064-58b7e5893b38",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "10f023e4-42ac-4883-af29-ea4c94c5acb6",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "cf65ded7-8d43-4a5e-b882-d97ed9acf81c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "6adef4e2-fc28-420e-9764-48001bb7593b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "3448b680-399a-4637-bff4-58a7ab0c66a2",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "182c19fc-9c78-468e-8875-ee899f806a25",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "9ce3460a-a474-40fa-8c4c-a67bb1163ede",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "fbedaf5d-871b-4e7d-9d36-3defaf7d5364",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "10637f28-c15c-441d-9e71-31f469c9ba35",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "2bbaab14-83d5-431b-a49a-5c828121cf64",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "617376fe-8701-48da-b5ff-d91d02de7bc4",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "3d7b0e77-99d2-449d-bfbe-07a45a99569d",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "6f1abfc0-23d8-4a69-93a9-916f1e333cdf",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "e2bdabae-f8f5-4606-bec0-e3db815e4624",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c17e0e0a-f575-43cf-9a51-9ad3c1315707",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "7e0f0c9f-db00-49dd-842e-9967d2889fc1",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "865ac990-c7eb-4a31-b4b6-db23877c6bca",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "7e1a27ae-e4cf-44b3-8b8d-e8e3829ae290",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "72b6f53f-43d4-454f-8977-5b47abe3d3d4",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "9afa3809-0253-43cf-bbac-e7d4d17c380a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "63e8e4ca-3e4c-4526-8155-c3ea8810ca42",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b3771b58-57e4-4853-912e-fc2079c958a3",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "adea3174-6bea-44a0-a506-ae8bf77a92ea",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "2d7a9151-76a7-4bff-a3b1-9c4346d44898",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "80713d86-233b-4ea0-9859-7150c02d1221",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "fb6dba42-3bd6-4f8b-b966-6c5657723c31",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "4176be34-7cbf-4bdd-86b1-e74db2d7abbe",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "0404933c-11e2-4078-88fd-4aeaceb0bc9a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5518612b-ad9c-4e4a-91ab-ab77d7eb4154",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b9d0e296-7018-4b9b-b53a-94f97b4c143d",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "08080310-920a-47a2-a438-fc7640e690e3",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "6ae242e2-2154-4074-8d31-c1f04548fa48",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c25d4805-2b0c-41fb-9cce-c0214388de9b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "bd5ff3e0-8095-419f-b4a1-7d2ae0504293",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "406ce0e6-88c1-477a-99ff-d40d4ec97ef9",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d82a2d28-9647-4390-b5a4-4eacd933cc25",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "7d334b49-60a3-4b74-bc14-808815cf0675",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "3e14f7e9-0ddd-4c43-8f18-9217ea09f7fa",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b6d20963-a856-4672-9cd2-2714debbda05",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ead95ad0-c228-405b-9cdc-87ce3ef2eeb4",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "7baf8db6-96d0-4591-b093-947b656c1da8",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "26dd2c0f-c371-4965-a080-a6b59308fca5",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d1d2d453-2eba-43d7-b69e-7299cc92f3eb",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c098c03e-688c-456f-8582-1d2c096d2b15",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "0ac58a93-8720-4734-9f2d-ba9c7923d89d",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "8060e4a7-d604-48cf-b7b1-76fb3d588017",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "3684ca3d-fae6-422f-8918-bdc9758ff9ae",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "76a6b04b-0573-4ea6-8367-8f2079583aab",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b0ba680b-6a2c-48b3-a0ef-dae52ccbba1a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "702997b8-ebdd-40f9-bb65-72f7a7eee63d",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "7c00a8eb-d8a5-4262-ada9-27035e9ede16",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "9ea1083c-f961-4d71-b1f3-187caa1d4ea8",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "7ba3af55-947f-43d0-91a4-d2751b1122b2",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "41911c3d-1702-4cc3-8313-ed8e81ac293e",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ed24b40c-174a-40aa-848d-053cad656c68",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "31e9600b-06f4-4f2c-ae04-20447c91cd07",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "e2d67a58-461f-4f93-944b-d5469687f5d4",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "bdb4d780-e3d2-4cfd-acb7-5ee3d448cdce",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b1ced3fe-4c6e-4084-8bec-da0774613eab",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5ab5b2e2-1873-43cd-8c02-9567e3cc9fab",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "2b6f6c7f-684d-43fc-927a-51a5f7f822a8",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b82c9e6a-9244-40c5-bc1b-631a376a58d5",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "220e4966-c1e3-462e-bb12-2cda149f9366",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "aa2dbb4b-042b-49ea-b849-bd839c836e4b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "28065b4f-6024-4b73-be20-56809d69e0ff",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "56bc399a-cbd2-44f7-b0fd-d792b60cc033",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "8d735011-73e4-4c5b-89a2-c3212298e7c4",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "0b975044-6167-4e73-9d2b-97c5fcc27e87",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ac37eeaa-9ffc-41b3-92e1-95b9db348060",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "010fde7c-60c4-4159-8836-0416342785f7",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "1e83ebd2-a54a-43e7-9617-69c1fcffa094",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "20931cec-a8de-42e1-aac1-b2117186c13e",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "7af4a765-b8c5-4c59-92a9-77fc61d1cad4",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "216f6f51-2eb0-4e99-bb94-06730f41128a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "e3d076db-fbc4-4cbb-ae41-caafde7b85b0",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d90d2c21-35ce-4230-bbee-4fcf4b0af838",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c5fa176e-f8a9-4ca5-a7e3-1fc1c73b2201",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b2ae57c7-f494-4330-95da-9064de07e912",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "b996348e-ad70-4ca0-8d0a-4f2c79600934",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5d359e17-782e-4b3e-9d5c-1038bd4a7fa0",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "060da1c1-656d-4237-af8f-7f743dc66b13",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "73a99486-a835-4062-8ca0-066bca04c55c",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "8daa47f0-ce43-4ee3-bd28-162c13062d14",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "090e868f-6dba-41e0-bed0-61223152d45f",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "72915aec-0bc1-48f3-9c3d-1f7797b00685",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d1e783cb-ea2a-4c52-ae16-081da3b2952b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "12c32de6-4e7e-435d-899f-2ba1dd344d80",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "afd7fbc8-6854-4a30-86a9-925543eddde7",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "9c926c1f-9104-4352-a76b-6eaf3e59c234",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "126b0174-c3fa-4133-816e-a01e37638200",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "5dfbc29a-b75e-43fa-8dfc-a57dbc6de133",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "876ace2e-757b-4559-bc91-954f29d171b0",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "4ce60cd3-09cd-45e9-8a60-7cbea6661962",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "27449dcb-49a9-4e87-9e06-a273bc06ba3b",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "8616facf-e784-477f-a9b0-fa02d4a2a355",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "0275ea0d-f9e4-480a-a9ae-7f5087ba6013",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "2ed96823-a370-4c12-8bdd-bcb652181108",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "221b2542-f754-4562-b4aa-83138b15f616",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "717c0cd1-e144-4590-814f-652a3fdf8b55",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "81130640-4526-4465-8ec3-a601a72356cd",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d02f88ac-867a-44ca-be8b-83ddb6f058cd",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "36d22671-866d-4ed6-97de-e66eb9833a82",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "1cd065f8-8641-4b30-92bd-5d3ac3fa02e0",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "6212a0ee-dd24-4cc3-8238-b47166df6705",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "f1ceb80d-7679-4a32-9ec7-47018c353454",
+      "reason": "Missing submission or result"
+    }
+  ],
+  "unexpectedFrauds": [],
+  "heartbeatMaxGapMs": 0,
+  "server": {
+    "draft": {
+      "count": 0,
+      "p95": null,
+      "complete": false
+    },
+    "submit": {
+      "count": 0,
+      "p95": null,
+      "complete": false
+    }
+  },
+  "completedAt": null,
+  "completionUpperBoundMs": null,
+  "gradeEvents": [],
+  "mandatoryFailures": [
+    "Data integrity mismatch",
+    "Incomplete submissions"
+  ],
+  "missing": [
+    "Correlated server draft processing metric",
+    "Correlated server submit processing metric",
+    "Recovered-draft API/browser evidence, not merely Redis comparison"
+  ]
+}

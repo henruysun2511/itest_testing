@@ -1,0 +1,12 @@
+{
+  "url": "http://localhost:3001/student/examSession/takeExam/d2711ecb-435c-4e11-a2d6-e658a7ece049?examId=66437992-6880-406f-a76c-1ec1304f3ed8&examAttemptId=7e553041-bfd7-485b-86c7-2351bb30b57b",
+  "observedUrl": "http://localhost:3001/student/examSession/takeExam/d2711ecb-435c-4e11-a2d6-e658a7ece049",
+  "markerOk": false,
+  "urlOk": true,
+  "at": "2026-12-10T18:38:38.804Z",
+  "markers": [
+    "Thời gian còn lại",
+    "Câu 40"
+  ],
+  "authenticatedRole": "STUDENT"
+}

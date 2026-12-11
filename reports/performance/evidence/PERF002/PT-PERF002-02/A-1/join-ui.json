@@ -1,0 +1,150 @@
+{
+  "caseId": "PT-PERF002-02",
+  "model": "A",
+  "totalActors": 500,
+  "k6Actors": 490,
+  "browserActors": 10,
+  "p95Ms": 644,
+  "uiResults": [
+    {
+      "studentId": "97b70242-544c-42a3-8f44-9c30f0197e2c",
+      "sessionId": "8abd23c6-b6ec-4f79-8c9f-e3b116cb9958",
+      "scheduled": 1796915037279,
+      "scheduleLagMs": 5,
+      "start": 1796915037284,
+      "end": 1796915037730,
+      "ms": 446,
+      "httpMs": 32.048,
+      "attemptId": "2ce08033-4ff6-409a-b153-060fd0abcc5c",
+      "examId": "1a8fa8a4-1ed6-4407-8390-301f37f2d7f9",
+      "ok": true
+    },
+    {
+      "studentId": "8dc0ad19-5e00-4691-9112-8c34f22dd0ff",
+      "sessionId": "8abd23c6-b6ec-4f79-8c9f-e3b116cb9958",
+      "scheduled": 1796915049279,
+      "scheduleLagMs": 10,
+      "start": 1796915049289,
+      "end": 1796915049754,
+      "ms": 465,
+      "httpMs": 32.435,
+      "attemptId": "526814b6-8713-4b50-8e40-1f72fa5a8b19",
+      "examId": "1a8fa8a4-1ed6-4407-8390-301f37f2d7f9",
+      "ok": true
+    },
+    {
+      "studentId": "af98c102-32ee-49c9-a4d8-badb9dee67ef",
+      "sessionId": "8abd23c6-b6ec-4f79-8c9f-e3b116cb9958",
+      "scheduled": 1796915061279,
+      "scheduleLagMs": 13,
+      "start": 1796915061292,
+      "end": 1796915061612,
+      "ms": 320,
+      "httpMs": 29.462,
+      "attemptId": "1bd01898-24de-4e2a-ba12-9f26d153034e",
+      "examId": "1a8fa8a4-1ed6-4407-8390-301f37f2d7f9",
+      "ok": true
+    },
+    {
+      "studentId": "e1766b2c-cae1-4ffb-8750-313199eda95c",
+      "sessionId": "8abd23c6-b6ec-4f79-8c9f-e3b116cb9958",
+      "scheduled": 1796915073279,
+      "scheduleLagMs": 5,
+      "start": 1796915073284,
+      "end": 1796915073684,
+      "ms": 400,
+      "httpMs": 35.069,
+      "attemptId": "e99257de-afa3-4cd3-90e5-086c5722c665",
+      "examId": "1a8fa8a4-1ed6-4407-8390-301f37f2d7f9",
+      "ok": true
+    },
+    {
+      "studentId": "4eebe30b-383e-41c3-ab3e-40711b11a107",
+      "sessionId": "8abd23c6-b6ec-4f79-8c9f-e3b116cb9958",
+      "scheduled": 1796915085279,
+      "scheduleLagMs": 14,
+      "start": 1796915085293,
+      "end": 1796915085709,
+      "ms": 416,
+      "httpMs": 49.271,
+      "attemptId": "5fefb5a6-3bbf-4ef5-987a-274aa83d80f4",
+      "examId": "1a8fa8a4-1ed6-4407-8390-301f37f2d7f9",
+      "ok": true
+    },
+    {
+      "studentId": "d6df3491-7d47-488e-8ab7-acbcd0e30909",
+      "sessionId": "8abd23c6-b6ec-4f79-8c9f-e3b116cb9958",
+      "scheduled": 1796915097279,
+      "scheduleLagMs": 5,
+      "start": 1796915097284,
+      "end": 1796915097768,
+      "ms": 484,
+      "httpMs": 25.982,
+      "attemptId": "a7970cf0-a79f-4eb7-b96c-8208d2ea107d",
+      "examId": "1a8fa8a4-1ed6-4407-8390-301f37f2d7f9",
+      "ok": true
+    },
+    {
+      "studentId": "dceb77cd-1b6b-4857-bf6c-ae1ec7cb4318",
+      "sessionId": "8abd23c6-b6ec-4f79-8c9f-e3b116cb9958",
+      "scheduled": 1796915109279,
+      "scheduleLagMs": 2,
+      "start": 1796915109281,
+      "end": 1796915109790,
+      "ms": 509,
+      "httpMs": 36.892,
+      "attemptId": "4ee1863e-5bef-45df-8d25-5eca0e85b07e",
+      "examId": "1a8fa8a4-1ed6-4407-8390-301f37f2d7f9",
+      "ok": true
+    },
+    {
+      "studentId": "783a577b-4c25-4f0e-a01c-97888f0cb1f5",
+      "sessionId": "8abd23c6-b6ec-4f79-8c9f-e3b116cb9958",
+      "scheduled": 1796915121279,
+      "scheduleLagMs": 2,
+      "start": 1796915121281,
+      "end": 1796915121925,
+      "ms": 644,
+      "httpMs": 59.321,
+      "attemptId": "49f67f43-8533-471c-978c-908562e09f21",
+      "examId": "1a8fa8a4-1ed6-4407-8390-301f37f2d7f9",
+      "ok": true
+    },
+    {
+      "studentId": "461f2081-896b-4c35-b4ec-c8152b33078b",
+      "sessionId": "8abd23c6-b6ec-4f79-8c9f-e3b116cb9958",
+      "scheduled": 1796915133279,
+      "scheduleLagMs": 8,
+      "start": 1796915133287,
+      "end": 1796915133789,
+      "ms": 502,
+      "httpMs": 41.741,
+      "attemptId": "32b18eeb-2653-4c95-bb70-21f53c6159cf",
+      "examId": "1a8fa8a4-1ed6-4407-8390-301f37f2d7f9",
+      "ok": true
+    },
+    {
+      "studentId": "574a38d4-4a3c-4bfd-98f1-583aa40820a2",
+      "sessionId": "8abd23c6-b6ec-4f79-8c9f-e3b116cb9958",
+      "scheduled": 1796915145279,
+      "scheduleLagMs": 1,
+      "start": 1796915145280,
+      "end": 1796915145758,
+      "ms": 478,
+      "httpMs": 33.613,
+      "attemptId": "e45ba0de-9419-4eb4-8953-faa432f0f25d",
+      "examId": "1a8fa8a4-1ed6-4407-8390-301f37f2d7f9",
+      "ok": true
+    }
+  ],
+  "perSession": [
+    {
+      "sessionId": "8abd23c6-b6ec-4f79-8c9f-e3b116cb9958",
+      "actual": 500,
+      "completed": 0
+    }
+  ],
+  "failures": [],
+  "assessment": "REVIEW_REQUIRED",
+  "missingEvidence": []
+}

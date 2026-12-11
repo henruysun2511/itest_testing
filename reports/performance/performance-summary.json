@@ -1,0 +1,2543 @@
+{
+ "generatedAt": "2026-12-10T20:47:54.770913+00:00",
+ "sheet": "NFR-PERF - Hiệu năng (gid 267312319)",
+ "parentIssue": "#43",
+ "environment": {
+  "caseId": "PT-PERF002-01",
+  "runId": "2026-12-10T14-35-34-973Z-PT-PERF002-01",
+  "startedAt": "2026-12-10T14:35:35.458Z",
+  "apiUrl": "http://127.0.0.1:3000/api/v1",
+  "profile": "login-500",
+  "remoteBackend": false,
+  "phaseSeconds": {
+   "ramp": 60,
+   "steady": 300,
+   "down": 30
+  },
+  "sourceVersionsAvailable": true,
+  "resourceSource": "pid",
+  "limitations": [
+   "Local Git checkout versions do not prove running service image revisions",
+   "Review separate-generator topology, clock synchronization and resource evidence"
+  ]
+ },
+ "sourceVersions": {
+  "frontend": {
+   "commit": "5bc91c0d6034d30de0e3de30d8545109893db403",
+   "dirty": false
+  },
+  "backend": {
+   "commit": "238001fc4b0d67002661b891a8bf2996e8e3593c",
+   "dirty": false
+  },
+  "aiFace": {
+   "commit": "b219dbee4797b9aa544a24e025fb2cb7f68fa4bf",
+   "dirty": false
+  },
+  "testing": {
+   "commit": "79caaed60ce584e43cfea70adc78387349b83f0d",
+   "dirty": true
+  }
+ },
+ "totals": {
+  "PASSED": 10,
+  "FAILED": 12,
+  "BLOCKED": 6,
+  "NOT_RUN": 0,
+  "PENDING": 0
+ },
+ "notes": [
+  "metrics.jsonl là mẫu tài nguyên backend/PostgreSQL theo thời gian (resource collector); chưa bật xuất k6 theo từng request.",
+  "Trạng thái do người kiểm thử đánh giá theo ngưỡng cột \"Chỉ số và ngưỡng\" của Sheet, không lấy tự động từ exit code.",
+  "Phân loại k6/<loại>: theo nhãn Load/Spike/Stress ghi trong Sheet; ca không ghi nhãn để \"load\" (thư mục script thực tế).",
+  "history/ được dựng lại ngày 11/12/2026: mỗi lượt có run-record.json; lượt chính thức kèm bản sao file < 5 MB. Mất: thư mục run thô bị xoá nhầm ngày 11/12/2026 ~04:00; ổ SSD đã TRIM nên Windows File Recovery chỉ cứu được tên file, không cứu được nội dung."
+ ],
+ "k6Reports": [
+  "k6/load/PT-PERF001-01",
+  "k6/load/PT-PERF001-02",
+  "k6/load/PT-PERF001-03",
+  "k6/load/PT-PERF001-05",
+  "k6/load/PT-PERF002-01",
+  "k6/load/PT-PERF002-02",
+  "k6/load/PT-PERF002-04",
+  "k6/stress/PT-PERF002-05",
+  "k6/load/PT-PERF002-06",
+  "k6/load/PT-PERF003-01",
+  "k6/load/PT-PERF003-02",
+  "k6/load/PT-PERF003-03",
+  "k6/load/PT-PERF003-04",
+  "k6/spike/PT-PERF004-01",
+  "k6/load/PT-PERF004-02",
+  "k6/load/PT-PERF004-03",
+  "k6/load/PT-PERF004-05",
+  "k6/load/PT-PERF005-01",
+  "k6/load/PT-PERF005-02",
+  "k6/load/PT-PERF005-04"
+ ],
+ "lighthouseManifest": "lighthouse/manifest.json",
+ "cases": [
+  {
+   "caseId": "PT-PERF001-01",
+   "requirementId": "NFR-PERF-001",
+   "testCondition": "CT-PERF001-01",
+   "objective": "Kiểm tra khả năng đáp ứng thời gian phản hồi của các chức năng tra cứu danh sách phân trang khi có 50 người dùng ảo truy cập đồng thời.",
+   "tool": "Grafana k6",
+   "load": "50 người dùng ảo (VU) thực hiện các giao dịch tra cứu danh sách đồng thời.",
+   "thresholdsSpec": "- Thời gian phản hồi p95: ≤ 1 giây.\n- Thời gian phản hồi p99: ≤ 2 giây.\n- Tỷ lệ lỗi HTTP 5xx: dưới 0,5%.\n- Thông lượng xử lý: ≥ 25 yêu cầu/giây (ngưỡng đề xuất).",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "FAILED",
+   "actual": "k6 50 VU, 10 phút duy trì (seed lookup-5000): GET /results/search p95 = 1.994 ms, p99 = 2.396 ms (vượt p95 ≤ 1 s, p99 ≤ 2 s); /accounts p95 = 744 ms, p99 = 899 ms; /exam-sessions p95 = 600 ms, p99 = 783 ms. HTTP 5xx = 0% (6/24.418 request lỗi kết nối), thông lượng 35,2 yêu cầu/giây (≥ 25). Kiểm tra phân trang: 1/12 mẫu không hợp lệ trong lượt chạy; kiểm lại thủ công cả 3 API: mặc định 20, limit=100 trả 100, limit=101 và limit=0 bị từ chối 400 — đúng.",
+   "bug": "BUG-PT-NFR-PERF-001 (#223)",
+   "runId": "2026-12-10T12-18-03-056Z-PT-PERF001-01",
+   "exitCode": 99,
+   "durationSec": 697,
+   "k6": [
+    {
+     "variant": "main",
+     "requests": 24418,
+     "rps": 35.18,
+     "errorRate": 0.00024572037021869115,
+     "vusMax": 50,
+     "p95": 1715.8180699999996,
+     "p99": 2132.5307119999916,
+     "thresholdsFailed": [
+      "perf_pagination_invalid:rate==0",
+      "perf_results_duration:p(95)<=1000",
+      "perf_results_duration:p(99)<=2000"
+     ],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 1715.8,
+       "p99": 2132.5,
+       "max": 4220.2,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_accounts_duration",
+       "p95": 743.7,
+       "p99": 898.7,
+       "max": 1548.5,
+       "thresholds": {
+        "p(95)<=1000": true,
+        "p(99)<=2000": true
+       }
+      },
+      {
+       "metric": "perf_results_duration",
+       "p95": 1994.3,
+       "p99": 2395.6,
+       "max": 4220.2,
+       "thresholds": {
+        "p(95)<=1000": false,
+        "p(99)<=2000": false
+       }
+      },
+      {
+       "metric": "perf_sessions_duration",
+       "p95": 599.9,
+       "p99": 782.8,
+       "max": 1376.5,
+       "thresholds": {
+        "p(95)<=1000": true,
+        "p(99)<=2000": true
+       }
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF001/PT-PERF001-01"
+  },
+  {
+   "caseId": "PT-PERF001-02",
+   "requirementId": "NFR-PERF-001",
+   "testCondition": "CT-PERF001-01",
+   "objective": "Kiểm tra khả năng đáp ứng thời gian phản hồi của các chức năng quản trị và tra cứu khi có 200 người dùng ảo truy cập đồng thời.",
+   "tool": "Grafana k6",
+   "load": "200 người dùng ảo (VU) hoạt động đồng thời.",
+   "thresholdsSpec": "- SRS: p95 ≤ 1 giây; p99 ≤ 2 giây; HTTP 5xx < 0,5%.\n- Báo cáo thông lượng thực tế; 200/3,5 ≈ 57,14 yêu cầu/giây trước khi tính thời gian phản hồi.\n- 60 yêu cầu/giây (kịch bản riêng) và CPU < 80% là ngưỡng đề xuất.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "FAILED",
+   "actual": "k6 200 VU, 15 phút duy trì: tất cả API vượt ngưỡng p95 ≤ 1 s, p99 ≤ 2 s — /results/search p95 13.420 ms / p99 16.939 ms; /exam-registrations p95 8.979 ms; /accounts p95 5.534 ms; /exam-sessions p95 5.334 ms; /exams p95 3.559 ms. Không có 5xx (0/28.045), nhưng thông lượng chỉ 22,6 yêu cầu/giây (ngưỡng ~57,14).",
+   "bug": "BUG-PT-NFR-PERF-001 (#223)",
+   "runId": "2026-12-10T12-29-40-433Z-PT-PERF001-02",
+   "exitCode": 99,
+   "durationSec": 1245,
+   "k6": [
+    {
+     "variant": "main",
+     "requests": 28045,
+     "rps": 22.64,
+     "errorRate": 0,
+     "vusMax": 200,
+     "p95": 9228.83024,
+     "p99": 13182.710592000012,
+     "thresholdsFailed": [
+      "perf_accounts_duration:p(95)<=1000",
+      "perf_accounts_duration:p(99)<=2000",
+      "perf_exams_duration:p(95)<=1000",
+      "perf_exams_duration:p(99)<=2000",
+      "perf_registrations_duration:p(95)<=1000",
+      "perf_registrations_duration:p(99)<=2000",
+      "perf_results_duration:p(95)<=1000",
+      "perf_results_duration:p(99)<=2000",
+      "perf_sessions_duration:p(95)<=1000",
+      "perf_sessions_duration:p(99)<=2000"
+     ],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 9228.8,
+       "p99": 13182.7,
+       "max": 19046.2,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_accounts_duration",
+       "p95": 5534.2,
+       "p99": 7031.9,
+       "max": 9308.8,
+       "thresholds": {
+        "p(95)<=1000": false,
+        "p(99)<=2000": false
+       }
+      },
+      {
+       "metric": "perf_exams_duration",
+       "p95": 3559.0,
+       "p99": 4338.5,
+       "max": 5352.8,
+       "thresholds": {
+        "p(99)<=2000": false,
+        "p(95)<=1000": false
+       }
+      },
+      {
+       "metric": "perf_registrations_duration",
+       "p95": 8979.0,
+       "p99": 10871.3,
+       "max": 13666.5,
+       "thresholds": {
+        "p(99)<=2000": false,
+        "p(95)<=1000": false
+       }
+      },
+      {
+       "metric": "perf_results_duration",
+       "p95": 13420.4,
+       "p99": 16938.8,
+       "max": 19046.2,
+       "thresholds": {
+        "p(95)<=1000": false,
+        "p(99)<=2000": false
+       }
+      },
+      {
+       "metric": "perf_sessions_duration",
+       "p95": 5333.9,
+       "p99": 6864.1,
+       "max": 9124.5,
+       "thresholds": {
+        "p(95)<=1000": false,
+        "p(99)<=2000": false
+       }
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF001/PT-PERF001-02"
+  },
+  {
+   "caseId": "PT-PERF001-03",
+   "requirementId": "NFR-PERF-001",
+   "testCondition": "CT-PERF001-03",
+   "objective": "Kiểm tra thời gian phản hồi của các chức năng tìm kiếm và lọc trên tập dữ liệu lớn.",
+   "tool": "Grafana k6",
+   "load": "50 người dùng ảo hoạt động đồng thời trên tập dữ liệu 100.000 bản ghi.",
+   "thresholdsSpec": "- SRS: p95 tìm kiếm/lọc ≤ 1,5 giây trên 100.000 bản ghi.\n- p99 ≤ 2 giây; HTTP 5xx < 0,5% theo kịch bản tải thông thường.\n- Kiểm chứng chỉ mục theo CT-PERF001-03; không cấm Seq Scan tuyệt đối.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "FAILED",
+   "actual": "k6 trên 100.000 bản ghi (seed large-100000), 10 phút: tìm kiếm/lọc vượt p95 ≤ 1,5 s ở 6/10 tổ hợp — điểm (few) p95 3.442 ms, điểm (many) p95 4.167 ms, username (few/many) p95 1.952/1.972 ms, email+role p95 1.650 ms, ca thi (few) p95 1.515 ms; p99 > 2 s ở 9/10 tổ hợp (tối đa 6.482 ms). 5xx = 0 (11.866 request, checks 100%).",
+   "bug": "BUG-PT-NFR-PERF-001 (#223)",
+   "runId": "2026-12-10T12-53-36-006Z-PT-PERF001-03",
+   "exitCode": 99,
+   "durationSec": 737,
+   "k6": [
+    {
+     "variant": "main",
+     "requests": 11866,
+     "rps": 17.08,
+     "errorRate": 0,
+     "vusMax": 50,
+     "p95": 2232.034525,
+     "p99": 3913.4555250000008,
+     "thresholdsFailed": [
+      "perf_email_role_duration:p(95)<=1500",
+      "perf_email_role_duration:p(99)<=2000",
+      "perf_score_few_duration:p(95)<=1500",
+      "perf_score_few_duration:p(99)<=2000",
+      "perf_score_many_duration:p(95)<=1500",
+      "perf_score_many_duration:p(99)<=2000",
+      "perf_score_none_duration:p(99)<=2000",
+      "perf_session_few_duration:p(95)<=1500",
+      "perf_session_few_duration:p(99)<=2000",
+      "perf_session_many_duration:p(99)<=2000",
+      "perf_username_few_duration:p(95)<=1500",
+      "perf_username_few_duration:p(99)<=2000",
+      "perf_username_many_duration:p(95)<=1500",
+      "perf_username_many_duration:p(99)<=2000",
+      "perf_username_none_duration:p(99)<=2000"
+     ],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 2232.0,
+       "p99": 3913.5,
+       "max": 8095.4,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_email_role_duration",
+       "p95": 1650.1,
+       "p99": 2658.1,
+       "max": 4964.8,
+       "thresholds": {
+        "p(95)<=1500": false,
+        "p(99)<=2000": false
+       }
+      },
+      {
+       "metric": "perf_score_few_duration",
+       "p95": 3442.2,
+       "p99": 5598.7,
+       "max": 7967.6,
+       "thresholds": {
+        "p(95)<=1500": false,
+        "p(99)<=2000": false
+       }
+      },
+      {
+       "metric": "perf_score_many_duration",
+       "p95": 4167.1,
+       "p99": 6481.8,
+       "max": 8095.4,
+       "thresholds": {
+        "p(95)<=1500": false,
+        "p(99)<=2000": false
+       }
+      },
+      {
+       "metric": "perf_score_none_duration",
+       "p95": 1246.6,
+       "p99": 2190.1,
+       "max": 3139.3,
+       "thresholds": {
+        "p(95)<=1500": true,
+        "p(99)<=2000": false
+       }
+      },
+      {
+       "metric": "perf_session_few_duration",
+       "p95": 1514.6,
+       "p99": 2942.9,
+       "max": 3912.9,
+       "thresholds": {
+        "p(95)<=1500": false,
+        "p(99)<=2000": false
+       }
+      },
+      {
+       "metric": "perf_session_many_duration",
+       "p95": 1448.2,
+       "p99": 2468.7,
+       "max": 3953.0,
+       "thresholds": {
+        "p(95)<=1500": true,
+        "p(99)<=2000": false
+       }
+      },
+      {
+       "metric": "perf_session_none_duration",
+       "p95": 1189.2,
+       "p99": 1840.1,
+       "max": 2487.7,
+       "thresholds": {
+        "p(95)<=1500": true,
+        "p(99)<=2000": true
+       }
+      },
+      {
+       "metric": "perf_username_few_duration",
+       "p95": 1951.6,
+       "p99": 3077.8,
+       "max": 4839.7,
+       "thresholds": {
+        "p(95)<=1500": false,
+        "p(99)<=2000": false
+       }
+      },
+      {
+       "metric": "perf_username_many_duration",
+       "p95": 1971.6,
+       "p99": 2801.3,
+       "max": 4812.7,
+       "thresholds": {
+        "p(95)<=1500": false,
+        "p(99)<=2000": false
+       }
+      },
+      {
+       "metric": "perf_username_none_duration",
+       "p95": 1461.0,
+       "p99": 2369.9,
+       "max": 3171.9,
+       "thresholds": {
+        "p(95)<=1500": true,
+        "p(99)<=2000": false
+       }
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF001/PT-PERF001-03"
+  },
+  {
+   "caseId": "PT-PERF001-04",
+   "requirementId": "NFR-PERF-001",
+   "testCondition": "CT-PERF001-04",
+   "objective": "Kiểm tra khả năng đáp ứng thời gian tải tệp lên hệ thống khi băng thông đường truyền là 4 Mbps.",
+   "tool": "Grafana k6",
+   "load": "1 VU để nghiệm thu; 5 VU cho kịch bản mở rộng (đề xuất, sử dụng băng thông riêng).",
+   "thresholdsSpec": "- Tổng thời gian mỗi lượt tải: ≤ 30 giây theo NFR-PERF-001.\n- Báo cáo phân vị p95.\n- Tỷ lệ lỗi: 0% (đề xuất).",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "BLOCKED",
+   "actual": "Không thực hiện được: kịch bản tải tệp gọi /cloudinaries/media và yêu cầu kho lưu trữ Cloudinary + Supabase dành riêng cho kiểm thử (PERF_ALLOW_TEST_STORAGE=YES). Môi trường test chỉ có Cloudinary giả (test-key); không dùng tài khoản production.",
+   "bug": null,
+   "runId": "2026-12-10T14-42-15-908Z-PT-PERF001-04",
+   "exitCode": 2,
+   "durationSec": 3,
+   "k6": [],
+   "lighthouse": [],
+   "evidence": "evidence/PERF001/PT-PERF001-04"
+  },
+  {
+   "caseId": "PT-PERF001-05",
+   "requirementId": "NFR-PERF-001",
+   "testCondition": "CT-PERF001-05",
+   "objective": "Kiểm tra thời gian hoàn thành chức năng nhập dữ liệu hàng loạt từ tệp Excel gồm 500 dòng trên giao diện người dùng.",
+   "tool": "Grafana k6 + Playwright",
+   "load": "1 người dùng thao tác trên giao diện; 1 VU đo API riêng (đề xuất).",
+   "thresholdsSpec": "- Thời gian nhập 500 dòng: ≤ 60 giây.\n- Thời gian phản hồi API nhập hàng loạt tại p95: ≤ 30 giây (đề xuất).\n- Tỷ lệ lỗi: 0%.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "BLOCKED",
+   "actual": "Nhập 500 dòng, mỗi loại 5 lượt UI (Playwright) + 5 lượt API (k6): tài khoản UI p95 9.500 ms, API p95 8.184 ms; đăng ký thí sinh UI p95 803 ms, API p95 250 ms; ca thi API p95 136 ms — tất cả ≤ 60 s, 0 lỗi, mỗi lượt xác minh đủ 500 dòng. Không hoàn tất được nhập ca thi trên giao diện (0/5 lượt): kịch bản Playwright không chọn được bộ đề PERFEX trong ô chọn AntD của hộp thoại nhập (tùy chọn không xuất hiện trong danh sách thả xuống, chờ 30 s) — lỗi kịch bản/dữ liệu, chưa đủ cơ sở kết luận về hệ thống.",
+   "bug": null,
+   "runId": "2026-12-10T20-29-44-436Z-PT-PERF001-05",
+   "exitCode": 1,
+   "durationSec": 299,
+   "k6": [
+    {
+     "variant": "A-1/accounts-api-1",
+     "requests": 2,
+     "rps": 0.25,
+     "errorRate": 0,
+     "vusMax": 1,
+     "p95": 7378.03698,
+     "p99": 7685.606436,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 7378.0,
+       "p99": 7685.6,
+       "max": 7762.5,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_import_http_ms",
+       "p95": 7762.5,
+       "p99": 7762.5,
+       "max": 7762.5,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "A-1/accounts-api-2",
+     "requests": 2,
+     "rps": 0.25,
+     "errorRate": 0,
+     "vusMax": 1,
+     "p95": 7460.125665,
+     "p99": 7771.579453,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 7460.1,
+       "p99": 7771.6,
+       "max": 7849.4,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_import_http_ms",
+       "p95": 7849.4,
+       "p99": 7849.4,
+       "max": 7849.4,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "A-1/accounts-api-3",
+     "requests": 2,
+     "rps": 0.25,
+     "errorRate": 0,
+     "vusMax": 1,
+     "p95": 7563.609645,
+     "p99": 7879.3436090000005,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 7563.6,
+       "p99": 7879.3,
+       "max": 7958.3,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_import_http_ms",
+       "p95": 7958.3,
+       "p99": 7958.3,
+       "max": 7958.3,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "A-1/accounts-api-4",
+     "requests": 2,
+     "rps": 0.24,
+     "errorRate": 0,
+     "vusMax": 1,
+     "p95": 7776.2416299999995,
+     "p99": 8100.959766,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 7776.2,
+       "p99": 8101.0,
+       "max": 8182.1,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_import_http_ms",
+       "p95": 8182.1,
+       "p99": 8182.1,
+       "max": 8182.1,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "A-1/accounts-api-5",
+     "requests": 2,
+     "rps": 0.26,
+     "errorRate": 0,
+     "vusMax": 1,
+     "p95": 7310.590875,
+     "p99": 7615.699135,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 7310.6,
+       "p99": 7615.7,
+       "max": 7692.0,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_import_http_ms",
+       "p95": 7692.0,
+       "p99": 7692.0,
+       "max": 7692.0,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "A-1/registrations-api-1",
+     "requests": 2,
+     "rps": 6.11,
+     "errorRate": 0,
+     "vusMax": null,
+     "p95": 238.74299000000002,
+     "p99": 245.869638,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 238.7,
+       "p99": 245.9,
+       "max": 247.7,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_import_http_ms",
+       "p95": 247.7,
+       "p99": 247.7,
+       "max": 247.7,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "A-1/registrations-api-2",
+     "requests": 2,
+     "rps": 6.1,
+     "errorRate": 0,
+     "vusMax": null,
+     "p95": 239.31047999999998,
+     "p99": 246.386416,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 239.3,
+       "p99": 246.4,
+       "max": 248.2,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_import_http_ms",
+       "p95": 248.2,
+       "p99": 248.2,
+       "max": 248.2,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "A-1/registrations-api-3",
+     "requests": 2,
+     "rps": 6.36,
+     "errorRate": 0,
+     "vusMax": null,
+     "p95": 227.96585499999998,
+     "p99": 234.677731,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 228.0,
+       "p99": 234.7,
+       "max": 236.4,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_import_http_ms",
+       "p95": 236.4,
+       "p99": 236.4,
+       "max": 236.4,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "A-1/registrations-api-4",
+     "requests": 2,
+     "rps": 7.05,
+     "errorRate": 0,
+     "vusMax": null,
+     "p95": 200.73493499999995,
+     "p99": 206.46322699999996,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 200.7,
+       "p99": 206.5,
+       "max": 207.9,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_import_http_ms",
+       "p95": 207.9,
+       "p99": 207.9,
+       "max": 207.9,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "A-1/registrations-api-5",
+     "requests": 2,
+     "rps": 6.47,
+     "errorRate": 0,
+     "vusMax": null,
+     "p95": 219.62952499999994,
+     "p99": 225.84966499999996,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 219.6,
+       "p99": 225.8,
+       "max": 227.4,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_import_http_ms",
+       "p95": 227.4,
+       "p99": 227.4,
+       "max": 227.4,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "A-1/sessions-api-1",
+     "requests": 2,
+     "rps": 11.97,
+     "errorRate": 0,
+     "vusMax": null,
+     "p95": 86.716295,
+     "p99": 87.265739,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 86.7,
+       "p99": 87.3,
+       "max": 87.4,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_import_http_ms",
+       "p95": 87.4,
+       "p99": 87.4,
+       "max": 87.4,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "A-1/sessions-api-2",
+     "requests": 2,
+     "rps": 10.43,
+     "errorRate": 0,
+     "vusMax": null,
+     "p95": 118.92513,
+     "p99": 121.26990599999999,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 118.9,
+       "p99": 121.3,
+       "max": 121.9,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_import_http_ms",
+       "p95": 121.9,
+       "p99": 121.9,
+       "max": 121.9,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "A-1/sessions-api-3",
+     "requests": 2,
+     "rps": 12.54,
+     "errorRate": 0,
+     "vusMax": null,
+     "p95": 88.23548,
+     "p99": 89.338216,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 88.2,
+       "p99": 89.3,
+       "max": 89.6,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_import_http_ms",
+       "p95": 89.6,
+       "p99": 89.6,
+       "max": 89.6,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "A-1/sessions-api-4",
+     "requests": 2,
+     "rps": 7.67,
+     "errorRate": 0,
+     "vusMax": null,
+     "p95": 131.47635499999998,
+     "p99": 132.203991,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 131.5,
+       "p99": 132.2,
+       "max": 132.4,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_import_http_ms",
+       "p95": 132.4,
+       "p99": 132.4,
+       "max": 132.4,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "A-1/sessions-api-5",
+     "requests": 2,
+     "rps": 13.25,
+     "errorRate": 0,
+     "vusMax": null,
+     "p95": 76.81803,
+     "p99": 77.245446,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 76.8,
+       "p99": 77.2,
+       "max": 77.4,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_import_http_ms",
+       "p95": 77.4,
+       "p99": 77.4,
+       "max": 77.4,
+       "thresholds": {}
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF001/PT-PERF001-05"
+  },
+  {
+   "caseId": "PT-PERF001-06",
+   "requirementId": "NFR-PERF-001",
+   "testCondition": "CT-PERF001-06",
+   "objective": "Kiểm tra ảnh hưởng của các tác vụ nhập dữ liệu và tải tệp đến thời gian phản hồi của chức năng tra cứu.",
+   "tool": "Grafana k6 + Playwright",
+   "load": "200 VU tra cứu, 2 VU nhập Excel và 3 VU tải tệp hoạt động đồng thời.",
+   "thresholdsSpec": "- Thời gian phản hồi tra cứu tại p95: ≤ 1 giây; p99: ≤ 2 giây.\n- Tỷ lệ lỗi HTTP 5xx: < 0,5%.\n- Thời gian nhập hàng loạt 500 dòng: ≤ 60 giây.\n- Mức tăng p95 so với mức cơ sở: ≤ 30% (đề xuất).",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "BLOCKED",
+   "actual": "Không thực hiện được: tải hỗn hợp gồm upload media qua /cloudinaries/media, cần Cloudinary dành riêng cho kiểm thử (PERF_ALLOW_TEST_STORAGE=YES); môi trường test chỉ có Cloudinary giả.",
+   "bug": null,
+   "runId": null,
+   "exitCode": 2,
+   "durationSec": 5,
+   "k6": [],
+   "lighthouse": [],
+   "evidence": "evidence/PERF001/PT-PERF001-06"
+  },
+  {
+   "caseId": "PT-PERF001-07",
+   "requirementId": "NFR-PERF-001",
+   "testCondition": "CT-PERF001-07",
+   "objective": "Kiểm tra hiệu năng hiển thị trang đăng nhập và trang tổng quan quản trị bằng Lighthouse CI.",
+   "tool": "Lighthouse CI",
+   "load": "Sử dụng một phiên trình duyệt và thực hiện 3 lần đo trên mỗi trang.",
+   "thresholdsSpec": "Ngưỡng đề xuất (CT/SRS chưa chốt nghiệm thu):\n- Điểm hiệu năng Lighthouse: ≥ 80/100.\n- Thời gian hiển thị nội dung lớn nhất (LCP): ≤ 2,5 giây.\n- Tổng thời gian chặn luồng chính (TBT): ≤ 200 ms.\n- Chỉ số dịch chuyển bố cục tích lũy (CLS): ≤ 0,1.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "BLOCKED",
+   "actual": "Lighthouse CI 12.6.1 (desktop, 3 lượt/trang): trang /auth/login điểm 100, LCP 330 ms, TBT 53 ms, CLS 0,017 — đạt ngưỡng đề xuất. Trang thống kê quản trị không đo được: /admin/overview ở FE hiện tại là trang hồ sơ cá nhân (không có 'Tổng số', 'Ca thi', 'Kết quả'), 0/3 lượt hợp lệ.",
+   "bug": null,
+   "runId": "2026-12-10T18-32-38-273Z-PT-PERF001-07",
+   "exitCode": 1,
+   "durationSec": 253,
+   "k6": [],
+   "lighthouse": [
+    {
+     "page": "login",
+     "validRuns": 3,
+     "median": {
+      "score": 100,
+      "lcp": 330.46414999999996,
+      "tbt": 52.99999999999997,
+      "cls": 0.0165779353821907
+     },
+     "proposedTargetsMet": true
+    },
+    {
+     "page": "admin-overview",
+     "validRuns": 0,
+     "median": {
+      "score": null,
+      "lcp": null,
+      "tbt": null,
+      "cls": null
+     },
+     "proposedTargetsMet": false
+    }
+   ],
+   "evidence": "evidence/PERF001/PT-PERF001-07"
+  },
+  {
+   "caseId": "PT-PERF002-01",
+   "requirementId": "NFR-PERF-002",
+   "testCondition": "CT-PERF002-01",
+   "objective": "Kiểm tra thời gian phản hồi của chức năng đăng nhập khi nhiều thí sinh đăng nhập đồng thời vào đầu ca thi.",
+   "tool": "Grafana k6",
+   "load": "100 VU thực hiện kiểm thử tải đăng nhập (Load, theo bảng k6).",
+   "thresholdsSpec": "- Thời gian phản hồi p95: < 800 ms.\n- Tỷ lệ yêu cầu thất bại (http_req_failed): < 1% theo kịch bản mẫu.\n- Lỗi HTTP 5xx: 0.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "Sheet: Load",
+   "status": "PASSED",
+   "actual": "k6 đăng nhập (seed login-500), 5 phút duy trì: p95 = 104 ms, p99 = 128 ms (< 800 ms); http_req_failed 0% (8.489 request, checks 100%); 5xx = 0; 18,8 lượt đăng nhập/giây.",
+   "bug": null,
+   "runId": "2026-12-10T14-35-34-973Z-PT-PERF002-01",
+   "exitCode": 0,
+   "durationSec": 395,
+   "k6": [
+    {
+     "variant": "main",
+     "requests": 8489,
+     "rps": 21.77,
+     "errorRate": 0,
+     "vusMax": 100,
+     "p95": 104.64931999999999,
+     "p99": 127.55990400000012,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 104.6,
+       "p99": 127.6,
+       "max": 199.0,
+       "thresholds": {
+        "p(95)<800": true
+       }
+      },
+      {
+       "metric": "perf_login_down_duration",
+       "p95": 98.0,
+       "p99": 104.9,
+       "max": 113.2,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_login_duration",
+       "p95": 104.4,
+       "p99": 127.8,
+       "max": 199.0,
+       "thresholds": {
+        "p(95)<800": true
+       }
+      },
+      {
+       "metric": "perf_login_ramp_duration",
+       "p95": 111.1,
+       "p99": 129.7,
+       "max": 158.7,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_login_steady_duration",
+       "p95": 104.4,
+       "p99": 127.8,
+       "max": 199.0,
+       "thresholds": {}
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF002/PT-PERF002-01"
+  },
+  {
+   "caseId": "PT-PERF002-02",
+   "requirementId": "NFR-PERF-002",
+   "testCondition": "CT-PERF002-02",
+   "objective": "Kiểm tra thời gian khởi tạo lượt thi và tải đề khi 500 thí sinh tham gia ca thi trong 2 phút mà không xác thực khuôn mặt.",
+   "tool": "Grafana k6 + Playwright",
+   "load": "500 thí sinh tương ứng 500 VU, mỗi thí sinh thực hiện một lượt vào thi.",
+   "thresholdsSpec": "- SRS/CT: p95 đầu cuối ≤ 5 giây; lỗi quá tải của thí sinh đủ điều kiện: 0.\n- HTTP p95/p99 báo cáo riêng; p99 đầu cuối ≤ 8 giây là đề xuất.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "PASSED",
+   "actual": "500 thí sinh vào thi (490 k6 + 10 trình duyệt): p95 đầu cuối trên trình duyệt 644 ms (≤ 5 s); HTTP join p95 58 ms, p99 70 ms; heartbeat p95 22 ms; không lỗi quá tải với thí sinh đủ điều kiện.",
+   "bug": null,
+   "runId": "2026-12-10T15-03-32-630Z-PT-PERF002-02",
+   "exitCode": 0,
+   "durationSec": 324,
+   "k6": [
+    {
+     "variant": "A-1",
+     "requests": 24749,
+     "rps": 79.74,
+     "errorRate": 0,
+     "vusMax": 490,
+     "p95": 28.7743,
+     "p99": 106.04681200000005,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 28.8,
+       "p99": 106.0,
+       "max": 228.4,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_gap_ms",
+       "p95": 5046,
+       "p99": 5059,
+       "max": 5107,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_http_ms",
+       "p95": 21.8,
+       "p99": 33.8,
+       "max": 87.6,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_join_http_ms",
+       "p95": 58.4,
+       "p99": 69.6,
+       "max": 228.4,
+       "thresholds": {}
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF002/PT-PERF002-02",
+   "largeArtifacts": [
+    {
+     "path": "history/2026-12-10T15-03-32-630Z-PT-PERF002-02/A-1/events.log",
+     "available": false,
+     "note": "Mất: thư mục run thô bị xoá nhầm ngày 11/12/2026 ~04:00; ổ SSD đã TRIM nên Windows File Recovery chỉ cứu được tên file, không cứu được nội dung."
+    }
+   ]
+  },
+  {
+   "caseId": "PT-PERF002-03",
+   "requirementId": "NFR-PERF-002",
+   "testCondition": "CT-PERF002-03",
+   "objective": "Kiểm tra thời gian khởi tạo lượt thi và hiển thị đề khi 200 thí sinh vào thi đồng loạt có xác thực khuôn mặt.",
+   "tool": "Grafana k6 + Playwright",
+   "load": "200 VU kiểm thử tải đột biến (Spike) khi vào thi đồng loạt có xác thực khuôn mặt, theo bảng k6.",
+   "thresholdsSpec": "- SRS/CT: p95 đầu cuối ≤ 5 giây; lỗi quá tải của thí sinh đủ điều kiện: 0.\n- HTTP p95/p99 báo cáo riêng; giới hạn HTTP tối đa 30 giây là đề xuất.",
+   "scenarioType": "spike",
+   "scenarioTypeSource": "Sheet: Spike",
+   "status": "BLOCKED",
+   "actual": "Không thực hiện được: ca vào thi có xác minh khuôn mặt cần bộ ảnh khuôn mặt tổng hợp có đồng ý sử dụng (PERF_FACE_FIXTURES_FILE) và dịch vụ AI nhận diện; môi trường test không có, và không gửi ảnh tới dịch vụ AI thật.",
+   "bug": null,
+   "runId": "2026-12-10T15-08-56-459Z-PT-PERF002-03",
+   "exitCode": 2,
+   "durationSec": 2,
+   "k6": [],
+   "lighthouse": [],
+   "evidence": "evidence/PERF002/PT-PERF002-03"
+  },
+  {
+   "caseId": "PT-PERF002-04",
+   "requirementId": "NFR-PERF-002",
+   "testCondition": "CT-PERF002-01",
+   "objective": "Kiểm tra khả năng đáp ứng của hệ thống khi 1.000 thí sinh thực hiện đầy đủ luồng làm bài trên hai ca thi đồng thời.",
+   "tool": "Playwright",
+   "load": "1.000 VU, phân bổ vào 2 ca thi, mỗi ca 500 người dùng.",
+   "thresholdsSpec": "- p95 đầu cuối vào thi ≤ 5 giây; p95 xử lý lưu nháp tại máy chủ ≤ 500 ms; p95 xử lý nộp bài ≤ 3 giây.\n- Lỗi quá tải 5xx/timeout với thí sinh đủ điều kiện: 0 (CT-PERF002-01).\n- Heartbeat p95 ≤ 500 ms là đề xuất; ghi khoảng cách heartbeat thực tế.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "FAILED",
+   "actual": "1.000 thí sinh trên 2 ca (990 k6 + 10 trình duyệt), luồng đầy đủ vào thi → lưu nháp → nộp bài (mô hình A, 22 phút; run 02:51 ngày 11/12): vào thi đạt (join p95 61 ms, 990/990) nhưng chỉ 13/1.000 bài nộp hoàn tất (ca 1: 13/500, ca 2: 0/500); perf_submit_failed 98,7% (977/990), submit p95 30.001 ms (timeout); POST /exam-attempts/:id/submit trả 500 'Hệ thống lỗi khi nộp bài' (141 lần trong 20 phút cuối). Lưu nháp p95 4.456 ms, p99 30.000 ms (ngưỡng 500 ms); heartbeat p95 2.424 ms, khoảng cách heartbeat tối đa 21,7 s (> 10 s); 2.595 lỗi quá tải với thí sinh đủ điều kiện (ngưỡng 0); http_req_failed 0,84% (2.614/310.763). Tái hiện 2/2 lần (lượt 00:21 cũng chỉ 13/1.000 bài, submit lỗi 98,2%): backend để lại 10 kết nối PostgreSQL 'idle in transaction' giữ RowExclusiveLock trên student_answers, pool Prisma cạn và mọi API cần DB treo (đăng nhập timeout 20 s) cho tới khi khởi động lại backend. Mô hình B không chạy do backend đã ngừng phục vụ.",
+   "bug": "BUG-PT-NFR-PERF-003 (#225)",
+   "runId": "2026-12-10T19-51-26-814Z-PT-PERF002-04",
+   "exitCode": 1,
+   "durationSec": 1440,
+   "k6": [
+    {
+     "variant": "A-1",
+     "requests": 310763,
+     "rps": 219.96,
+     "errorRate": 0.008411554786123187,
+     "vusMax": 990,
+     "p95": 2895.118459999998,
+     "p99": 10186.749666000003,
+     "thresholdsFailed": [
+      "perf_eligible_overload:count==0",
+      "perf_submit_failed:rate==0"
+     ],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 2895.1,
+       "p99": 10186.7,
+       "max": 30016.5,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_draft_http_ms",
+       "p95": 4455.5,
+       "p99": 29999.8,
+       "max": 30016.5,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_gap_ms",
+       "p95": 6201,
+       "p99": 8592,
+       "max": 21679,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_http_ms",
+       "p95": 2423.7,
+       "p99": 5145.5,
+       "max": 30015.5,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_join_http_ms",
+       "p95": 60.8,
+       "p99": 252.8,
+       "max": 465.7,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_submit_http_ms",
+       "p95": 30001.1,
+       "p99": 30003.4,
+       "max": 30008.8,
+       "thresholds": {}
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF002/PT-PERF002-04",
+   "largeArtifacts": [
+    {
+     "path": "history/2026-12-10T19-51-26-814Z-PT-PERF002-04/A-1/events.log",
+     "available": false,
+     "note": "Mất: thư mục run thô bị xoá nhầm ngày 11/12/2026 ~04:00; ổ SSD đã TRIM nên Windows File Recovery chỉ cứu được tên file, không cứu được nội dung."
+    }
+   ]
+  },
+  {
+   "caseId": "PT-PERF002-05",
+   "requirementId": "NFR-PERF-002",
+   "testCondition": "CT-PERF002-04",
+   "objective": "Xác định ngưỡng chịu tải của chức năng duy trì kết nối khi tăng số thí sinh từ 200 đến 1.000.",
+   "tool": "Grafana k6",
+   "load": "Tăng dần tải từ 200 đến 1.000 VU trong kịch bản kiểm thử sức chịu tải (Stress, theo bảng k6).",
+   "thresholdsSpec": "- p95/p99 và tỷ lệ lỗi tại từng bậc; p95 ≤ 500 ms, lỗi < 1% là ngưỡng đề xuất.\n- NETWORK_DISRUPTION sai: 0 ở các bậc tải không quá 500 VU; kiểm tra ngưỡng 10 giây theo CT liên quan.",
+   "scenarioType": "stress",
+   "scenarioTypeSource": "Sheet: Stress",
+   "status": "FAILED",
+   "actual": "Heartbeat tăng bậc 200→1.000 VU (16 phút): p95 vượt 500 ms ngay từ bậc 200 VU — 200 VU: 938 ms; 400: 1.073 ms; 600: 1.726 ms; 800: 2.099 ms; 1.000: 3.385 ms (p99 7.414 ms). 114.086 heartbeat, lỗi 0%; khoảng cách heartbeat lớn nhất 9.943 ms (sát ngưỡng 10 s); không ghi nhận NETWORK_DISRUPTION sai.",
+   "bug": "BUG-PT-NFR-PERF-004 (#226)",
+   "runId": "2026-12-10T15-26-20-929Z-PT-PERF002-05",
+   "exitCode": 2,
+   "durationSec": 993,
+   "k6": [
+    {
+     "variant": "A-1000-1",
+     "requests": 115086,
+     "rps": 117.32,
+     "errorRate": 0,
+     "vusMax": 1000,
+     "p95": 2904.0955,
+     "p99": 4227.015264999999,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 2904.1,
+       "p99": 4227.0,
+       "max": 8395.4,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_1000_ms",
+       "p95": 3385.0,
+       "p99": 7413.9,
+       "max": 8395.4,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_200_ms",
+       "p95": 937.9,
+       "p99": 1776.0,
+       "max": 1791.5,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_400_ms",
+       "p95": 1072.6,
+       "p99": 1160.8,
+       "max": 1177.5,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_600_ms",
+       "p95": 1725.7,
+       "p99": 1795.4,
+       "max": 1804.1,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_800_ms",
+       "p95": 2098.6,
+       "p99": 2234.6,
+       "max": 2263.4,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_gap_ms",
+       "p95": 5694.8,
+       "p99": 6164,
+       "max": 9943,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_http_ms",
+       "p95": 2905.6,
+       "p99": 4244.9,
+       "max": 8395.4,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_waiting_ms",
+       "p95": 2905.6,
+       "p99": 4244.9,
+       "max": 8395.4,
+       "thresholds": {}
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF002/PT-PERF002-05",
+   "largeArtifacts": [
+    {
+     "path": "history/2026-12-10T15-26-20-929Z-PT-PERF002-05/A-1000-1/events.log",
+     "available": false,
+     "note": "Mất: thư mục run thô bị xoá nhầm ngày 11/12/2026 ~04:00; ổ SSD đã TRIM nên Windows File Recovery chỉ cứu được tên file, không cứu được nội dung."
+    }
+   ]
+  },
+  {
+   "caseId": "PT-PERF002-06",
+   "requirementId": "NFR-PERF-002",
+   "testCondition": "CT-PERF002-04",
+   "objective": "Kiểm tra khả năng suy giảm có kiểm soát và bảo toàn dữ liệu đã xác nhận khi tải đạt 150% quy mô chuẩn của một ca thi.",
+   "tool": "Grafana k6",
+   "load": "750 VU, tương đương 150% ngưỡng 500 thí sinh mỗi ca.",
+   "thresholdsSpec": "- SRS: không sập, suy giảm có kiểm soát; dữ liệu đã xác nhận bị mất: 0.\n- HTTP 5xx < 5% là ngưỡng đề xuất; ghi riêng 4xx, 5xx, timeout, số yêu cầu bị từ chối.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "PASSED",
+   "actual": "Quá tải 750 VU (11 phút): hệ thống không sập, suy giảm có kiểm soát — 750/750 vào thi, 94.096 heartbeat và 93.690 lưu nháp đều thành công (5xx 0%); dữ liệu nháp đối chiếu 29.250 câu, sai lệch 0. Độ trễ tăng cao: join p95 9.100 ms, lưu nháp p95 3.281 ms, heartbeat p95 2.206 ms; khoảng cách heartbeat lớn nhất 11.454 ms.",
+   "bug": null,
+   "runId": "2026-12-10T15-15-00-397Z-PT-PERF002-06",
+   "exitCode": 2,
+   "durationSec": 680,
+   "k6": [
+    {
+     "variant": "A-750-1",
+     "requests": 190036,
+     "rps": 282.02,
+     "errorRate": 0,
+     "vusMax": 750,
+     "p95": 3050.3401249999997,
+     "p99": 3905.108034999997,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 3050.3,
+       "p99": 3905.1,
+       "max": 13466.1,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_draft_http_ms",
+       "p95": 3280.6,
+       "p99": 4274.6,
+       "max": 4795.3,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_draft_waiting_ms",
+       "p95": 3280.5,
+       "p99": 4274.1,
+       "max": 4795.3,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_gap_ms",
+       "p95": 6134,
+       "p99": 7407.7,
+       "max": 11250,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_http_ms",
+       "p95": 2206.2,
+       "p99": 2724.7,
+       "max": 3425.9,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_waiting_ms",
+       "p95": 2206.2,
+       "p99": 2724.7,
+       "max": 3425.9,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_join_http_ms",
+       "p95": 9099.5,
+       "p99": 13278.2,
+       "max": 13466.1,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_join_waiting_ms",
+       "p95": 9099.3,
+       "p99": 13277.1,
+       "max": 13465.6,
+       "thresholds": {}
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF002/PT-PERF002-06",
+   "largeArtifacts": [
+    {
+     "path": "history/2026-12-10T15-15-00-397Z-PT-PERF002-06/A-750-1/events.log",
+     "available": false,
+     "note": "Mất: thư mục run thô bị xoá nhầm ngày 11/12/2026 ~04:00; ổ SSD đã TRIM nên Windows File Recovery chỉ cứu được tên file, không cứu được nội dung."
+    }
+   ]
+  },
+  {
+   "caseId": "PT-PERF002-07",
+   "requirementId": "NFR-PERF-002",
+   "testCondition": "CT-PERF002-06",
+   "objective": "Kiểm tra hiệu năng hiển thị các trang sinh viên trong quá trình bắt đầu thi bằng Lighthouse CI.",
+   "tool": "Lighthouse CI",
+   "load": "Sử dụng một phiên trình duyệt và thực hiện 3 lần đo trên mỗi trang.",
+   "thresholdsSpec": "Ngưỡng đề xuất (CT/SRS chưa chốt nghiệm thu):\n- Điểm hiệu năng Lighthouse: ≥ 80/100.\n- Thời gian hiển thị nội dung lớn nhất (LCP): ≤ 2,5 giây.\n- Tổng thời gian chặn luồng chính (TBT): ≤ 200 ms.\n- Chỉ số dịch chuyển bố cục tích lũy (CLS): ≤ 0,1.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "FAILED",
+   "actual": "Lighthouse CI (desktop, 3 lượt): trang /student điểm 83, LCP 466 ms, TBT 29 ms nhưng CLS = 0,364 (ngưỡng ≤ 0,1). Trang xác minh khuôn mặt cần camera giả + ảnh khuôn mặt (không có), trang làm bài không hiển thị nội dung kỳ vọng ('Thời gian còn lại', 'Câu 40') khi vào thẳng — 0/3 lượt hợp lệ cho hai trang này.",
+   "bug": "BUG-PT-NFR-PERF-006 (#228)",
+   "runId": "2026-12-10T18-36-51-207Z-PT-PERF002-07",
+   "exitCode": 1,
+   "durationSec": 390,
+   "k6": [],
+   "lighthouse": [
+    {
+     "page": "student",
+     "validRuns": 3,
+     "median": {
+      "score": 83,
+      "lcp": 466.43670000000003,
+      "tbt": 28.5,
+      "cls": 0.36354116222309785
+     },
+     "proposedTargetsMet": false
+    },
+    {
+     "page": "verify-face",
+     "validRuns": 0,
+     "median": {
+      "score": null,
+      "lcp": null,
+      "tbt": null,
+      "cls": null
+     },
+     "proposedTargetsMet": false
+    },
+    {
+     "page": "take-exam",
+     "validRuns": 0,
+     "median": {
+      "score": null,
+      "lcp": null,
+      "tbt": null,
+      "cls": null
+     },
+     "proposedTargetsMet": false
+    }
+   ],
+   "evidence": "evidence/PERF002/PT-PERF002-07"
+  },
+  {
+   "caseId": "PT-PERF003-01",
+   "requirementId": "NFR-PERF-003",
+   "testCondition": "CT-PERF003-01",
+   "objective": "Kiểm tra thời gian xử lý lưu câu trả lời phía máy chủ khi 500 thí sinh làm bài đồng thời.",
+   "tool": "Grafana k6",
+   "load": "500 thí sinh; A: 33,33 yêu cầu/giây; B: tối đa 50 yêu cầu/giây theo chu kỳ mục tiêu khi mọi thí sinh đều đổi đáp án.",
+   "thresholdsSpec": "- SRS: p95 xử lý phía máy chủ ≤ 500 ms.\n- p99 ≤ 1 giây và HTTP 5xx < 0,5% là ngưỡng đề xuất.\n- Ghi riêng tải thực tế, kích thước dữ liệu và độ trễ HTTP.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "PASSED",
+   "actual": "500 VU lưu nháp 13 phút, hai mô hình A (15 s) và B (10 s): lưu nháp HTTP p95 26 ms, p99 36–38 ms; heartbeat p95 19 ms; 23.005 (A) và 34.526 (B) lần lưu nháp, lỗi 0%; đối chiếu 19.500 câu trả lời mỗi mô hình, sai lệch 0.",
+   "bug": null,
+   "runId": "2026-12-10T15-42-53-430Z-PT-PERF003-01",
+   "exitCode": 2,
+   "durationSec": 1594,
+   "k6": [
+    {
+     "variant": "A-500-1",
+     "requests": 92749,
+     "rps": 117.48,
+     "errorRate": 0,
+     "vusMax": 500,
+     "p95": 21.408519999999985,
+     "p99": 35.09470400000002,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 21.4,
+       "p99": 35.1,
+       "max": 223.9,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_draft_http_ms",
+       "p95": 25.6,
+       "p99": 36.4,
+       "max": 122.1,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_draft_waiting_ms",
+       "p95": 25.4,
+       "p99": 36.4,
+       "max": 122.1,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_gap_ms",
+       "p95": 5009,
+       "p99": 5018,
+       "max": 5151,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_http_ms",
+       "p95": 18.7,
+       "p99": 28.3,
+       "max": 162.0,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_waiting_ms",
+       "p95": 18.6,
+       "p99": 28.2,
+       "max": 162.0,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "B-500-1",
+     "requests": 104268,
+     "rps": 132.07,
+     "errorRate": 0,
+     "vusMax": 500,
+     "p95": 22.16725499999995,
+     "p99": 36.64235800000008,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 22.2,
+       "p99": 36.6,
+       "max": 215.5,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_draft_http_ms",
+       "p95": 25.9,
+       "p99": 37.8,
+       "max": 105.5,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_draft_waiting_ms",
+       "p95": 25.7,
+       "p99": 37.7,
+       "max": 105.5,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_gap_ms",
+       "p95": 5009,
+       "p99": 5019,
+       "max": 5068,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_http_ms",
+       "p95": 18.8,
+       "p99": 28.2,
+       "max": 79.5,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_waiting_ms",
+       "p95": 18.7,
+       "p99": 28.1,
+       "max": 79.0,
+       "thresholds": {}
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF003/PT-PERF003-01",
+   "largeArtifacts": [
+    {
+     "path": "history/2026-12-10T15-42-53-430Z-PT-PERF003-01/A-500-1/events.log",
+     "available": false,
+     "note": "Mất: thư mục run thô bị xoá nhầm ngày 11/12/2026 ~04:00; ổ SSD đã TRIM nên Windows File Recovery chỉ cứu được tên file, không cứu được nội dung."
+    },
+    {
+     "path": "history/2026-12-10T15-42-53-430Z-PT-PERF003-01/B-500-1/events.log",
+     "available": false,
+     "note": "Mất: thư mục run thô bị xoá nhầm ngày 11/12/2026 ~04:00; ổ SSD đã TRIM nên Windows File Recovery chỉ cứu được tên file, không cứu được nội dung."
+    }
+   ]
+  },
+  {
+   "caseId": "PT-PERF003-02",
+   "requirementId": "NFR-PERF-003",
+   "testCondition": "CT-PERF003-04",
+   "objective": "Kiểm tra tính ổn định của chức năng lưu nháp và duy trì kết nối khi 200 thí sinh làm bài liên tục trong 30 phút.",
+   "tool": "Grafana k6",
+   "load": "200 thí sinh nghiệp vụ; số VU kỹ thuật phụ thuộc cách tổ chức kịch bản k6.",
+   "thresholdsSpec": "- Thời gian xử lý lưu nháp phía máy chủ tại p95: ≤ 500 ms (SRS).\n- Thời gian phản hồi heartbeat p95: ≤ 500 ms; tỷ lệ lỗi: < 0,5%; mức tăng p95 cuối so với đầu: ≤ 20% (đề xuất).\n- Số lượt thi bị ngắt kết nối sai: 0.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "PASSED",
+   "actual": "Soak 200 thí sinh × 32 phút, hai mô hình A (15 s) và B (10 s): lưu nháp HTTP p95 41 / 31 ms, p99 57 / 45 ms (≤ 500 ms); heartbeat p95 31 / 23 ms; 74.500 heartbeat + 24.808 (A) / 37.213 (B) lưu nháp, lỗi 0%. p95 10% cuối thấp hơn 10% đầu (A: 35 so với 49 ms; B: 26 so với 33 ms) — không suy giảm theo thời gian; khoảng cách heartbeat lớn nhất 5,1 s; 0 ngắt kết nối sai; đối chiếu 7.800 câu, sai lệch 0.",
+   "bug": null,
+   "runId": "2026-12-10T18-47-06-492Z-PT-PERF003-02",
+   "exitCode": 2,
+   "durationSec": 3860,
+   "k6": [
+    {
+     "variant": "A-200-1",
+     "requests": 99508,
+     "rps": 51.68,
+     "errorRate": 0,
+     "vusMax": 200,
+     "p95": 34.250825,
+     "p99": 50.34446199999998,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 34.3,
+       "p99": 50.3,
+       "max": 301.7,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_draft_first10_http_ms",
+       "p95": 49.0,
+       "p99": 65.8,
+       "max": 128.9,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_draft_http_ms",
+       "p95": 40.9,
+       "p99": 57.0,
+       "max": 128.9,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_draft_last10_http_ms",
+       "p95": 34.8,
+       "p99": 49.3,
+       "max": 108.6,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_draft_waiting_ms",
+       "p95": 40.7,
+       "p99": 56.8,
+       "max": 128.9,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_gap_ms",
+       "p95": 5016,
+       "p99": 5029,
+       "max": 5117,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_http_ms",
+       "p95": 30.8,
+       "p99": 43.7,
+       "max": 114.8,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_waiting_ms",
+       "p95": 30.7,
+       "p99": 43.4,
+       "max": 114.8,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "B-200-1",
+     "requests": 111913,
+     "rps": 58.17,
+     "errorRate": 0,
+     "vusMax": 200,
+     "p95": 26.4521,
+     "p99": 39.66434000000002,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 26.5,
+       "p99": 39.7,
+       "max": 159.5,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_draft_first10_http_ms",
+       "p95": 32.9,
+       "p99": 46.9,
+       "max": 93.0,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_draft_http_ms",
+       "p95": 31.1,
+       "p99": 45.1,
+       "max": 142.5,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_draft_last10_http_ms",
+       "p95": 26.1,
+       "p99": 36.7,
+       "max": 64.5,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_draft_waiting_ms",
+       "p95": 30.8,
+       "p99": 44.7,
+       "max": 142.5,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_gap_ms",
+       "p95": 5012,
+       "p99": 5022,
+       "max": 5143,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_http_ms",
+       "p95": 23.3,
+       "p99": 33.0,
+       "max": 151.5,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_waiting_ms",
+       "p95": 23.2,
+       "p99": 32.7,
+       "max": 151.5,
+       "thresholds": {}
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF003/PT-PERF003-02",
+   "largeArtifacts": [
+    {
+     "path": "history/2026-12-10T18-47-06-492Z-PT-PERF003-02/A-200-1/events.log",
+     "available": false,
+     "note": "Mất: thư mục run thô bị xoá nhầm ngày 11/12/2026 ~04:00; ổ SSD đã TRIM nên Windows File Recovery chỉ cứu được tên file, không cứu được nội dung."
+    },
+    {
+     "path": "history/2026-12-10T18-47-06-492Z-PT-PERF003-02/B-200-1/events.log",
+     "available": false,
+     "note": "Mất: thư mục run thô bị xoá nhầm ngày 11/12/2026 ~04:00; ổ SSD đã TRIM nên Windows File Recovery chỉ cứu được tên file, không cứu được nội dung."
+    }
+   ]
+  },
+  {
+   "caseId": "PT-PERF003-03",
+   "requirementId": "NFR-PERF-003",
+   "testCondition": "CT-PERF003-01",
+   "objective": "Kiểm tra khả năng xử lý lưu nháp khi thí sinh thay đổi câu trả lời với tần suất cao.",
+   "tool": "Grafana k6",
+   "load": "200 yêu cầu/giây (đề xuất): gấp 6 lần tải lý thuyết của 500 thí sinh chu kỳ 15 giây, hoặc 4 lần chu kỳ 10 giây khi mọi thí sinh đều thay đổi.",
+   "thresholdsSpec": "- SRS: p95 xử lý máy chủ ≤ 500 ms.\n- Lỗi < 0,5% là ngưỡng đề xuất; sai lệch dữ liệu đã xác nhận: 0.\n- Báo cáo HTTP latency, thông lượng và lượt không thực thi đúng lịch.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "FAILED",
+   "actual": "200 VU lưu nháp liên tục (5,5 phút): lưu nháp HTTP p95 687 ms, p99 1.085 ms (vượt p95 ≤ 500 ms, p99 ≤ 1 s); heartbeat p95 450 ms. 62.830 lưu nháp + 12.719 heartbeat thành công (lỗi 0%); đối chiếu 8.000 câu, sai lệch 0.",
+   "bug": "BUG-PT-NFR-PERF-004 (#226)",
+   "runId": "2026-12-10T15-08-57-878Z-PT-PERF003-03",
+   "exitCode": 2,
+   "durationSec": 338,
+   "k6": [
+    {
+     "variant": "A-200-1",
+     "requests": 75749,
+     "rps": 226.23,
+     "errorRate": 0,
+     "vusMax": 200,
+     "p95": 654.9325399999987,
+     "p99": 1045.7785040000015,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 654.9,
+       "p99": 1045.8,
+       "max": 1536.2,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_draft_http_ms",
+       "p95": 687.0,
+       "p99": 1084.7,
+       "max": 1536.2,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_draft_waiting_ms",
+       "p95": 686.9,
+       "p99": 1084.4,
+       "max": 1536.2,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_gap_ms",
+       "p95": 5573.2,
+       "p99": 6153,
+       "max": 6566,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_http_ms",
+       "p95": 450.0,
+       "p99": 764.6,
+       "max": 1034.1,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_waiting_ms",
+       "p95": 449.6,
+       "p99": 764.6,
+       "max": 1034.1,
+       "thresholds": {}
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF003/PT-PERF003-03",
+   "largeArtifacts": [
+    {
+     "path": "history/2026-12-10T15-08-57-878Z-PT-PERF003-03/A-200-1/events.log",
+     "available": false,
+     "note": "Mất: thư mục run thô bị xoá nhầm ngày 11/12/2026 ~04:00; ổ SSD đã TRIM nên Windows File Recovery chỉ cứu được tên file, không cứu được nội dung."
+    }
+   ]
+  },
+  {
+   "caseId": "PT-PERF003-04",
+   "requirementId": "NFR-PERF-003",
+   "testCondition": "CT-PERF003-03",
+   "objective": "Kiểm tra thời gian hiển thị trạng thái lưu câu trả lời sau thao tác làm bài trên giao diện sinh viên.",
+   "tool": "Playwright",
+   "load": "1 thí sinh thao tác trên giao diện, đồng thời duy trì tải nền 200 VU.",
+   "thresholdsSpec": "- Thời gian hiển thị trạng thái lưu lớn nhất: ≤ 1 giây.\n- Thời gian hiển thị trạng thái lưu tại p95: ≤ 1 giây.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "PASSED",
+   "actual": "Playwright đo trạng thái lưu trên giao diện làm bài (20 thao tác, có tải nền): 20/20 hiển thị 'Đã lưu' trong 1 s; thời gian tới trạng thái lưu lớn nhất 167 ms, p95 167 ms (≤ 1 s).",
+   "bug": null,
+   "runId": "2026-12-10T16-22-18-107Z-PT-PERF003-04",
+   "exitCode": 2,
+   "durationSec": 312,
+   "k6": [
+    {
+     "variant": "A-1",
+     "requests": 14709,
+     "rps": 48.38,
+     "errorRate": 0,
+     "vusMax": 200,
+     "p95": 35.0017,
+     "p99": 92.73195199999999,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 35.0,
+       "p99": 92.7,
+       "max": 177.8,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_draft_http_ms",
+       "p95": 38.1,
+       "p99": 50.0,
+       "max": 71.7,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_draft_waiting_ms",
+       "p95": 38.0,
+       "p99": 49.3,
+       "max": 68.5,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_gap_ms",
+       "p95": 5018,
+       "p99": 5028,
+       "max": 5056,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_http_ms",
+       "p95": 28.9,
+       "p99": 38.0,
+       "max": 59.0,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_waiting_ms",
+       "p95": 28.8,
+       "p99": 37.9,
+       "max": 58.4,
+       "thresholds": {}
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF003/PT-PERF003-04",
+   "largeArtifacts": [
+    {
+     "path": "history/2026-12-10T16-22-18-107Z-PT-PERF003-04/A-1/events.log",
+     "available": false,
+     "note": "Mất: thư mục run thô bị xoá nhầm ngày 11/12/2026 ~04:00; ổ SSD đã TRIM nên Windows File Recovery chỉ cứu được tên file, không cứu được nội dung."
+    }
+   ]
+  },
+  {
+   "caseId": "PT-PERF004-01",
+   "requirementId": "NFR-PERF-004",
+   "testCondition": "CT-PERF004-01",
+   "objective": "Kiểm tra thời gian phản hồi của chức năng nộp bài khi 200 thí sinh nộp đồng loạt lúc hết giờ.",
+   "tool": "Grafana k6",
+   "load": "200 VU nộp bài khi hết giờ theo kịch bản tải đột biến (Spike, bảng k6).",
+   "thresholdsSpec": "- SRS: p95 xử lý nộp bài ≤ 3 giây.\n- HTTP p95/p99 báo cáo riêng; p99 ≤ 5 giây, lỗi 0% là tiêu chí kịch bản đề xuất.\n- Số bài đã xác nhận thiếu dữ liệu: 0.",
+   "scenarioType": "spike",
+   "scenarioTypeSource": "Sheet: Spike",
+   "status": "PASSED",
+   "actual": "200 thí sinh nộp bài đồng thời: 200/200 thành công, HTTP p95 33 ms, p99 39 ms (≤ 3 s); 0 lỗi, 0 bài thiếu dữ liệu. (Script k6 phát sinh 1 lượt thừa 'Invalid submit index' sau khi đủ 200 lượt — lỗi kịch bản, không ảnh hưởng 200 lượt đo.)",
+   "bug": null,
+   "runId": "2026-12-10T14-50-45-295Z-PT-PERF004-01",
+   "exitCode": 2,
+   "durationSec": 13,
+   "k6": [
+    {
+     "variant": "A-200-1",
+     "requests": 400,
+     "rps": 44.01,
+     "errorRate": 0,
+     "vusMax": 200,
+     "p95": 144.459715,
+     "p99": 202.56813799999998,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 144.5,
+       "p99": 202.6,
+       "max": 214.7,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_submit_http_ms",
+       "p95": 32.9,
+       "p99": 38.8,
+       "max": 41.6,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_submit_waiting_ms",
+       "p95": 32.9,
+       "p99": 38.8,
+       "max": 41.0,
+       "thresholds": {}
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF004/PT-PERF004-01"
+  },
+  {
+   "caseId": "PT-PERF004-02",
+   "requirementId": "NFR-PERF-004",
+   "testCondition": "CT-PERF004-03",
+   "objective": "Kiểm tra thời gian hoàn thành chấm điểm toàn bộ ca thi khi 500 thí sinh tự nộp bài.",
+   "tool": "Grafana k6",
+   "load": "500 thí sinh nộp bài trong khoảng 60 giây.",
+   "thresholdsSpec": "- SRS: chấm toàn ca 500 bài ≤ 5 phút; p95 xử lý nộp bài ≤ 3 giây.\n- Lỗi 0% là tiêu chí kịch bản; số kết quả thiếu/trùng: 0.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "PASSED",
+   "actual": "500 thí sinh nộp bài trong 60 s: 500/500 thành công, HTTP p95 32 ms, p99 38 ms (≤ 3 s); toàn bộ 500 bài có kết quả trong 60,7 s (≤ 5 phút); 0 thiếu/trùng kết quả, 0 lỗi.",
+   "bug": null,
+   "runId": "2026-12-10T14-50-58-389Z-PT-PERF004-02",
+   "exitCode": 2,
+   "durationSec": 77,
+   "k6": [
+    {
+     "variant": "A-500-1",
+     "requests": 1000,
+     "rps": 14.38,
+     "errorRate": 0,
+     "vusMax": 500,
+     "p95": 138.94419,
+     "p99": 167.37422899999996,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 138.9,
+       "p99": 167.4,
+       "max": 196.7,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_submit_http_ms",
+       "p95": 32.0,
+       "p99": 38.5,
+       "max": 45.5,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_submit_waiting_ms",
+       "p95": 31.7,
+       "p99": 38.2,
+       "max": 45.5,
+       "thresholds": {}
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF004/PT-PERF004-02"
+  },
+  {
+   "caseId": "PT-PERF004-03",
+   "requirementId": "NFR-PERF-004",
+   "testCondition": "CT-PERF004-03",
+   "objective": "Kiểm tra thời gian xử lý chức năng đóng ca thi khi còn 200 hoặc 500 lượt thi đang làm bài.",
+   "tool": "Grafana k6",
+   "load": "1 yêu cầu đóng ca; lần lượt kiểm tra với 200 và 500 lượt thi đang làm bài.",
+   "thresholdsSpec": "- SRS/CT: chấm toàn ca 500 bài ≤ 300 giây; ca FINISHED.\n- Quy mô 200 lượt ≤ 120 giây (đề xuất); báo cáo từng lần và trung vị.\n- Số bài thiếu/trùng: 0; số lỗi: 0.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "FAILED",
+   "actual": "Đóng ca và chấm toàn ca, 3 lần × (200, 500) lượt: 4/6 lần thành công (200: 1,3 s / 1,0 s; 500: 2,2 s / 2,4 s). 2/6 lần thất bại: POST /exam-sessions/:id/close trả HTTP 500 'Không thể đóng ca thi' sau 6,0 s (200 lượt) và 7,8 s (500 lượt); mỗi lần còn 10 bài không có bài nộp/kết quả (190/200, 490/500) và ca không chuyển FINISHED.",
+   "bug": "BUG-PT-NFR-PERF-002 (#224)",
+   "runId": "2026-12-10T14-52-15-630Z-PT-PERF004-03",
+   "exitCode": 1,
+   "durationSec": 677,
+   "k6": [
+    {
+     "variant": "A-200-1",
+     "requests": 202,
+     "rps": 37.33,
+     "errorRate": 0,
+     "vusMax": 1,
+     "p95": 153.94806499999996,
+     "p99": 184.194615,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 153.9,
+       "p99": 184.2,
+       "max": 1344.8,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_close_http_ms",
+       "p95": 1344.8,
+       "p99": 1344.8,
+       "max": 1344.8,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_close_waiting_ms",
+       "p95": 1344.4,
+       "p99": 1344.4,
+       "max": 1344.4,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "A-200-2",
+     "requests": 202,
+     "rps": 21.2,
+     "errorRate": 0.0049504950495049506,
+     "vusMax": 1,
+     "p95": 135.39130999999998,
+     "p99": 170.9993020000002,
+     "thresholdsFailed": [
+      "perf_close_failed:rate==0"
+     ],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 135.4,
+       "p99": 171.0,
+       "max": 5975.9,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_close_http_ms",
+       "p95": 5975.9,
+       "p99": 5975.9,
+       "max": 5975.9,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_close_waiting_ms",
+       "p95": 5975.4,
+       "p99": 5975.4,
+       "max": 5975.4,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "A-200-3",
+     "requests": 202,
+     "rps": 43.8,
+     "errorRate": 0,
+     "vusMax": 1,
+     "p95": 145.94803,
+     "p99": 168.64684400000004,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 145.9,
+       "p99": 168.6,
+       "max": 958.2,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_close_http_ms",
+       "p95": 958.2,
+       "p99": 958.2,
+       "max": 958.2,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_close_waiting_ms",
+       "p95": 958.2,
+       "p99": 958.2,
+       "max": 958.2,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "A-500-1",
+     "requests": 502,
+     "rps": 45.8,
+     "errorRate": 0,
+     "vusMax": 1,
+     "p95": 135.9504,
+     "p99": 153.31325200000006,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 136.0,
+       "p99": 153.3,
+       "max": 2185.8,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_close_http_ms",
+       "p95": 2185.8,
+       "p99": 2185.8,
+       "max": 2185.8,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_close_waiting_ms",
+       "p95": 2184.8,
+       "p99": 2184.8,
+       "max": 2184.8,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "A-500-2",
+     "requests": 502,
+     "rps": 29.69,
+     "errorRate": 0.00199203187250996,
+     "vusMax": 1,
+     "p95": 141.712245,
+     "p99": 164.52877700000005,
+     "thresholdsFailed": [
+      "perf_close_failed:rate==0"
+     ],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 141.7,
+       "p99": 164.5,
+       "max": 7785.8,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_close_http_ms",
+       "p95": 7785.8,
+       "p99": 7785.8,
+       "max": 7785.8,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_close_waiting_ms",
+       "p95": 7785.8,
+       "p99": 7785.8,
+       "max": 7785.8,
+       "thresholds": {}
+      }
+     ]
+    },
+    {
+     "variant": "A-500-3",
+     "requests": 502,
+     "rps": 44.37,
+     "errorRate": 0,
+     "vusMax": 1,
+     "p95": 137.064455,
+     "p99": 150.059173,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 137.1,
+       "p99": 150.1,
+       "max": 2409.7,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_close_http_ms",
+       "p95": 2409.7,
+       "p99": 2409.7,
+       "max": 2409.7,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_close_waiting_ms",
+       "p95": 2409.7,
+       "p99": 2409.7,
+       "max": 2409.7,
+       "thresholds": {}
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF004/PT-PERF004-03"
+  },
+  {
+   "caseId": "PT-PERF004-04",
+   "requirementId": "NFR-PERF-004",
+   "testCondition": "CT-PERF004-04",
+   "objective": "Kiểm tra ảnh hưởng của việc nộp bài và chấm điểm đồng loạt đến thí sinh đang làm bài ở ca thi khác.",
+   "tool": "Grafana k6",
+   "load": "500 VU thực hiện nộp bài đồng thời với 200 VU đang làm bài.",
+   "thresholdsSpec": "- SRS: p95 xử lý lưu nháp ≤ 500 ms; p95 xử lý nộp bài ≤ 3 giây.\n- CT-PERF004-04: heartbeat không trễ quá 10 giây gây mất kết nối sai.\n- Heartbeat HTTP p95 ≤ 500 ms là ngưỡng đề xuất.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "BLOCKED",
+   "actual": "Không đo được do lỗi kịch bản k6 (tests/performance/k6/load/exam-workload.js): ánh xạ VU theo exec.vu.idInTest dùng chung giữa các scenario, VU của nhóm tải nền nhận chỉ số ≥ 200 và ném 'Invalid VU mapping' liên tục (log > 2,7 GB), không tạo được tải lưu nháp/heartbeat.",
+   "bug": null,
+   "runId": "2026-12-10T18-29-56-363Z-PT-PERF004-04",
+   "exitCode": 1,
+   "durationSec": 162,
+   "k6": [],
+   "lighthouse": [],
+   "evidence": "evidence/PERF004/PT-PERF004-04"
+  },
+  {
+   "caseId": "PT-PERF004-05",
+   "requirementId": "NFR-PERF-004",
+   "testCondition": "CT-PERF004-02",
+   "objective": "Kiểm tra thời gian hoàn thành chấm điểm một bài thi trắc nghiệm sau khi thí sinh nộp bài.",
+   "tool": "Grafana k6",
+   "load": "1 VU thực hiện 50 lượt nộp bài tuần tự (đề xuất).",
+   "thresholdsSpec": "- SRS: thời gian hoàn tất chấm từng bài ≤ 5 giây.\n- p95 chấm ≤ 3 giây là ngưỡng đề xuất; ghi sai số polling và HTTP latency riêng.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "PASSED",
+   "actual": "50 bài nộp và chấm từng bài: 50/50 có điểm hiển thị, thời gian từ nộp đến thấy điểm p95 69 ms, tối đa 157 ms (≤ 3 s / 5 s); submit HTTP p95 47 ms; 0 sai lệch.",
+   "bug": null,
+   "runId": "2026-12-10T14-50-37-742Z-PT-PERF004-05",
+   "exitCode": 2,
+   "durationSec": 8,
+   "k6": [
+    {
+     "variant": "A-50-1",
+     "requests": 150,
+     "rps": 42.52,
+     "errorRate": 0,
+     "vusMax": 1,
+     "p95": 145.42062999999973,
+     "p99": 181.23942599999995,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 145.4,
+       "p99": 181.2,
+       "max": 187.9,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_grade_visible_ms",
+       "p95": 68.6,
+       "p99": 116.8,
+       "max": 157,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_result_http_ms",
+       "p95": 24.1,
+       "p99": 27.1,
+       "max": 29.0,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_result_waiting_ms",
+       "p95": 23.7,
+       "p99": 26.9,
+       "max": 29.0,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_submit_http_ms",
+       "p95": 46.8,
+       "p99": 89.4,
+       "max": 125.0,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_submit_waiting_ms",
+       "p95": 46.5,
+       "p99": 88.4,
+       "max": 123.6,
+       "thresholds": {}
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF004/PT-PERF004-05"
+  },
+  {
+   "caseId": "PT-PERF005-01",
+   "requirementId": "NFR-PERF-005",
+   "testCondition": "CT-PERF005-03",
+   "objective": "Kiểm tra khả năng duy trì kết nối SSE và độ trễ hiển thị sự kiện trên giao diện giám sát khi có nhiều thí sinh hoạt động đồng thời.",
+   "tool": "Grafana k6 + Playwright",
+   "load": "205 luồng kết nối đề xuất nếu hệ thống hỗ trợ, kết hợp 200 VU tạo sự kiện nguồn; sử dụng trình duyệt để đo đầu cuối.",
+   "thresholdsSpec": "- CT-PERF005-03: p95 nhận SSE ≤ 3 giây theo từng loại kênh; rớt ngoài ý muốn 0; đóng đủ kênh.\n- SRS: p95 hiển thị giám thị ≤ 3 giây.\n- p99 SSE ≤ 5 giây là ngưỡng đề xuất.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "FAILED",
+   "actual": "Kịch bản giám sát SSE 20 phút chạy đủ tải, nhưng bước đóng ca cuối kịch bản thất bại: POST /exam-sessions/:id/close trả HTTP 500 'Không thể đóng ca thi: 93 thí sinh chưa được xử lý' và '... 97 thí sinh chưa được xử lý' ở hai ca (backend log: 'Failed to close 97/100 attempt(s)', 120 lỗi 'Transaction already closed' + 43 'Transaction not found'); không thể hoàn tất đóng đủ kênh SSE theo tiêu chí.",
+   "bug": "BUG-PT-NFR-PERF-002 (#224)",
+   "runId": "2026-12-10T17-00-00-200Z-PT-PERF005-01",
+   "exitCode": 2,
+   "durationSec": 1273,
+   "k6": [
+    {
+     "variant": "A-1",
+     "requests": 48601,
+     "rps": 40.37,
+     "errorRate": 0,
+     "vusMax": 200,
+     "p95": 501.1071,
+     "p99": 607.0974,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 501.1,
+       "p99": 607.1,
+       "max": 655.4,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_ms",
+       "p95": 501.5,
+       "p99": 608.0,
+       "max": 655.4,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_source_http_ms",
+       "p95": 51.0,
+       "p99": 87.2,
+       "max": 447.3,
+       "thresholds": {}
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF005/PT-PERF005-01",
+   "largeArtifacts": [
+    {
+     "path": "history/2026-12-10T17-00-00-200Z-PT-PERF005-01/A-1/events.log",
+     "available": false,
+     "note": "Mất: thư mục run thô bị xoá nhầm ngày 11/12/2026 ~04:00; ổ SSD đã TRIM nên Windows File Recovery chỉ cứu được tên file, không cứu được nội dung."
+    }
+   ]
+  },
+  {
+   "caseId": "PT-PERF005-02",
+   "requirementId": "NFR-PERF-005",
+   "testCondition": "CT-PERF005-01",
+   "objective": "Kiểm tra độ trễ hiển thị từng loại sự kiện trên giao diện giám sát của một phòng thi có 100 thí sinh.",
+   "tool": "Grafana k6 + Playwright",
+   "load": "100 thí sinh trong 1 phòng thi và 1 giám thị.",
+   "thresholdsSpec": "- Độ trễ đầu cuối tại p95 đối với từng loại sự kiện: ≤ 3 giây (SRS).\n- Số sự kiện bị mất: 0 (đề xuất).\n- Ghi nhận riêng chỉ số sse_latency.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "FAILED",
+   "actual": "100 thí sinh, giám thị theo dõi qua SSE: SSE nhận đủ sự kiện — join 100/100 p95 82 ms, gian lận 300/300 p95 29 ms, nộp bài 100/100 p95 57 ms, kết nối lại 20/20 p95 87 ms. Giao diện giám thị hiển thị join p95 424 ms, gian lận p95 628 ms, kết nối lại p95 997 ms nhưng KHÔNG hiển thị sự kiện nộp bài: 0/100 (mất 100 sự kiện trên UI).",
+   "bug": "BUG-PT-NFR-PERF-007 (#229)",
+   "runId": "2026-12-10T16-27-30-658Z-PT-PERF005-02",
+   "exitCode": 1,
+   "durationSec": 913,
+   "k6": [
+    {
+     "variant": "A-1",
+     "requests": 16804,
+     "rps": 18.64,
+     "errorRate": 0,
+     "vusMax": 100,
+     "p95": 20.7254,
+     "p99": 45.19844700000003,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 20.7,
+       "p99": 45.2,
+       "max": 348.2,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_ms",
+       "p95": 17.9,
+       "p99": 29.5,
+       "max": 348.2,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_source_http_ms",
+       "p95": 51.1,
+       "p99": 88.4,
+       "max": 343.6,
+       "thresholds": {}
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF005/PT-PERF005-02",
+   "largeArtifacts": [
+    {
+     "path": "history/2026-12-10T16-27-30-658Z-PT-PERF005-02/A-1/events.log",
+     "available": false,
+     "note": "Mất: thư mục run thô bị xoá nhầm ngày 11/12/2026 ~04:00; ổ SSD đã TRIM nên Windows File Recovery chỉ cứu được tên file, không cứu được nội dung."
+    }
+   ]
+  },
+  {
+   "caseId": "PT-PERF005-03",
+   "requirementId": "NFR-PERF-005",
+   "testCondition": "CT-PERF005-02",
+   "objective": "Kiểm tra độ trễ hiển thị sự kiện mất kết nối trên giao diện giám sát khi nhiều thí sinh ngừng gửi heartbeat đồng thời.",
+   "tool": "Playwright",
+   "load": "100 thí sinh, trong đó 50 thí sinh mất kết nối đồng thời.",
+   "thresholdsSpec": "- CT: TTL 10 giây; p95 từ hết hạn khóa đến hiển thị ≤ 3 giây.\n- Báo cáo riêng thời gian phát hiện, SSE và đầu cuối; ghi sự cố đúng 50/50 lượt.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "PASSED",
+   "actual": "Mất kết nối theo TTL 10 s, 3 lần × 50 thí sinh: 150/150 phát hiện DISCONNECTED; từ hết hạn khóa đến hiển thị trên giao diện p95 617 / 822 / 609 ms (≤ 3 s); hết hạn sau heartbeat cuối ~10,0 s.",
+   "bug": null,
+   "runId": "2026-12-10T16-42-43-758Z-PT-PERF005-03",
+   "exitCode": 0,
+   "durationSec": 122,
+   "k6": [],
+   "lighthouse": [],
+   "evidence": "evidence/PERF005/PT-PERF005-03"
+  },
+  {
+   "caseId": "PT-PERF005-04",
+   "requirementId": "NFR-PERF-005",
+   "testCondition": "CT-PERF005-04",
+   "objective": "Kiểm tra khả năng duy trì hiệu năng tương tác của giao diện giám sát khi theo dõi 100 thí sinh trong 15 phút.",
+   "tool": "Playwright",
+   "load": "100 thí sinh trong 1 phòng thi, phát sinh 1 sự kiện/giây.",
+   "thresholdsSpec": "- CT: không treo/giật đáng kể; không lặp lại long task > 200 ms; khung hình ổn định, bộ nhớ không tăng liên tục.\n- Đề xuất: long task > 200 ms ≤ 5/phút; heap tăng < 20%; INP ≤ 200 ms nếu đo đúng phương pháp.\n- Báo cáo số lần tải lại và FPS, chưa có ngưỡng FPS chính thức.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "FAILED",
+   "actual": "Giao diện giám thị nhận 900 sự kiện (15 phút): 1.243 long task > 200 ms (~83/phút, ngưỡng ≤ 5/phút), FPS trung bình 25,2; 1.799 request, 2 lần điều hướng.",
+   "bug": "BUG-PT-NFR-PERF-005 (#227)",
+   "runId": "2026-12-10T16-44-45-117Z-PT-PERF005-04",
+   "exitCode": 1,
+   "durationSec": 915,
+   "k6": [
+    {
+     "variant": "A-1",
+     "requests": 19000,
+     "rps": 21.06,
+     "errorRate": 0,
+     "vusMax": 100,
+     "p95": 428.82844499999993,
+     "p99": 468.871464,
+     "thresholdsFailed": [],
+     "trends": [
+      {
+       "metric": "http_req_duration",
+       "p95": 428.8,
+       "p99": 468.9,
+       "max": 526.9,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_heartbeat_ms",
+       "p95": 430.4,
+       "p99": 471.2,
+       "max": 526.9,
+       "thresholds": {}
+      },
+      {
+       "metric": "perf_source_http_ms",
+       "p95": 46.3,
+       "p99": 134.3,
+       "max": 506.9,
+       "thresholds": {}
+      }
+     ]
+    }
+   ],
+   "lighthouse": [],
+   "evidence": "evidence/PERF005/PT-PERF005-04",
+   "largeArtifacts": [
+    {
+     "path": "history/2026-12-10T16-44-45-117Z-PT-PERF005-04/A-1/events.log",
+     "available": false,
+     "note": "Mất: thư mục run thô bị xoá nhầm ngày 11/12/2026 ~04:00; ổ SSD đã TRIM nên Windows File Recovery chỉ cứu được tên file, không cứu được nội dung."
+    },
+    {
+     "path": "history/2026-12-10T16-44-45-117Z-PT-PERF005-04/A-1/monitor-trace.zip",
+     "available": false,
+     "note": "Mất: thư mục run thô bị xoá nhầm ngày 11/12/2026 ~04:00; ổ SSD đã TRIM nên Windows File Recovery chỉ cứu được tên file, không cứu được nội dung."
+    }
+   ]
+  },
+  {
+   "caseId": "PT-PERF005-05",
+   "requirementId": "NFR-PERF-005",
+   "testCondition": "CT-PERF005-04",
+   "objective": "Kiểm tra hiệu năng hiển thị trang giám sát ca thi bằng Lighthouse CI.",
+   "tool": "Lighthouse CI",
+   "load": "Sử dụng một phiên trình duyệt và thực hiện 3 lần đo.",
+   "thresholdsSpec": "Ngưỡng đề xuất (CT/SRS chưa chốt nghiệm thu):\n- Điểm hiệu năng Lighthouse: ≥ 80/100.\n- Thời gian hiển thị nội dung lớn nhất (LCP): ≤ 2,5 giây.\n- Tổng thời gian chặn luồng chính (TBT): ≤ 200 ms.\n- Chỉ số dịch chuyển bố cục tích lũy (CLS): ≤ 0,1.",
+   "scenarioType": "load",
+   "scenarioTypeSource": "mặc định: thư mục script tests/performance/k6/load",
+   "status": "FAILED",
+   "actual": "Lighthouse CI (desktop, 3 lượt) trang giám sát /teacher/examSession/monitorExam/:id với 100 thí sinh: điểm hiệu năng 60 (≥ 80), TBT 1.919 ms (≤ 200 ms), CLS 0,192 (≤ 0,1); LCP 222 ms đạt.",
+   "bug": "BUG-PT-NFR-PERF-005 (#227)",
+   "runId": "2026-12-10T18-43-21-245Z-PT-PERF005-05",
+   "exitCode": 2,
+   "durationSec": 225,
+   "k6": [],
+   "lighthouse": [
+    {
+     "page": "monitor",
+     "validRuns": 3,
+     "median": {
+      "score": 60,
+      "lcp": 221.65225,
+      "tbt": 1918.9999999999998,
+      "cls": 0.1915617318061758
+     },
+     "proposedTargetsMet": false
+    }
+   ],
+   "evidence": "evidence/PERF005/PT-PERF005-05"
+  }
+ ]
+}

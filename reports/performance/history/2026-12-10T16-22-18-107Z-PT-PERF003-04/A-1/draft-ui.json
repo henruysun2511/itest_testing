@@ -1,0 +1,764 @@
+{
+  "caseId": "PT-PERF003-04",
+  "actions": [
+    {
+      "action": 1,
+      "beforeBrowserMs": 70663.79999999981,
+      "wall": 1796919813862,
+      "events": [
+        {
+          "at": 70830.29999999981,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 71353.5,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 166.5,
+      "within1s": true
+    },
+    {
+      "action": 2,
+      "beforeBrowserMs": 73672.60000000056,
+      "wall": 1796919816871,
+      "events": [
+        {
+          "at": 73761.60000000056,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 74290.10000000056,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 89,
+      "within1s": true
+    },
+    {
+      "action": 3,
+      "beforeBrowserMs": 76686.79999999981,
+      "wall": 1796919819885,
+      "events": [
+        {
+          "at": 76838.40000000037,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 77375.10000000056,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 151.6000000005588,
+      "within1s": true
+    },
+    {
+      "action": 4,
+      "beforeBrowserMs": 79698.20000000019,
+      "wall": 1796919822896,
+      "events": [
+        {
+          "at": 79795.20000000019,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 80310.40000000037,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 97,
+      "within1s": true
+    },
+    {
+      "action": 5,
+      "beforeBrowserMs": 82713.40000000037,
+      "wall": 1796919825912,
+      "events": [
+        {
+          "at": 82847.60000000056,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 83367.10000000056,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 134.20000000018626,
+      "within1s": true
+    },
+    {
+      "action": 6,
+      "beforeBrowserMs": 85724,
+      "wall": 1796919828922,
+      "events": [
+        {
+          "at": 85791.70000000019,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 86314.90000000037,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 67.70000000018626,
+      "within1s": true
+    },
+    {
+      "action": 7,
+      "beforeBrowserMs": 88725.90000000037,
+      "wall": 1796919831924,
+      "events": [
+        {
+          "at": 88824.40000000037,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 89355.5,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 98.5,
+      "within1s": true
+    },
+    {
+      "action": 8,
+      "beforeBrowserMs": 91733.90000000037,
+      "wall": 1796919834932,
+      "events": [
+        {
+          "at": 91800.29999999981,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 92326,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 66.3999999994412,
+      "within1s": true
+    },
+    {
+      "action": 9,
+      "beforeBrowserMs": 94744.29999999981,
+      "wall": 1796919837943,
+      "events": [
+        {
+          "at": 94910.20000000019,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 95449.90000000037,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 165.90000000037253,
+      "within1s": true
+    },
+    {
+      "action": 10,
+      "beforeBrowserMs": 97755.60000000056,
+      "wall": 1796919840954,
+      "events": [
+        {
+          "at": 97918.5,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 98439.10000000056,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 162.8999999994412,
+      "within1s": true
+    },
+    {
+      "action": 11,
+      "beforeBrowserMs": 100770.90000000037,
+      "wall": 1796919843969,
+      "events": [
+        {
+          "at": 100835.60000000056,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 101409.70000000019,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 64.70000000018626,
+      "within1s": true
+    },
+    {
+      "action": 12,
+      "beforeBrowserMs": 103791.5,
+      "wall": 1796919846990,
+      "events": [
+        {
+          "at": 103867.5,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 104388.79999999981,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 76,
+      "within1s": true
+    },
+    {
+      "action": 13,
+      "beforeBrowserMs": 106798.29999999981,
+      "wall": 1796919849997,
+      "events": [
+        {
+          "at": 106939.5,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 107466.90000000037,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 141.20000000018626,
+      "within1s": true
+    },
+    {
+      "action": 14,
+      "beforeBrowserMs": 109808.60000000056,
+      "wall": 1796919853007,
+      "events": [
+        {
+          "at": 109916,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 110435.60000000056,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 107.3999999994412,
+      "within1s": true
+    },
+    {
+      "action": 15,
+      "beforeBrowserMs": 112811.29999999981,
+      "wall": 1796919856010,
+      "events": [
+        {
+          "at": 112895.5,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 113412,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 84.20000000018626,
+      "within1s": true
+    },
+    {
+      "action": 16,
+      "beforeBrowserMs": 115815.5,
+      "wall": 1796919859014,
+      "events": [
+        {
+          "at": 115879.90000000037,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 116412.60000000056,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 64.40000000037253,
+      "within1s": true
+    },
+    {
+      "action": 17,
+      "beforeBrowserMs": 118819.79999999981,
+      "wall": 1796919862018,
+      "events": [
+        {
+          "at": 118908.79999999981,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 119430.5,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 89,
+      "within1s": true
+    },
+    {
+      "action": 18,
+      "beforeBrowserMs": 121837.10000000056,
+      "wall": 1796919865035,
+      "events": [
+        {
+          "at": 121912.10000000056,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 122436.40000000037,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 75,
+      "within1s": true
+    },
+    {
+      "action": 19,
+      "beforeBrowserMs": 124851.79999999981,
+      "wall": 1796919868050,
+      "events": [
+        {
+          "at": 125019.10000000056,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 125540.79999999981,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 167.30000000074506,
+      "within1s": true
+    },
+    {
+      "action": 20,
+      "beforeBrowserMs": 127858.29999999981,
+      "wall": 1796919871056,
+      "events": [
+        {
+          "at": 127926.79999999981,
+          "value": "Đang lưu..."
+        },
+        {
+          "at": 128464.10000000056,
+          "value": "Đã lưu"
+        }
+      ],
+      "latencyMs": 68.5,
+      "within1s": true
+    }
+  ],
+  "requests": [
+    {
+      "at": 1796919814549,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "A"
+        }
+      ]
+    },
+    {
+      "at": 1796919817478,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "B"
+        }
+      ]
+    },
+    {
+      "at": 1796919820571,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "B"
+        },
+        {
+          "questionId": "8af467df-bb54-48a9-be15-1f34ccb8fe0a",
+          "answer": [
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "at": 1796919823506,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "B"
+        },
+        {
+          "questionId": "8af467df-bb54-48a9-be15-1f34ccb8fe0a",
+          "answer": [
+            "C"
+          ]
+        },
+        {
+          "questionId": "2b611a90-4076-4881-acec-b28ff881bdd2",
+          "answer": {
+            "content": "Synthetic answer 3",
+            "file_metadata": []
+          }
+        }
+      ]
+    },
+    {
+      "at": 1796919826563,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "A"
+        },
+        {
+          "questionId": "8af467df-bb54-48a9-be15-1f34ccb8fe0a",
+          "answer": [
+            "C"
+          ]
+        },
+        {
+          "questionId": "2b611a90-4076-4881-acec-b28ff881bdd2",
+          "answer": {
+            "content": "Synthetic answer 3",
+            "file_metadata": []
+          }
+        }
+      ]
+    },
+    {
+      "at": 1796919829510,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "B"
+        },
+        {
+          "questionId": "8af467df-bb54-48a9-be15-1f34ccb8fe0a",
+          "answer": [
+            "C"
+          ]
+        },
+        {
+          "questionId": "2b611a90-4076-4881-acec-b28ff881bdd2",
+          "answer": {
+            "content": "Synthetic answer 3",
+            "file_metadata": []
+          }
+        }
+      ]
+    },
+    {
+      "at": 1796919832551,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "B"
+        },
+        {
+          "questionId": "8af467df-bb54-48a9-be15-1f34ccb8fe0a",
+          "answer": []
+        },
+        {
+          "questionId": "2b611a90-4076-4881-acec-b28ff881bdd2",
+          "answer": {
+            "content": "Synthetic answer 3",
+            "file_metadata": []
+          }
+        }
+      ]
+    },
+    {
+      "at": 1796919835521,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "B"
+        },
+        {
+          "questionId": "8af467df-bb54-48a9-be15-1f34ccb8fe0a",
+          "answer": []
+        },
+        {
+          "questionId": "2b611a90-4076-4881-acec-b28ff881bdd2",
+          "answer": {
+            "content": "Synthetic answer 7",
+            "file_metadata": []
+          }
+        }
+      ]
+    },
+    {
+      "at": 1796919838645,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "A"
+        },
+        {
+          "questionId": "8af467df-bb54-48a9-be15-1f34ccb8fe0a",
+          "answer": []
+        },
+        {
+          "questionId": "2b611a90-4076-4881-acec-b28ff881bdd2",
+          "answer": {
+            "content": "Synthetic answer 7",
+            "file_metadata": []
+          }
+        }
+      ]
+    },
+    {
+      "at": 1796919841635,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "B"
+        },
+        {
+          "questionId": "8af467df-bb54-48a9-be15-1f34ccb8fe0a",
+          "answer": []
+        },
+        {
+          "questionId": "2b611a90-4076-4881-acec-b28ff881bdd2",
+          "answer": {
+            "content": "Synthetic answer 7",
+            "file_metadata": []
+          }
+        }
+      ]
+    },
+    {
+      "at": 1796919844605,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "B"
+        },
+        {
+          "questionId": "8af467df-bb54-48a9-be15-1f34ccb8fe0a",
+          "answer": [
+            "C"
+          ]
+        },
+        {
+          "questionId": "2b611a90-4076-4881-acec-b28ff881bdd2",
+          "answer": {
+            "content": "Synthetic answer 7",
+            "file_metadata": []
+          }
+        }
+      ]
+    },
+    {
+      "at": 1796919847584,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "B"
+        },
+        {
+          "questionId": "8af467df-bb54-48a9-be15-1f34ccb8fe0a",
+          "answer": [
+            "C"
+          ]
+        },
+        {
+          "questionId": "2b611a90-4076-4881-acec-b28ff881bdd2",
+          "answer": {
+            "content": "Synthetic answer 11",
+            "file_metadata": []
+          }
+        }
+      ]
+    },
+    {
+      "at": 1796919850662,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "A"
+        },
+        {
+          "questionId": "8af467df-bb54-48a9-be15-1f34ccb8fe0a",
+          "answer": [
+            "C"
+          ]
+        },
+        {
+          "questionId": "2b611a90-4076-4881-acec-b28ff881bdd2",
+          "answer": {
+            "content": "Synthetic answer 11",
+            "file_metadata": []
+          }
+        }
+      ]
+    },
+    {
+      "at": 1796919853632,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "B"
+        },
+        {
+          "questionId": "8af467df-bb54-48a9-be15-1f34ccb8fe0a",
+          "answer": [
+            "C"
+          ]
+        },
+        {
+          "questionId": "2b611a90-4076-4881-acec-b28ff881bdd2",
+          "answer": {
+            "content": "Synthetic answer 11",
+            "file_metadata": []
+          }
+        }
+      ]
+    },
+    {
+      "at": 1796919856608,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "B"
+        },
+        {
+          "questionId": "8af467df-bb54-48a9-be15-1f34ccb8fe0a",
+          "answer": []
+        },
+        {
+          "questionId": "2b611a90-4076-4881-acec-b28ff881bdd2",
+          "answer": {
+            "content": "Synthetic answer 11",
+            "file_metadata": []
+          }
+        }
+      ]
+    },
+    {
+      "at": 1796919859607,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "B"
+        },
+        {
+          "questionId": "8af467df-bb54-48a9-be15-1f34ccb8fe0a",
+          "answer": []
+        },
+        {
+          "questionId": "2b611a90-4076-4881-acec-b28ff881bdd2",
+          "answer": {
+            "content": "Synthetic answer 15",
+            "file_metadata": []
+          }
+        }
+      ]
+    },
+    {
+      "at": 1796919862626,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "A"
+        },
+        {
+          "questionId": "8af467df-bb54-48a9-be15-1f34ccb8fe0a",
+          "answer": []
+        },
+        {
+          "questionId": "2b611a90-4076-4881-acec-b28ff881bdd2",
+          "answer": {
+            "content": "Synthetic answer 15",
+            "file_metadata": []
+          }
+        }
+      ]
+    },
+    {
+      "at": 1796919865632,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "B"
+        },
+        {
+          "questionId": "8af467df-bb54-48a9-be15-1f34ccb8fe0a",
+          "answer": []
+        },
+        {
+          "questionId": "2b611a90-4076-4881-acec-b28ff881bdd2",
+          "answer": {
+            "content": "Synthetic answer 15",
+            "file_metadata": []
+          }
+        }
+      ]
+    },
+    {
+      "at": 1796919868737,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "B"
+        },
+        {
+          "questionId": "8af467df-bb54-48a9-be15-1f34ccb8fe0a",
+          "answer": [
+            "C"
+          ]
+        },
+        {
+          "questionId": "2b611a90-4076-4881-acec-b28ff881bdd2",
+          "answer": {
+            "content": "Synthetic answer 15",
+            "file_metadata": []
+          }
+        }
+      ]
+    },
+    {
+      "at": 1796919871656,
+      "ok": true,
+      "changes": [
+        {
+          "questionId": "5b6ecf62-ab62-4352-951c-10f7ad55b287",
+          "answer": "B"
+        },
+        {
+          "questionId": "8af467df-bb54-48a9-be15-1f34ccb8fe0a",
+          "answer": [
+            "C"
+          ]
+        },
+        {
+          "questionId": "2b611a90-4076-4881-acec-b28ff881bdd2",
+          "answer": {
+            "content": "Synthetic answer 19",
+            "file_metadata": []
+          }
+        }
+      ]
+    }
+  ],
+  "p95": 166.5,
+  "max": 167.30000000074506,
+  "missing": 0,
+  "backgroundExitCode": 0,
+  "assessment": "REVIEW_REQUIRED",
+  "note": "UI label absence is a failure observation; API cadence is separate. Verify label-to-ack causality for each action."
+}

@@ -1,0 +1,22 @@
+{
+  "caseId": "PT-PERF002-01",
+  "exitCode": 0,
+  "signal": null,
+  "error": null,
+  "metricsAvailable": true,
+  "collectorExitCode": 0,
+  "resourceMetrics": {
+    "type": "summary",
+    "finishedAt": "2026-12-10T14:42:09.737Z",
+    "samples": 74,
+    "backendSamples": 73,
+    "pgSamples": 74,
+    "slowQueryLog": {
+      "status": "NOT_COLLECTED"
+    },
+    "assessment": "REVIEW_REQUIRED",
+    "reason": "Align samples with k6 scenario-start gauge and phase windows; verify test-server topology and resource thresholds"
+  },
+  "assessment": "REVIEW_REQUIRED",
+  "reason": "No automatic Sheet status: evaluate all workbook criteria, required evidence and runtime topology"
+}

@@ -1,0 +1,6 @@
+{
+  "caseId": "PT-PERF002-03",
+  "model": "A",
+  "assessment": "BLOCKED",
+  "error": "BLOCKED: supply consented synthetic face fixtures via PERF_FACE_FIXTURES_FILE"
+}

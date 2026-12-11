@@ -1,0 +1,22 @@
+{
+ "runId": "2026-12-10T15-08-57-878Z-PT-PERF003-03",
+ "caseId": "PT-PERF003-03",
+ "startedAt": "2026-12-10T22:08:57+07:00",
+ "exitCode": 2,
+ "durationSec": 338,
+ "role": "final",
+ "status": "FAILED",
+ "supersededBy": null,
+ "artifacts": [
+  "A-200-1/environment.json",
+  "A-200-1/execution.json",
+  "A-200-1/integrity.json",
+  "k6/execution.log",
+  "k6/metrics.jsonl",
+  "k6/summary.json"
+ ],
+ "lostArtifacts": [
+  "history/2026-12-10T15-08-57-878Z-PT-PERF003-03/A-200-1/events.log"
+ ],
+ "note": "Lượt chính thức dùng cho kết luận. Dựng lại từ bản sao trong evidence/, k6/, lighthouse/ (file < 5 MB). Mất: thư mục run thô bị xoá nhầm ngày 11/12/2026 ~04:00; ổ SSD đã TRIM nên Windows File Recovery chỉ cứu được tên file, không cứu được nội dung."
+}
