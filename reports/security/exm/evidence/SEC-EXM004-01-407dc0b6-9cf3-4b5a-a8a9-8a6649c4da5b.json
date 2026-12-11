@@ -1,0 +1,16 @@
+{
+  "caseId": "SEC-EXM004-01",
+  "startedAt": "2026-12-10T06:23:52.077Z",
+  "endedAt": "2026-12-10T06:23:52.177Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/gemini/parse-exam",
+      "status": 500,
+      "success": false,
+      "hasData": false
+    }
+  ]
+}

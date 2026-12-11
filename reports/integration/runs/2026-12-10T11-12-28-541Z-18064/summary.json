@@ -1,0 +1,44 @@
+{
+  "group": "all",
+  "only": "redis",
+  "startedAt": "2026-12-10T11:12:28.542Z",
+  "jobs": [
+    {
+      "name": "redis",
+      "ids": [
+        "IT-ATT003-04",
+        "IT-ATT007-05",
+        "IT-MON002-03"
+      ],
+      "exitCode": 0,
+      "report": "redis.jest.json",
+      "status": "PASSED",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "ATT007 - Integration: Heartbeat và gián đoạn kết nối IT-ATT007-05: Redis dừng/khởi động lại: heartbeat lỗi không làm sập app, cơ chế phát hiện mất kết nối vẫn hoạt động",
+          "status": "passed"
+        },
+        {
+          "name": "MON002 - Integration: Xác thực khuôn mặt định kỳ IT-MON002-03 (trường hợp b – Redis/hàng đợi lỗi): bài thi không gián đoạn, giám thị được thông báo",
+          "status": "passed"
+        },
+        {
+          "name": "ATT003 - Integration: Ghi nhận và lưu câu trả lời (bản nháp) IT-ATT003-04: Redis mất kết nối khi lưu nháp trả 5xx, ứng dụng vẫn sống và phục hồi khi Redis chạy lại",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "hardBlocked": [],
+  "notes": [
+    "Default skipped counts are not additive with targeted runs.",
+    "A passed Jest assertion is not proof of manual/UI coverage.",
+    "SEC007-01 needs both controlled outcomes in separate runs."
+  ],
+  "finishedAt": "2026-12-10T11:14:09.570Z",
+  "status": "PASSED"
+}

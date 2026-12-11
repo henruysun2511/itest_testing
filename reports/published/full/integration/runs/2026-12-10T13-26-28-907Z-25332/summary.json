@@ -1,0 +1,37 @@
+{
+  "group": "all",
+  "only": "evidence-submit",
+  "startedAt": "2026-12-10T13:26:28.908Z",
+  "jobs": [
+    {
+      "name": "evidence-submit",
+      "ids": [
+        "IT-PERF004-01"
+      ],
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "PERF004 - Toàn vẹn nộp bài và đóng ca IT-PERF004-01: Đối chiếu kết quả nộp 500 từ k6",
+          "status": "passed"
+        }
+      ],
+      "performanceExitCode": 0,
+      "evidence": "reports\\performance\\2026-12-10T13-26-29-284Z-PT-PERF004-02\\A-500-1\\submit_ok.jsonl",
+      "report": "reports\\performance\\2026-12-10T13-26-29-284Z-PT-PERF004-02\\A-500-1\\integration-evidence.jest.json",
+      "acknowledged": 500,
+      "failedRequests": 0
+    }
+  ],
+  "hardBlocked": [],
+  "notes": [
+    "Default skipped counts are not additive with targeted runs.",
+    "A passed Jest assertion is not proof of manual/UI coverage.",
+    "SEC007-01 needs both controlled outcomes in separate runs."
+  ],
+  "finishedAt": "2026-12-10T13:28:47.873Z",
+  "status": "PASSED"
+}

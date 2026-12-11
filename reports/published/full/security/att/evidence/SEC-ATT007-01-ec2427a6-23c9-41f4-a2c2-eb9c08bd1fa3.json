@@ -1,0 +1,32 @@
+{
+  "caseId": "SEC-ATT007-01",
+  "startedAt": "2026-12-10T16:09:54.288Z",
+  "endedAt": "2026-12-10T16:10:12.926Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/exam-attempts/:id/heartbeat",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/exam-attempts/:id/heartbeat",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/exam-attempts/:id/heartbeat",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    }
+  ]
+}

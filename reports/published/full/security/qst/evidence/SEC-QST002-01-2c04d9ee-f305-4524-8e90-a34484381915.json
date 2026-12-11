@@ -1,0 +1,32 @@
+{
+  "caseId": "SEC-QST002-01",
+  "startedAt": "2026-12-10T16:11:00.080Z",
+  "endedAt": "2026-12-10T16:11:00.413Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/exams",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "TEACHER",
+      "method": "POST",
+      "route": "/exams",
+      "status": 201,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "ADMIN",
+      "method": "POST",
+      "route": "/exams",
+      "status": 201,
+      "success": true,
+      "hasData": true
+    }
+  ]
+}

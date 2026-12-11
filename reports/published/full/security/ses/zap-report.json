@@ -1,0 +1,60 @@
+{
+  "module": "ses",
+  "status": "completed",
+  "scope": "Passive-only unauthenticated GET requests to explicitly listed local API routes; generated nonexistent resource ID for parameterized routes; no SSE streams, spider, active scan or authenticated coverage.",
+  "startedAt": "2026-12-10T19:05:20.583Z",
+  "endedAt": "2026-12-10T19:05:44.117Z",
+  "version": "2.17.1",
+  "requests": [
+    {
+      "route": "/exam-sessions",
+      "status": 401
+    },
+    {
+      "route": "/exam-sessions/search",
+      "status": 401
+    },
+    {
+      "route": "/exam-sessions/my-sessions",
+      "status": 401
+    },
+    {
+      "route": "/exam-sessions/teacher-sessions",
+      "status": 401
+    }
+  ],
+  "alerts": [
+    {
+      "pluginId": "10037",
+      "name": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+      "risk": "Low",
+      "confidence": "Medium",
+      "method": "GET",
+      "route": "/exam-sessions/search"
+    },
+    {
+      "pluginId": "10037",
+      "name": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+      "risk": "Low",
+      "confidence": "Medium",
+      "method": "GET",
+      "route": "/exam-sessions/teacher-sessions"
+    },
+    {
+      "pluginId": "10037",
+      "name": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+      "risk": "Low",
+      "confidence": "Medium",
+      "method": "GET",
+      "route": "/exam-sessions"
+    },
+    {
+      "pluginId": "10037",
+      "name": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+      "risk": "Low",
+      "confidence": "Medium",
+      "method": "GET",
+      "route": "/exam-sessions/my-sessions"
+    }
+  ]
+}

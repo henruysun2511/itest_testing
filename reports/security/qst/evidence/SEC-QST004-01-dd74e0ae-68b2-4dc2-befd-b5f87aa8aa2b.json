@@ -1,0 +1,16 @@
+{
+  "caseId": "SEC-QST004-01",
+  "startedAt": "2026-12-10T09:40:37.666Z",
+  "endedAt": "2026-12-10T09:40:39.909Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/cloudinaries/media",
+      "status": 201,
+      "success": true,
+      "hasData": true
+    }
+  ]
+}

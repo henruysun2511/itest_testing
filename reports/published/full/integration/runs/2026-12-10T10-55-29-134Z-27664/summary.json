@@ -1,0 +1,39 @@
+{
+  "group": "all",
+  "only": "sse-browser",
+  "startedAt": "2026-12-10T10:55:29.137Z",
+  "jobs": [
+    {
+      "name": "sse-browser",
+      "ids": [
+        "IT-MON001-04",
+        "IT-MON001-05"
+      ],
+      "exitCode": 1,
+      "report": "sse-browser.jest.json",
+      "status": "FAILED",
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "MON001 - Integration: Theo dõi danh sách lượt làm bài IT-MON001-04: Giao diện tự kết nối lại SSE và tải lại trạng thái",
+          "status": "failed"
+        },
+        {
+          "name": "MON001 - Integration: Theo dõi danh sách lượt làm bài IT-MON001-05: Giao diện giám sát vẫn đúng số liệu khi SSE lỗi",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "hardBlocked": [],
+  "notes": [
+    "Default skipped counts are not additive with targeted runs.",
+    "A passed Jest assertion is not proof of manual/UI coverage.",
+    "SEC007-01 needs both controlled outcomes in separate runs."
+  ],
+  "finishedAt": "2026-12-10T10:57:05.881Z",
+  "status": "FAILED"
+}

@@ -228,11 +228,12 @@ describe('EXM004 - Unit Tests (FR-EXM-004: Trích xuất đề thi bằng AI Gem
     ).rejects.toThrow();
 
     const apiError = Object.assign(new Error('UNAVAILABLE'), { status: 503 });
-    mockGenerateContent.mockRejectedValueOnce(apiError);
+    mockGenerateContent.mockRejectedValue(apiError);
     await expect(
       geminiService.generateText('Extract', 'https://example.com/4.pdf'),
-    ).rejects.toMatchObject({ status: 503, message: 'UNAVAILABLE' });
-  });
+    ).rejects.toMatchObject({ status: 503, message: 'Dịch vụ phân tích đề đang bận, vui lòng thử lại' });
+    expect(mockGenerateContent).toHaveBeenCalledTimes(9);
+  }, 15000);
 
   it('UT-EXM004-07: Từ chối HTML, PDF bị cắt 50% và PDF mã hóa mật khẩu trước khi gọi Gemini', async () => {
     const validPdf = await createSamplePdfBytes(2);

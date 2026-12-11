@@ -57,7 +57,10 @@ describe('ROM / 001 — Kiểm thử đơn vị', () => {
     const { service, repo, session, attempt, sse } = setup();
     for (const status of ['COMPLETED', 'IN_PROGRESS', 'PAUSE', 'TRANSFERRED']) {
       repo.findDetailWithStudent.mockResolvedValue({ ...session, examAttempts: [{ studentId, status }] });
-      await expect(service.joinExamSession(sessionId, context)).rejects.toThrow(new BadRequestException('Bạn không thể vào ca thi này'));
+      await expect(service.joinExamSession(sessionId, context)).rejects.toMatchObject({
+        status: status === 'IN_PROGRESS' ? 409 : 400,
+        message: status === 'IN_PROGRESS' ? 'Dữ liệu đã tồn tại' : 'Bạn không thể vào ca thi này',
+      });
     }
     expect(attempt.create).not.toHaveBeenCalled();
     expect(attempt.update).not.toHaveBeenCalled();

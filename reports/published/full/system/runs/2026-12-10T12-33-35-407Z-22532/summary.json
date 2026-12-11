@@ -1,0 +1,51 @@
+{
+  "mode": "all",
+  "status": "FAILED",
+  "results": [
+    {
+      "name": "browser-default",
+      "status": "PASSED",
+      "passed": 36,
+      "failed": 0,
+      "skipped": 5,
+      "report": "reports\\system\\runs\\2026-12-10T12-33-35-407Z-22532\\browser-default.json",
+      "exitCode": 0
+    },
+    {
+      "name": "api-default",
+      "status": "PASSED",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 1,
+      "report": "reports\\system\\runs\\2026-12-10T12-33-35-407Z-22532\\api-default.json",
+      "exitCode": 0
+    },
+    {
+      "name": "focus",
+      "status": "FAILED",
+      "passed": 0,
+      "failed": 2,
+      "skipped": 0,
+      "report": "reports\\system\\runs\\2026-12-10T12-33-35-407Z-22532\\focus.json",
+      "exitCode": 1
+    },
+    {
+      "name": "browser-external",
+      "status": "FAILED",
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0,
+      "report": "reports\\system\\runs\\2026-12-10T12-33-35-407Z-22532\\browser-external.json",
+      "exitCode": 1
+    },
+    {
+      "name": "api-storage",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "report": "reports\\system\\runs\\2026-12-10T12-33-35-407Z-22532\\api-storage.json",
+      "exitCode": 0
+    }
+  ]
+}

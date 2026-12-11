@@ -1,0 +1,34 @@
+{
+  "group": "all",
+  "only": "storage-expiry",
+  "startedAt": "2026-12-10T12:15:08.820Z",
+  "jobs": [
+    {
+      "name": "storage-expiry",
+      "ids": [
+        "IT-EXM002-04"
+      ],
+      "exitCode": 0,
+      "report": "storage-expiry.jest.json",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "EXM002 - Integration: Danh sách và PDF đề thi IT-EXM002-04: Signed URL PDF còn hiệu lực và hết hạn sau 70 giây",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "hardBlocked": [],
+  "notes": [
+    "Default skipped counts are not additive with targeted runs.",
+    "A passed Jest assertion is not proof of manual/UI coverage.",
+    "SEC007-01 needs both controlled outcomes in separate runs."
+  ],
+  "finishedAt": "2026-12-10T12:16:30.907Z",
+  "status": "PASSED"
+}

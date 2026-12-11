@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as dotenv from 'dotenv';
+import * as http from 'node:http';
 
 const root = path.resolve(__dirname, '..');
 const reports = path.join(root, 'reports', 'security');
@@ -43,9 +44,22 @@ function docker(args: string[], timeout=20000) {
 async function jsonApi(base: string, key: string, endpoint: string, params: Record<string,string> = {}) {
   const url = new URL('/JSON/'+endpoint+'/',base);
   for (const [name,value] of Object.entries(params)) url.searchParams.set(name,value);
-  const res = await fetch(url,{headers:{'X-ZAP-API-Key':key},redirect:'error',signal:AbortSignal.timeout(15000)});
-  if (!res.ok) throw new Error('ZAP API HTTP '+res.status+' for '+endpoint);
-  const data = await res.json() as any;
+  // Use origin-form HTTP requests: fetch can send the mapped port as an
+  // absolute proxy target, which ZAP then tries to reach inside its container.
+  const data = await new Promise<any>((resolve, reject) => {
+    const req = http.get({hostname:url.hostname, port:url.port, path:url.pathname+url.search,
+      headers:{Host:'127.0.0.1:8080','X-ZAP-API-Key':key}, timeout:15000}, res => {
+      let body='';
+      res.setEncoding('utf8');
+      res.on('data', chunk => { body+=chunk; if(body.length>5_000_000) req.destroy(new Error('ZAP API response too large')); });
+      res.on('end', () => {
+        if(!res.statusCode || res.statusCode<200 || res.statusCode>=300) return reject(new Error('ZAP API HTTP '+res.statusCode+' for '+endpoint));
+        try { resolve(JSON.parse(body)); } catch { reject(new Error('Invalid ZAP API JSON for '+endpoint)); }
+      });
+    });
+    req.on('timeout',()=>req.destroy(new Error('ZAP API timed out')));
+    req.on('error',reject);
+  });
   if(data.code) throw new Error('ZAP API rejected '+endpoint);
   return data;
 }

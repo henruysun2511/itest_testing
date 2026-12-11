@@ -1,0 +1,37 @@
+{
+  "group": "all",
+  "only": "evidence-draft",
+  "startedAt": "2026-12-10T12:17:10.680Z",
+  "jobs": [
+    {
+      "name": "evidence-draft",
+      "ids": [
+        "IT-PERF002-02"
+      ],
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "PERF002 - Toàn vẹn bản nháp sau quá tải IT-PERF002-02: Đối chiếu draft đã xác nhận từ k6",
+          "status": "passed"
+        }
+      ],
+      "performanceExitCode": 2,
+      "evidence": "reports\\performance\\2026-12-10T12-17-11-014Z-PT-PERF002-06\\A-750-1\\draft_ok.jsonl",
+      "report": "reports\\performance\\2026-12-10T12-17-11-014Z-PT-PERF002-06\\A-750-1\\integration-evidence.jest.json",
+      "acknowledged": 33639,
+      "failedRequests": 0
+    }
+  ],
+  "hardBlocked": [],
+  "notes": [
+    "Default skipped counts are not additive with targeted runs.",
+    "A passed Jest assertion is not proof of manual/UI coverage.",
+    "SEC007-01 needs both controlled outcomes in separate runs."
+  ],
+  "finishedAt": "2026-12-10T12:31:05.871Z",
+  "status": "PASSED"
+}

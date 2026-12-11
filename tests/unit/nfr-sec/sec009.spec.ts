@@ -79,8 +79,9 @@ describe('NFR-SEC / 009 — Kiểm thử đơn vị kiểm soát đặc quyền,
     );
 
     prisma.$transaction.mockClear();
-    const res = await service.createByLocal({ accountId: 'sv1', roleName: 'STUDENT' } as any, dto, 'CS01');
-    expect(res).toBeUndefined();
+    const denied = service.createByLocal({ accountId: 'sv1', roleName: 'STUDENT' } as any, dto, 'CS01');
+    await expect(denied).rejects.toThrow(ForbiddenException);
+    await expect(denied).rejects.toMatchObject({ status: 403, message: 'Không có quyền tạo tài khoản' });
     expect(prisma.$transaction).not.toHaveBeenCalled();
   });
 
@@ -156,13 +157,13 @@ describe('NFR-SEC / 009 — Kiểm thử đơn vị kiểm soát đặc quyền,
     repo.findExamSessionStatusById.mockResolvedValueOnce({ status: ExamSessionStatus.IN_PROGRESS });
     teacherSvc.findTeacherIdByAccountId.mockResolvedValueOnce(null);
     await expect(service.validateInvigilatorAssignment('CS01', 'gv1')).rejects.toThrow(
-      new BadRequestException('Người dùng không phải giám thị')
+      new ForbiddenException('Người dùng không phải giám thị')
     );
 
     repo.findExamSessionStatusById.mockResolvedValueOnce({ status: ExamSessionStatus.IN_PROGRESS });
     teacherSvc.findTeacherIdByAccountId.mockResolvedValueOnce('t1');
     await expect(service.validateInvigilatorAssignment('CS01', 'gv1')).rejects.toThrow(
-      new BadRequestException('Giám thị không thuộc ca thi này')
+      new ForbiddenException('Giám thị không thuộc ca thi này')
     );
   });
 

@@ -1,7 +1,7 @@
 import { test, expect } from '../../../playwright/fixtures/reg.fixture';
 import { AdminExamRegistrationPage } from '../../../playwright/pages/admin/exam-registration.page';
 import { loginInBrowser } from '../../../helpers/browser/login.helper';
-import { registrationWorkbook } from '../../../helpers/browser/registration-excel.helper';
+import { registrationWorkbook } from '../../../helpers/browser/excel.helper';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '../../../helpers/database/seed.constants';
 
 test('ST-REG001-02a - Xem trước và lưu ba thí sinh từ Excel hợp lệ',async({page,ses})=>{

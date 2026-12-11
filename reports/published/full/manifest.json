@@ -1,0 +1,2770 @@
+{
+  "generatedAt": "2026-12-10T19:15:17.244Z",
+  "maxFileBytes": 5242880,
+  "counts": {
+    "copied": 1895,
+    "redacted": 19,
+    "excluded": 684
+  },
+  "byModule": {
+    "unit": {
+      "copied": 251,
+      "redacted": 0,
+      "excluded": 49
+    },
+    "integration": {
+      "copied": 278,
+      "redacted": 0,
+      "excluded": 0
+    },
+    "system": {
+      "copied": 243,
+      "redacted": 4,
+      "excluded": 635
+    },
+    "security": {
+      "copied": 1123,
+      "redacted": 15,
+      "excluded": 0
+    }
+  },
+  "excluded": [
+    {
+      "file": "unit/acc/coverage/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/acc/coverage/lcov-report/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/acc/coverage/lcov-report/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/acc/coverage/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/att/coverage/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/att/coverage/lcov-report/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/att/coverage/lcov-report/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/att/coverage/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/coverage/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/coverage/lcov-report/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/coverage/lcov-report/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/coverage/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/exm/coverage/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/exm/coverage/lcov-report/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/exm/coverage/lcov-report/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/exm/coverage/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/jest-results.json.before-20261210-224617-123",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/mon/coverage/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/mon/coverage/lcov-report/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/mon/coverage/lcov-report/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/mon/coverage/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/nfr-perf/coverage/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/nfr-perf/coverage/lcov-report/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/nfr-perf/coverage/lcov-report/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/nfr-perf/coverage/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/nfr-sec/coverage/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/nfr-sec/coverage/lcov-report/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/nfr-sec/coverage/lcov-report/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/nfr-sec/coverage/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/qst/coverage/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/qst/coverage/lcov-report/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/qst/coverage/lcov-report/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/qst/coverage/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/reg/coverage/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/reg/coverage/lcov-report/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/reg/coverage/lcov-report/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/reg/coverage/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/res/coverage/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/res/coverage/lcov-report/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/res/coverage/lcov-report/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/res/coverage/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/rom/coverage/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/rom/coverage/lcov-report/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/rom/coverage/lcov-report/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/rom/coverage/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/ses/coverage/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/ses/coverage/lcov-report/favicon.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/ses/coverage/lcov-report/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "unit/ses/coverage/sort-arrow-sprite.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-04-36-485Z-30604/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-04-36-485Z-30604/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-04-36-485Z-30604/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-04-36-485Z-30604/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-04-36-485Z-30604/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-04-36-485Z-30604/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-04-36-485Z-30604/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-04-36-485Z-30604/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-04-36-485Z-30604/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-04-36-485Z-30604/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-08-47-677Z-27868/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-08-47-677Z-27868/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-08-47-677Z-27868/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-08-47-677Z-27868/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-08-47-677Z-27868/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-08-47-677Z-27868/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-08-47-677Z-27868/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-08-47-677Z-27868/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-08-47-677Z-27868/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-08-47-677Z-27868/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-13-21-499Z-19808/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-13-21-499Z-19808/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-13-21-499Z-19808/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/video.webm",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-13-21-499Z-19808/browser-external-artifacts/qst-qst003-ST-QST003-05a---3bedd-điền-khuyết-tự-luận-rồi-lưu-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-13-21-499Z-19808/browser-external-artifacts/qst-qst003-ST-QST003-05a---3bedd-điền-khuyết-tự-luận-rồi-lưu-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-13-21-499Z-19808/browser-external-artifacts/qst-qst003-ST-QST003-05a---3bedd-điền-khuyết-tự-luận-rồi-lưu-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-13-21-499Z-19808/browser-external-artifacts/qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-13-21-499Z-19808/browser-external-artifacts/qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-13-21-499Z-19808/browser-external-artifacts/qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-23-28-457Z-16064/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-23-28-457Z-16064/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-23-28-457Z-16064/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/video.webm",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-23-28-457Z-16064/browser-external-artifacts/qst-qst003-ST-QST003-05a---3bedd-điền-khuyết-tự-luận-rồi-lưu-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-23-28-457Z-16064/browser-external-artifacts/qst-qst003-ST-QST003-05a---3bedd-điền-khuyết-tự-luận-rồi-lưu-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-23-28-457Z-16064/browser-external-artifacts/qst-qst003-ST-QST003-05a---3bedd-điền-khuyết-tự-luận-rồi-lưu-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-23-28-457Z-16064/browser-external-artifacts/qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-23-28-457Z-16064/browser-external-artifacts/qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-23-28-457Z-16064/browser-external-artifacts/qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-36-04-025Z-28584/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-36-04-025Z-28584/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-36-04-025Z-28584/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/video.webm",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-36-04-025Z-28584/browser-external-artifacts/qst-qst003-ST-QST003-05a---3bedd-điền-khuyết-tự-luận-rồi-lưu-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-36-04-025Z-28584/browser-external-artifacts/qst-qst003-ST-QST003-05a---3bedd-điền-khuyết-tự-luận-rồi-lưu-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-36-04-025Z-28584/browser-external-artifacts/qst-qst003-ST-QST003-05a---3bedd-điền-khuyết-tự-luận-rồi-lưu-chromium/video.webm",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-36-04-025Z-28584/browser-external-artifacts/qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-36-04-025Z-28584/browser-external-artifacts/qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-36-04-025Z-28584/browser-external-artifacts/qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium/video.webm",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-47-57-103Z-30652/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-47-57-103Z-30652/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-47-57-103Z-30652/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/video.webm",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-47-57-103Z-30652/browser-external-artifacts/qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-47-57-103Z-30652/browser-external-artifacts/qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-47-57-103Z-30652/browser-external-artifacts/qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-56-09-514Z-30636/browser-external-artifacts/qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-56-09-514Z-30636/browser-external-artifacts/qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T20-56-09-514Z-30636/browser-external-artifacts/qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-01-20-307Z-22960/browser-external-artifacts/qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-01-20-307Z-22960/browser-external-artifacts/qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-01-20-307Z-22960/browser-external-artifacts/qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-01-20-307Z-22960/browser-external-artifacts/qst-qst004-ST-QST004-01a---97781-save-and-reopen-five-images-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-05-12-509Z-17140/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-05-12-509Z-17140/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-05-12-509Z-17140/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-10-46-573Z-11636/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-10-46-573Z-11636/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-10-46-573Z-11636/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-10-46-573Z-11636/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-10-46-573Z-11636/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-10-46-573Z-11636/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-10-46-573Z-11636/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-10-46-573Z-11636/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-10-46-573Z-11636/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-10-46-573Z-11636/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-16-57-736Z-17744/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-16-57-736Z-17744/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-16-57-736Z-17744/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-16-57-736Z-17744/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-16-57-736Z-17744/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-16-57-736Z-17744/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-16-57-736Z-17744/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-16-57-736Z-17744/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-16-57-736Z-17744/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-16-57-736Z-17744/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-19-57-987Z-28640/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-19-57-987Z-28640/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-19-57-987Z-28640/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-19-57-987Z-28640/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-19-57-987Z-28640/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-19-57-987Z-28640/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-19-57-987Z-28640/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-19-57-987Z-28640/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-19-57-987Z-28640/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-19-57-987Z-28640/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-22-45-923Z-23568/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-22-45-923Z-23568/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-22-45-923Z-23568/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-22-45-923Z-23568/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-22-45-923Z-23568/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-22-45-923Z-23568/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-22-45-923Z-23568/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-22-45-923Z-23568/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-22-45-923Z-23568/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-27-47-293Z-3324/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-27-47-293Z-3324/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-27-47-293Z-3324/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-27-47-293Z-3324/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-27-47-293Z-3324/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-27-47-293Z-3324/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-27-47-293Z-3324/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-27-47-293Z-3324/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-27-47-293Z-3324/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-27-47-293Z-3324/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-33-25-564Z-26392/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-33-25-564Z-26392/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-33-25-564Z-26392/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-33-25-564Z-26392/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-33-25-564Z-26392/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-33-25-564Z-26392/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-33-25-564Z-26392/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-33-25-564Z-26392/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-33-25-564Z-26392/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-33-25-564Z-26392/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-36-55-596Z-29340/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-36-55-596Z-29340/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-36-55-596Z-29340/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-36-55-596Z-29340/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-36-55-596Z-29340/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/video.webm",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-36-55-596Z-29340/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-36-55-596Z-29340/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-36-55-596Z-29340/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-36-55-596Z-29340/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-09T21-36-55-596Z-29340/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/eaf998c7a5c8c9abb9f5-951659dda2fecaa9905e-recording1.network",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/eaf998c7a5c8c9abb9f5-951659dda2fecaa9905e-recording1.trace",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/eaf998c7a5c8c9abb9f5-951659dda2fecaa9905e-recording2.network",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/eaf998c7a5c8c9abb9f5-951659dda2fecaa9905e-recording2.trace",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/eaf998c7a5c8c9abb9f5-951659dda2fecaa9905e-recording3.network",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/eaf998c7a5c8c9abb9f5-951659dda2fecaa9905e-recording3.trace",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/eaf998c7a5c8c9abb9f5-951659dda2fecaa9905e.network",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/eaf998c7a5c8c9abb9f5-951659dda2fecaa9905e.trace",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/resources/0e04bb6e7b54057d64c421b959c8c22774ae632d.woff2",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/resources/1795f65060f886de5a884f0d22f47fa81733ccb7.woff2",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/resources/388e1e688b2d0bbff1876477283a05042c32747f.webp",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/resources/53d10a7b513aa5332bc2d2ce5292de300684a0e2.htc",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/resources/8354d68ce1e66d3a1b0615db177028f728623833.dat",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/resources/914a18fc28fcfafd1c1aa55155574018a44180aa.htc",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/resources/98c427069f939e33fc16fd69cd010cde483f2763.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/resources/9d846db84c501327431670fe23b1a8ea1d2a5349.woff2",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/resources/ae55724c9b26d65307bb8ef8f76f8621e20f803e.htc",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/resources/b6ce694de7761ae7b6d8d75ee708312c116f8709.woff2",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/resources/cd91c1251563d3009bf4f89e16aa872510698b77.woff2",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/resources/cfc70f823b7c67bb54a210879c3071637f4b8f04.woff2",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/.playwright-artifacts-3/traces/screencast/[REDACTED_EMAIL]",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/att-att003-ST-ATT003-02----2f70b-heo-từng-câu-khi-đổi-đáp-án-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/att-att003-ST-ATT003-02----2f70b-heo-từng-câu-khi-đổi-đáp-án-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/att-att003-ST-ATT003-02----2f70b-heo-từng-câu-khi-đổi-đáp-án-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/att-att004-ST-ATT004-01----c97c6-đáp-án-và-thời-gian-còn-lại-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/att-att004-ST-ATT004-01----c97c6-đáp-án-và-thời-gian-còn-lại-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/att-att004-ST-ATT004-01----c97c6-đáp-án-và-thời-gian-còn-lại-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/att-att006-ST-ATT006-02a---c83a6-h-viên-bị-khóa-đồng-hồ-dừng-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/att-att006-ST-ATT006-02a---c83a6-h-viên-bị-khóa-đồng-hồ-dừng-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T08-35-25-005Z-26200/browser-default-artifacts/att-att006-ST-ATT006-02a---c83a6-h-viên-bị-khóa-đồng-hồ-dừng-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T09-19-23-295Z-19176/browser-default-artifacts/att-att003-ST-ATT003-02----2f70b-heo-từng-câu-khi-đổi-đáp-án-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T09-19-23-295Z-19176/browser-default-artifacts/att-att003-ST-ATT003-02----2f70b-heo-từng-câu-khi-đổi-đáp-án-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T09-19-23-295Z-19176/browser-default-artifacts/att-att003-ST-ATT003-02----2f70b-heo-từng-câu-khi-đổi-đáp-án-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T09-19-23-295Z-19176/browser-default-artifacts/ses-ses004-ST-SES004-04----1a4b5-a-bài-và-giữ-hai-kết-quả-cũ-chromium/attachments/Bảng-điểm-d43c1bfe5c0c4a051954c740bdc1a262bf05efcf.xlsx",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T09-19-23-295Z-19176/browser-default-artifacts/ses-ses004-ST-SES004-04----1a4b5-a-bài-và-giữ-hai-kết-quả-cũ-chromium/bang-diem.xlsx",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T09-19-23-295Z-19176/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T09-19-23-295Z-19176/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T09-19-23-295Z-19176/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T09-19-23-295Z-19176/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T09-19-23-295Z-19176/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T09-19-23-295Z-19176/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T09-19-23-295Z-19176/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T09-19-23-295Z-19176/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T09-19-23-295Z-19176/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T09-19-23-295Z-19176/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/browser-default-artifacts/res-res005-ST-RES005-04b---d2ec6-ới-vẫn-đúng-8-điểm-8-10-80--chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/browser-default-artifacts/res-res005-ST-RES005-04b---d2ec6-ới-vẫn-đúng-8-điểm-8-10-80--chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/browser-default-artifacts/res-res005-ST-RES005-04b---d2ec6-ới-vẫn-đúng-8-điểm-8-10-80--chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/browser-default-artifacts/rom-rom001-ST-ROM001-01----97c9a-hị-nhận-cập-nhật-trực-tuyến-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/browser-default-artifacts/rom-rom001-ST-ROM001-01----97c9a-hị-nhận-cập-nhật-trực-tuyến-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/browser-default-artifacts/rom-rom001-ST-ROM001-01----97c9a-hị-nhận-cập-nhật-trực-tuyến-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/browser-default-artifacts/rom-rom001-ST-ROM001-01----97c9a-hị-nhận-cập-nhật-trực-tuyến-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/browser-default-artifacts/rom-rom002-ST-ROM002-05----4417e-g-thời-hai-thí-sinh-đã-chọn-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/browser-default-artifacts/rom-rom002-ST-ROM002-05----4417e-g-thời-hai-thí-sinh-đã-chọn-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/browser-default-artifacts/rom-rom002-ST-ROM002-05----4417e-g-thời-hai-thí-sinh-đã-chọn-chromium/trace.zip",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/browser-default-artifacts/rom-rom002-ST-ROM002-05----4417e-g-thời-hai-thí-sinh-đã-chọn-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/browser-default-artifacts/rom-rom003-ST-ROM003-02a---04691-viên-không-chọn-được-đáp-án-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/browser-default-artifacts/rom-rom003-ST-ROM003-02a---04691-viên-không-chọn-được-đáp-án-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/browser-default-artifacts/rom-rom003-ST-ROM003-02a---04691-viên-không-chọn-được-đáp-án-chromium/trace.zip",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/browser-default-artifacts/rom-rom003-ST-ROM003-02a---04691-viên-không-chọn-được-đáp-án-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/browser-default-artifacts/ses-ses004-ST-SES004-04----1a4b5-a-bài-và-giữ-hai-kết-quả-cũ-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/browser-default-artifacts/ses-ses004-ST-SES004-04----1a4b5-a-bài-và-giữ-hai-kết-quả-cũ-chromium/trace.zip",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/browser-default-artifacts/ses-ses004-ST-SES004-04----1a4b5-a-bài-và-giữ-hai-kết-quả-cũ-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T10-11-14-923Z-16328/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-00-02-493Z-19340/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-00-02-493Z-19340/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-00-02-493Z-19340/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-15-41-564Z-25576/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-15-41-564Z-25576/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-15-41-564Z-25576/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-15-41-564Z-25576/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-15-41-564Z-25576/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-15-41-564Z-25576/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-15-41-564Z-25576/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-15-41-564Z-25576/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-15-41-564Z-25576/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-4.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-15-41-564Z-25576/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-5.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-15-41-564Z-25576/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-15-41-564Z-25576/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-29-42-964Z-12832/browser-default-artifacts/ses-ses004-ST-SES004-04----1a4b5-a-bài-và-giữ-hai-kết-quả-cũ-chromium/attachments/Bảng-điểm-6c1d5383abd958508d0845554f461c6d74a6792c.xlsx",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-29-42-964Z-12832/browser-default-artifacts/ses-ses004-ST-SES004-04----1a4b5-a-bài-và-giữ-hai-kết-quả-cũ-chromium/bang-diem.xlsx",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-29-42-964Z-12832/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-29-42-964Z-12832/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-29-42-964Z-12832/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-29-42-964Z-12832/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-29-42-964Z-12832/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-29-42-964Z-12832/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-29-42-964Z-12832/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-29-42-964Z-12832/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-29-42-964Z-12832/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T11-29-42-964Z-12832/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T12-33-35-407Z-22532/browser-default-artifacts/ses-ses004-ST-SES004-04----1a4b5-a-bài-và-giữ-hai-kết-quả-cũ-chromium/attachments/Bảng-điểm-22a2d100a342c019cd8df027713fbfdd7e7c249e.xlsx",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T12-33-35-407Z-22532/browser-default-artifacts/ses-ses004-ST-SES004-04----1a4b5-a-bài-và-giữ-hai-kết-quả-cũ-chromium/bang-diem.xlsx",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T12-33-35-407Z-22532/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T12-33-35-407Z-22532/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T12-33-35-407Z-22532/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T12-33-35-407Z-22532/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T12-33-35-407Z-22532/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T12-33-35-407Z-22532/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T12-33-35-407Z-22532/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T12-33-35-407Z-22532/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T12-33-35-407Z-22532/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T12-33-35-407Z-22532/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T12-33-35-407Z-22532/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T12-33-35-407Z-22532/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T12-33-35-407Z-22532/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T13-10-41-689Z-26484/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T13-10-41-689Z-26484/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T13-10-41-689Z-26484/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T13-29-00-466Z-7952/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T13-29-00-466Z-7952/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T13-29-00-466Z-7952/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T13-29-00-466Z-7952/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T13-29-00-466Z-7952/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T13-29-00-466Z-7952/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T13-29-00-466Z-7952/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T13-29-00-466Z-7952/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T13-29-00-466Z-7952/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-4.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T13-29-00-466Z-7952/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T13-29-00-466Z-7952/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/video.webm",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T14-19-26-892Z-5424/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T14-19-26-892Z-5424/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T14-19-26-892Z-5424/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T14-19-26-892Z-5424/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T14-19-26-892Z-5424/focus-artifacts/mon-mon001-ST-MON001-02c---bcb63-sát-và-nhật-ký-không-reload-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T14-19-26-892Z-5424/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T14-19-26-892Z-5424/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T14-19-26-892Z-5424/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T14-19-26-892Z-5424/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T14-19-26-892Z-5424/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T17-18-34-974Z-29644/browser-default-artifacts/ses-ses004-ST-SES004-04----1a4b5-a-bài-và-giữ-hai-kết-quả-cũ-chromium/attachments/Bảng-điểm-199ba6f2395ab467bb05eb1bd75b118c00a25c2a.xlsx",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T17-18-34-974Z-29644/browser-default-artifacts/ses-ses004-ST-SES004-04----1a4b5-a-bài-và-giữ-hai-kết-quả-cũ-chromium/bang-diem.xlsx",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T17-18-34-974Z-29644/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T17-18-34-974Z-29644/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T17-18-34-974Z-29644/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T17-18-34-974Z-29644/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T17-18-34-974Z-29644/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T18-30-35-335Z-19996/browser-default-artifacts/ses-ses004-ST-SES004-04----1a4b5-a-bài-và-giữ-hai-kết-quả-cũ-chromium/attachments/Bảng-điểm-22b099b39ac9f3874a0448de29155cd82397914c.xlsx",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T18-30-35-335Z-19996/browser-default-artifacts/ses-ses004-ST-SES004-04----1a4b5-a-bài-và-giữ-hai-kết-quả-cũ-chromium/bang-diem.xlsx",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T18-30-35-335Z-19996/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T18-30-35-335Z-19996/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/trace.zip",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T18-30-35-335Z-19996/browser-external-artifacts/qst-qst002-ST-QST002-01a---e732b-es-an-exam-from-PDF-with-AI-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T18-30-35-335Z-19996/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T18-30-35-335Z-19996/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/trace.zip",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T18-30-35-335Z-19996/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T18-44-52-377Z-7192/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-1.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T18-44-52-377Z-7192/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-2.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T18-44-52-377Z-7192/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/test-failed-3.png",
+      "reason": "media, archive or unsupported format"
+    },
+    {
+      "file": "system/runs/2026-12-10T18-44-52-377Z-7192/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/trace.zip",
+      "reason": "over 5 MiB"
+    },
+    {
+      "file": "system/runs/2026-12-10T18-44-52-377Z-7192/focus-artifacts/mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium/video.webm",
+      "reason": "media, archive or unsupported format"
+    }
+  ],
+  "note": "Shareable text snapshot; no images, video, archives, binary or files above size limit. Credentials and email patterns redacted. Linked media may be absent."
+}

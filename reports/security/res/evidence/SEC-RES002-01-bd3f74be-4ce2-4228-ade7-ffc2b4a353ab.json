@@ -1,0 +1,76 @@
+{
+  "caseId": "SEC-RES002-01",
+  "startedAt": "2026-12-10T07:05:21.465Z",
+  "endedAt": "2026-12-10T07:05:23.233Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/result-gradings/assign",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "ADMIN",
+      "method": "POST",
+      "route": "/result-gradings/assign",
+      "status": 201,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "STUDENT",
+      "method": "PATCH",
+      "route": "/result-gradings/reassign",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "ADMIN",
+      "method": "PATCH",
+      "route": "/result-gradings/reassign",
+      "status": 200,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "TEACHER",
+      "method": "POST",
+      "route": "/result-gradings/assign",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "ADMIN",
+      "method": "POST",
+      "route": "/result-gradings/assign",
+      "status": 201,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "TEACHER",
+      "method": "PATCH",
+      "route": "/result-gradings/reassign",
+      "status": 403,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "ADMIN",
+      "method": "PATCH",
+      "route": "/result-gradings/reassign",
+      "status": 200,
+      "success": true,
+      "hasData": true
+    }
+  ]
+}

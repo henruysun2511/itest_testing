@@ -1,0 +1,206 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "F:\\Project\\ITEST\\itest_testing\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "config/playwright/integration.config.ts",
+      "--grep",
+      "IT-MON001-05",
+      "--project",
+      "chromium",
+      "--reporter",
+      "json"
+    ],
+    "configFile": "F:\\Project\\ITEST\\itest_testing\\config\\playwright\\integration.config.ts",
+    "rootDir": "F:/Project/ITEST/itest_testing/tests/integration-browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "F:/Project/ITEST/itest_testing/reports/integration/browser-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "F:/Project/ITEST/itest_testing/tests/integration-browser",
+        "testIgnore": [
+          "**/*.jest.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "F:\\Project\\ITEST\\itest_testing\\reports\\integration\\browser-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "F:\\Project\\ITEST\\itest_testing\\tests\\integration-browser",
+        "snapshotDir": "F:\\Project\\ITEST\\itest_testing\\tests\\integration-browser",
+        "testIgnore": "**/*.jest.spec.ts",
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3001",
+          "timezoneId": "Asia/Ho_Chi_Minh",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "mon-recovery.spec.ts",
+      "file": "mon-recovery.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "IT-MON001-05: SSE HTTP 500 does not corrupt metrics and manual reload reconciles DB",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 24279,
+                  "error": {
+                    "message": "ReferenceError: expect is not defined",
+                    "stack": "ReferenceError: expect is not defined\n    at ok (F:\\Project\\ITEST\\itest_testing\\helpers\\integration\\assertion.helper.ts:6:3)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\integration-browser\\mon-recovery.spec.ts:75:3",
+                    "location": {
+                      "file": "F:\\Project\\ITEST\\itest_testing\\helpers\\integration\\assertion.helper.ts",
+                      "column": 3,
+                      "line": 6
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m..\\..\\helpers\\integration\\assertion.helper.ts:6\n\n \u001b[90m 4 |\u001b[39m     \u001b[33m.\u001b[39mfilter((value) \u001b[33m=>\u001b[39m \u001b[36mtypeof\u001b[39m value \u001b[33m===\u001b[39m \u001b[32m'string'\u001b[39m \u001b[33m||\u001b[39m \u001b[36mtypeof\u001b[39m value \u001b[33m===\u001b[39m \u001b[32m'number'\u001b[39m)\n \u001b[90m 5 |\u001b[39m     \u001b[33m.\u001b[39mjoin(\u001b[32m' | '\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 6 |\u001b[39m   expect(res\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBeGreaterThanOrEqual(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m   \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 7 |\u001b[39m   \u001b[36mif\u001b[39m (res\u001b[33m.\u001b[39mstatus \u001b[33m>=\u001b[39m \u001b[35m300\u001b[39m) {\n \u001b[90m 8 |\u001b[39m     \u001b[36mthrow\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mError\u001b[39m(detail \u001b[33m?\u001b[39m \u001b[32m`Unexpected HTTP ${res.status}: ${detail}`\u001b[39m \u001b[33m:\u001b[39m \u001b[32m`Unexpected HTTP ${res.status}`\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 9 |\u001b[39m   }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "F:\\Project\\ITEST\\itest_testing\\helpers\\integration\\assertion.helper.ts",
+                        "column": 3,
+                        "line": 6
+                      },
+                      "message": "ReferenceError: expect is not defined\n\n   at ..\\..\\helpers\\integration\\assertion.helper.ts:6\n\n  4 |     .filter((value) => typeof value === 'string' || typeof value === 'number')\n  5 |     .join(' | ');\n> 6 |   expect(res.status).toBeGreaterThanOrEqual(200);\n    |   ^\n  7 |   if (res.status >= 300) {\n  8 |     throw new Error(detail ? `Unexpected HTTP ${res.status}: ${detail}` : `Unexpected HTTP ${res.status}`);\n  9 |   }\n    at ok (F:\\Project\\ITEST\\itest_testing\\helpers\\integration\\assertion.helper.ts:6:3)\n    at F:\\Project\\ITEST\\itest_testing\\tests\\integration-browser\\mon-recovery.spec.ts:75:3"
+                    },
+                    {
+                      "message": "Error: ENOENT: no such file or directory, unlink 'F:\\Project\\ITEST\\itest_testing\\reports\\integration\\browser-results\\.playwright-artifacts-0\\8e43ac8df1a8726168065f16eae4c960.zip'"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:50:37.213Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\integration\\browser-results\\mon-recovery-IT-MON001-05--2d4f8-manual-reload-reconciles-DB-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\integration\\browser-results\\mon-recovery-IT-MON001-05--2d4f8-manual-reload-reconciles-DB-chromium\\video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\integration\\browser-results\\mon-recovery-IT-MON001-05--2d4f8-manual-reload-reconciles-DB-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "F:\\Project\\ITEST\\itest_testing\\helpers\\integration\\assertion.helper.ts",
+                    "column": 3,
+                    "line": 6
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "550fd7450e8512dc60ac-51de67636caab3da91fd",
+          "file": "mon-recovery.spec.ts",
+          "line": 61,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-10T10:50:34.025Z",
+    "duration": 31569.862,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

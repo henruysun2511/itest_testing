@@ -1,0 +1,34 @@
+{
+  "group": "all",
+  "only": "gemini-long",
+  "startedAt": "2026-12-10T12:16:39.073Z",
+  "jobs": [
+    {
+      "name": "gemini-long",
+      "ids": [
+        "IT-EXM004-02"
+      ],
+      "exitCode": 0,
+      "report": "gemini-long.jest.json",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "EXM004 - Integration: Storage, Gemini và duyệt đề IT-EXM004-02: PDF dài được chia đoạn và gộp theo thứ tự",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "hardBlocked": [],
+  "notes": [
+    "Default skipped counts are not additive with targeted runs.",
+    "A passed Jest assertion is not proof of manual/UI coverage.",
+    "SEC007-01 needs both controlled outcomes in separate runs."
+  ],
+  "finishedAt": "2026-12-10T12:17:01.664Z",
+  "status": "PASSED"
+}

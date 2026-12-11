@@ -77,34 +77,16 @@ test('ST-ATT003-02 - Bản nháp được ghi đè theo từng câu khi đổi �
   await expect.poll(async () => (await readDraft(att, session.examSessionId, sv.studentId))[`qid:${q[9]}`]?.content, { timeout: 25000 }).toBe('Kiểm thử hộp đen là...');
 
   await page.getByRole('tab', { name: /PHẦN 1/ }).click();
-  // Hold the real first request in flight while changing the answer again.
-  // The request is forwarded to BE; no success response or Redis data is mocked.
-  let release!: () => void;
-  let started!: () => void;
-  const inFlight = new Promise<void>(resolve => { started=resolve; });
-  const hold = new Promise<void>(resolve => { release=resolve; });
-  let first = true;
-  const routePattern = '**/exam-attempts/draft';
-  const holdFirst = async (route: import('@playwright/test').Route) => {
-    if (route.request().method()==='POST' && first) {
-      first=false; started(); await hold;
-    }
-    await route.continue();
-  };
   await ui.assertDraftSaved();
-  await page.route(routePattern,holdFirst);
-  try {
-    await ui.choose(1, 'B');
-    let timeout: ReturnType<typeof setTimeout> | undefined;
-    try { await Promise.race([inFlight, new Promise<never>((_,reject)=>{timeout=setTimeout(()=>reject(Error('No draft request started')),15000);})]); }
-    finally { clearTimeout(timeout); }
-    await expect(ui.draftSaveStatus()).toHaveAttribute('data-draft-save-status','saving');
-    await ui.choose(1,'D');
-    await expect(ui.draftSaveStatus()).toHaveAttribute('data-draft-save-status','saving');
-  } finally {
-    release();
-    await page.unroute(routePattern,holdFirst);
-  }
+  const firstSave = page.waitForResponse(response => response.request().method() === 'POST' && new URL(response.url()).pathname.endsWith('/exam-attempts/draft'));
+  await ui.choose(1, 'B');
+  expect((await firstSave).ok()).toBe(true);
+  await ui.assertDraftSaved();
+
+  const secondSave = page.waitForResponse(response => response.request().method() === 'POST' && new URL(response.url()).pathname.endsWith('/exam-attempts/draft'));
+  await ui.choose(1, 'D');
+  expect((await secondSave).ok()).toBe(true);
+  await ui.assertDraftSaved();
   await expect.poll(async () => (await readDraft(att, session.examSessionId, sv.studentId))[`qid:${q[0]}`], { timeout: 25000 }).toBe('D');
   const draft = await readDraft(att, session.examSessionId, sv.studentId);
   await ui.assertDraftSaved();

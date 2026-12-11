@@ -1,0 +1,69 @@
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] ⏱ Fetch PDF: 0ms
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] ⏱ Page count: 1 — elapsed 5ms
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] Mode: single request (PDF ngắn)
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] ⏱ Gemini done: 6ms
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] === RAW GROUPS BEFORE DEDUP ===
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] Group 0: indices=[4,5,6] | key="Read the passage..."
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] Group 1: indices=[6,7] | key="Read the passage..."
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] === FINAL GROUPS AFTER DEDUP ===
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] Final Group 0: indices=[4,5,6,7] | key="Read the passage..."
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] mergeFlat: 11 raw questions → 10 unique | 2 raw groups → 1 unique
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] ⏱ Fetch PDF: 0ms
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] ⏱ Page count: 1 — elapsed 2ms
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] Mode: single request (PDF ngắn)
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] ⏱ Fetch PDF: 0ms
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] ⏱ Page count: 1 — elapsed 1ms
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] Mode: single request (PDF ngắn)
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] ⏱ Gemini done: 1ms
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] ⏱ Fetch PDF: 0ms
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] ⏱ Page count: 1 — elapsed 1ms
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] Mode: single request (PDF ngắn)
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] ⏱ Fetch PDF: 0ms
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] ⏱ Page count: 1 — elapsed 1ms
+[Nest] 11064  - 12/10/2026, 10:49:55 PM     LOG [GeminiService] Mode: single request (PDF ngắn)
+[Nest] 11064  - 12/10/2026, 10:49:55 PM    WARN [GeminiService] Gemini temporarily unavailable; retry 2/3 in 1000ms
+[Nest] 11064  - 12/10/2026, 10:49:56 PM    WARN [GeminiService] Gemini temporarily unavailable; retry 3/3 in 2000ms
+[Nest] 11064  - 12/10/2026, 10:49:58 PM    WARN [GeminiService] Gemini gemini-2.5-flash-lite unavailable; falling back to gemini-2.5-flash
+[Nest] 11064  - 12/10/2026, 10:49:58 PM    WARN [GeminiService] Gemini temporarily unavailable; retry 2/3 in 1000ms
+[Nest] 11064  - 12/10/2026, 10:49:59 PM    WARN [GeminiService] Gemini temporarily unavailable; retry 3/3 in 2000ms
+[Nest] 11064  - 12/10/2026, 10:50:01 PM   ERROR [GeminiService] Gemini primary and fallback models remained unavailable
+PASS unit tests/unit/exm/exm004.spec.ts (11.972 s)
+  ● Console
+
+    console.warn
+      Trying to parse invalid object: {"line":15,"column":1193,"offset":16})
+
+      at PDFParser.Object.<anonymous>.PDFParser.tryToParseInvalidIndirectObject (../itest_be/node_modules/pdf-lib/src/core/parser/PDFParser.ts:185:13)
+      at PDFParser.<anonymous> (../itest_be/node_modules/pdf-lib/src/core/parser/PDFParser.ts:224:14)
+      at step (../itest_be/node_modules/tslib/tslib.js:196:27)
+      at Object.throw (../itest_be/node_modules/tslib/tslib.js:177:57)
+      at rejected (../itest_be/node_modules/tslib/tslib.js:168:69)
+
+    console.warn
+      Invalid object ref: 6 0 R
+
+      at PDFParser.Object.<anonymous>.PDFParser.tryToParseInvalidIndirectObject (../itest_be/node_modules/pdf-lib/src/core/parser/PDFParser.ts:189:13)
+      at PDFParser.<anonymous> (../itest_be/node_modules/pdf-lib/src/core/parser/PDFParser.ts:224:14)
+      at step (../itest_be/node_modules/tslib/tslib.js:196:27)
+      at Object.throw (../itest_be/node_modules/tslib/tslib.js:177:57)
+      at rejected (../itest_be/node_modules/tslib/tslib.js:168:69)
+
+[Nest] 11064  - 12/10/2026, 10:50:01 PM     LOG [GeminiService] ⏱ Fetch PDF: 0ms
+[Nest] 11064  - 12/10/2026, 10:50:01 PM     LOG [GeminiService] ⏱ Fetch PDF: 0ms
+[Nest] 11064  - 12/10/2026, 10:50:01 PM     LOG [GeminiService] ⏱ Fetch PDF: 0ms
+[Nest] 11064  - 12/10/2026, 10:50:01 PM     LOG [GeminiService] === RAW GROUPS BEFORE DEDUP ===
+[Nest] 11064  - 12/10/2026, 10:50:01 PM     LOG [GeminiService] Group 0: indices=[1,2] | key="Passage"
+[Nest] 11064  - 12/10/2026, 10:50:01 PM     LOG [GeminiService] Group 1: indices=[1] | key="Passage"
+[Nest] 11064  - 12/10/2026, 10:50:01 PM     LOG [GeminiService] === FINAL GROUPS AFTER DEDUP ===
+[Nest] 11064  - 12/10/2026, 10:50:01 PM     LOG [GeminiService] Final Group 0: indices=[1,2] | key="Passage"
+[Nest] 11064  - 12/10/2026, 10:50:01 PM     LOG [GeminiService] mergeFlat: 4 raw questions → 3 unique | 2 raw groups → 1 unique
+PASS unit tests/unit/exm/exm003.spec.ts
+PASS unit tests/unit/exm/exm002.spec.ts
+PASS unit tests/unit/exm/exm001.spec.ts
+
+Test Suites: 4 passed, 4 total
+Tests:       29 passed, 29 total
+Snapshots:   0 total
+Time:        17.297 s
+Ran all test suites matching /tests\\unit\\exm\\/i.
+Test results written to: reports\unit\exm\jest-results.json

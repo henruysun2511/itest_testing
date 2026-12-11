@@ -1,0 +1,97 @@
+PASS integration tests/integration/att/att007.spec.ts (57.105 s)
+  ● Console
+
+    console.info
+      IT-ATT007-03 heartbeat cần để khôi phục mỗi chu kỳ: [ 1, 1, 1 ]
+
+      at Object.<anonymous> (tests/integration/att/att007.spec.ts:90:13)
+
+PASS integration tests/integration/att/att006.spec.ts (19.385 s)
+PASS integration tests/integration/mon/mon003.spec.ts (18.091 s)
+PASS integration tests/integration/nfr-perf/perf003.spec.ts (11.589 s)
+  ● Console
+
+    console.info
+      PERF003-01 draft ms: 209.68820000000414
+
+      at Object.<anonymous> (tests/integration/nfr-perf/perf003.spec.ts:21:130)
+
+    console.info
+      PERF003-01 draft ms: 27.518500000005588
+
+      at Object.<anonymous> (tests/integration/nfr-perf/perf003.spec.ts:21:130)
+
+    console.info
+      PERF003-01 draft ms: 28.77509999999893
+
+      at Object.<anonymous> (tests/integration/nfr-perf/perf003.spec.ts:21:130)
+
+PASS integration tests/integration/rom/rom003.spec.ts (75.391 s)
+PASS integration tests/integration/reg/reg002.spec.ts
+PASS integration tests/integration/rom/rom002.spec.ts (63.708 s)
+PASS integration tests/integration/mon/mon002.spec.ts
+PASS integration tests/integration/att/att001.spec.ts (12.674 s)
+PASS integration tests/integration/mon/mon004.spec.ts (7.304 s)
+  ● Console
+
+    console.info
+      IT-MON004-10 student_answers: 5 | draft key exists: 0
+
+      at Object.<anonymous> (tests/integration/mon/mon004.spec.ts:220:13)
+
+PASS integration tests/integration/exm/exm003.spec.ts
+PASS integration tests/integration/att/att003.spec.ts
+PASS integration tests/integration/att/att002.spec.ts
+PASS integration tests/integration/att/att005.spec.ts (6.67 s)
+PASS integration tests/integration/ses/ses003.spec.ts
+PASS integration tests/integration/att/att004.spec.ts (6.919 s)
+PASS integration tests/integration/rom/rom001.spec.ts
+PASS integration tests/integration/nfr-perf/perf005.spec.ts
+  ● Console
+
+    console.info
+      PERF005-01 observed SSE latency ms: 70.29089999996359
+
+      at Object.<anonymous> (tests/integration/nfr-perf/perf005.spec.ts:18:54)
+
+PASS integration tests/integration/acc/acc008.spec.ts
+PASS integration tests/integration/exm/exm001.spec.ts
+PASS integration tests/integration/res/res002.spec.ts
+PASS integration tests/integration/reg/reg003.spec.ts (5.194 s)
+PASS integration tests/integration/acc/acc002.spec.ts
+PASS integration tests/integration/acc/acc003.spec.ts
+PASS integration tests/integration/ses/ses004.spec.ts (7.4 s)
+PASS integration tests/integration/res/res004.spec.ts (5.779 s)
+PASS integration tests/integration/reg/reg004.spec.ts (6.009 s)
+PASS integration tests/integration/res/res005.spec.ts
+PASS integration tests/integration/qst/qst001.spec.ts
+PASS integration tests/integration/acc/acc005.spec.ts
+PASS integration tests/integration/acc/acc006.spec.ts
+PASS integration tests/integration/ses/ses002.spec.ts
+PASS integration tests/integration/acc/acc007.spec.ts
+PASS integration tests/integration/acc/acc001.spec.ts
+PASS integration tests/integration/res/res001.spec.ts (5.203 s)
+PASS integration tests/integration/nfr-perf/perf001.spec.ts
+PASS integration tests/integration/exm/exm002.spec.ts
+PASS integration tests/integration/mon/mon001.spec.ts
+PASS integration tests/integration/acc/acc004.spec.ts
+PASS integration tests/integration/res/res003.spec.ts
+PASS integration tests/integration/exm/exm004.spec.ts
+PASS integration tests/integration/nfr-sec/sec006.spec.ts
+PASS integration tests/integration/qst/qst003.spec.ts
+PASS integration tests/integration/ses/ses001.spec.ts
+PASS integration tests/integration/qst/qst002.spec.ts
+PASS integration tests/integration/reg/reg001.spec.ts
+PASS integration tests/integration/nfr-sec/sec002.spec.ts
+PASS integration tests/integration/nfr-sec/sec009.spec.ts
+PASS integration tests/integration/qst/qst004.spec.ts
+PASS integration tests/integration/nfr-sec/sec008.spec.ts
+PASS integration tests/integration/nfr-sec/sec001.spec.ts
+PASS integration tests/integration/nfr-sec/sec004.spec.ts
+
+Test Suites: 4 skipped, 52 passed, 52 of 56 total
+Tests:       52 skipped, 200 passed, 252 total
+Snapshots:   0 total
+Time:        416.833 s, estimated 439 s
+Ran all test suites.
+Test results written to: reports\integration\runs\2026-12-10T16-32-50-113Z-5392-default\default.jest.json

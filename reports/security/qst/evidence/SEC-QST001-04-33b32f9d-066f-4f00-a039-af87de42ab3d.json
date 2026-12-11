@@ -1,0 +1,24 @@
+{
+  "caseId": "SEC-QST001-04",
+  "startedAt": "2026-12-10T06:25:20.354Z",
+  "endedAt": "2026-12-10T06:25:20.451Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "route": "/exams/:examId/detail",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "route": "/exams/:examId/detail",
+      "status": 404,
+      "success": false,
+      "hasData": false
+    }
+  ]
+}

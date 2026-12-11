@@ -1,0 +1,359 @@
+{
+    "numFailedTestSuites": 0,
+    "numFailedTests": 0,
+    "numPassedTestSuites": 4,
+    "numPassedTests": 16,
+    "numPendingTestSuites": 0,
+    "numPendingTests": 3,
+    "numRuntimeErrorTestSuites": 0,
+    "numTodoTests": 0,
+    "numTotalTestSuites": 4,
+    "numTotalTests": 19,
+    "openHandles": [],
+    "snapshot": {
+        "added": 0,
+        "didUpdate": false,
+        "failure": false,
+        "filesAdded": 0,
+        "filesRemoved": 0,
+        "filesRemovedList": [],
+        "filesUnmatched": 0,
+        "filesUpdated": 0,
+        "matched": 0,
+        "total": 0,
+        "unchecked": 0,
+        "uncheckedKeysByFile": [],
+        "unmatched": 0,
+        "updated": 0
+    },
+    "startTime": 1796753220196,
+    "success": true,
+    "testResults": [
+        {
+            "assertionResults": [
+                {
+                    "ancestorTitles": [
+                        "SES004 - Integration: Trạng thái và thu bài"
+                    ],
+                    "duration": 871,
+                    "failureDetails": [],
+                    "failureMessages": [],
+                    "fullName": "SES004 - Integration: Trạng thái và thu bài IT-SES004-02: Tạm dừng và tiếp tục cập nhật thời gian và SSE",
+                    "invocations": 1,
+                    "location": null,
+                    "numPassingAsserts": 24,
+                    "retryReasons": [],
+                    "status": "passed",
+                    "title": "IT-SES004-02: Tạm dừng và tiếp tục cập nhật thời gian và SSE"
+                },
+                {
+                    "ancestorTitles": [
+                        "SES004 - Integration: Trạng thái và thu bài"
+                    ],
+                    "duration": 580,
+                    "failureDetails": [],
+                    "failureMessages": [],
+                    "fullName": "SES004 - Integration: Trạng thái và thu bài IT-SES004-03: Đóng ca thu đủ ba bài, lưu điểm, xóa nháp và kết thúc SSE",
+                    "invocations": 1,
+                    "location": null,
+                    "numPassingAsserts": 15,
+                    "retryReasons": [],
+                    "status": "passed",
+                    "title": "IT-SES004-03: Đóng ca thu đủ ba bài, lưu điểm, xóa nháp và kết thúc SSE"
+                },
+                {
+                    "ancestorTitles": [
+                        "SES004 - Integration: Trạng thái và thu bài"
+                    ],
+                    "duration": 569,
+                    "failureDetails": [],
+                    "failureMessages": [],
+                    "fullName": "SES004 - Integration: Trạng thái và thu bài IT-SES004-04: Thu bài thất bại một phần và thử đóng lại",
+                    "invocations": 1,
+                    "location": null,
+                    "numPassingAsserts": 20,
+                    "retryReasons": [],
+                    "status": "passed",
+                    "title": "IT-SES004-04: Thu bài thất bại một phần và thử đóng lại"
+                },
+                {
+                    "ancestorTitles": [
+                        "SES004 - Integration: Trạng thái và thu bài"
+                    ],
+                    "duration": 406,
+                    "failureDetails": [],
+                    "failureMessages": [],
+                    "fullName": "SES004 - Integration: Trạng thái và thu bài IT-SES004-05: Từ chối chuyển trạng thái trái luồng",
+                    "invocations": 1,
+                    "location": null,
+                    "numPassingAsserts": 7,
+                    "retryReasons": [],
+                    "status": "passed",
+                    "title": "IT-SES004-05: Từ chối chuyển trạng thái trái luồng"
+                },
+                {
+                    "ancestorTitles": [
+                        "SES004 - Integration: Trạng thái và thu bài"
+                    ],
+                    "duration": 542,
+                    "failureDetails": [],
+                    "failureMessages": [],
+                    "fullName": "SES004 - Integration: Trạng thái và thu bài IT-SES004-06: Pause/resume đồng bộ lưu nháp, nộp bài và SSE",
+                    "invocations": 1,
+                    "location": null,
+                    "numPassingAsserts": 18,
+                    "retryReasons": [],
+                    "status": "passed",
+                    "title": "IT-SES004-06: Pause/resume đồng bộ lưu nháp, nộp bài và SSE"
+                }
+            ],
+            "endTime": 1796753226146,
+            "message": "",
+            "name": "F:\\Project\\ITEST\\itest_testing\\tests\\integration\\ses\\ses004.spec.ts",
+            "startTime": 1796753220300,
+            "status": "passed",
+            "summary": ""
+        },
+        {
+            "assertionResults": [
+                {
+                    "ancestorTitles": [
+                        "SES003 - Integration: Vào thi, khóa ca và cache"
+                    ],
+                    "duration": null,
+                    "failureDetails": [],
+                    "failureMessages": [],
+                    "fullName": "SES003 - Integration: Vào thi, khóa ca và cache IT-SES003-01: Xác thực khuôn mặt qua AI thật",
+                    "invocations": 1,
+                    "location": null,
+                    "numPassingAsserts": 0,
+                    "retryReasons": [],
+                    "status": "pending",
+                    "title": "IT-SES003-01: Xác thực khuôn mặt qua AI thật"
+                },
+                {
+                    "ancestorTitles": [
+                        "SES003 - Integration: Vào thi, khóa ca và cache"
+                    ],
+                    "duration": 430,
+                    "failureDetails": [],
+                    "failureMessages": [],
+                    "fullName": "SES003 - Integration: Vào thi, khóa ca và cache IT-SES003-02: Khóa, mở khóa, dữ liệu sai và mã ca không tồn tại",
+                    "invocations": 1,
+                    "location": null,
+                    "numPassingAsserts": 22,
+                    "retryReasons": [],
+                    "status": "passed",
+                    "title": "IT-SES003-02: Khóa, mở khóa, dữ liệu sai và mã ca không tồn tại"
+                },
+                {
+                    "ancestorTitles": [
+                        "SES003 - Integration: Vào thi, khóa ca và cache"
+                    ],
+                    "duration": 449,
+                    "failureDetails": [],
+                    "failureMessages": [],
+                    "fullName": "SES003 - Integration: Vào thi, khóa ca và cache IT-SES003-03: Ca khóa từ chối người mới nhưng cho người đang thi lưu nháp",
+                    "invocations": 1,
+                    "location": null,
+                    "numPassingAsserts": 10,
+                    "retryReasons": [],
+                    "status": "passed",
+                    "title": "IT-SES003-03: Ca khóa từ chối người mới nhưng cho người đang thi lưu nháp"
+                },
+                {
+                    "ancestorTitles": [
+                        "SES003 - Integration: Vào thi, khóa ca và cache"
+                    ],
+                    "duration": 443,
+                    "failureDetails": [],
+                    "failureMessages": [],
+                    "fullName": "SES003 - Integration: Vào thi, khóa ca và cache IT-SES003-04: TTL đáp án và chấm điểm khi cache miss",
+                    "invocations": 1,
+                    "location": null,
+                    "numPassingAsserts": 13,
+                    "retryReasons": [],
+                    "status": "passed",
+                    "title": "IT-SES003-04: TTL đáp án và chấm điểm khi cache miss"
+                },
+                {
+                    "ancestorTitles": [
+                        "SES003 - Integration: Vào thi, khóa ca và cache"
+                    ],
+                    "duration": null,
+                    "failureDetails": [],
+                    "failureMessages": [],
+                    "fullName": "SES003 - Integration: Vào thi, khóa ca và cache IT-SES003-05: Lỗi PostgreSQL khi khóa ca không làm đổi trạng thái",
+                    "invocations": 1,
+                    "location": null,
+                    "numPassingAsserts": 0,
+                    "retryReasons": [],
+                    "status": "pending",
+                    "title": "IT-SES003-05: Lỗi PostgreSQL khi khóa ca không làm đổi trạng thái"
+                }
+            ],
+            "endTime": 1796753227722,
+            "message": "",
+            "name": "F:\\Project\\ITEST\\itest_testing\\tests\\integration\\ses\\ses003.spec.ts",
+            "startTime": 1796753226155,
+            "status": "focused",
+            "summary": ""
+        },
+        {
+            "assertionResults": [
+                {
+                    "ancestorTitles": [
+                        "SES002 - Integration: Tra cứu ca thi"
+                    ],
+                    "duration": 362,
+                    "failureDetails": [],
+                    "failureMessages": [],
+                    "fullName": "SES002 - Integration: Tra cứu ca thi IT-SES002-01: Lọc kết hợp và đối chiếu PostgreSQL",
+                    "invocations": 1,
+                    "location": null,
+                    "numPassingAsserts": 11,
+                    "retryReasons": [],
+                    "status": "passed",
+                    "title": "IT-SES002-01: Lọc kết hợp và đối chiếu PostgreSQL"
+                },
+                {
+                    "ancestorTitles": [
+                        "SES002 - Integration: Tra cứu ca thi"
+                    ],
+                    "duration": 245,
+                    "failureDetails": [],
+                    "failureMessages": [],
+                    "fullName": "SES002 - Integration: Tra cứu ca thi IT-SES002-02: Hợp đồng tìm kiếm examSessionCode của Frontend",
+                    "invocations": 1,
+                    "location": null,
+                    "numPassingAsserts": 5,
+                    "retryReasons": [],
+                    "status": "passed",
+                    "title": "IT-SES002-02: Hợp đồng tìm kiếm examSessionCode của Frontend"
+                },
+                {
+                    "ancestorTitles": [
+                        "SES002 - Integration: Tra cứu ca thi"
+                    ],
+                    "duration": 328,
+                    "failureDetails": [],
+                    "failureMessages": [],
+                    "fullName": "SES002 - Integration: Tra cứu ca thi IT-SES002-03: Danh sách ca thi của sinh viên",
+                    "invocations": 1,
+                    "location": null,
+                    "numPassingAsserts": 12,
+                    "retryReasons": [],
+                    "status": "passed",
+                    "title": "IT-SES002-03: Danh sách ca thi của sinh viên"
+                },
+                {
+                    "ancestorTitles": [
+                        "SES002 - Integration: Tra cứu ca thi"
+                    ],
+                    "duration": 325,
+                    "failureDetails": [],
+                    "failureMessages": [],
+                    "fullName": "SES002 - Integration: Tra cứu ca thi IT-SES002-04: Giảng viên lọc ca theo học phần",
+                    "invocations": 1,
+                    "location": null,
+                    "numPassingAsserts": 6,
+                    "retryReasons": [],
+                    "status": "passed",
+                    "title": "IT-SES002-04: Giảng viên lọc ca theo học phần"
+                },
+                {
+                    "ancestorTitles": [
+                        "SES002 - Integration: Tra cứu ca thi"
+                    ],
+                    "duration": null,
+                    "failureDetails": [],
+                    "failureMessages": [],
+                    "fullName": "SES002 - Integration: Tra cứu ca thi IT-SES002-05: Lỗi PostgreSQL khi tra cứu",
+                    "invocations": 1,
+                    "location": null,
+                    "numPassingAsserts": 0,
+                    "retryReasons": [],
+                    "status": "pending",
+                    "title": "IT-SES002-05: Lỗi PostgreSQL khi tra cứu"
+                }
+            ],
+            "endTime": 1796753229213,
+            "message": "",
+            "name": "F:\\Project\\ITEST\\itest_testing\\tests\\integration\\ses\\ses002.spec.ts",
+            "startTime": 1796753227730,
+            "status": "focused",
+            "summary": ""
+        },
+        {
+            "assertionResults": [
+                {
+                    "ancestorTitles": [
+                        "SES001 - Integration: Tạo ca thi"
+                    ],
+                    "duration": 381,
+                    "failureDetails": [],
+                    "failureMessages": [],
+                    "fullName": "SES001 - Integration: Tạo ca thi IT-SES001-01: Tạo ca thi, phân công giám thị và cache đáp án",
+                    "invocations": 1,
+                    "location": null,
+                    "numPassingAsserts": 12,
+                    "retryReasons": [],
+                    "status": "passed",
+                    "title": "IT-SES001-01: Tạo ca thi, phân công giám thị và cache đáp án"
+                },
+                {
+                    "ancestorTitles": [
+                        "SES001 - Integration: Tạo ca thi"
+                    ],
+                    "duration": 358,
+                    "failureDetails": [],
+                    "failureMessages": [],
+                    "fullName": "SES001 - Integration: Tạo ca thi IT-SES001-02: Từ chối mã ca thi trùng",
+                    "invocations": 1,
+                    "location": null,
+                    "numPassingAsserts": 7,
+                    "retryReasons": [],
+                    "status": "passed",
+                    "title": "IT-SES001-02: Từ chối mã ca thi trùng"
+                },
+                {
+                    "ancestorTitles": [
+                        "SES001 - Integration: Tạo ca thi"
+                    ],
+                    "duration": 254,
+                    "failureDetails": [],
+                    "failureMessages": [],
+                    "fullName": "SES001 - Integration: Tạo ca thi IT-SES001-03: Tạo hàng loạt không hợp lệ phải từ chối toàn bộ",
+                    "invocations": 1,
+                    "location": null,
+                    "numPassingAsserts": 1,
+                    "retryReasons": [],
+                    "status": "passed",
+                    "title": "IT-SES001-03: Tạo hàng loạt không hợp lệ phải từ chối toàn bộ"
+                },
+                {
+                    "ancestorTitles": [
+                        "SES001 - Integration: Tạo ca thi"
+                    ],
+                    "duration": 239,
+                    "failureDetails": [],
+                    "failureMessages": [],
+                    "fullName": "SES001 - Integration: Tạo ca thi IT-SES001-04: Rollback khi phân công giám thị lỗi khóa ngoại",
+                    "invocations": 1,
+                    "location": null,
+                    "numPassingAsserts": 5,
+                    "retryReasons": [],
+                    "status": "passed",
+                    "title": "IT-SES001-04: Rollback khi phân công giám thị lỗi khóa ngoại"
+                }
+            ],
+            "endTime": 1796753230654,
+            "message": "",
+            "name": "F:\\Project\\ITEST\\itest_testing\\tests\\integration\\ses\\ses001.spec.ts",
+            "startTime": 1796753229221,
+            "status": "passed",
+            "summary": ""
+        }
+    ],
+    "wasInterrupted": false
+}

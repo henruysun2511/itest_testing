@@ -1,0 +1,26 @@
+{
+  "caseId": "SEC-SEC004-01",
+  "startedAt": "2026-12-10T07:35:14.707Z",
+  "endedAt": "2026-12-10T07:35:15.360Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "ADMIN",
+      "method": "POST",
+      "route": "/accounts",
+      "status": 400,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    },
+    {
+      "role": "STUDENT",
+      "method": "PUT",
+      "route": "/profiles",
+      "status": 400,
+      "success": false,
+      "hasData": false,
+      "unchanged": true
+    }
+  ]
+}

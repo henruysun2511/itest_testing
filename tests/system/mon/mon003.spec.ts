@@ -1,12 +1,32 @@
 import { test, expect } from '../../../playwright/fixtures/mon.fixture';
 import { monitoredExam, observeRealFocus, captureTransientMessage } from './mon.system.helper';
 
+// Preserve native background/visibility behavior for this spec only.
+test.use({
+  launchOptions: {
+    ignoreDefaultArgs: [
+      '--disable-backgrounding-occluded-windows',
+      '--disable-renderer-backgrounding',
+    ],
+  },
+});
+
 test('ST-MON003-01a - Chuyển tab, cảnh báo sinh viên và ghi nhận TAB_SWITCHING', async ({ page, att, actorPage }) => {
   test.setTimeout(180000);
   test.skip(process.env.SYSTEM_REAL_FOCUS !== 'yes', 'Requires real tab visibility changes; run headed Chromium');
+  test.skip(test.info().project.use.headless !== false, 'Requires headed Chromium; run npm run test:system:focus');
   const student = await actorPage();
-  const other = await student.context().newPage();
-  await other.goto('about:blank');
+  // Open a real sibling tab from the browser, not a new automation target.
+  const [other] = await Promise.all([
+    student.waitForEvent('popup'),
+    student.evaluate(() => { window.open('about:blank', '_blank'); }),
+  ]);
+  const windowId = async (p: typeof student) => {
+    const cdp = await p.context().newCDPSession(p);
+    try { return (await cdp.send('Browser.getWindowForTarget')).windowId; }
+    finally { await cdp.detach(); }
+  };
+  expect(await windowId(other), 'Both pages must share the same native Chromium window').toBe(await windowId(student));
   const x = await monitoredExam(att, page, student, 0, 0);
   const ids = new Set((await x.frauds()).map(v => v.fraudDetailId));
   await test.step('Chuyển tab ba giây và quay lại, quan sát cảnh báo', async () => {

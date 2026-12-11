@@ -1,8 +1,17 @@
 import type request from 'supertest';
 export function ok(res: request.Response) {
-  expect(res.status).toBeGreaterThanOrEqual(200);
-  expect(res.status).toBeLessThan(300);
-  expect(res.body.success).toBe(true);
+  const detail = [res.body?.message, res.body?.error, res.body?.statusCode]
+    .filter((value) => typeof value === 'string' || typeof value === 'number')
+    .join(' | ');
+  if (res.status < 200) {
+    throw new Error(`Unexpected HTTP ${res.status}`);
+  }
+  if (res.status >= 300) {
+    throw new Error(detail ? `Unexpected HTTP ${res.status}: ${detail}` : `Unexpected HTTP ${res.status}`);
+  }
+  if (res.body?.success !== true) {
+    throw new Error('Expected a successful API response');
+  }
   return res.body.data;
 }
 export function denied(res: request.Response) {

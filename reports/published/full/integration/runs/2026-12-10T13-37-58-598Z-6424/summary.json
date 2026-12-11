@@ -1,0 +1,34 @@
+{
+  "group": "all",
+  "only": "face-ai-500",
+  "startedAt": "2026-12-10T13:37:58.603Z",
+  "jobs": [
+    {
+      "name": "face-ai-500",
+      "ids": [
+        "IT-ROM001-04"
+      ],
+      "exitCode": 0,
+      "report": "face-ai-500.jest.json",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "ROM001 - Integration: Vào phòng thi và SSE IT-ROM001-04: AI HTTP 500 không tạo lượt hoặc SSE",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "hardBlocked": [],
+  "notes": [
+    "Default skipped counts are not additive with targeted runs.",
+    "A passed Jest assertion is not proof of manual/UI coverage.",
+    "SEC007-01 needs both controlled outcomes in separate runs."
+  ],
+  "finishedAt": "2026-12-10T13:38:16.911Z",
+  "status": "PASSED"
+}

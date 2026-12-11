@@ -1,0 +1,34 @@
+{
+  "group": "all",
+  "only": "gemini-fault",
+  "startedAt": "2026-12-10T13:23:20.786Z",
+  "jobs": [
+    {
+      "name": "gemini-fault",
+      "ids": [
+        "IT-EXM004-04"
+      ],
+      "exitCode": 0,
+      "report": "gemini-fault.jest.json",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "EXM004 - Integration: Storage, Gemini và duyệt đề IT-EXM004-04: Dịch vụ AI lỗi không phát sinh đề thi",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "hardBlocked": [],
+  "notes": [
+    "Default skipped counts are not additive with targeted runs.",
+    "A passed Jest assertion is not proof of manual/UI coverage.",
+    "SEC007-01 needs both controlled outcomes in separate runs."
+  ],
+  "finishedAt": "2026-12-10T13:23:33.272Z",
+  "status": "PASSED"
+}

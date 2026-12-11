@@ -1,0 +1,24 @@
+{
+  "mode": "external",
+  "status": "FAILED",
+  "results": [
+    {
+      "name": "browser-external",
+      "status": "FAILED",
+      "passed": 0,
+      "failed": 3,
+      "skipped": 0,
+      "report": "reports\\system\\runs\\2026-12-09T20-23-28-457Z-16064\\browser-external.json",
+      "exitCode": 1
+    },
+    {
+      "name": "api-storage",
+      "status": "FAILED",
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "report": "reports\\system\\runs\\2026-12-09T20-23-28-457Z-16064\\api-storage.json",
+      "exitCode": 1
+    }
+  ]
+}

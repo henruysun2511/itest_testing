@@ -1,0 +1,96 @@
+{
+  "caseId": "SEC-SEC008-03",
+  "startedAt": "2026-12-10T06:43:02.628Z",
+  "endedAt": "2026-12-10T06:43:02.995Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/accounts/bulk",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "DELETE",
+      "route": "/accounts/:accountid",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "PATCH",
+      "route": "/accounts/:accountid/status",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "PUT",
+      "route": "/roles/:roleid",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "DELETE",
+      "route": "/roles/:roleid",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/exam-sessions",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "PATCH",
+      "route": "/exam-sessions/:examsessionid/status",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/exam-registrations/:examsessionid",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "PATCH",
+      "route": "/exams/:examid",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "PATCH",
+      "route": "/exam-attempts/retake-permission",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/exam-attempts/:examsessionid/force-submit/selected",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    }
+  ]
+}

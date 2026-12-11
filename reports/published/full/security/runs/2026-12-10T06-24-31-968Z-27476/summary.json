@@ -1,0 +1,365 @@
+{
+  "status": "FAILED",
+  "plannedAutomatic": 51,
+  "counts": {
+    "PASSED": 12,
+    "FAILED": 33,
+    "BLOCKED": 6
+  },
+  "cases": [
+    {
+      "id": "SEC-ACC002-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-ACC003-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-ACC004-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-ACC005-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-ACC008-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-QST001-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-QST002-02",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-QST004-01",
+      "status": "BLOCKED",
+      "observations": [
+        "pending"
+      ]
+    },
+    {
+      "id": "SEC-EXM001-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-SES001-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-SES002-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-SES003-02",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-SES004-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-REG001-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-REG002-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-REG003-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-REG004-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-ROM001-02",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-ROM002-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-ROM003-02",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-ATT002-03",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-ATT004-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-ATT005-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-ATT007-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-MON001-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-MON002-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-MON003-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-MON004-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-SEC001-03",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC001-05",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC002-05",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-SEC003-03",
+      "status": "BLOCKED",
+      "observations": [
+        "pending"
+      ]
+    },
+    {
+      "id": "SEC-SEC003-06",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC004-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC004-04",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC004-05",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC004-07",
+      "status": "BLOCKED",
+      "observations": [
+        "pending"
+      ]
+    },
+    {
+      "id": "SEC-SEC005-03",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-SEC005-04",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC005-06",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-SEC006-02",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-SEC006-05",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-SEC007-01",
+      "status": "BLOCKED",
+      "observations": []
+    },
+    {
+      "id": "SEC-SEC007-05",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-SEC008-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-SEC008-03",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-SEC008-06",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-SEC009-02",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC009-04",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-RES002-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    },
+    {
+      "id": "SEC-RES004-01",
+      "status": "FAILED",
+      "observations": [
+        "failed"
+      ]
+    }
+  ],
+  "jestExitCode": 1,
+  "browserExitCode": 1,
+  "note": "Auto workbook IDs only; additional manual support tests are reported separately in raw runner results. No manual or ZAP coverage is inferred."
+}

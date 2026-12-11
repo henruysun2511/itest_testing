@@ -1,0 +1,16 @@
+{
+  "caseId": "SEC-EXM002-01",
+  "startedAt": "2026-12-10T16:18:15.213Z",
+  "endedAt": "2026-12-10T16:18:15.468Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "STUDENT",
+      "method": "POST",
+      "route": "/storage/signed-url",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    }
+  ]
+}

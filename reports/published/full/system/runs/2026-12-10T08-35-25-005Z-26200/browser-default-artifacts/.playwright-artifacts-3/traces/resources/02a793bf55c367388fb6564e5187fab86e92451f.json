@@ -1,0 +1,1 @@
+{"success":true,"statusCode":200,"message":"Lấy thông tin chi tiết ca thi thành công","data":{"examSessionId":"94342592-831f-4b0c-9dec-697ada74f0e5","examSessionCode":"STATT-ed0d9b1b-0113e0a5","date":"2026-12-10T08:32:54.239Z","room":"P.A101","duration":60,"status":"IN_PROGRESS","isLocked":false,"isCameraRequired":false,"teacherNames":["Test Teacher One"]},"meta":{}}

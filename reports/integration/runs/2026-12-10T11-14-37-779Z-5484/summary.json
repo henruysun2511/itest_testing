@@ -1,0 +1,34 @@
+{
+  "group": "all",
+  "only": "redis-room",
+  "startedAt": "2026-12-10T11:14:37.780Z",
+  "jobs": [
+    {
+      "name": "redis-room",
+      "ids": [
+        "IT-ROM003-06"
+      ],
+      "exitCode": 0,
+      "report": "redis-room.jest.json",
+      "status": "PASSED",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "ROM003 - Integration: Trạng thái và kết nối IT-ROM003-06: Redis gián đoạn và nộp bài sau phục hồi (API portion)",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "hardBlocked": [],
+  "notes": [
+    "Default skipped counts are not additive with targeted runs.",
+    "A passed Jest assertion is not proof of manual/UI coverage.",
+    "SEC007-01 needs both controlled outcomes in separate runs."
+  ],
+  "finishedAt": "2026-12-10T11:14:51.937Z",
+  "status": "PASSED"
+}

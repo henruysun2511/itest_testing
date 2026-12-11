@@ -1,0 +1,40 @@
+{
+  "caseId": "SEC-QST004-02",
+  "startedAt": "2026-12-10T13:00:53.886Z",
+  "endedAt": "2026-12-10T13:00:59.494Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "UNASSIGNED_TEACHER",
+      "method": "POST",
+      "route": "/cloudinaries/media",
+      "status": 201,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "TEACHER",
+      "method": "POST",
+      "route": "/cloudinaries/media",
+      "status": 201,
+      "success": true,
+      "hasData": true
+    },
+    {
+      "role": "TEACHER",
+      "method": "DELETE",
+      "route": "/cloudinaries/media",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "TEACHER",
+      "method": "DELETE",
+      "route": "/cloudinaries/media",
+      "status": 200,
+      "success": true,
+      "hasData": true
+    }
+  ]
+}

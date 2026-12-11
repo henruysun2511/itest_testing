@@ -1,0 +1,32 @@
+{
+  "caseId": "SEC-SEC006-02",
+  "startedAt": "2026-12-10T08:52:30.101Z",
+  "endedAt": "2026-12-10T08:52:30.325Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/exams/exam-set/:examsetid",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/exams/:examid/detail",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/exams/:examid/pdf",
+      "status": 403,
+      "success": false,
+      "hasData": false
+    }
+  ]
+}

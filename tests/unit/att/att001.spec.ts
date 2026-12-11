@@ -260,8 +260,9 @@ describe('ATT001 - Unit Tests (FR-ATT-001: Vào ca thi / sinh đề)', () => {
       examSessionRepo.findDetailWithStudent.mockResolvedValue(
         sessionDetail({ examAttempts: [{ examAttemptId: 'att-1', studentId: 'stu-A', status, examId: 'exam-A', examCode: '101' }] }),
       );
-      await expect(service.joinExamSession('s1', joinContext)).rejects.toThrow(new BadRequestException('Bạn không thể vào ca thi này'));
-      expect(log.warn).toHaveBeenCalled();
+      const error = status === 'IN_PROGRESS' ? 'Dữ liệu đã tồn tại' : 'Bạn không thể vào ca thi này';
+      await expect(service.joinExamSession('s1', joinContext)).rejects.toMatchObject({ status: status === 'IN_PROGRESS' ? 409 : 400, message: error });
+      if (status !== 'IN_PROGRESS') expect(log.warn).toHaveBeenCalled();
       expect(examAttemptService.create).not.toHaveBeenCalled();
       expect(examAttemptService.update).not.toHaveBeenCalled();
     }

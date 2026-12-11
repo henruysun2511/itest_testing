@@ -1,0 +1,112 @@
+{
+  "variants": [
+    "SEC-QST003-02a"
+  ],
+  "planned": 233,
+  "auto": 51,
+  "implemented": 51,
+  "missing": [],
+  "supplemental": [
+    "SEC-EXM001-02",
+    "SEC-EXM001-03",
+    "SEC-EXM001-04",
+    "SEC-EXM002-01",
+    "SEC-EXM002-02",
+    "SEC-EXM002-03",
+    "SEC-EXM002-04",
+    "SEC-EXM003-01",
+    "SEC-EXM003-02",
+    "SEC-EXM003-03",
+    "SEC-EXM004-03",
+    "SEC-EXM004-01",
+    "SEC-EXM004-02",
+    "SEC-EXM004-04",
+    "SEC-QST001-02",
+    "SEC-QST001-03",
+    "SEC-QST001-04",
+    "SEC-QST002-01",
+    "SEC-QST002-03",
+    "SEC-QST002-04",
+    "SEC-QST003-01",
+    "SEC-QST003-02",
+    "SEC-QST004-02",
+    "SEC-QST004-03",
+    "SEC-QST004-04"
+  ],
+  "outsidePlan": [],
+  "duplicates": [],
+  "misplaced": [],
+  "modules": [
+    {
+      "module": "acc",
+      "planned": 31,
+      "auto": 5,
+      "implemented": 5,
+      "missing": []
+    },
+    {
+      "module": "qst",
+      "planned": 14,
+      "auto": 3,
+      "implemented": 3,
+      "missing": []
+    },
+    {
+      "module": "exm",
+      "planned": 15,
+      "auto": 1,
+      "implemented": 1,
+      "missing": []
+    },
+    {
+      "module": "ses",
+      "planned": 15,
+      "auto": 4,
+      "implemented": 4,
+      "missing": []
+    },
+    {
+      "module": "reg",
+      "planned": 12,
+      "auto": 4,
+      "implemented": 4,
+      "missing": []
+    },
+    {
+      "module": "rom",
+      "planned": 10,
+      "auto": 3,
+      "implemented": 3,
+      "missing": []
+    },
+    {
+      "module": "att",
+      "planned": 24,
+      "auto": 4,
+      "implemented": 4,
+      "missing": []
+    },
+    {
+      "module": "mon",
+      "planned": 16,
+      "auto": 4,
+      "implemented": 4,
+      "missing": []
+    },
+    {
+      "module": "nfr-sec",
+      "planned": 79,
+      "auto": 21,
+      "implemented": 21,
+      "missing": []
+    },
+    {
+      "module": "res",
+      "planned": 17,
+      "auto": 2,
+      "implemented": 2,
+      "missing": []
+    }
+  ],
+  "note": "Static ID coverage only; not execution or security verification."
+}

@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { SEED_ACCOUNTS, SEED_PASSWORD } from '@helpers/database/seed.constants';
@@ -21,14 +21,25 @@ function target(value:string|undefined, surface:string){
 function baseline(u:URL){
  const tmp=mkdtempSync(path.join(os.tmpdir(),'itest-zap-'));
  try{
+  const caPath=process.env.SECURITY_HTTPS_CA_CERT;
+  if(!caPath||!existsSync(path.resolve(caPath)))throw Error('Configure SECURITY_HTTPS_CA_CERT with the local test CA');
+  const caName='security-test-ca.pem';
+  copyFileSync(path.resolve(caPath),path.join(tmp,caName));
   // Docker Desktop connects back to the approved host loopback reverse proxy.
   // Restrict the baseline to the target origin; no active scan.
   const proxy=new URL(u.href);proxy.hostname='host.docker.internal';
+  const zapCommand='keytool -importcert -noprompt -alias itest-security-test-ca -file /zap/wrk/'+caName+
+   ' -keystore /zap/wrk/zap-truststore.p12 -storetype PKCS12 -storepass changeit &&'+
+   ' export JAVA_TOOL_OPTIONS="-Djavax.net.ssl.trustStore=/zap/wrk/zap-truststore.p12 -Djavax.net.ssl.trustStorePassword=changeit" &&'+
+   ' zap-baseline.py "$@"';
   const result=spawnSync('docker',['run','--rm','--add-host=host.docker.internal:host-gateway',
-   '-v',tmp+':/zap/wrk:rw','ghcr.io/zaproxy/zaproxy:stable','zap-baseline.py',
+   '-v',tmp+':/zap/wrk:rw','--entrypoint','sh','ghcr.io/zaproxy/zaproxy:stable','-c',zapCommand,'zap-baseline.py',
    '-t',proxy.href,'-m','1','-T','5','-I','-J','baseline.json'],
    {encoding:'utf8',timeout:360000,windowsHide:true,maxBuffer:2*1024*1024});
-  if(result.error||![0,1,2].includes(result.status??-1))throw Error('ZAP baseline unavailable or incomplete; check Docker and HTTPS proxy reachability');
+  if(result.error||![0,1,2].includes(result.status??-1)){
+   const detail=result.error?.message||`Docker exited with status ${result.status}: ${String(result.stderr||'').slice(-1200)}`;
+   throw Error('ZAP baseline unavailable or incomplete: '+detail);
+  }
   const report=JSON.parse(readFileSync(path.join(tmp,'baseline.json'),'utf8'));
   const sites=Array.isArray(report.site)?report.site:[];
   const selected=sites.filter((s:any)=>{try{return new URL(s['@name']).origin===proxy.origin;}catch{return false;}});

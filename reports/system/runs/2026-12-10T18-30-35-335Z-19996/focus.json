@@ -1,0 +1,269 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "F:\\Project\\ITEST\\itest_testing\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "config/playwright/playwright.config.ts",
+      "--workers=1",
+      "--reporter=list,json",
+      "--output",
+      "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T18-30-35-335Z-19996\\focus-artifacts",
+      "--headed",
+      "--grep",
+      "ST-MON001-02c|ST-MON003-01a"
+    ],
+    "configFile": "F:\\Project\\ITEST\\itest_testing\\config\\playwright\\playwright.config.ts",
+    "rootDir": "F:/Project/ITEST/itest_testing/tests/system",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "F:/Project/ITEST/itest_testing/reports/system/runs/2026-12-10T18-30-35-335Z-19996/focus-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "F:/Project/ITEST/itest_testing/tests/system",
+        "testIgnore": [
+          "**/*.jest.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T18-30-35-335Z-19996\\focus-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "F:\\Project\\ITEST\\itest_testing\\tests\\system",
+        "snapshotDir": "F:\\Project\\ITEST\\itest_testing\\tests\\system",
+        "testIgnore": "**/*.jest.spec.ts",
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3001",
+          "timezoneId": "Asia/Ho_Chi_Minh",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "headless": false
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "mon\\mon001.spec.ts",
+      "file": "mon/mon001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-MON001-02c - WINDOW_BLUR cập nhật giám sát và nhật ký không reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 33577,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[focus] Activating other window for WINDOW_BLUR. If OS activation is blocked, switch manually now.\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Rời cửa sổ ba giây, phát sinh đúng một WINDOW_BLUR",
+                      "duration": 4086
+                    },
+                    {
+                      "title": "Mở nhật ký, kiểm tra vi phạm mới và không tải lại",
+                      "duration": 1206
+                    }
+                  ],
+                  "startTime": "2026-12-10T18:42:23.903Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fcd62249f28b8cdfa1c9-d7cc150a695c23d5af53",
+          "file": "mon/mon001.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "mon\\mon003.spec.ts",
+      "file": "mon/mon003.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-MON003-01a - Chuyển tab, cảnh báo sinh viên và ghi nhận TAB_SWITCHING",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2652,
+                  "error": {
+                    "message": "Error: Fixture cleanup failed:\nDiscover Redis keys: PrismaClientInitializationError: \nInvalid `this.db.examAttempt.findMany()` invocation in\nF:\\Project\\ITEST\\itest_testing\\tests\\integration\\att\\att.helper.ts:248:54\n\n  245 }\n  246 // API join can create attempts outside the explicit fixture methods.\n  247 await run('Discover Redis keys', async () => {\n→ 248   const attempts = await this.db.examAttempt.findMany(\nCan't reach database server at `localhost:5433`\n\nPlease make sure your database server is running at `localhost:5433`.",
+                    "stack": "Error: Fixture cleanup failed:\nDiscover Redis keys: PrismaClientInitializationError: \nInvalid `this.db.examAttempt.findMany()` invocation in\nF:\\Project\\ITEST\\itest_testing\\tests\\integration\\att\\att.helper.ts:248:54\n\n  245 }\n  246 // API join can create attempts outside the explicit fixture methods.\n  247 await run('Discover Redis keys', async () => {\n→ 248   const attempts = await this.db.examAttempt.findMany(\nCan't reach database server at `localhost:5433`\n\nPlease make sure your database server is running at `localhost:5433`.\n    at F:\\Project\\ITEST\\itest_testing\\tests\\integration\\att\\att.helper.ts:248:54\n    at AttFixture.cleanup (F:\\Project\\ITEST\\itest_testing\\tests\\integration\\att\\att.helper.ts:291:32)\n    at useSystemFixture (F:\\Project\\ITEST\\itest_testing\\playwright\\fixtures\\base-system.fixture.ts:21:15)\n    at Object.att (F:\\Project\\ITEST\\itest_testing\\playwright\\fixtures\\att.fixture.ts:12:7)",
+                    "location": {
+                      "file": "F:\\Project\\ITEST\\itest_testing\\tests\\integration\\att\\att.helper.ts",
+                      "column": 54,
+                      "line": 248
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m..\\integration\\att\\att.helper.ts:248\n\n \u001b[90m 246 |\u001b[39m         \u001b[90m// API join can create attempts outside the explicit fixture methods.\u001b[39m\n \u001b[90m 247 |\u001b[39m         \u001b[36mawait\u001b[39m run(\u001b[32m'Discover Redis keys'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 248 |\u001b[39m           \u001b[36mconst\u001b[39m attempts \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mdb\u001b[33m.\u001b[39mexamAttempt\u001b[33m.\u001b[39mfindMany({\n \u001b[90m     |\u001b[39m                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 249 |\u001b[39m             where\u001b[33m:\u001b[39m { examSession\u001b[33m:\u001b[39m { examSessionCode\u001b[33m:\u001b[39m { startsWith\u001b[33m:\u001b[39m \u001b[36mthis\u001b[39m\u001b[33m.\u001b[39mprefix \u001b[33m+\u001b[39m \u001b[32m'-'\u001b[39m } } }\u001b[33m,\u001b[39m\n \u001b[90m 250 |\u001b[39m             select\u001b[33m:\u001b[39m { examAttemptId\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m examSessionId\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m\u001b[33m,\u001b[39m studentId\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }\u001b[33m,\u001b[39m\n \u001b[90m 251 |\u001b[39m           })\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "F:\\Project\\ITEST\\itest_testing\\tests\\integration\\att\\att.helper.ts",
+                        "column": 54,
+                        "line": 248
+                      },
+                      "message": "Error: Fixture cleanup failed:\nDiscover Redis keys: PrismaClientInitializationError: \nInvalid `this.db.examAttempt.findMany()` invocation in\nF:\\Project\\ITEST\\itest_testing\\tests\\integration\\att\\att.helper.ts:248:54\n\n  245 }\n  246 // API join can create attempts outside the explicit fixture methods.\n  247 await run('Discover Redis keys', async () => {\n→ 248   const attempts = await this.db.examAttempt.findMany(\nCan't reach database server at `localhost:5433`\n\nPlease make sure your database server is running at `localhost:5433`.\n\n   at ..\\integration\\att\\att.helper.ts:248\n\n  246 |         // API join can create attempts outside the explicit fixture methods.\n  247 |         await run('Discover Redis keys', async () => {\n> 248 |           const attempts = await this.db.examAttempt.findMany({\n      |                                                      ^\n  249 |             where: { examSession: { examSessionCode: { startsWith: this.prefix + '-' } } },\n  250 |             select: { examAttemptId: true, examSessionId: true, studentId: true },\n  251 |           });\n    at F:\\Project\\ITEST\\itest_testing\\tests\\integration\\att\\att.helper.ts:248:54\n    at AttFixture.cleanup (F:\\Project\\ITEST\\itest_testing\\tests\\integration\\att\\att.helper.ts:291:32)\n    at useSystemFixture (F:\\Project\\ITEST\\itest_testing\\playwright\\fixtures\\base-system.fixture.ts:21:15)\n    at Object.att (F:\\Project\\ITEST\\itest_testing\\playwright\\fixtures\\att.fixture.ts:12:7)"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T18:43:04.452Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T18-30-35-335Z-19996\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\video.webm"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T18-30-35-335Z-19996\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T18-30-35-335Z-19996\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\system\\runs\\2026-12-10T18-30-35-335Z-19996\\focus-artifacts\\mon-mon003-ST-MON003-01a---f3271-n-và-ghi-nhận-TAB-SWITCHING-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "F:\\Project\\ITEST\\itest_testing\\tests\\integration\\att\\att.helper.ts",
+                    "column": 54,
+                    "line": 248
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2398d16620a81815c9bc-43d9d3b1921ca8b67d63",
+          "file": "mon/mon003.spec.ts",
+          "line": 14,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-10T18:42:21.890Z",
+    "duration": 47113.931,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

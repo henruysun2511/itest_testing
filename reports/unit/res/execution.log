@@ -1,0 +1,12 @@
+PASS unit tests/unit/res/res001.spec.ts (21.981 s)
+PASS unit tests/unit/res/res002.spec.ts (6.149 s)
+PASS unit tests/unit/res/res005.spec.ts
+PASS unit tests/unit/res/res003.spec.ts
+PASS unit tests/unit/res/res004.spec.ts
+
+Test Suites: 5 passed, 5 total
+Tests:       32 passed, 32 total
+Snapshots:   0 total
+Time:        39.139 s
+Ran all test suites matching /tests\\unit\\res\\/i.
+Test results written to: reports\unit\res\jest-results.json

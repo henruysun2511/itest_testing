@@ -1,0 +1,208 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "F:\\Project\\ITEST\\itest_testing\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "config/playwright/integration.config.ts",
+      "--grep",
+      "IT-MON001-04",
+      "--project",
+      "chromium",
+      "--reporter",
+      "json"
+    ],
+    "configFile": "F:\\Project\\ITEST\\itest_testing\\config\\playwright\\integration.config.ts",
+    "rootDir": "F:/Project/ITEST/itest_testing/tests/integration-browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "F:/Project/ITEST/itest_testing/reports/integration/browser-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "F:/Project/ITEST/itest_testing/tests/integration-browser",
+        "testIgnore": [
+          "**/*.jest.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "F:\\Project\\ITEST\\itest_testing\\reports\\integration\\browser-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "F:\\Project\\ITEST\\itest_testing\\tests\\integration-browser",
+        "snapshotDir": "F:\\Project\\ITEST\\itest_testing\\tests\\integration-browser",
+        "testIgnore": "**/*.jest.spec.ts",
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3001",
+          "timezoneId": "Asia/Ho_Chi_Minh",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "mon-recovery.spec.ts",
+      "file": "mon-recovery.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "IT-MON001-04: reconnect SSE and reload actual API state after 30 seconds offline",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 71029,
+                  "error": {
+                    "message": "TimeoutError: page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"",
+                    "stack": "TimeoutError: page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"\n    at F:\\Project\\ITEST\\itest_testing\\tests\\integration-browser\\mon-recovery.spec.ts:51:21",
+                    "location": {
+                      "file": "F:\\Project\\ITEST\\itest_testing\\tests\\integration-browser\\mon-recovery.spec.ts",
+                      "column": 21,
+                      "line": 51
+                    },
+                    "snippet": " \u001b[90m 49 |\u001b[39m     \u001b[36mawait\u001b[39m \u001b[36mnew\u001b[39m \u001b[33mPromise\u001b[39m(r\u001b[33m=>\u001b[39msetTimeout(r\u001b[33m,\u001b[39m\u001b[33mMath\u001b[39m\u001b[33m.\u001b[39mmax(\u001b[35m0\u001b[39m\u001b[33m,\u001b[39m\u001b[35m30000\u001b[39m\u001b[33m-\u001b[39m(\u001b[33mDate\u001b[39m\u001b[33m.\u001b[39mnow()\u001b[33m-\u001b[39mstart))))\u001b[33m;\u001b[39m\n \u001b[90m 50 |\u001b[39m   }\u001b[36mcatch\u001b[39m(error){\u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\u001b[36mthrow\u001b[39m error\u001b[33m;\u001b[39m}\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 51 |\u001b[39m   \u001b[36mconst\u001b[39m opened\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForResponse(r\u001b[33m=>\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(r\u001b[33m.\u001b[39murl())\u001b[33m.\u001b[39mpathname\u001b[33m.\u001b[39mendsWith(endpoint(x\u001b[33m.\u001b[39mid))\u001b[33m&&\u001b[39mr\u001b[33m.\u001b[39mok()\u001b[33m&&\u001b[39m(r\u001b[33m.\u001b[39mheaders()[\u001b[32m'content-type'\u001b[39m]\u001b[33m||\u001b[39m\u001b[32m''\u001b[39m)\u001b[33m.\u001b[39mincludes(\u001b[32m'text/event-stream'\u001b[39m)\u001b[33m,\u001b[39m{timeout\u001b[33m:\u001b[39m\u001b[35m30000\u001b[39m})\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 52 |\u001b[39m   \u001b[36mconst\u001b[39m list\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForResponse(r\u001b[33m=>\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(r\u001b[33m.\u001b[39murl())\u001b[33m.\u001b[39mpathname\u001b[33m.\u001b[39mendsWith(listEndpoint(x\u001b[33m.\u001b[39mid))\u001b[33m&&\u001b[39mr\u001b[33m.\u001b[39mok()\u001b[33m,\u001b[39m{timeout\u001b[33m:\u001b[39m\u001b[35m30000\u001b[39m})\u001b[33m;\u001b[39m\n \u001b[90m 53 |\u001b[39m   \u001b[36mconst\u001b[39m fraud\u001b[33m=\u001b[39mpage\u001b[33m.\u001b[39mwaitForResponse(r\u001b[33m=>\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(r\u001b[33m.\u001b[39murl())\u001b[33m.\u001b[39mpathname\u001b[33m.\u001b[39mendsWith(\u001b[32m'/fraud-details'\u001b[39m)\u001b[33m&&\u001b[39m\u001b[36mnew\u001b[39m \u001b[33mURL\u001b[39m(r\u001b[33m.\u001b[39murl())\u001b[33m.\u001b[39msearchParams\u001b[33m.\u001b[39mget(\u001b[32m'examSessionId'\u001b[39m)\u001b[33m===\u001b[39mx\u001b[33m.\u001b[39mid\u001b[33m&&\u001b[39mr\u001b[33m.\u001b[39mok()\u001b[33m,\u001b[39m{timeout\u001b[33m:\u001b[39m\u001b[35m30000\u001b[39m})\u001b[33m;\u001b[39m\n \u001b[90m 54 |\u001b[39m   \u001b[36mawait\u001b[39m context\u001b[33m.\u001b[39msetOffline(\u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "F:\\Project\\ITEST\\itest_testing\\tests\\integration-browser\\mon-recovery.spec.ts",
+                        "column": 21,
+                        "line": 51
+                      },
+                      "message": "TimeoutError: page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\"\n\n  49 |     await new Promise(r=>setTimeout(r,Math.max(0,30000-(Date.now()-start))));\n  50 |   }catch(error){await context.setOffline(false);throw error;}\n> 51 |   const opened=page.waitForResponse(r=>new URL(r.url()).pathname.endsWith(endpoint(x.id))&&r.ok()&&(r.headers()['content-type']||'').includes('text/event-stream'),{timeout:30000});\n     |                     ^\n  52 |   const list=page.waitForResponse(r=>new URL(r.url()).pathname.endsWith(listEndpoint(x.id))&&r.ok(),{timeout:30000});\n  53 |   const fraud=page.waitForResponse(r=>new URL(r.url()).pathname.endsWith('/fraud-details')&&new URL(r.url()).searchParams.get('examSessionId')===x.id&&r.ok(),{timeout:30000});\n  54 |   await context.setOffline(false);\n    at F:\\Project\\ITEST\\itest_testing\\tests\\integration-browser\\mon-recovery.spec.ts:51:21"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-10T10:57:57.811Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\integration\\browser-results\\mon-recovery-IT-MON001-04--a7041-te-after-30-seconds-offline-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\integration\\browser-results\\mon-recovery-IT-MON001-04--a7041-te-after-30-seconds-offline-chromium\\video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\integration\\browser-results\\mon-recovery-IT-MON001-04--a7041-te-after-30-seconds-offline-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "F:\\Project\\ITEST\\itest_testing\\reports\\integration\\browser-results\\mon-recovery-IT-MON001-04--a7041-te-after-30-seconds-offline-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "F:\\Project\\ITEST\\itest_testing\\tests\\integration-browser\\mon-recovery.spec.ts",
+                    "column": 21,
+                    "line": 51
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "550fd7450e8512dc60ac-c0e03ae7b49fd4fe07eb",
+          "file": "mon-recovery.spec.ts",
+          "line": 34,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-10T10:57:56.631Z",
+    "duration": 74786.878,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

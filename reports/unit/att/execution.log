@@ -1,0 +1,14 @@
+PASS unit tests/unit/att/att005.spec.ts (13.371 s)
+PASS unit tests/unit/att/att003.spec.ts (5.56 s)
+PASS unit tests/unit/att/att006.spec.ts
+PASS unit tests/unit/att/att004.spec.ts
+PASS unit tests/unit/att/att001.spec.ts
+PASS unit tests/unit/att/att007.spec.ts
+PASS unit tests/unit/att/att002.spec.ts
+
+Test Suites: 7 passed, 7 total
+Tests:       65 passed, 65 total
+Snapshots:   0 total
+Time:        32.672 s
+Ran all test suites matching /tests\\unit\\att\\/i.
+Test results written to: reports\unit\att\jest-results.json

@@ -1,0 +1,24 @@
+{
+  "caseId": "SEC-SEC003-06",
+  "startedAt": "2026-12-10T13:43:41.334Z",
+  "endedAt": "2026-12-10T13:43:41.406Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "ADMIN",
+      "method": "GET",
+      "route": "/profiles",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "ADMIN",
+      "method": "POST",
+      "route": "/auth/refresh-token",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    }
+  ]
+}

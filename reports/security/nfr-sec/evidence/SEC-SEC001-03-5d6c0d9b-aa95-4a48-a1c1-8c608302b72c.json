@@ -1,0 +1,24 @@
+{
+  "caseId": "SEC-SEC001-03",
+  "startedAt": "2026-12-10T07:19:23.178Z",
+  "endedAt": "2026-12-10T07:19:23.195Z",
+  "note": "HTTP/DB observations only; final verdict is in Jest output. Not an OWASP ZAP scan.",
+  "checks": [
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/accounts",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    },
+    {
+      "role": "STUDENT",
+      "method": "GET",
+      "route": "/accounts",
+      "status": 401,
+      "success": false,
+      "hasData": false
+    }
+  ]
+}

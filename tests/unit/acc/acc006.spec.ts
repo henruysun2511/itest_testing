@@ -5,7 +5,7 @@ jest.mock('shared/utils', () => ({
   comparePassword: jest.fn(),
 }));
 
-import { BadRequestException, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 import { AccountService } from 'modules/account/services/account.service';
@@ -164,7 +164,7 @@ describe('ACC / 006 — Kiểm thử đơn vị đổi mật khẩu & đặt m�
     ).rejects.toThrow(new BadRequestException('Mật khẩu không khớp'));
 
     examSessionTeacherService.validateNotFinishedInvigilatorAssignment.mockRejectedValueOnce(
-      new BadRequestException('Giám thị không thuộc ca thi này')
+      new ForbiddenException('Giám thị không thuộc ca thi này')
     );
     await expect(
       service.updatePasswrodInExamSession('acc-gv01', 'es-01', 'acc-sv01', {
@@ -236,13 +236,13 @@ describe('ACC / 006 — Kiểm thử đơn vị đổi mật khẩu & đặt m�
     repo.findExamSessionStatusById.mockResolvedValueOnce({ status: 'IN_PROGRESS' });
     teacherService.findTeacherIdByAccountId.mockResolvedValueOnce(null);
     await expect(svc.validateNotFinishedInvigilatorAssignment('es-01', 'acc-x')).rejects.toThrow(
-      new BadRequestException('Người dùng không phải giám thị')
+      new ForbiddenException('Người dùng không phải giám thị')
     );
 
     repo.findExamSessionStatusById.mockResolvedValueOnce({ status: 'IN_PROGRESS' });
     teacherService.findTeacherIdByAccountId.mockResolvedValueOnce('tea-1');
     await expect(svc.validateNotFinishedInvigilatorAssignment('es-01', 'acc-x')).rejects.toThrow(
-      new BadRequestException('Giám thị không thuộc ca thi này')
+      new ForbiddenException('Giám thị không thuộc ca thi này')
     );
   });
 });

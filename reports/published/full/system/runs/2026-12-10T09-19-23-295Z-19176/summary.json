@@ -1,0 +1,38 @@
+{
+  "mode": "all",
+  "status": "FAILED",
+  "results": [
+    {
+      "name": "browser-default",
+      "status": "FAILED",
+      "passed": 35,
+      "failed": 1,
+      "skipped": 5,
+      "report": "reports\\system\\runs\\2026-12-10T09-19-23-295Z-19176\\browser-default.json",
+      "exitCode": 1
+    },
+    {
+      "name": "api-default",
+      "status": "FAILED",
+      "passed": 0,
+      "failed": 2,
+      "skipped": 1,
+      "report": "reports\\system\\runs\\2026-12-10T09-19-23-295Z-19176\\api-default.json",
+      "exitCode": 1
+    },
+    {
+      "name": "focus",
+      "status": "FAILED",
+      "passed": 0,
+      "failed": 2,
+      "skipped": 0,
+      "report": "reports\\system\\runs\\2026-12-10T09-19-23-295Z-19176\\focus.json",
+      "exitCode": 1
+    },
+    {
+      "name": "external",
+      "status": "BLOCKED",
+      "reason": "Set SYSTEM_ALLOW_EXTERNAL=yes only for isolated test cloud resources"
+    }
+  ]
+}

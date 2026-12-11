@@ -1,0 +1,40 @@
+{
+  "caseId": "SEC-SEC003-03",
+  "startedAt": "2026-12-10T13:10:28.844Z",
+  "observations": [
+    {
+      "surface": "FE",
+      "status": 200,
+      "headers": {
+        "strict-transport-security": true,
+        "content-security-policy": true,
+        "x-content-type-options": true,
+        "x-frame-options": true,
+        "referrer-policy": true,
+        "x-powered-by": false
+      },
+      "alerts": [
+        "10055",
+        "10096",
+        "10027",
+        "10109",
+        "10015"
+      ]
+    },
+    {
+      "surface": "API",
+      "status": 401,
+      "headers": {
+        "strict-transport-security": true,
+        "content-security-policy": true,
+        "x-content-type-options": true,
+        "x-frame-options": true,
+        "referrer-policy": true,
+        "x-powered-by": false
+      },
+      "alerts": [
+        "10015"
+      ]
+    }
+  ]
+}

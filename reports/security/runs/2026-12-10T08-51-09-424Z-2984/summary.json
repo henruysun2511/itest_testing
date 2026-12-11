@@ -1,0 +1,397 @@
+{
+  "status": "BLOCKED",
+  "profile": "local",
+  "plannedAutomatic": 51,
+  "selectedAutomatic": 47,
+  "deferredCases": {
+    "SEC-QST004-01": "Cloudinary: dedicated approved namespace, credentials and QST_CLOUDINARY_SECURITY=yes; run separately",
+    "SEC-SEC002-05": "Rate limiting: isolated login counters; always run separately",
+    "SEC-SEC003-03": "HTTPS/ZAP: dedicated HTTPS proxies, trusted CA and Docker; run separately",
+    "SEC-SEC004-07": "HTTPS/ZAP: dedicated HTTPS proxies, trusted CA and Docker; run separately"
+  },
+  "deferredSupplemental": [
+    "SEC-QST004-02",
+    "SEC-QST004-03",
+    "SEC-QST004-04",
+    "SEC-QST003-02a"
+  ],
+  "counts": {
+    "PASSED": 47,
+    "FAILED": 0,
+    "BLOCKED": 4
+  },
+  "cases": [
+    {
+      "id": "SEC-ACC002-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-ACC003-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-ACC004-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-ACC005-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-ACC008-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-QST001-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-QST002-02",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-QST004-01",
+      "status": "BLOCKED",
+      "observations": [],
+      "reason": "Cloudinary: dedicated approved namespace, credentials and QST_CLOUDINARY_SECURITY=yes; run separately",
+      "deferred": true
+    },
+    {
+      "id": "SEC-EXM001-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SES001-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SES002-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SES003-02",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SES004-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-REG001-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-REG002-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-REG003-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-REG004-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-ROM001-02",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-ROM002-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-ROM003-02",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-ATT002-03",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-ATT004-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-ATT005-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-ATT007-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-MON001-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-MON002-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-MON003-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-MON004-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC001-03",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC001-05",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC002-05",
+      "status": "BLOCKED",
+      "observations": [],
+      "reason": "Rate limiting: isolated login counters; always run separately",
+      "deferred": true
+    },
+    {
+      "id": "SEC-SEC003-03",
+      "status": "BLOCKED",
+      "observations": [],
+      "reason": "HTTPS/ZAP: dedicated HTTPS proxies, trusted CA and Docker; run separately",
+      "deferred": true
+    },
+    {
+      "id": "SEC-SEC003-06",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC004-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC004-04",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC004-05",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC004-07",
+      "status": "BLOCKED",
+      "observations": [],
+      "reason": "HTTPS/ZAP: dedicated HTTPS proxies, trusted CA and Docker; run separately",
+      "deferred": true
+    },
+    {
+      "id": "SEC-SEC005-03",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC005-04",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC005-06",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC006-02",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC006-05",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC007-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC007-05",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC008-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC008-03",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC008-06",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC009-02",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-SEC009-04",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-RES002-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    },
+    {
+      "id": "SEC-RES004-01",
+      "status": "PASSED",
+      "observations": [
+        "passed"
+      ]
+    }
+  ],
+  "jestExitCode": 0,
+  "browserExitCode": 0,
+  "readiness": {
+    "ports": {
+      "3000": true,
+      "3001": true,
+      "5433": true,
+      "6380": true
+    },
+    "chromium": true,
+    "backendReady": true,
+    "browserReady": true
+  },
+  "blockedReasons": [],
+  "note": "Auto workbook IDs only; additional manual support tests are reported separately in raw runner results. No manual or ZAP coverage is inferred."
+}
