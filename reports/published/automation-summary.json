@@ -1,0 +1,1127 @@
+{
+  "generatedAt": "2026-12-11T08:48:47.640Z",
+  "sourceGeneratedAt": "2026-12-11T08:41:57.927Z",
+  "scope": "Latest result per ID from selected local runs; not one execution",
+  "counts": {
+    "PASSED": 117,
+    "FAILED": 2,
+    "BLOCKED": 20,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "cases": [
+    {
+      "id": "AT-ACC001-01",
+      "sourceCaseId": "UT-ACC001-07",
+      "module": "acc",
+      "level": "unit",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ACC001-02",
+      "sourceCaseId": "UT-ACC001-04",
+      "module": "acc",
+      "level": "unit",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ACC001-03",
+      "sourceCaseId": "IT-ACC001-01",
+      "module": "acc",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ACC002-03",
+      "sourceCaseId": "IT-ACC002-01",
+      "module": "acc",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ACC002-04",
+      "sourceCaseId": "SEC-ACC002-01",
+      "module": "acc",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-ACC003-03",
+      "sourceCaseId": "IT-ACC003-03",
+      "module": "acc",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ACC003-04",
+      "sourceCaseId": "ST-ACC003-01a",
+      "module": "acc",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ACC003-05",
+      "sourceCaseId": "SEC-ACC003-01",
+      "module": "acc",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-ACC004-03",
+      "sourceCaseId": "IT-ACC004-01",
+      "module": "acc",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-41-33-132Z-27240"
+    },
+    {
+      "id": "AT-ACC005-02",
+      "sourceCaseId": "IT-ACC005-03",
+      "module": "acc",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ACC006-03",
+      "sourceCaseId": "IT-ACC006-03",
+      "module": "acc",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ACC006-04",
+      "sourceCaseId": "ST-ACC006-01",
+      "module": "acc",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ACC007-03",
+      "sourceCaseId": "IT-ACC007-02",
+      "module": "acc",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ACC007-04",
+      "sourceCaseId": "ST-ACC007-01a",
+      "module": "acc",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ACC008-03",
+      "sourceCaseId": "ST-ACC008-08d",
+      "module": "acc",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ACC008-04",
+      "sourceCaseId": "ST-ACC008-08a",
+      "module": "acc",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ATT001-03",
+      "sourceCaseId": "IT-ATT001-04",
+      "module": "att",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ATT001-04",
+      "sourceCaseId": "IT-ATT001-03",
+      "module": "att",
+      "level": "integration",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-ATT001-05",
+      "sourceCaseId": "ST-ATT001-01",
+      "module": "att",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ATT002-03",
+      "sourceCaseId": "IT-ATT002-02",
+      "module": "att",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ATT002-05",
+      "sourceCaseId": "SEC-ATT002-03",
+      "module": "att",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-ATT003-01",
+      "sourceCaseId": "ST-ATT003-01",
+      "module": "att",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ATT003-02",
+      "sourceCaseId": "ST-ATT003-02",
+      "module": "att",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ATT004-01",
+      "sourceCaseId": "ST-ATT004-01",
+      "module": "att",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ATT004-02",
+      "sourceCaseId": "ST-ATT004-03",
+      "module": "att",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ATT005-01",
+      "sourceCaseId": "ST-ATT005-01",
+      "module": "att",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ATT005-02",
+      "sourceCaseId": "UT-ATT005-04",
+      "module": "att",
+      "level": "unit",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ATT005-03",
+      "sourceCaseId": "IT-ATT005-02",
+      "module": "att",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ATT005-04",
+      "sourceCaseId": "ST-ATT005-09",
+      "module": "att",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ATT005-05",
+      "sourceCaseId": "SEC-ATT005-01",
+      "module": "att",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-ATT006-01",
+      "sourceCaseId": "ST-ATT006-02a",
+      "module": "att",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ATT007-02",
+      "sourceCaseId": "IT-ATT007-02",
+      "module": "att",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ATT007-03",
+      "sourceCaseId": "ST-ATT007-02",
+      "module": "att",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ATT007-04",
+      "sourceCaseId": "SEC-ATT007-01",
+      "module": "att",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-EXM001-01",
+      "sourceCaseId": "UT-EXM001-01",
+      "module": "exm",
+      "level": "unit",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-EXM001-04",
+      "sourceCaseId": "SEC-EXM001-01",
+      "module": "exm",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-EXM001-05",
+      "sourceCaseId": "ST-EXM001-07",
+      "module": "exm",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-EXM002-03",
+      "sourceCaseId": "IT-EXM002-03",
+      "module": "exm",
+      "level": "integration",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-EXM002-04",
+      "sourceCaseId": "ST-EXM002-07b",
+      "module": "exm",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-39-45-684Z-29676"
+    },
+    {
+      "id": "AT-EXM003-03",
+      "sourceCaseId": "IT-EXM003-01",
+      "module": "exm",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-EXM003-04",
+      "sourceCaseId": "UT-EXM003-06",
+      "module": "exm",
+      "level": "unit",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-EXM003-05",
+      "sourceCaseId": "ST-EXM003-02a",
+      "module": "exm",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-EXM004-04",
+      "sourceCaseId": "IT-EXM004-04",
+      "module": "exm",
+      "level": "integration",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-EXM004-05",
+      "sourceCaseId": "ST-EXM004-07a",
+      "module": "exm",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-MON001-02",
+      "sourceCaseId": "IT-MON001-01",
+      "module": "mon",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-MON001-04",
+      "sourceCaseId": "SEC-MON001-01",
+      "module": "mon",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-MON002-02",
+      "sourceCaseId": "UT-MON002-06",
+      "module": "mon",
+      "level": "unit",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-MON002-03",
+      "sourceCaseId": "IT-MON002-01",
+      "module": "mon",
+      "level": "integration",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-MON002-04",
+      "sourceCaseId": "SEC-MON002-01",
+      "module": "mon",
+      "level": "security",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-MON003-03",
+      "sourceCaseId": "IT-MON003-05",
+      "module": "mon",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-MON003-04",
+      "sourceCaseId": "SEC-MON003-01",
+      "module": "mon",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-MON003-05",
+      "sourceCaseId": "ST-MON003-01a",
+      "module": "mon",
+      "level": "system",
+      "status": "FAILED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-MON004-03",
+      "sourceCaseId": "IT-MON004-03",
+      "module": "mon",
+      "level": "integration",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-MON004-04",
+      "sourceCaseId": "SEC-MON004-01",
+      "module": "mon",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-MON004-05",
+      "sourceCaseId": "ST-MON004-03",
+      "module": "mon",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-PERF001-01",
+      "sourceCaseId": "PT-PERF001-02",
+      "module": "nfr-perf",
+      "level": "performance",
+      "status": "FAILED",
+      "sourceRun": "2026-12-11T08-11-47-976Z-9564"
+    },
+    {
+      "id": "AT-PERF002-01",
+      "sourceCaseId": "PT-PERF002-01",
+      "module": "nfr-perf",
+      "level": "performance",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-PERF002-02",
+      "sourceCaseId": "PT-PERF002-02",
+      "module": "nfr-perf",
+      "level": "performance",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-PERF002-03",
+      "sourceCaseId": "PT-PERF002-03",
+      "module": "nfr-perf",
+      "level": "performance",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-PERF002-04",
+      "sourceCaseId": "PT-PERF002-05",
+      "module": "nfr-perf",
+      "level": "performance",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-PERF003-01",
+      "sourceCaseId": "PT-PERF003-01",
+      "module": "nfr-perf",
+      "level": "performance",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-PERF003-02",
+      "sourceCaseId": "PT-PERF003-02",
+      "module": "nfr-perf",
+      "level": "performance",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-PERF003-04",
+      "sourceCaseId": "PT-PERF003-04",
+      "module": "nfr-perf",
+      "level": "performance",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-PERF004-01",
+      "sourceCaseId": "PT-PERF004-01",
+      "module": "nfr-perf",
+      "level": "performance",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-PERF004-02",
+      "sourceCaseId": "PT-PERF004-03",
+      "module": "nfr-perf",
+      "level": "performance",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-PERF005-01",
+      "sourceCaseId": "PT-PERF005-01",
+      "module": "nfr-perf",
+      "level": "performance",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-PERF005-02",
+      "sourceCaseId": "PT-PERF005-02",
+      "module": "nfr-perf",
+      "level": "performance",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-QST001-03",
+      "sourceCaseId": "IT-QST001-01",
+      "module": "qst",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-QST001-04",
+      "sourceCaseId": "SEC-QST001-01",
+      "module": "qst",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-QST002-03",
+      "sourceCaseId": "IT-QST002-02",
+      "module": "qst",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-QST002-04",
+      "sourceCaseId": "SEC-QST002-02",
+      "module": "qst",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-QST002-05",
+      "sourceCaseId": "ST-QST002-01a",
+      "module": "qst",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-40-44-318Z-4172"
+    },
+    {
+      "id": "AT-QST003-03",
+      "sourceCaseId": "IT-QST003-01",
+      "module": "qst",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-QST003-05",
+      "sourceCaseId": "ST-QST003-05a",
+      "module": "qst",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-39-45-684Z-29676"
+    },
+    {
+      "id": "AT-QST004-03",
+      "sourceCaseId": "IT-QST004-02",
+      "module": "qst",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-QST004-04",
+      "sourceCaseId": "SEC-QST004-01",
+      "module": "qst",
+      "level": "security",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-REG001-03",
+      "sourceCaseId": "IT-REG001-01",
+      "module": "reg",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-REG001-04",
+      "sourceCaseId": "SEC-REG001-01",
+      "module": "reg",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-REG001-05",
+      "sourceCaseId": "ST-REG001-02a",
+      "module": "reg",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-REG002-02",
+      "sourceCaseId": "IT-REG002-01",
+      "module": "reg",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-REG002-03",
+      "sourceCaseId": "SEC-REG002-01",
+      "module": "reg",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-REG003-01",
+      "sourceCaseId": "UT-REG003-03",
+      "module": "reg",
+      "level": "unit",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-REG003-04",
+      "sourceCaseId": "SEC-REG003-01",
+      "module": "reg",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-REG004-03",
+      "sourceCaseId": "IT-REG004-01",
+      "module": "reg",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-REG004-04",
+      "sourceCaseId": "SEC-REG004-01",
+      "module": "reg",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-REG004-05",
+      "sourceCaseId": "ST-REG004-03a",
+      "module": "reg",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-RES001-01",
+      "sourceCaseId": "UT-RES001-11",
+      "module": "res",
+      "level": "unit",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-RES001-02",
+      "sourceCaseId": "UT-RES001-13",
+      "module": "res",
+      "level": "unit",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-RES001-05",
+      "sourceCaseId": "IT-RES001-03",
+      "module": "res",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-RES002-01",
+      "sourceCaseId": "UT-RES002-02",
+      "module": "res",
+      "level": "unit",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-RES002-03",
+      "sourceCaseId": "SEC-RES002-01",
+      "module": "res",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-RES002-04",
+      "sourceCaseId": "ST-RES002-01",
+      "module": "res",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-RES003-02",
+      "sourceCaseId": "UT-RES003-01",
+      "module": "res",
+      "level": "unit",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-RES003-03",
+      "sourceCaseId": "IT-RES003-02",
+      "module": "res",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-RES003-04",
+      "sourceCaseId": "ST-RES003-08a",
+      "module": "res",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-RES004-03",
+      "sourceCaseId": "SEC-RES004-01",
+      "module": "res",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-RES004-04",
+      "sourceCaseId": "ST-RES004-02d",
+      "module": "res",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-RES005-03",
+      "sourceCaseId": "ST-RES005-01",
+      "module": "res",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-ROM001-02",
+      "sourceCaseId": "UT-ROM001-05",
+      "module": "rom",
+      "level": "unit",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ROM001-04",
+      "sourceCaseId": "ST-ROM001-01",
+      "module": "rom",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ROM001-05",
+      "sourceCaseId": "SEC-ROM001-02",
+      "module": "rom",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-ROM002-03",
+      "sourceCaseId": "IT-ROM002-03",
+      "module": "rom",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ROM002-04",
+      "sourceCaseId": "ST-ROM002-05",
+      "module": "rom",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ROM002-05",
+      "sourceCaseId": "SEC-ROM002-01",
+      "module": "rom",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-ROM003-03",
+      "sourceCaseId": "IT-ROM003-03",
+      "module": "rom",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ROM003-04",
+      "sourceCaseId": "ST-ROM003-02a",
+      "module": "rom",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-ROM003-05",
+      "sourceCaseId": "SEC-ROM003-02",
+      "module": "rom",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-SEC001-03",
+      "sourceCaseId": "SEC-SEC001-03",
+      "module": "nfr-sec",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-SEC001-04",
+      "sourceCaseId": "SEC-SEC001-05",
+      "module": "nfr-sec",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-SEC002-01",
+      "sourceCaseId": "UT-SEC002-01",
+      "module": "nfr-sec",
+      "level": "unit",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-SEC002-03",
+      "sourceCaseId": "SEC-SEC002-05",
+      "module": "nfr-sec",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-35-15-598Z-14684"
+    },
+    {
+      "id": "AT-SEC002-04",
+      "sourceCaseId": "IT-SEC002-02",
+      "module": "nfr-sec",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-SEC003-01",
+      "sourceCaseId": "SEC-SEC003-03",
+      "module": "nfr-sec",
+      "level": "security",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-SEC004-01",
+      "sourceCaseId": "SEC-SEC004-07",
+      "module": "nfr-sec",
+      "level": "security",
+      "status": "BLOCKED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-SEC004-02",
+      "sourceCaseId": "SEC-SEC004-01",
+      "module": "nfr-sec",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-SEC004-04",
+      "sourceCaseId": "SEC-SEC004-04",
+      "module": "nfr-sec",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-34-24-476Z-16412"
+    },
+    {
+      "id": "AT-SEC005-01",
+      "sourceCaseId": "SEC-SEC005-03",
+      "module": "nfr-sec",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-SEC005-03",
+      "sourceCaseId": "SEC-SEC005-06",
+      "module": "nfr-sec",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-SEC006-01",
+      "sourceCaseId": "IT-SEC006-01",
+      "module": "nfr-sec",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-SEC007-02",
+      "sourceCaseId": "SEC-SEC007-05",
+      "module": "nfr-sec",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-SEC007-03",
+      "sourceCaseId": "SEC-SEC007-01",
+      "module": "nfr-sec",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-SEC008-02",
+      "sourceCaseId": "SEC-SEC008-01",
+      "module": "nfr-sec",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-SEC008-03",
+      "sourceCaseId": "SEC-SEC008-03",
+      "module": "nfr-sec",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-SEC009-04",
+      "sourceCaseId": "SEC-SEC009-04",
+      "module": "nfr-sec",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-SEC009-05",
+      "sourceCaseId": "SEC-SEC009-02",
+      "module": "nfr-sec",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-SES001-01",
+      "sourceCaseId": "UT-SES001-01",
+      "module": "ses",
+      "level": "unit",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-SES001-04",
+      "sourceCaseId": "ST-SES001-01",
+      "module": "ses",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-SES001-05",
+      "sourceCaseId": "SEC-SES001-01",
+      "module": "ses",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-SES002-03",
+      "sourceCaseId": "IT-SES002-01",
+      "module": "ses",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-SES002-04",
+      "sourceCaseId": "ST-SES002-04",
+      "module": "ses",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-SES002-05",
+      "sourceCaseId": "SEC-SES002-01",
+      "module": "ses",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-SES003-01",
+      "sourceCaseId": "UT-SES003-02",
+      "module": "ses",
+      "level": "unit",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-SES003-03",
+      "sourceCaseId": "IT-SES003-02",
+      "module": "ses",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-SES003-04",
+      "sourceCaseId": "SEC-SES003-02",
+      "module": "ses",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    },
+    {
+      "id": "AT-SES003-05",
+      "sourceCaseId": "ST-SES003-02",
+      "module": "ses",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-SES004-02",
+      "sourceCaseId": "UT-SES004-07",
+      "module": "ses",
+      "level": "unit",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-SES004-03",
+      "sourceCaseId": "IT-SES004-02",
+      "module": "ses",
+      "level": "integration",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-SES004-04",
+      "sourceCaseId": "ST-SES004-04",
+      "module": "ses",
+      "level": "system",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T07-47-14-187Z-11568"
+    },
+    {
+      "id": "AT-SES004-05",
+      "sourceCaseId": "SEC-SES004-01",
+      "module": "ses",
+      "level": "security",
+      "status": "PASSED",
+      "sourceRun": "2026-12-11T08-04-28-139Z-21484"
+    }
+  ],
+  "note": "Raw evidence, failure details, credentials and attachments remain local. Skipped or blocked are not passes."
+}

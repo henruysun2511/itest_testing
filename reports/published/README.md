@@ -4,6 +4,8 @@
 
 Snapshot bao gồm Unit, Integration, System, Security, Automation, Performance và Regression/retest. Automation lấy `reports/automation/all/latest.json`, gồm trạng thái từng ID của lượt mới nhất trong scope `all`; scope/lượt khác không tự gộp. Xem thêm `system-regression-2026-12-11.md` cho các retest focus sau lượt System tổng hợp. Snapshot không chứng minh toàn bộ ca thiết kế đã chạy.
 
+`automation-dashboard.html` và `automation-summary.json` là bản Automation tổng hợp riêng theo ID từ nhiều lượt thực thi và retest, có thể mới hơn snapshot `summary.json`. Để tái xuất, tổng hợp các lượt cục bộ bằng `scripts/automation-consolidate.cjs`, sau đó chạy `node scripts/publish-automation-dashboard.cjs`. Bản chia sẻ không chứa attachment hoặc evidence thô.
+
 Tạo lại từ repo testing sau khi chạy test:
 
 ```powershell

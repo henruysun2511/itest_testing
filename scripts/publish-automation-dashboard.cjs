@@ -1,0 +1,26 @@
+'use strict';
+// Publish only allowlisted aggregate fields; raw evidence stays local.
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const input = path.join(root, 'reports/automation/consolidated/summary.json');
+const out = path.join(root, 'reports/published');
+const source = JSON.parse(fs.readFileSync(input, 'utf8').replace(/^\uFEFF/, ''));
+const id = s => typeof s === 'string' && /^(?:AT|UT|IT|ST|SEC|PT)-[A-Z0-9-]+[a-z]?$/.test(s) ? s : null;
+const statuses = ['PASSED','FAILED','BLOCKED','SKIPPED','ERROR'];
+const safeRun = s => typeof s === 'string' && /^\d{4}-\d\d-\d\dT[\d-]+Z-\d+$/.test(s) ? s : null;
+const allowedModule = s => /^(acc|qst|exm|ses|reg|rom|att|mon|res|nfr-sec|nfr-perf)$/.test(s) ? s : 'unknown';
+const allowedLevel = s => /^(unit|integration|system|security|performance)$/.test(s) ? s : 'unknown';
+const cases = source.cases.map(c => ({id:id(c.id), sourceCaseId:id(c.sourceCaseId),module:allowedModule(c.module),level:allowedLevel(c.level),status:statuses.includes(c.status)?c.status:'ERROR',sourceRun:safeRun(c.sourceRun)}));
+if (cases.some(c => !c.id || !c.sourceCaseId || !c.sourceRun) || new Set(cases.map(c=>c.id)).size !== cases.length) throw Error('Invalid or duplicate case IDs / run IDs');
+const counts = Object.fromEntries(statuses.map(s=>[s,cases.filter(c=>c.status===s).length]));
+const summary = {generatedAt:new Date().toISOString(),sourceGeneratedAt:source.generatedAt,scope:'Latest result per ID from selected local runs; not one execution',counts,cases,note:'Raw evidence, failure details, credentials and attachments remain local. Skipped or blocked are not passes.'};
+fs.mkdirSync(out,{recursive:true});
+fs.writeFileSync(path.join(out,'automation-summary.json'),JSON.stringify(summary,null,2)+'\n');
+const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const modules = [...new Set(cases.map(c=>c.module))].sort();
+const options = xs => xs.map(x=>`<option>${esc(x)}</option>`).join('');
+const rows = cases.map(c=>`<tr data-module="${esc(c.module)}" data-status="${esc(c.status)}"><td>${esc(c.id)}</td><td>${esc(c.sourceCaseId)}</td><td>${esc(c.module)}</td><td>${esc(c.level)}</td><td>${esc(c.status)}</td><td>${esc(c.sourceRun)}</td></tr>`).join('\n');
+const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iTEST Automation</title><style>body{font:15px system-ui;color:#243449;background:#f3f6fa;margin:28px}main{max-width:1200px;margin:auto}section{background:white;padding:18px;border-radius:8px;overflow:auto}.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{background:white;padding:14px;border-radius:8px;min-width:90px}.stat strong{display:block;font-size:24px}table{width:100%;border-collapse:collapse}th,td{padding:9px;text-align:left;border-bottom:1px solid #ddd}th{background:#e8edf4}input,select{padding:7px}tr[hidden]{display:none}</style></head><body><main><h1>iTEST Automation — kết quả theo ID</h1><p>Kết quả mới nhất của từng ID từ nhiều lượt chạy; không cộng trùng retest. Blocked và skipped không phải passed.</p><div class="stats"><div class="stat">ID<strong>${cases.length}</strong></div>${statuses.map(s=>`<div class="stat">${s}<strong>${counts[s]}</strong></div>`).join('')}</div><section><p><label>Phân hệ <select id="module"><option value="">Tất cả</option>${options(modules)}</select></label> <label>Trạng thái <select id="status"><option value="">Tất cả</option>${options(statuses)}</select></label> <label>Tìm <input id="query" placeholder="AT / source ID"></label> <a href="automation-summary.json">JSON</a></p><table id="cases"><thead><tr><th>Automation ID</th><th>Source ID</th><th>Phân hệ</th><th>Loại</th><th>Kết quả</th><th>Lượt chạy</th></tr></thead><tbody>${rows}</tbody></table><p>Evidence thô và chi tiết lỗi được giữ ở môi trường chạy. Không suy diễn trạng thái các ca ngoài manifest.</p></section></main><script>const m=document.querySelector('#module'),s=document.querySelector('#status'),q=document.querySelector('#query');function filter(){for(const r of document.querySelectorAll('#cases tbody tr'))r.hidden=!!((m.value&&r.dataset.module!==m.value)||(s.value&&r.dataset.status!==s.value)||(q.value&&!r.textContent.toLowerCase().includes(q.value.toLowerCase())))}for(const e of [m,s,q])e.addEventListener('input',filter);</script></body></html>`;
+fs.writeFileSync(path.join(out,'automation-dashboard.html'),html);
+console.log(JSON.stringify({cases:cases.length,counts}));
