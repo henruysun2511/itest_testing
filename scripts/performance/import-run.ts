@@ -39,7 +39,7 @@ export async function verifyImport(f:PerformanceExamFixture,spec:any){
 }
 export async function prepareImport(page:Page,kind:Kind,data:any){
  if(kind==='accounts'){
-  await page.goto('/admin/account');await page.getByRole('button',{name:'Thêm hàng loạt từ Excel',exact:true}).click();
+  await page.goto('/admin/account');await page.getByRole('button',{name:'Thêm hàng loạt từ Excel'}).click();
   return page.getByRole('dialog',{name:/Thêm tài khoản hàng loạt/});
  }
  if(kind==='registrations'){
@@ -47,7 +47,7 @@ export async function prepareImport(page:Page,kind:Kind,data:any){
   await page.getByRole('button',{name:'Đăng ký từ Excel',exact:true}).click();
   return page.getByRole('dialog',{name:/Đăng ký thí sinh hàng loạt/});
  }
- await page.goto('/admin/examSession');await page.getByRole('button',{name:'Nhập Excel',exact:true}).click();
+ await page.goto('/admin/examSession');await page.getByRole('button',{name:'Nhập Excel'}).click();
  return page.getByRole('dialog',{name:/Nhập ca thi hàng loạt/});
 }
 export async function measureImport(page:Page,dialog:ReturnType<Page['getByRole']>,spec:any,data:any){
@@ -75,7 +75,7 @@ export async function measureImport(page:Page,dialog:ReturnType<Page['getByRole'
    await expect(rows).toHaveCount(5);
    for(let i=0;i<5;i++){
     await rows.nth(i).getByRole('combobox').click();
-    await page.getByRole('option',{name:data.examSetName,exact:true}).click();
+    await page.locator('.ant-select-dropdown:visible .ant-select-item-option',{hasText:data.examSetName}).first().click();
    }
    if(p<99)await dialog.locator('.ant-pagination-next').click();
   }

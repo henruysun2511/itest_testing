@@ -26,6 +26,7 @@ export async function launch(camera?:string){
 }
 export async function actorPage(browser:Browser,person:Person){
   const context=await browser.newContext({baseURL:frontend(),timezoneId:'Asia/Ho_Chi_Minh',permissions:person.cameraPath?['camera','microphone']:[],viewport:{width:1440,height:900}});
+  await context.addInitScript('globalThis.__name=globalThis.__name||(f=>f)'); // tsx/esbuild keepNames emits __name() inside page.evaluate callbacks
   const page=await context.newPage();page.setDefaultTimeout(30000);
   await loginInBrowser(page,person.username,person.password,person.role.toLowerCase() as 'admin'|'teacher'|'student');
   return {context,page};
