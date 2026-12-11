@@ -230,7 +230,7 @@ reports/performance/
 └── dashboard.html             # bảng tra trạng thái và evidence
 ```
 
-Các file phụ chỉ xuất khi workload tương ứng tạo được; không yêu cầu Lighthouse cho mọi ca. Dashboard đọc evidence từng run; không tự xác nhận đạt ngưỡng hoặc thay cho đối chiếu Sheet 06. Trình bày chỉ số/đơn vị, ngưỡng đã đặt, số đo, điều kiện tải, kết quả và evidence; REVIEW_REQUIRED không phải Passed. Không dùng smoke 401 thay cho tải nghiệp vụ. Chỉ chạy trên môi trường cô lập được phép, profile seed/metrics đúng ca; cleanup giữa các workload.
+Các file phụ chỉ xuất khi workload tương ứng tạo được; không yêu cầu Lighthouse cho mọi ca. Dashboard đọc evidence từng run và hiển thị biểu đồ trạng thái, p95/p99 và tỷ lệ lỗi HTTP khi có số đo; không tự xác nhận đạt ngưỡng hoặc thay cho đối chiếu Sheet 06. Các biến thể có điều kiện tải khác nhau phải được đánh giá riêng. Trình bày chỉ số/đơn vị, ngưỡng đã đặt, số đo, điều kiện tải, kết quả và evidence; REVIEW_REQUIRED không phải Passed. Không dùng smoke 401 thay cho tải nghiệp vụ. Chỉ chạy trên môi trường cô lập được phép, profile seed/metrics đúng ca; cleanup giữa các workload.
 
 ```powershell
 npm run test:performance -- --list
@@ -344,6 +344,6 @@ Không tạo mã lỗi sản phẩm khi chỉ có lỗi môi trường. Dùng d�
 
 Xem docs/TEST_FUNCTION_CATALOG.md và handbook để biết gate, fixture, lệnh retest từng ID. Các script có trong package.json tại thời điểm đối chiếu: test:unit, test:integration, test:integration:all, test:system, test:system:api, test:system:all, test:security:all, security:report, security:zap, security:dashboard, test:performance, test:automation, automation:report, test:regression, allure:generate, reports:generate.
 
-Chưa có script riêng unit:report, integration:report, system:report, performance:dashboard, reports:dashboard được xác minh trong package.json. Các file summary chuẩn bàn giao ngoài runner cần lập thêm hoặc xuất bằng CLI/PowerShell. Không đổi code runner chỉ để khớp cây thư mục tài liệu.
+Chưa có script riêng unit:report, integration:report, system:report, reports:dashboard được xác minh trong package.json. Các file summary chuẩn bàn giao ngoài runner cần lập thêm hoặc xuất bằng CLI/PowerShell. Không đổi code runner chỉ để khớp cây thư mục tài liệu.
 
 **Nguồn đối chiếu:** Mau_BaoCao_Testing.pdf, trang 2–4 (đặc biệt mục 3.1–3.4); iTEST Testing Execution Handbook, mục 1 và 4; package.json, config/jest/jest.unit.config.ts, config/playwright/playwright.config.ts, scripts/run-integration.cjs, scripts/run-system-extended.cjs, scripts/run-security.cjs, scripts/security-report.ts, scripts/performance/run.cjs, scripts/run-automation.cjs, scripts/automation-report.cjs, scripts/run-regression.ts và scripts/generate-report.ts trên main.
