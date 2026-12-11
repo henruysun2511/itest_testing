@@ -453,7 +453,7 @@
   ],
   &quot;manual&quot;: &quot;NOT_ASSESSED&quot;
 }</pre></section><section><h2>System</h2><pre>{
-  &quot;generatedAt&quot;: &quot;2026-12-10T18:49:35.949Z&quot;,
+  &quot;generatedAt&quot;: &quot;2026-12-11T04:46:03.243Z&quot;,
   &quot;status&quot;: &quot;FAILED&quot;,
   &quot;main&quot;: [
     {
@@ -479,9 +479,9 @@
     },
     {
       &quot;name&quot;: &quot;browser-external&quot;,
-      &quot;status&quot;: &quot;FAILED&quot;,
-      &quot;passed&quot;: 2,
-      &quot;failed&quot;: 1,
+      &quot;status&quot;: &quot;PASSED&quot;,
+      &quot;passed&quot;: 3,
+      &quot;failed&quot;: 0,
       &quot;skipped&quot;: 0
     },
     {
@@ -492,175 +492,22 @@
       &quot;skipped&quot;: 0
     }
   ],
-  &quot;retests&quot;: [
-    {
-      &quot;status&quot;: &quot;FAILED&quot;,
-      &quot;results&quot;: [
-        {
-          &quot;name&quot;: &quot;focus&quot;,
-          &quot;status&quot;: &quot;FAILED&quot;,
-          &quot;passed&quot;: 1,
-          &quot;failed&quot;: 1
-        }
-      ]
-    },
-    {
-      &quot;status&quot;: &quot;PASSED&quot;,
-      &quot;results&quot;: [
-        {
-          &quot;name&quot;: &quot;browser-external&quot;,
-          &quot;status&quot;: &quot;PASSED&quot;,
-          &quot;passed&quot;: 3,
-          &quot;failed&quot;: 0
-        },
-        {
-          &quot;name&quot;: &quot;api-storage&quot;,
-          &quot;status&quot;: &quot;PASSED&quot;,
-          &quot;passed&quot;: 1,
-          &quot;failed&quot;: 0
-        }
-      ]
-    }
-  ],
-  &quot;manual&quot;: &quot;NOT_ASSESSED&quot;
-}</pre></section><section><h2>Security và ZAP</h2><pre>{
-  &quot;profile&quot;: &quot;extended&quot;,
-  &quot;status&quot;: &quot;BLOCKED&quot;,
-  &quot;counts&quot;: {
-    &quot;passed&quot;: 48,
-    &quot;failed&quot;: 0,
-    &quot;blocked&quot;: 3
+  &quot;browser&quot;: {
+    &quot;total&quot;: 41,
+    &quot;passed&quot;: 40,
+    &quot;failed&quot;: 1,
+    &quot;blocked&quot;: 0,
+    &quot;notRun&quot;: 0
   },
-  &quot;deferred&quot;: [
-    &quot;SEC-SEC002-05&quot;,
-    &quot;SEC-SEC003-03&quot;,
-    &quot;SEC-SEC004-07&quot;
-  ],
-  &quot;zap&quot;: [
-    {
-      &quot;module&quot;: &quot;acc&quot;,
-      &quot;status&quot;: &quot;COMPLETED&quot;,
-      &quot;endedAt&quot;: &quot;2026-12-10T19:04:06.777Z&quot;,
-      &quot;counts&quot;: {
-        &quot;High&quot;: 0,
-        &quot;Medium&quot;: 0,
-        &quot;Low&quot;: 3,
-        &quot;Informational&quot;: 0,
-        &quot;Unknown&quot;: 0
-      }
-    },
-    {
-      &quot;module&quot;: &quot;qst&quot;,
-      &quot;status&quot;: &quot;COMPLETED&quot;,
-      &quot;endedAt&quot;: &quot;2026-12-10T19:04:54.995Z&quot;,
-      &quot;counts&quot;: {
-        &quot;High&quot;: 0,
-        &quot;Medium&quot;: 0,
-        &quot;Low&quot;: 1,
-        &quot;Informational&quot;: 0,
-        &quot;Unknown&quot;: 0
-      }
-    },
-    {
-      &quot;module&quot;: &quot;exm&quot;,
-      &quot;status&quot;: &quot;COMPLETED&quot;,
-      &quot;endedAt&quot;: &quot;2026-12-10T19:05:19.755Z&quot;,
-      &quot;counts&quot;: {
-        &quot;High&quot;: 0,
-        &quot;Medium&quot;: 0,
-        &quot;Low&quot;: 2,
-        &quot;Informational&quot;: 0,
-        &quot;Unknown&quot;: 0
-      }
-    },
-    {
-      &quot;module&quot;: &quot;ses&quot;,
-      &quot;status&quot;: &quot;COMPLETED&quot;,
-      &quot;endedAt&quot;: &quot;2026-12-10T19:05:44.117Z&quot;,
-      &quot;counts&quot;: {
-        &quot;High&quot;: 0,
-        &quot;Medium&quot;: 0,
-        &quot;Low&quot;: 4,
-        &quot;Informational&quot;: 0,
-        &quot;Unknown&quot;: 0
-      }
-    },
-    {
-      &quot;module&quot;: &quot;reg&quot;,
-      &quot;status&quot;: &quot;COMPLETED&quot;,
-      &quot;endedAt&quot;: &quot;2026-12-10T19:06:07.572Z&quot;,
-      &quot;counts&quot;: {
-        &quot;High&quot;: 0,
-        &quot;Medium&quot;: 0,
-        &quot;Low&quot;: 2,
-        &quot;Informational&quot;: 0,
-        &quot;Unknown&quot;: 0
-      }
-    },
-    {
-      &quot;module&quot;: &quot;rom&quot;,
-      &quot;status&quot;: &quot;COMPLETED&quot;,
-      &quot;endedAt&quot;: &quot;2026-12-10T19:06:35.343Z&quot;,
-      &quot;counts&quot;: {
-        &quot;High&quot;: 0,
-        &quot;Medium&quot;: 0,
-        &quot;Low&quot;: 1,
-        &quot;Informational&quot;: 0,
-        &quot;Unknown&quot;: 0
-      }
-    },
-    {
-      &quot;module&quot;: &quot;att&quot;,
-      &quot;status&quot;: &quot;COMPLETED&quot;,
-      &quot;endedAt&quot;: &quot;2026-12-10T19:06:59.635Z&quot;,
-      &quot;counts&quot;: {
-        &quot;High&quot;: 0,
-        &quot;Medium&quot;: 0,
-        &quot;Low&quot;: 1,
-        &quot;Informational&quot;: 0,
-        &quot;Unknown&quot;: 0
-      }
-    },
-    {
-      &quot;module&quot;: &quot;mon&quot;,
-      &quot;status&quot;: &quot;COMPLETED&quot;,
-      &quot;endedAt&quot;: &quot;2026-12-10T19:07:22.885Z&quot;,
-      &quot;counts&quot;: {
-        &quot;High&quot;: 0,
-        &quot;Medium&quot;: 0,
-        &quot;Low&quot;: 3,
-        &quot;Informational&quot;: 0,
-        &quot;Unknown&quot;: 0
-      }
-    },
-    {
-      &quot;module&quot;: &quot;res&quot;,
-      &quot;status&quot;: &quot;COMPLETED&quot;,
-      &quot;endedAt&quot;: &quot;2026-12-10T19:07:50.246Z&quot;,
-      &quot;counts&quot;: {
-        &quot;High&quot;: 0,
-        &quot;Medium&quot;: 0,
-        &quot;Low&quot;: 4,
-        &quot;Informational&quot;: 0,
-        &quot;Unknown&quot;: 0
-      }
-    },
-    {
-      &quot;module&quot;: &quot;nfr-sec&quot;,
-      &quot;status&quot;: &quot;COMPLETED&quot;,
-      &quot;endedAt&quot;: &quot;2026-12-10T19:08:14.924Z&quot;,
-      &quot;counts&quot;: {
-        &quot;High&quot;: 0,
-        &quot;Medium&quot;: 0,
-        &quot;Low&quot;: 3,
-        &quot;Informational&quot;: 0,
-        &quot;Unknown&quot;: 0
-      }
-    }
-  ],
-  &quot;zapScope&quot;: &quot;Passive unauthenticated GET to selected local API routes; alerts require review.&quot;
-}</pre></section><section><h2>Automation</h2><pre>{
+  &quot;retests&quot;: [],
+  &quot;manual&quot;: &quot;NOT_ASSESSED&quot;,
+  &quot;note&quot;: &quot;Historical main run; see system-regression-2026-12-11.md for later focus retests.&quot;
+}</pre></section><section><h2>Security và ZAP</h2><pre>null</pre></section><section><h2>Automation</h2><pre>{
   &quot;status&quot;: &quot;BLOCKED&quot;,
+  &quot;suite&quot;: &quot;last-blocked&quot;,
+  &quot;startedAt&quot;: &quot;2026-12-10T15:02:56.749Z&quot;,
+  &quot;finishedAt&quot;: &quot;2026-12-10T15:19:33.821Z&quot;,
+  &quot;planned&quot;: 100,
   &quot;counts&quot;: {
     &quot;PASSED&quot;: 72,
     &quot;FAILED&quot;: 0,
@@ -668,7 +515,696 @@
     &quot;SKIPPED&quot;: 0,
     &quot;ERROR&quot;: 0
   },
+  &quot;cases&quot;: [
+    {
+      &quot;id&quot;: &quot;AT-ACC002-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-ACC002-01&quot;,
+      &quot;module&quot;: &quot;acc&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ACC003-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-ACC003-01a&quot;,
+      &quot;module&quot;: &quot;acc&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ACC003-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-ACC003-01&quot;,
+      &quot;module&quot;: &quot;acc&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ACC004-03&quot;,
+      &quot;sourceCaseId&quot;: &quot;IT-ACC004-01&quot;,
+      &quot;module&quot;: &quot;acc&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ACC006-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-ACC006-01&quot;,
+      &quot;module&quot;: &quot;acc&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ACC007-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-ACC007-01a&quot;,
+      &quot;module&quot;: &quot;acc&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ACC008-03&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-ACC008-08d&quot;,
+      &quot;module&quot;: &quot;acc&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ACC008-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-ACC008-08a&quot;,
+      &quot;module&quot;: &quot;acc&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-QST001-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-QST001-01&quot;,
+      &quot;module&quot;: &quot;qst&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-QST002-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-QST002-02&quot;,
+      &quot;module&quot;: &quot;qst&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-QST002-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-QST002-01a&quot;,
+      &quot;module&quot;: &quot;qst&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-QST003-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-QST003-05a&quot;,
+      &quot;module&quot;: &quot;qst&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-QST004-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-QST004-01&quot;,
+      &quot;module&quot;: &quot;qst&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-EXM001-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-EXM001-01&quot;,
+      &quot;module&quot;: &quot;exm&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-EXM001-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-EXM001-07&quot;,
+      &quot;module&quot;: &quot;exm&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-EXM002-03&quot;,
+      &quot;sourceCaseId&quot;: &quot;IT-EXM002-03&quot;,
+      &quot;module&quot;: &quot;exm&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-EXM002-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-EXM002-07b&quot;,
+      &quot;module&quot;: &quot;exm&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-EXM003-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-EXM003-02a&quot;,
+      &quot;module&quot;: &quot;exm&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-EXM004-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;IT-EXM004-04&quot;,
+      &quot;module&quot;: &quot;exm&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-EXM004-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-EXM004-07a&quot;,
+      &quot;module&quot;: &quot;exm&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SES001-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-SES001-01&quot;,
+      &quot;module&quot;: &quot;ses&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SES001-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-SES001-01&quot;,
+      &quot;module&quot;: &quot;ses&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SES002-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-SES002-04&quot;,
+      &quot;module&quot;: &quot;ses&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SES002-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-SES002-01&quot;,
+      &quot;module&quot;: &quot;ses&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SES003-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-SES003-02&quot;,
+      &quot;module&quot;: &quot;ses&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SES003-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-SES003-02&quot;,
+      &quot;module&quot;: &quot;ses&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SES004-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-SES004-04&quot;,
+      &quot;module&quot;: &quot;ses&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SES004-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-SES004-01&quot;,
+      &quot;module&quot;: &quot;ses&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-REG001-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-REG001-01&quot;,
+      &quot;module&quot;: &quot;reg&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-REG001-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-REG001-02a&quot;,
+      &quot;module&quot;: &quot;reg&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-REG002-03&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-REG002-01&quot;,
+      &quot;module&quot;: &quot;reg&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-REG003-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-REG003-01&quot;,
+      &quot;module&quot;: &quot;reg&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-REG004-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-REG004-01&quot;,
+      &quot;module&quot;: &quot;reg&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-REG004-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-REG004-03a&quot;,
+      &quot;module&quot;: &quot;reg&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ROM001-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-ROM001-01&quot;,
+      &quot;module&quot;: &quot;rom&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ROM001-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-ROM001-02&quot;,
+      &quot;module&quot;: &quot;rom&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ROM002-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-ROM002-05&quot;,
+      &quot;module&quot;: &quot;rom&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ROM002-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-ROM002-01&quot;,
+      &quot;module&quot;: &quot;rom&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ROM003-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-ROM003-02a&quot;,
+      &quot;module&quot;: &quot;rom&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ROM003-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-ROM003-02&quot;,
+      &quot;module&quot;: &quot;rom&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ATT001-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;IT-ATT001-03&quot;,
+      &quot;module&quot;: &quot;att&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ATT001-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-ATT001-01&quot;,
+      &quot;module&quot;: &quot;att&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ATT002-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-ATT002-03&quot;,
+      &quot;module&quot;: &quot;att&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ATT003-01&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-ATT003-01&quot;,
+      &quot;module&quot;: &quot;att&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ATT003-02&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-ATT003-02&quot;,
+      &quot;module&quot;: &quot;att&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ATT004-01&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-ATT004-01&quot;,
+      &quot;module&quot;: &quot;att&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ATT004-02&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-ATT004-03&quot;,
+      &quot;module&quot;: &quot;att&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ATT005-01&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-ATT005-01&quot;,
+      &quot;module&quot;: &quot;att&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ATT005-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-ATT005-09&quot;,
+      &quot;module&quot;: &quot;att&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ATT005-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-ATT005-01&quot;,
+      &quot;module&quot;: &quot;att&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ATT006-01&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-ATT006-02a&quot;,
+      &quot;module&quot;: &quot;att&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ATT007-03&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-ATT007-02&quot;,
+      &quot;module&quot;: &quot;att&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-ATT007-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-ATT007-01&quot;,
+      &quot;module&quot;: &quot;att&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-MON001-02&quot;,
+      &quot;sourceCaseId&quot;: &quot;IT-MON001-01&quot;,
+      &quot;module&quot;: &quot;mon&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-MON001-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-MON001-01&quot;,
+      &quot;module&quot;: &quot;mon&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-MON002-03&quot;,
+      &quot;sourceCaseId&quot;: &quot;IT-MON002-01&quot;,
+      &quot;module&quot;: &quot;mon&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-MON002-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-MON002-01&quot;,
+      &quot;module&quot;: &quot;mon&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-MON003-03&quot;,
+      &quot;sourceCaseId&quot;: &quot;IT-MON003-05&quot;,
+      &quot;module&quot;: &quot;mon&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-MON003-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-MON003-01&quot;,
+      &quot;module&quot;: &quot;mon&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-MON003-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-MON003-01a&quot;,
+      &quot;module&quot;: &quot;mon&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-MON004-03&quot;,
+      &quot;sourceCaseId&quot;: &quot;IT-MON004-03&quot;,
+      &quot;module&quot;: &quot;mon&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-MON004-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-MON004-01&quot;,
+      &quot;module&quot;: &quot;mon&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-MON004-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-MON004-03&quot;,
+      &quot;module&quot;: &quot;mon&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-RES001-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;IT-RES001-03&quot;,
+      &quot;module&quot;: &quot;res&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-RES002-03&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-RES002-01&quot;,
+      &quot;module&quot;: &quot;res&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-RES002-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-RES002-01&quot;,
+      &quot;module&quot;: &quot;res&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-RES003-03&quot;,
+      &quot;sourceCaseId&quot;: &quot;IT-RES003-02&quot;,
+      &quot;module&quot;: &quot;res&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-RES003-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-RES003-08a&quot;,
+      &quot;module&quot;: &quot;res&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-RES004-03&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-RES004-01&quot;,
+      &quot;module&quot;: &quot;res&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-RES004-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-RES004-02d&quot;,
+      &quot;module&quot;: &quot;res&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-RES005-03&quot;,
+      &quot;sourceCaseId&quot;: &quot;ST-RES005-01&quot;,
+      &quot;module&quot;: &quot;res&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SEC001-03&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-SEC001-03&quot;,
+      &quot;module&quot;: &quot;nfr-sec&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SEC001-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-SEC001-05&quot;,
+      &quot;module&quot;: &quot;nfr-sec&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SEC002-03&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-SEC002-05&quot;,
+      &quot;module&quot;: &quot;nfr-sec&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SEC002-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;IT-SEC002-02&quot;,
+      &quot;module&quot;: &quot;nfr-sec&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SEC003-01&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-SEC003-03&quot;,
+      &quot;module&quot;: &quot;nfr-sec&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SEC004-01&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-SEC004-07&quot;,
+      &quot;module&quot;: &quot;nfr-sec&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SEC004-02&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-SEC004-01&quot;,
+      &quot;module&quot;: &quot;nfr-sec&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SEC004-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-SEC004-04&quot;,
+      &quot;module&quot;: &quot;nfr-sec&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SEC005-01&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-SEC005-03&quot;,
+      &quot;module&quot;: &quot;nfr-sec&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SEC005-03&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-SEC005-06&quot;,
+      &quot;module&quot;: &quot;nfr-sec&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SEC006-01&quot;,
+      &quot;sourceCaseId&quot;: &quot;IT-SEC006-01&quot;,
+      &quot;module&quot;: &quot;nfr-sec&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SEC007-02&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-SEC007-05&quot;,
+      &quot;module&quot;: &quot;nfr-sec&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SEC007-03&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-SEC007-01&quot;,
+      &quot;module&quot;: &quot;nfr-sec&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SEC008-02&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-SEC008-01&quot;,
+      &quot;module&quot;: &quot;nfr-sec&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SEC008-03&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-SEC008-03&quot;,
+      &quot;module&quot;: &quot;nfr-sec&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SEC009-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-SEC009-04&quot;,
+      &quot;module&quot;: &quot;nfr-sec&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-SEC009-05&quot;,
+      &quot;sourceCaseId&quot;: &quot;SEC-SEC009-02&quot;,
+      &quot;module&quot;: &quot;nfr-sec&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-PERF001-01&quot;,
+      &quot;sourceCaseId&quot;: &quot;PT-PERF001-02&quot;,
+      &quot;module&quot;: &quot;nfr-perf&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-PERF002-01&quot;,
+      &quot;sourceCaseId&quot;: &quot;PT-PERF002-01&quot;,
+      &quot;module&quot;: &quot;nfr-perf&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-PERF002-02&quot;,
+      &quot;sourceCaseId&quot;: &quot;PT-PERF002-02&quot;,
+      &quot;module&quot;: &quot;nfr-perf&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-PERF002-03&quot;,
+      &quot;sourceCaseId&quot;: &quot;PT-PERF002-03&quot;,
+      &quot;module&quot;: &quot;nfr-perf&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-PERF002-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;PT-PERF002-05&quot;,
+      &quot;module&quot;: &quot;nfr-perf&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-PERF003-01&quot;,
+      &quot;sourceCaseId&quot;: &quot;PT-PERF003-01&quot;,
+      &quot;module&quot;: &quot;nfr-perf&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-PERF003-02&quot;,
+      &quot;sourceCaseId&quot;: &quot;PT-PERF003-02&quot;,
+      &quot;module&quot;: &quot;nfr-perf&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-PERF003-04&quot;,
+      &quot;sourceCaseId&quot;: &quot;PT-PERF003-04&quot;,
+      &quot;module&quot;: &quot;nfr-perf&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-PERF004-01&quot;,
+      &quot;sourceCaseId&quot;: &quot;PT-PERF004-01&quot;,
+      &quot;module&quot;: &quot;nfr-perf&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-PERF004-02&quot;,
+      &quot;sourceCaseId&quot;: &quot;PT-PERF004-03&quot;,
+      &quot;module&quot;: &quot;nfr-perf&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-PERF005-01&quot;,
+      &quot;sourceCaseId&quot;: &quot;PT-PERF005-01&quot;,
+      &quot;module&quot;: &quot;nfr-perf&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;AT-PERF005-02&quot;,
+      &quot;sourceCaseId&quot;: &quot;PT-PERF005-02&quot;,
+      &quot;module&quot;: &quot;nfr-perf&quot;,
+      &quot;status&quot;: &quot;BLOCKED&quot;
+    }
+  ],
   &quot;note&quot;: &quot;Latest all-scope report; excludes independent retests.&quot;
+}</pre></section><section><h2>Regression và retest</h2><pre>{
+  &quot;generatedAt&quot;: &quot;2026-12-11T06:15:10.788Z&quot;,
+  &quot;status&quot;: &quot;FAILED&quot;,
+  &quot;suites&quot;: [
+    {
+      &quot;name&quot;: &quot;smoke&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;,
+      &quot;groups&quot;: [
+        {
+          &quot;name&quot;: &quot;unit&quot;,
+          &quot;total&quot;: 9,
+          &quot;passed&quot;: 9,
+          &quot;failed&quot;: 0,
+          &quot;skipped&quot;: 0
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;critical&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;,
+      &quot;groups&quot;: [
+        {
+          &quot;name&quot;: &quot;unit&quot;,
+          &quot;total&quot;: 18,
+          &quot;passed&quot;: 18,
+          &quot;failed&quot;: 0,
+          &quot;skipped&quot;: 0
+        },
+        {
+          &quot;name&quot;: &quot;integration&quot;,
+          &quot;total&quot;: 4,
+          &quot;passed&quot;: 4,
+          &quot;failed&quot;: 0,
+          &quot;skipped&quot;: 0
+        }
+      ]
+    },
+    {
+      &quot;name&quot;: &quot;full&quot;,
+      &quot;status&quot;: &quot;FAILED&quot;,
+      &quot;groups&quot;: [
+        {
+          &quot;name&quot;: &quot;unit&quot;,
+          &quot;total&quot;: 35,
+          &quot;passed&quot;: 35,
+          &quot;failed&quot;: 0,
+          &quot;skipped&quot;: 0
+        },
+        {
+          &quot;name&quot;: &quot;integration&quot;,
+          &quot;total&quot;: 4,
+          &quot;passed&quot;: 4,
+          &quot;failed&quot;: 0,
+          &quot;skipped&quot;: 0
+        },
+        {
+          &quot;name&quot;: &quot;system-ui&quot;,
+          &quot;total&quot;: 41,
+          &quot;passed&quot;: 35,
+          &quot;failed&quot;: 3,
+          &quot;skipped&quot;: 3
+        },
+        {
+          &quot;name&quot;: &quot;system-api-supplemental&quot;,
+          &quot;total&quot;: 3,
+          &quot;passed&quot;: 2,
+          &quot;failed&quot;: 0,
+          &quot;skipped&quot;: 1
+        }
+      ]
+    }
+  ],
+  &quot;retests&quot;: [
+    {
+      &quot;id&quot;: &quot;ST-SES004-04&quot;,
+      &quot;status&quot;: &quot;PASSED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;ST-MON001-02c&quot;,
+      &quot;status&quot;: &quot;FAILED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;ST-MON003-01a&quot;,
+      &quot;status&quot;: &quot;FAILED&quot;
+    }
+  ],
+  &quot;note&quot;: &quot;Suites overlap; retests are separate from original results.&quot;
 }</pre></section><section><h2>Performance</h2><pre>{
   &quot;registered&quot;: 28,
   &quot;observed&quot;: [
@@ -680,6 +1216,11 @@
     {
       &quot;id&quot;: &quot;PT-PERF004-02&quot;,
       &quot;latestRun&quot;: &quot;2026-12-10T17-10-12-086Z-PT-PERF004-02&quot;,
+      &quot;review&quot;: &quot;REVIEW_REQUIRED&quot;
+    },
+    {
+      &quot;id&quot;: &quot;PT-PERF001-01&quot;,
+      &quot;latestRun&quot;: &quot;2026-12-10T19-27-13-794Z-PT-PERF001-01&quot;,
       &quot;review&quot;: &quot;REVIEW_REQUIRED&quot;
     }
   ],

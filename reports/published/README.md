@@ -2,6 +2,8 @@
 
 `index.html` và `summary.json` là bản tổng hợp đã lọc từ các báo cáo thực tế có sẵn khi xuất. Mở `index.html` trong trình duyệt; GitHub hiển thị mã HTML trong giao diện repo, không tự host trang.
 
+Snapshot bao gồm Unit, Integration, System, Security, Automation, Performance và Regression/retest. Automation lấy `reports/automation/all/latest.json`, gồm trạng thái từng ID của lượt mới nhất trong scope `all`; scope/lượt khác không tự gộp. Xem thêm `system-regression-2026-12-11.md` cho các retest focus sau lượt System tổng hợp. Snapshot không chứng minh toàn bộ ca thiết kế đã chạy.
+
 Tạo lại từ repo testing sau khi chạy test:
 
 ```powershell
