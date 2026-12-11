@@ -1,0 +1,911 @@
+{
+  "caseId": "PT-PERF005-03",
+  "cutoff": 1796920983062,
+  "samples": [
+    {
+      "studentId": "9fb27f50-af3d-4ea5-89aa-d5dc91dbca9a",
+      "attemptId": "1f8f2157-f143-497c-92c0-0c4e7021a5c0",
+      "lastHeartbeat": 1796920981236,
+      "observedPttl": 9949,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991289,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9997,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "06f532dd-29df-4a14-9418-a386f52762a4",
+      "attemptId": "dd738130-7263-4604-b5a0-bca60a528c56",
+      "lastHeartbeat": 1796920981236,
+      "observedPttl": 9949,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991290,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9997,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "a8ecab2b-9c33-4986-95b7-bb8cf3d8e975",
+      "attemptId": "5b9eefbb-269a-4847-99ea-ca4bebbb0171",
+      "lastHeartbeat": 1796920981235,
+      "observedPttl": 9949,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991268,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9998,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "875c6a82-cb7c-47ac-a879-7c9d33f95a1a",
+      "attemptId": "0cc68cf9-41c5-4801-b279-8a2b835102d2",
+      "lastHeartbeat": 1796920981236,
+      "observedPttl": 9948,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991307,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9997,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "5a888649-edb8-4d4e-bf57-6d7bcfa24179",
+      "attemptId": "47760c80-3ae8-4fb5-a476-ffc0b003c02e",
+      "lastHeartbeat": 1796920981236,
+      "observedPttl": 9949,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991309,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9997,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "63f8343f-4407-41b8-9d14-05c995860129",
+      "attemptId": "56311f5c-dcb5-402b-b5a7-9169f791cf21",
+      "lastHeartbeat": 1796920981237,
+      "observedPttl": 9948,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991362,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9996,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "b3ffb1c5-ee06-45fa-bc8e-dc172ddde648",
+      "attemptId": "cadedbad-d91d-46d0-810d-2d9550b1b6b7",
+      "lastHeartbeat": 1796920981237,
+      "observedPttl": 9948,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991291,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9996,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "29c36533-7b59-4563-b132-8f2e3be88c5a",
+      "attemptId": "5904c783-101c-4d21-b0bf-0d024affacf0",
+      "lastHeartbeat": 1796920981237,
+      "observedPttl": 9948,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991364,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9996,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "460d3e51-830c-46f8-91ca-f921d91b638c",
+      "attemptId": "e86c7254-d86d-49b5-b6b7-5b7e09cbe979",
+      "lastHeartbeat": 1796920981238,
+      "observedPttl": 9947,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991241,
+      "sseAt": 1796920991335,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9995,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "ee4a846a-af94-4d39-9f5f-68d68e5c093f",
+      "attemptId": "a9ebd8af-cb84-4d84-8a24-24ecb2ff03e5",
+      "lastHeartbeat": 1796920981238,
+      "observedPttl": 9947,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991289,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9995,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "03693568-3821-46fb-9b96-1445fe3c50c4",
+      "attemptId": "918bd78d-2cbc-463b-9f18-e760f1bae1d4",
+      "lastHeartbeat": 1796920981239,
+      "observedPttl": 9952,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991271,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9994,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "64dce750-994a-4ad7-ada3-5b44d6d90405",
+      "attemptId": "d6e8e523-6b06-42ff-89a7-d40ce035c32b",
+      "lastHeartbeat": 1796920981239,
+      "observedPttl": 9952,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991291,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9994,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "244b426a-20d8-4580-af36-b7ceb0184ebc",
+      "attemptId": "5d1d65df-e3fb-4acc-bca4-ed7c429d68eb",
+      "lastHeartbeat": 1796920981239,
+      "observedPttl": 9951,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991271,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9994,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "3494dec4-74de-47dd-bd42-c20aa466de1f",
+      "attemptId": "3ae3d740-dd9e-46c2-be34-739d798d9cda",
+      "lastHeartbeat": 1796920981240,
+      "observedPttl": 9951,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991241,
+      "sseAt": 1796920991339,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9993,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "2b1efe72-fbc3-493e-9633-eff1e58211b9",
+      "attemptId": "281f074a-8f30-4c1a-bb47-75a88155005c",
+      "lastHeartbeat": 1796920981240,
+      "observedPttl": 9951,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991362,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9993,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "9d2da4b4-7524-47b1-9426-ba5df8e488e4",
+      "attemptId": "30ba1f87-29bd-4fa4-b707-4b73d13af847",
+      "lastHeartbeat": 1796920981240,
+      "observedPttl": 9950,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991241,
+      "sseAt": 1796920991329,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9993,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "6b59f13f-f6d0-4c83-aa61-2c8735219bdb",
+      "attemptId": "d66a6618-b498-4bf8-8908-7adc974b0992",
+      "lastHeartbeat": 1796920981241,
+      "observedPttl": 9950,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991287,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9992,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "fec873a9-c11e-4d9b-9353-deeb9f815444",
+      "attemptId": "f7caf7c4-a2c3-478e-85e4-8c0664cddcae",
+      "lastHeartbeat": 1796920981241,
+      "observedPttl": 9950,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991330,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9992,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "b11cbbc8-fc54-477c-bb1d-cd1acc2940fb",
+      "attemptId": "e627371a-d3de-4be9-a616-8a7c3138a5d7",
+      "lastHeartbeat": 1796920981241,
+      "observedPttl": 9950,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991270,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9992,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "ab4371ed-eff2-4c62-9713-ed6ececb33eb",
+      "attemptId": "031bd603-b0a4-491d-aefb-8f721687fdb8",
+      "lastHeartbeat": 1796920981241,
+      "observedPttl": 9950,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991241,
+      "sseAt": 1796920991334,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9992,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "a77c9b7d-abdd-4b7c-a0ba-a46cac36afeb",
+      "attemptId": "808e9ea2-e3e9-426e-a4f7-8625c43e8e90",
+      "lastHeartbeat": 1796920981243,
+      "observedPttl": 9953,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991305,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9990,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "6e80de26-2d2c-4f9d-90f6-a0b2f366ea26",
+      "attemptId": "33dd5898-a2f4-41fa-8748-74332b043a20",
+      "lastHeartbeat": 1796920981243,
+      "observedPttl": 9953,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991363,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9990,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "4c547c31-da28-4b09-8286-59dc5b22ada9",
+      "attemptId": "4250f8aa-2860-4a9b-b61c-90043e893967",
+      "lastHeartbeat": 1796920981243,
+      "observedPttl": 9953,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991241,
+      "sseAt": 1796920991333,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9990,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "5c5de512-b164-49ae-8d89-36e7ec5622f6",
+      "attemptId": "845fb06a-158e-4cd8-a976-4b3c30474401",
+      "lastHeartbeat": 1796920981243,
+      "observedPttl": 9953,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991272,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9990,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "4e5eda78-5f4d-4561-9953-0d3f4ba0eda1",
+      "attemptId": "956758e3-44bc-4fa4-bc8a-39a524d68965",
+      "lastHeartbeat": 1796920981243,
+      "observedPttl": 9952,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991287,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9990,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "eb58d4b8-2038-4ca7-9b82-2f1046c46c8e",
+      "attemptId": "18de50bf-5967-4384-8e45-52d4daaf9439",
+      "lastHeartbeat": 1796920981243,
+      "observedPttl": 9952,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991364,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9990,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "3dd003f4-1789-4229-8066-37e53a8dcfa3",
+      "attemptId": "8a687be0-8186-4f3f-9ca9-d0afcce4d182",
+      "lastHeartbeat": 1796920981244,
+      "observedPttl": 9952,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991241,
+      "sseAt": 1796920991334,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9989,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "0b6e1d7a-ae36-4736-873d-c1215a310c26",
+      "attemptId": "86cde47f-bc55-470c-bd7a-288d09f42ac9",
+      "lastHeartbeat": 1796920981244,
+      "observedPttl": 9952,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991241,
+      "sseAt": 1796920991309,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9989,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "c41657a3-73c2-4456-909e-b32e30eb1ca6",
+      "attemptId": "be91fe39-479a-42e0-a18d-40c90683b822",
+      "lastHeartbeat": 1796920981244,
+      "observedPttl": 9952,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991241,
+      "sseAt": 1796920991336,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9989,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "14963dda-3b58-4210-8ccf-7694323625e2",
+      "attemptId": "2f4d2481-209f-418c-a154-9a37e206cc9d",
+      "lastHeartbeat": 1796920981244,
+      "observedPttl": 9951,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991290,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9989,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "e75523d7-c20d-4b05-b456-e653a4a760b6",
+      "attemptId": "d8defd08-90d1-4f62-9581-8f1cba58aa7e",
+      "lastHeartbeat": 1796920981241,
+      "observedPttl": 9957,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991271,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9992,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "7f777353-694e-451e-be53-d0d35b8253d6",
+      "attemptId": "12f37089-5667-4fa0-9e24-353eb08f71d0",
+      "lastHeartbeat": 1796920981242,
+      "observedPttl": 9957,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991241,
+      "sseAt": 1796920991309,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9991,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "cb98c7cf-776e-48e8-872a-e62dd629bb98",
+      "attemptId": "4f785be5-e032-4482-8bcb-8ff016eafc89",
+      "lastHeartbeat": 1796920981242,
+      "observedPttl": 9957,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991271,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9991,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "95dc70ce-c858-418c-8525-90a8db077dbd",
+      "attemptId": "30683010-1804-4ec9-8544-d58037a5c1f2",
+      "lastHeartbeat": 1796920981242,
+      "observedPttl": 9957,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991360,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9991,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "bd3d5a20-0a98-4a5b-8998-e4a47fa276d0",
+      "attemptId": "d258e62c-b205-4e38-9f89-5c5348a20443",
+      "lastHeartbeat": 1796920981242,
+      "observedPttl": 9957,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991365,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9991,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "e29f1b48-3aa8-4334-ba7f-a0cd369c113d",
+      "attemptId": "64706331-ca8b-4add-add7-5755bfd05cf1",
+      "lastHeartbeat": 1796920981250,
+      "observedPttl": 9956,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991304,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9983,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "00d1f742-d22c-4f7a-9849-eaa15885d887",
+      "attemptId": "7db0f40a-58b9-4361-b2c7-c649bbeeaebd",
+      "lastHeartbeat": 1796920981251,
+      "observedPttl": 9956,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991308,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9982,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "706a1442-8c61-4f33-bcbe-4bbf213b5311",
+      "attemptId": "f131eb29-75ed-4b08-8f1c-408eee133fa1",
+      "lastHeartbeat": 1796920981251,
+      "observedPttl": 9956,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991362,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9982,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "97126849-803d-4d48-8cef-33d36af3a310",
+      "attemptId": "7900cbd0-9d1c-463d-b56a-c322742d550b",
+      "lastHeartbeat": 1796920981251,
+      "observedPttl": 9955,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991306,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9982,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "2ba6a5c7-2857-41a4-8fce-13a47c1639ab",
+      "attemptId": "8836b50c-ec95-47a6-8864-b873c0cd923e",
+      "lastHeartbeat": 1796920981252,
+      "observedPttl": 9955,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991363,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9981,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "24eef736-058f-48dd-85cf-ea998c00ff27",
+      "attemptId": "34386978-f276-4ad2-9342-4867c55e612a",
+      "lastHeartbeat": 1796920981253,
+      "observedPttl": 9954,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991241,
+      "sseAt": 1796920991308,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9980,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "4f0229e5-b4f8-4d2a-a7e2-b20379d28b20",
+      "attemptId": "f7dc110a-c463-4df4-bd11-5cdea0413289",
+      "lastHeartbeat": 1796920981253,
+      "observedPttl": 9954,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991241,
+      "sseAt": 1796920991339,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9980,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "0e89b441-d478-4912-bed1-a258268e5ef2",
+      "attemptId": "446ad9f9-66d7-4187-9717-1dc999c0571a",
+      "lastHeartbeat": 1796920981254,
+      "observedPttl": 9953,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991271,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9979,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "bbc321cf-d7c0-4e63-bb6c-5d87556e88cf",
+      "attemptId": "0128f359-722f-4e87-bb9c-18240dcd5762",
+      "lastHeartbeat": 1796920981254,
+      "observedPttl": 9953,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991291,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9979,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "8ecaf535-a532-491f-b774-c9bd62be4d05",
+      "attemptId": "79125add-9331-4bbc-9725-43bed85a34ad",
+      "lastHeartbeat": 1796920981245,
+      "observedPttl": 9967,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991308,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9988,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "b8c96e5c-dc1e-4db7-b171-a420576033d4",
+      "attemptId": "fb0a3248-5dd9-463d-af03-5e75316836cb",
+      "lastHeartbeat": 1796920981246,
+      "observedPttl": 9966,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991361,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9987,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "4555cc78-cd3a-43c3-a578-a9aa5e12a943",
+      "attemptId": "9e60350b-e66a-4322-a380-2b623a86d0ef",
+      "lastHeartbeat": 1796920981246,
+      "observedPttl": 9966,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991270,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9987,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "d8f107fe-494d-460d-8eb0-4ee0e0fcb17e",
+      "attemptId": "81350ca6-fc1d-4860-b2c2-fc74d972608d",
+      "lastHeartbeat": 1796920981246,
+      "observedPttl": 9965,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991289,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9987,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "2b475e88-c016-46c0-9483-aaf9bbfcd7d5",
+      "attemptId": "e7efce87-d21e-49de-a7d1-46b808db5c2f",
+      "lastHeartbeat": 1796920981246,
+      "observedPttl": 9965,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991341,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9987,
+      "status": "DISCONNECTED"
+    },
+    {
+      "studentId": "0e08bbcd-feac-4fb8-9ecd-e76ce2a2778c",
+      "attemptId": "a2c5d0d4-6ea4-4e7d-bf21-15c4f10e0d9e",
+      "lastHeartbeat": 1796920981248,
+      "observedPttl": 9963,
+      "expiredAt": 1796920991233,
+      "detectedAt": 1796920991240,
+      "sseAt": 1796920991268,
+      "uiAt": 1796920991850,
+      "expiryToUiMs": 617,
+      "heartbeatToExpiryMs": 9985,
+      "status": "DISCONNECTED"
+    }
+  ],
+  "control": [
+    {
+      "studentId": "5764423a-6b07-44a2-99f6-a59b477c48ae",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "04285f86-5d73-4411-a72c-98959af2dcc5",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "b108d2df-90a2-4b84-b93a-9ef558080a46",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "68a34d7a-ccfa-4d54-99db-5d54efdb9889",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "f69cfadd-9fa1-41ad-b417-b1ff5fee4f1a",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "482fd7f0-5974-4e5c-a875-46904a7522f7",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "ec4f13ea-21f9-469c-af53-314310e1ef37",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "242921ce-38e6-4b30-be3a-8ac07c7b2ab1",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "1fcbce3c-d036-46a1-a9ba-6335e83d510c",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "a0238427-a2d7-4ea6-913c-93832a8bbc56",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "09dc36b0-1b8f-4ab8-aecc-e6b40f8926c6",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "75bb2c21-1985-4b49-ba34-3259b132a606",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "cb9fdcaa-e4dc-4aa3-823c-766856f0b313",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "4ecd5212-b423-4f5f-8ef6-8a528bea0ab8",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "d8a32025-9315-41f7-bd8b-a250b84131fe",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "8de65e67-36be-4620-abb4-36eadcc53048",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "688c60d0-7ef8-4ae8-b92a-e63bba5e4148",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "3325d805-a2c1-485c-a18f-2ee1ff8e8437",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "e61364e9-5ceb-4eb1-afff-ae9f32858459",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "49870b32-b36b-4938-b957-8ece6e1aed39",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "9f1d9be3-10ac-4392-a3d2-b793b84cb25e",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "3a5ce8c5-b27d-46af-83de-944a5da7fdc4",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "cfd81121-1e20-45cb-8a2d-a5dc51940a48",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "ddab6074-b3c6-4f91-a0ac-8a4b576a0c66",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "4a581457-ed97-41e6-a013-f01cd4a9ebb8",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "8fb52ce8-cc6f-4ff2-aa46-a48be08a9a16",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "741cbc85-e79f-4ca7-9703-58ce88bc926e",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "3ebe579b-609c-4201-996e-f227bff6f124",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "1bffb8e3-3ae1-415f-8966-1305837cc000",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "f0634181-925c-4143-8407-9a9e4a33414e",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "e0bfee04-b59a-4008-af3d-90a8b43ef18f",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "bca81e8f-a96b-40c3-b54a-4a18008375c6",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "2a89b4d4-e40c-4861-a314-1b85ac49ff5c",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "c5338e62-f419-4c47-afc2-a55205ee63fe",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "01386087-b54a-4f6e-83c1-4de58c30b3bf",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "3119b80d-3c98-42d2-aa6d-5940991e30ef",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "fce76f34-255c-456b-b057-38e41956d0eb",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "6cc3889a-4aeb-4fc8-929a-f34a6749408d",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "5d863877-d4c0-4998-ab6f-bdaba5f9a876",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "82121172-ae47-4533-a690-fe35195a4562",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "bff222ad-a3b7-492e-bacc-a7bf904465ec",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "9d0fbe0c-c0c8-419f-a7fb-a84bb511c5f0",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "770f75b1-8096-47b8-bcdd-24c23406ba5b",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "64668bcf-2ce6-40a8-84fc-a939d08f24e0",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "be1c95c7-e3e7-4057-81b5-17aabe119b08",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "7311514a-a015-44ea-b9a6-b5f29e06be8c",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "c6653b75-fbcf-4345-a658-2a577f3a4293",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "dec1f345-d9d4-4de9-a080-85331a905d80",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "9cbdebe9-b8e7-4e72-8a5f-38deb262155b",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    },
+    {
+      "studentId": "1441e86d-cde3-4b45-a24f-e370814beed9",
+      "status": "IN_PROGRESS",
+      "wrongUi": false
+    }
+  ],
+  "p95ExpiryToUiMs": 617,
+  "redisNotificationSetting": "xE",
+  "assessment": "REVIEW_REQUIRED"
+}

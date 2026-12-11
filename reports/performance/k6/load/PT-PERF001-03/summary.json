@@ -1,0 +1,1340 @@
+{
+  "caseId": "PT-PERF001-03",
+  "runId": "2026-12-10T12-53-36-006Z-PT-PERF001-03",
+  "variants": {
+    "main": {
+      "caseId": "PT-PERF001-03",
+      "steadySeconds": 600,
+      "throughput": {
+        "perf_session_few_requests": 1.755,
+        "perf_score_many_requests": 1.76,
+        "perf_session_none_requests": 1.8833333333333333,
+        "perf_session_many_requests": 1.7383333333333333,
+        "perf_username_none_requests": 1.8083333333333333,
+        "perf_score_few_requests": 1.86,
+        "perf_score_none_requests": 1.7583333333333333,
+        "perf_email_role_requests": 1.895,
+        "perf_username_few_requests": 1.7766666666666666,
+        "perf_username_many_requests": 1.8516666666666666
+      },
+      "successThroughput": {
+        "perf_session_few_success": 1.755,
+        "perf_email_role_success": 1.895,
+        "perf_session_none_success": 1.8833333333333333,
+        "perf_username_few_success": 1.7766666666666666,
+        "perf_score_many_success": 1.76,
+        "perf_username_none_success": 1.8083333333333333,
+        "perf_score_few_success": 1.86,
+        "perf_score_none_success": 1.7583333333333333,
+        "perf_session_many_success": 1.7383333333333333,
+        "perf_username_many_success": 1.8516666666666666
+      },
+      "metrics": {
+        "data_received": {
+          "type": "counter",
+          "contains": "data",
+          "values": {
+            "count": 101950352,
+            "rate": 146790.86692287843
+          }
+        },
+        "perf_username_few_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 810.3268150093809,
+            "min": 152.6001,
+            "med": 632.96855,
+            "max": 4839.6893,
+            "p(90)": 1532.1251,
+            "p(95)": 1951.55815,
+            "p(99)": 3077.7931749999984
+          },
+          "thresholds": {
+            "p(95)<=1500": {
+              "ok": false
+            },
+            "p(99)<=2000": {
+              "ok": false
+            }
+          }
+        },
+        "perf_email_role_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 684.218871152155,
+            "min": 143.8547,
+            "med": 525.8523,
+            "max": 4964.8114,
+            "p(90)": 1245.99968,
+            "p(95)": 1650.1041400000006,
+            "p(99)": 2658.082600000005
+          },
+          "thresholds": {
+            "p(95)<=1500": {
+              "ok": false
+            },
+            "p(99)<=2000": {
+              "ok": false
+            }
+          }
+        },
+        "perf_scenario_start_epoch_ms": {
+          "type": "gauge",
+          "contains": "default",
+          "values": {
+            "value": 1796907234541,
+            "min": 1796907234541,
+            "max": 1796907234541
+          }
+        },
+        "perf_session_none_duration": {
+          "thresholds": {
+            "p(95)<=1500": {
+              "ok": true
+            },
+            "p(99)<=2000": {
+              "ok": true
+            }
+          },
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(99)": 1840.080486,
+            "avg": 433.3239823008846,
+            "min": 76.2752,
+            "med": 317.91589999999997,
+            "max": 2487.6925,
+            "p(90)": 867.5779700000002,
+            "p(95)": 1189.1937149999999
+          }
+        },
+        "perf_username_many_invalid": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "passes": 0,
+            "fails": 1111,
+            "rate": 0
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_username_many_5xx": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "fails": 1111,
+            "rate": 0,
+            "passes": 0
+          },
+          "thresholds": {
+            "rate<0.005": {
+              "ok": true
+            }
+          }
+        },
+        "perf_score_none_requests": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1055,
+            "rate": 1.5190174586512142
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_score_many_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(99)": 6481.761075000001,
+            "avg": 1711.3023479166684,
+            "min": 248.0948,
+            "med": 1378.98335,
+            "max": 8095.4063,
+            "p(90)": 3399.60735,
+            "p(95)": 4167.118225
+          },
+          "thresholds": {
+            "p(95)<=1500": {
+              "ok": false
+            },
+            "p(99)<=2000": {
+              "ok": false
+            }
+          }
+        },
+        "perf_username_none_success": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1085,
+            "rate": 1.5622122679019597
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_username_few_5xx": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1066
+          },
+          "thresholds": {
+            "rate<0.005": {
+              "ok": true
+            }
+          }
+        },
+        "perf_username_none_unexpected_status": {
+          "contains": "default",
+          "values": {
+            "fails": 1085,
+            "rate": 0,
+            "passes": 0
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate"
+        },
+        "perf_email_role_invalid": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1137
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_score_few_5xx": {
+          "values": {
+            "passes": 0,
+            "fails": 1116,
+            "rate": 0
+          },
+          "thresholds": {
+            "rate<0.005": {
+              "ok": true
+            }
+          },
+          "type": "rate",
+          "contains": "default"
+        },
+        "perf_username_many_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "med": 562.4634,
+            "max": 4812.6848,
+            "p(90)": 1435.1726,
+            "p(95)": 1971.5814,
+            "p(99)": 2801.307280000001,
+            "avg": 729.1341532853273,
+            "min": 118.4854
+          },
+          "thresholds": {
+            "p(95)<=1500": {
+              "ok": false
+            },
+            "p(99)<=2000": {
+              "ok": false
+            }
+          }
+        },
+        "perf_score_few_success": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1116,
+            "rate": 1.60684690412773
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_email_role_timeouts": {
+          "contains": "default",
+          "values": {
+            "count": 0,
+            "rate": 0
+          },
+          "type": "counter"
+        },
+        "perf_username_many_timeouts": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 0,
+            "rate": 0
+          }
+        },
+        "perf_email_role_requests": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1137,
+            "rate": 1.6370832706032519
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "vus_max": {
+          "type": "gauge",
+          "contains": "default",
+          "values": {
+            "max": 50,
+            "value": 50,
+            "min": 50
+          }
+        },
+        "perf_username_few_requests": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1066,
+            "rate": 1.5348555553764875
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_session_few_timeouts": {
+          "values": {
+            "count": 0,
+            "rate": 0
+          },
+          "type": "counter",
+          "contains": "default"
+        },
+        "perf_score_many_unexpected_status": {
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1056
+          }
+        },
+        "perf_session_few_invalid": {
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1053
+          }
+        },
+        "http_req_blocked": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(95)": 0,
+            "p(99)": 0.5098150000000002,
+            "avg": 0.010640712961402322,
+            "min": 0,
+            "med": 0,
+            "max": 9.4111,
+            "p(90)": 0
+          }
+        },
+        "perf_username_none_timeouts": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "count": 0
+          }
+        },
+        "perf_score_many_invalid": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1056
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_username_many_requests": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1111,
+            "rate": 1.5996477692526057
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_score_none_success": {
+          "contains": "default",
+          "values": {
+            "count": 1055,
+            "rate": 1.5190174586512142
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          },
+          "type": "counter"
+        },
+        "http_req_duration{expected_response:true}": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "med": 466.38455,
+            "max": 8095.4063,
+            "p(90)": 1585.8653,
+            "p(95)": 2232.034525,
+            "p(99)": 3913.4555250000008,
+            "avg": 721.8640105427304,
+            "min": 55.1904
+          }
+        },
+        "perf_session_none_timeouts": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 0,
+            "rate": 0
+          }
+        },
+        "perf_session_none_5xx": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "passes": 0,
+            "fails": 1130,
+            "rate": 0
+          },
+          "thresholds": {
+            "rate<0.005": {
+              "ok": true
+            }
+          }
+        },
+        "http_req_failed": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "passes": 0,
+            "fails": 11866,
+            "rate": 0
+          }
+        },
+        "iterations": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 11773,
+            "rate": 16.95108297696753
+          }
+        },
+        "perf_session_many_success": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1043,
+            "rate": 1.5017395349509162
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_session_none_unexpected_status": {
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1130
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate"
+        },
+        "perf_score_many_5xx": {
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1056
+          },
+          "thresholds": {
+            "rate<0.005": {
+              "ok": true
+            }
+          },
+          "type": "rate"
+        },
+        "perf_username_none_5xx": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1085
+          },
+          "thresholds": {
+            "rate<0.005": {
+              "ok": true
+            }
+          }
+        },
+        "perf_session_few_duration": {
+          "contains": "time",
+          "values": {
+            "p(90)": 1128.2802400000005,
+            "p(95)": 1514.6350599999998,
+            "p(99)": 2942.9256120000005,
+            "avg": 545.4370015194689,
+            "min": 83.6294,
+            "med": 367.5203,
+            "max": 3912.8726
+          },
+          "thresholds": {
+            "p(95)<=1500": {
+              "ok": false
+            },
+            "p(99)<=2000": {
+              "ok": false
+            }
+          },
+          "type": "trend"
+        },
+        "perf_session_few_requests": {
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          },
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1053,
+            "rate": 1.5161378047011647
+          }
+        },
+        "http_req_connecting": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 0.004323116467217259,
+            "min": 0,
+            "med": 0,
+            "max": 3.2997,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0
+          }
+        },
+        "perf_score_none_5xx": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1055
+          },
+          "thresholds": {
+            "rate<0.005": {
+              "ok": true
+            }
+          }
+        },
+        "perf_score_none_timeouts": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 0,
+            "rate": 0
+          }
+        },
+        "perf_score_few_auth_error": {
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1116
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate"
+        },
+        "perf_session_many_auth_error": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1043
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_username_few_timeouts": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 0,
+            "rate": 0
+          }
+        },
+        "checks": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 1,
+            "passes": 11816,
+            "fails": 0
+          }
+        },
+        "perf_username_many_unexpected_status": {
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1111
+          }
+        },
+        "http_reqs": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 11866,
+            "rate": 17.08498688564484
+          }
+        },
+        "perf_score_many_requests": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1056,
+            "rate": 1.520457285626239
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_score_few_unexpected_status": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1116
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_session_none_auth_error": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1130
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_score_many_timeouts": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 0,
+            "rate": 0
+          }
+        },
+        "perf_username_none_invalid": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1085
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_email_role_auth_error": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1137
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_score_many_auth_error": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1056
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_username_few_auth_error": {
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1066
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate",
+          "contains": "default"
+        },
+        "http_req_receiving": {
+          "contains": "time",
+          "values": {
+            "p(99)": 2.585445000000002,
+            "avg": 0.3581479858419026,
+            "min": 0,
+            "med": 0,
+            "max": 13.0355,
+            "p(90)": 1.00835,
+            "p(95)": 1.491025
+          },
+          "type": "trend"
+        },
+        "perf_email_role_unexpected_status": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1137
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "http_req_tls_handshaking": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(95)": 0,
+            "p(99)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0
+          }
+        },
+        "perf_email_role_5xx": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1137
+          },
+          "thresholds": {
+            "rate<0.005": {
+              "ok": true
+            }
+          }
+        },
+        "perf_score_few_timeouts": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 0,
+            "rate": 0
+          }
+        },
+        "perf_username_many_success": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1111,
+            "rate": 1.5996477692526057
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_score_none_unexpected_status": {
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1055
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate"
+        },
+        "perf_score_none_invalid": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1055
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_username_none_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "avg": 645.6455621198158,
+            "min": 138.633,
+            "med": 517.1425,
+            "max": 3171.8789,
+            "p(90)": 1139.3246800000002,
+            "p(95)": 1460.9706199999998,
+            "p(99)": 2369.8604880000007
+          },
+          "thresholds": {
+            "p(95)<=1500": {
+              "ok": true
+            },
+            "p(99)<=2000": {
+              "ok": false
+            }
+          }
+        },
+        "perf_session_many_duration": {
+          "values": {
+            "avg": 503.8197009587729,
+            "min": 55.3333,
+            "med": 328.6305,
+            "max": 3953.0086,
+            "p(90)": 1066.2436800000003,
+            "p(95)": 1448.193419999999,
+            "p(99)": 2468.664183999999
+          },
+          "thresholds": {
+            "p(95)<=1500": {
+              "ok": true
+            },
+            "p(99)<=2000": {
+              "ok": false
+            }
+          },
+          "type": "trend",
+          "contains": "time"
+        },
+        "perf_score_none_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "min": 65.7925,
+            "med": 323.7519,
+            "max": 3139.2778,
+            "p(90)": 969.9010800000001,
+            "p(95)": 1246.5701599999998,
+            "p(99)": 2190.0736080000006,
+            "avg": 460.2169981990518
+          },
+          "thresholds": {
+            "p(95)<=1500": {
+              "ok": true
+            },
+            "p(99)<=2000": {
+              "ok": false
+            }
+          }
+        },
+        "perf_session_many_invalid": {
+          "values": {
+            "passes": 0,
+            "fails": 1043,
+            "rate": 0
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate",
+          "contains": "default"
+        },
+        "http_req_sending": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0.5756900000000013,
+            "avg": 0.03172794539019045,
+            "min": 0,
+            "med": 0,
+            "max": 35.4682
+          }
+        },
+        "perf_session_many_unexpected_status": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1043
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "iteration_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(99)": 6082.059496000003,
+            "avg": 2732.3315150938633,
+            "min": 1077.0845,
+            "med": 2638.3418,
+            "max": 10010.9868,
+            "p(90)": 3833.6115200000013,
+            "p(95)": 4432.7999199999995
+          }
+        },
+        "http_req_waiting": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(90)": 1585.74885,
+            "p(95)": 2232.034525,
+            "p(99)": 3913.4555250000008,
+            "avg": 721.4741346114965,
+            "min": 55.1904,
+            "med": 466.08335,
+            "max": 8094.7226
+          }
+        },
+        "http_req_duration": {
+          "type": "trend",
+          "contains": "time",
+          "values": {
+            "p(99)": 3913.4555250000008,
+            "avg": 721.8640105427304,
+            "min": 55.1904,
+            "med": 466.38455,
+            "max": 8095.4063,
+            "p(90)": 1585.8653,
+            "p(95)": 2232.034525
+          }
+        },
+        "perf_session_none_requests": {
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          },
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "rate": 1.6270044817780778,
+            "count": 1130
+          }
+        },
+        "perf_session_many_requests": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1043,
+            "rate": 1.5017395349509162
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_session_many_timeouts": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "count": 0
+          }
+        },
+        "perf_username_none_requests": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1085,
+            "rate": 1.5622122679019597
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_score_few_requests": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1116,
+            "rate": 1.60684690412773
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_username_many_auth_error": {
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1111
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate"
+        },
+        "perf_session_few_success": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1053,
+            "rate": 1.5161378047011647
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_email_role_success": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1137,
+            "rate": 1.6370832706032519
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_score_few_invalid": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1116
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "vus": {
+          "type": "gauge",
+          "contains": "default",
+          "values": {
+            "value": 2,
+            "min": 0,
+            "max": 50
+          }
+        },
+        "perf_username_none_auth_error": {
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1085
+          }
+        },
+        "perf_score_none_auth_error": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "passes": 0,
+            "fails": 1055,
+            "rate": 0
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_session_few_unexpected_status": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1053
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_session_none_success": {
+          "values": {
+            "rate": 1.6270044817780778,
+            "count": 1130
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          },
+          "type": "counter",
+          "contains": "default"
+        },
+        "perf_session_few_5xx": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1053
+          },
+          "thresholds": {
+            "rate<0.005": {
+              "ok": true
+            }
+          }
+        },
+        "perf_username_few_success": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1066,
+            "rate": 1.5348555553764875
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_score_few_duration": {
+          "contains": "time",
+          "values": {
+            "min": 72.8657,
+            "med": 672.91895,
+            "max": 7967.5822,
+            "p(90)": 2444.88145,
+            "p(95)": 3442.18935,
+            "p(99)": 5598.686414999996,
+            "avg": 1083.7514595878129
+          },
+          "thresholds": {
+            "p(95)<=1500": {
+              "ok": false
+            },
+            "p(99)<=2000": {
+              "ok": false
+            }
+          },
+          "type": "trend"
+        },
+        "perf_session_many_5xx": {
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1043
+          },
+          "thresholds": {
+            "rate<0.005": {
+              "ok": true
+            }
+          },
+          "type": "rate"
+        },
+        "perf_session_none_invalid": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1130
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "data_sent": {
+          "type": "counter",
+          "contains": "data",
+          "values": {
+            "count": 5362217,
+            "rate": 7720.664682536813
+          }
+        },
+        "perf_username_few_unexpected_status": {
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1066
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate"
+        },
+        "perf_username_few_invalid": {
+          "type": "rate",
+          "contains": "default",
+          "values": {
+            "rate": 0,
+            "passes": 0,
+            "fails": 1066
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          }
+        },
+        "perf_session_few_auth_error": {
+          "values": {
+            "passes": 0,
+            "fails": 1053,
+            "rate": 0
+          },
+          "thresholds": {
+            "rate==0": {
+              "ok": true
+            }
+          },
+          "type": "rate",
+          "contains": "default"
+        },
+        "perf_score_many_success": {
+          "type": "counter",
+          "contains": "default",
+          "values": {
+            "count": 1056,
+            "rate": 1.520457285626239
+          },
+          "thresholds": {
+            "count>0": {
+              "ok": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

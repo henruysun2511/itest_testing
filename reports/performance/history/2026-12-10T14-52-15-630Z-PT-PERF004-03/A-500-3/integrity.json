@@ -1,0 +1,36 @@
+{
+  "assessment": "REVIEW_REQUIRED",
+  "operations": {
+    "close": {
+      "count": 1,
+      "ok": 1,
+      "failed": 0,
+      "first": 1796915004206,
+      "last": 1796915006617
+    }
+  },
+  "checkedAnswers": 0,
+  "checkedSubmissions": 500,
+  "expectedSubmit": 500,
+  "mismatches": [],
+  "unexpectedFrauds": [],
+  "heartbeatMaxGapMs": 0,
+  "server": {
+    "draft": {
+      "count": 0,
+      "p95": null,
+      "complete": false
+    },
+    "submit": {
+      "count": 0,
+      "p95": null,
+      "complete": false
+    }
+  },
+  "submitStart": 1796915004206,
+  "completedAt": 1796915007275,
+  "completionUpperBoundMs": 3069,
+  "gradeEvents": [],
+  "mandatoryFailures": [],
+  "missing": []
+}

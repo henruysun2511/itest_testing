@@ -1,0 +1,543 @@
+{
+  "caseId": "PT-PERF002-07",
+  "pages": [
+    {
+      "page": "student",
+      "validRuns": 3,
+      "median": {
+        "score": 83,
+        "lcp": 466.43670000000003,
+        "tbt": 28.5,
+        "cls": 0.36354116222309785
+      },
+      "proposedTargetsMet": false
+    },
+    {
+      "page": "verify-face",
+      "validRuns": 0,
+      "median": {
+        "score": null,
+        "lcp": null,
+        "tbt": null,
+        "cls": null
+      },
+      "proposedTargetsMet": false
+    },
+    {
+      "page": "take-exam",
+      "validRuns": 0,
+      "median": {
+        "score": null,
+        "lcp": null,
+        "tbt": null,
+        "cls": null
+      },
+      "proposedTargetsMet": false
+    }
+  ],
+  "runs": [
+    {
+      "page": "student",
+      "repeat": 1,
+      "valid": true,
+      "exitCode": 0,
+      "lighthouseVersion": "12.6.1",
+      "chromeUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "config": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1350,
+          "height": 940,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": true,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance"
+        ],
+        "skipAudits": null
+      },
+      "score": 83,
+      "lcp": 440.4294,
+      "tbt": 28.5,
+      "cls": 0.36196104246479277,
+      "preflight": {
+        "url": "http://localhost:3001/student",
+        "observedUrl": "http://localhost:3001/student",
+        "markerOk": true,
+        "urlOk": true,
+        "at": "2026-12-10T18:36:56.122Z",
+        "markers": [
+          "Lịch thi của tôi"
+        ],
+        "authenticatedRole": "STUDENT"
+      },
+      "heartbeatOk": 0,
+      "heartbeatFailed": 0
+    },
+    {
+      "page": "student",
+      "repeat": 2,
+      "valid": true,
+      "exitCode": 0,
+      "lighthouseVersion": "12.6.1",
+      "chromeUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "config": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1350,
+          "height": 940,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": true,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance"
+        ],
+        "skipAudits": null
+      },
+      "score": 82,
+      "lcp": 525.1481,
+      "tbt": 89.5,
+      "cls": 0.36354116222309785,
+      "preflight": {
+        "url": "http://localhost:3001/student",
+        "observedUrl": "http://localhost:3001/student",
+        "markerOk": true,
+        "urlOk": true,
+        "at": "2026-12-10T18:37:15.418Z",
+        "markers": [
+          "Lịch thi của tôi"
+        ],
+        "authenticatedRole": "STUDENT"
+      },
+      "heartbeatOk": 0,
+      "heartbeatFailed": 0
+    },
+    {
+      "page": "student",
+      "repeat": 3,
+      "valid": true,
+      "exitCode": 0,
+      "lighthouseVersion": "12.6.1",
+      "chromeUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "config": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1350,
+          "height": 940,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": true,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance"
+        ],
+        "skipAudits": null
+      },
+      "score": 83,
+      "lcp": 466.43670000000003,
+      "tbt": 26.76774978637698,
+      "cls": 0.3636589917536932,
+      "preflight": {
+        "url": "http://localhost:3001/student",
+        "observedUrl": "http://localhost:3001/student",
+        "markerOk": true,
+        "urlOk": true,
+        "at": "2026-12-10T18:37:34.277Z",
+        "markers": [
+          "Lịch thi của tôi"
+        ],
+        "authenticatedRole": "STUDENT"
+      },
+      "heartbeatOk": 0,
+      "heartbeatFailed": 0
+    },
+    {
+      "page": "verify-face",
+      "repeat": 1,
+      "valid": false,
+      "error": "BLOCKED: PERF_LH_FACE_FIXTURE_FILE must contain one authorized synthetic face record with Y4M video"
+    },
+    {
+      "page": "verify-face",
+      "repeat": 2,
+      "valid": false,
+      "error": "BLOCKED: PERF_LH_FACE_FIXTURE_FILE must contain one authorized synthetic face record with Y4M video"
+    },
+    {
+      "page": "verify-face",
+      "repeat": 3,
+      "valid": false,
+      "error": "BLOCKED: PERF_LH_FACE_FIXTURE_FILE must contain one authorized synthetic face record with Y4M video"
+    },
+    {
+      "page": "take-exam",
+      "repeat": 1,
+      "valid": false,
+      "exitCode": 0,
+      "lighthouseVersion": "12.6.1",
+      "chromeUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "config": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1350,
+          "height": 940,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": true,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance"
+        ],
+        "skipAudits": null
+      },
+      "score": 79,
+      "lcp": 549.7698,
+      "tbt": 82.5,
+      "cls": 0.4503158335339871,
+      "preflight": {
+        "url": "http://localhost:3001/student/examSession/takeExam/d2711ecb-435c-4e11-a2d6-e658a7ece049?examId=66437992-6880-406f-a76c-1ec1304f3ed8&examAttemptId=7e553041-bfd7-485b-86c7-2351bb30b57b",
+        "observedUrl": "http://localhost:3001/student/examSession/takeExam/d2711ecb-435c-4e11-a2d6-e658a7ece049",
+        "markerOk": false,
+        "urlOk": true,
+        "at": "2026-12-10T18:38:38.804Z",
+        "markers": [
+          "Thời gian còn lại",
+          "Câu 40"
+        ],
+        "authenticatedRole": "STUDENT"
+      },
+      "heartbeatOk": 0,
+      "heartbeatFailed": 0
+    },
+    {
+      "page": "take-exam",
+      "repeat": 2,
+      "valid": false,
+      "exitCode": 0,
+      "lighthouseVersion": "12.6.1",
+      "chromeUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "config": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1350,
+          "height": 940,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": true,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance"
+        ],
+        "skipAudits": null
+      },
+      "score": 80,
+      "lcp": 487.71819999999997,
+      "tbt": 71.65350000000001,
+      "cls": 0.4503549066777573,
+      "preflight": {
+        "url": "http://localhost:3001/student/examSession/takeExam/8f2af723-d978-4a33-8e02-67bcc7557b5e?examId=be977e45-29c9-4d74-bf5d-7dfd5b107330&examAttemptId=4db99916-fc7f-49b4-a1da-eba51e688c8b",
+        "observedUrl": "http://localhost:3001/student/examSession/takeExam/8f2af723-d978-4a33-8e02-67bcc7557b5e",
+        "markerOk": false,
+        "urlOk": true,
+        "at": "2026-12-10T18:40:28.670Z",
+        "markers": [
+          "Thời gian còn lại",
+          "Câu 40"
+        ],
+        "authenticatedRole": "STUDENT"
+      },
+      "heartbeatOk": 0,
+      "heartbeatFailed": 0
+    },
+    {
+      "page": "take-exam",
+      "repeat": 3,
+      "valid": false,
+      "exitCode": 0,
+      "lighthouseVersion": "12.6.1",
+      "chromeUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "config": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1350,
+          "height": 940,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": true,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance"
+        ],
+        "skipAudits": null
+      },
+      "score": 80,
+      "lcp": 477.5535,
+      "tbt": 60.081500000000005,
+      "cls": 0.4502888115459825,
+      "preflight": {
+        "url": "http://localhost:3001/student/examSession/takeExam/7b5a4432-ec9f-4224-addd-8670895b4cfe?examId=e0816415-4ff6-4582-b745-affdcc2aefad&examAttemptId=342afbb8-c17d-42de-930b-1af5794da371",
+        "observedUrl": "http://localhost:3001/student/examSession/takeExam/7b5a4432-ec9f-4224-addd-8670895b4cfe",
+        "markerOk": false,
+        "urlOk": true,
+        "at": "2026-12-10T18:42:19.576Z",
+        "markers": [
+          "Thời gian còn lại",
+          "Câu 40"
+        ],
+        "authenticatedRole": "STUDENT"
+      },
+      "heartbeatOk": 0,
+      "heartbeatFailed": 0
+    }
+  ],
+  "assessment": "REVIEW_REQUIRED",
+  "note": "Three independent LHCI autorun invocations per page with fresh fixtures. Thresholds are proposed, not automatic SRS pass. Protected page content must be verified."
+}

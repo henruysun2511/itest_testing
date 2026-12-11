@@ -1,0 +1,111 @@
+{
+  "caseId": "PT-PERF002-04",
+  "model": "A",
+  "totalActors": 1000,
+  "k6Actors": 990,
+  "browserActors": 10,
+  "p95Ms": null,
+  "uiResults": [
+    {
+      "studentId": "54f73b1c-1a4f-4619-a11c-97bab51516f3",
+      "sessionId": "176d30de-568d-4b59-8817-194454bca9a9",
+      "scheduled": 1796932326972,
+      "ok": false,
+      "ms": null,
+      "error": "expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+    },
+    {
+      "studentId": "4388867e-571e-45b5-a7f0-ba169e51a02d",
+      "sessionId": "176d30de-568d-4b59-8817-194454bca9a9",
+      "scheduled": 1796932338972,
+      "ok": false,
+      "ms": null,
+      "error": "expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+    },
+    {
+      "studentId": "e1dbe61b-90e7-423a-ab9b-67c917c09285",
+      "sessionId": "176d30de-568d-4b59-8817-194454bca9a9",
+      "scheduled": 1796932350972,
+      "ok": false,
+      "ms": null,
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\""
+    },
+    {
+      "studentId": "61e9d65a-f61a-443c-b09a-181a2e1b93c6",
+      "sessionId": "176d30de-568d-4b59-8817-194454bca9a9",
+      "scheduled": 1796932362972,
+      "ok": false,
+      "ms": null,
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\""
+    },
+    {
+      "studentId": "a6e54839-b04d-49d9-b888-d2f6a39a25be",
+      "sessionId": "176d30de-568d-4b59-8817-194454bca9a9",
+      "scheduled": 1796932374972,
+      "ok": false,
+      "ms": null,
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\""
+    },
+    {
+      "studentId": "4d4226b1-961e-4056-be01-e091a59b2dd8",
+      "sessionId": "594312a8-e252-4210-9bde-892ce0f04534",
+      "scheduled": 1796932386972,
+      "ok": false,
+      "ms": null,
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\""
+    },
+    {
+      "studentId": "37cd3892-b109-4a60-95b5-07a948ec9fdf",
+      "sessionId": "594312a8-e252-4210-9bde-892ce0f04534",
+      "scheduled": 1796932398972,
+      "ok": false,
+      "ms": null,
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\""
+    },
+    {
+      "studentId": "dbeb63a3-66d2-497f-9b40-4e9649409c4d",
+      "sessionId": "594312a8-e252-4210-9bde-892ce0f04534",
+      "scheduled": 1796932410972,
+      "ok": false,
+      "ms": null,
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\""
+    },
+    {
+      "studentId": "1830657d-a990-4f41-a802-456b13c8f641",
+      "sessionId": "594312a8-e252-4210-9bde-892ce0f04534",
+      "scheduled": 1796932422972,
+      "ok": false,
+      "ms": null,
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\""
+    },
+    {
+      "studentId": "0891138a-5da3-48a7-a296-32174201682b",
+      "sessionId": "594312a8-e252-4210-9bde-892ce0f04534",
+      "scheduled": 1796932434972,
+      "ok": false,
+      "ms": null,
+      "error": "page.waitForResponse: Timeout 30000ms exceeded while waiting for event \"response\""
+    }
+  ],
+  "perSession": [
+    {
+      "sessionId": "176d30de-568d-4b59-8817-194454bca9a9",
+      "actual": 500,
+      "completed": 13
+    },
+    {
+      "sessionId": "594312a8-e252-4210-9bde-892ce0f04534",
+      "actual": 500,
+      "completed": 0
+    }
+  ],
+  "failures": [
+    "k6 nonzero exit",
+    "Missing/slow end-to-end exam display",
+    "Incomplete final submission"
+  ],
+  "assessment": "REVIEW_REQUIRED",
+  "missingEvidence": [
+    "Correlate every accepted draft/submit to server metrics and final stored answers; browser uses actual FE 10s model, technical k6 uses selected A/B"
+  ]
+}

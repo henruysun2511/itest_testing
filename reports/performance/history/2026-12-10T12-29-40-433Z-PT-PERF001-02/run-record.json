@@ -1,0 +1,20 @@
+{
+ "runId": "2026-12-10T12-29-40-433Z-PT-PERF001-02",
+ "caseId": "PT-PERF001-02",
+ "startedAt": "2026-12-10T19:29:40+07:00",
+ "exitCode": 99,
+ "durationSec": 1245,
+ "role": "final",
+ "status": "FAILED",
+ "supersededBy": null,
+ "artifacts": [
+  "environment.json",
+  "execution.json",
+  "k6/execution.log",
+  "k6/metrics.jsonl",
+  "k6/summary.json",
+  "source-versions.json"
+ ],
+ "lostArtifacts": [],
+ "note": "Lượt chính thức dùng cho kết luận. Dựng lại từ bản sao trong evidence/, k6/, lighthouse/ (file < 5 MB). "
+}

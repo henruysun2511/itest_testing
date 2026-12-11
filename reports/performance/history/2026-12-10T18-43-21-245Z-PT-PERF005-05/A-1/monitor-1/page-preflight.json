@@ -1,0 +1,14 @@
+{
+  "url": "http://localhost:3001/teacher/examSession/monitorExam/2fb7bcba-032e-423e-88f2-b4c9eaca50ee",
+  "observedUrl": "http://localhost:3001/teacher/examSession/monitorExam/2fb7bcba-032e-423e-88f2-b4c9eaca50ee",
+  "markerOk": true,
+  "urlOk": true,
+  "at": "2026-12-10T18:43:30.561Z",
+  "markers": [
+    "Ca thi:",
+    "Trực tuyến",
+    "Tổng số",
+    "Tất cả thí sinh trực tuyến"
+  ],
+  "authenticatedRole": "TEACHER"
+}

@@ -1,0 +1,44 @@
+{
+  "group": "transaction",
+  "only": null,
+  "startedAt": "2026-12-10T07:29:10.879Z",
+  "jobs": [
+    {
+      "name": "transaction",
+      "ids": [
+        "IT-ROM002-05",
+        "IT-RES001-05",
+        "IT-RES003-04"
+      ],
+      "exitCode": 0,
+      "report": "transaction.jest.json",
+      "status": "PASSED",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "ROM002 - Integration: Điều khiển lượt thi IT-ROM002-05: Thu nhiều bài lỗi một phần phải rollback cả hai",
+          "status": "passed"
+        },
+        {
+          "name": "RES001 - Integration: Chấm điểm IT-RES001-05: Rollback khi cập nhật results lỗi",
+          "status": "passed"
+        },
+        {
+          "name": "RES003 - Integration: Công bố kết quả IT-RES003-04: Submit rollback khi results lỗi",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "hardBlocked": [],
+  "notes": [
+    "Default skipped counts are not additive with targeted runs.",
+    "A passed Jest assertion is not proof of manual/UI coverage.",
+    "SEC007-01 needs both controlled outcomes in separate runs."
+  ],
+  "finishedAt": "2026-12-10T07:29:15.756Z",
+  "status": "PASSED"
+}

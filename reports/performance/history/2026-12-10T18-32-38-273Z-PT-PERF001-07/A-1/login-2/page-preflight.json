@@ -1,0 +1,11 @@
+{
+  "url": "http://localhost:3001/auth/login",
+  "observedUrl": "http://localhost:3001/auth/login",
+  "markerOk": true,
+  "urlOk": true,
+  "at": "2026-12-10T18:33:09.892Z",
+  "markers": [
+    "Đăng nhập"
+  ],
+  "authenticatedRole": null
+}

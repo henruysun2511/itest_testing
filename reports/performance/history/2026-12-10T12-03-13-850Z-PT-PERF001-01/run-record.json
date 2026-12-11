@@ -1,0 +1,13 @@
+{
+ "runId": "2026-12-10T12-03-13-850Z-PT-PERF001-01",
+ "caseId": "PT-PERF001-01",
+ "startedAt": "2026-12-10T19:03:13+07:00",
+ "exitCode": null,
+ "durationSec": null,
+ "role": "superseded",
+ "status": null,
+ "supersededBy": "2026-12-10T12-18-03-056Z-PT-PERF001-01",
+ "artifacts": [],
+ "lostArtifacts": [],
+ "note": "Lượt không dùng cho kết luận (chạy lại sau sự cố môi trường/công cụ, xem incidents.json). Mất: thư mục run thô bị xoá nhầm ngày 11/12/2026 ~04:00; ổ SSD đã TRIM nên Windows File Recovery chỉ cứu được tên file, không cứu được nội dung."
+}

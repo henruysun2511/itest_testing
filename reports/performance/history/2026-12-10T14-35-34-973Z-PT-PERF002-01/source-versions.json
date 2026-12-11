@@ -1,0 +1,18 @@
+{
+  "frontend": {
+    "commit": "5bc91c0d6034d30de0e3de30d8545109893db403",
+    "dirty": false
+  },
+  "backend": {
+    "commit": "238001fc4b0d67002661b891a8bf2996e8e3593c",
+    "dirty": false
+  },
+  "aiFace": {
+    "commit": "b219dbee4797b9aa544a24e025fb2cb7f68fa4bf",
+    "dirty": false
+  },
+  "testing": {
+    "commit": "79caaed60ce584e43cfea70adc78387349b83f0d",
+    "dirty": true
+  }
+}

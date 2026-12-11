@@ -14,7 +14,6 @@ allure-report/
 playwright-report/
 test-results/
 coverage/
-reports/**/*
 !reports/**/
 !reports/**/.gitkeep
 

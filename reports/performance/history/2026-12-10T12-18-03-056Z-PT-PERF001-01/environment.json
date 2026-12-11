@@ -1,0 +1,19 @@
+{
+  "caseId": "PT-PERF001-01",
+  "runId": "2026-12-10T12-18-03-056Z-PT-PERF001-01",
+  "startedAt": "2026-12-10T12:18:03.475Z",
+  "apiUrl": "http://127.0.0.1:3000/api/v1",
+  "profile": "lookup-5000",
+  "remoteBackend": false,
+  "phaseSeconds": {
+    "ramp": 60,
+    "steady": 600,
+    "down": 30
+  },
+  "sourceVersionsAvailable": true,
+  "resourceSource": "pid",
+  "limitations": [
+    "Local Git checkout versions do not prove running service image revisions",
+    "Review separate-generator topology, clock synchronization and resource evidence"
+  ]
+}

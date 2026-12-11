@@ -1,0 +1,80 @@
+{
+  "assessment": "FAILURE_EVIDENCE",
+  "operations": {
+    "close": {
+      "count": 1,
+      "ok": 0,
+      "failed": 1,
+      "first": 1796914352507,
+      "last": 1796914358483
+    }
+  },
+  "checkedAnswers": 0,
+  "checkedSubmissions": 190,
+  "expectedSubmit": 200,
+  "mismatches": [
+    {
+      "attemptId": "c37ebef9-6ff4-491a-8bc7-72e997c783c1",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d138f5b5-a2c3-4a0f-925d-1d014a1ea53a",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "a98e57d0-c707-446a-a030-d75b0e4820bc",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "4be12f8e-acc1-407c-8408-fe38468e0903",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "0f942639-afe7-4f0d-8528-dfa2614a921f",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "85ed4539-d16e-498a-ac8a-e099d5ad648d",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "9dae9ad5-46c8-4dc7-96b1-e567b5055ebf",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "dc6241e5-8cf3-4534-8372-5c1d584f3cdf",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "fb8d78fe-08a3-44d9-a653-11aa3aca5050",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d574e249-6333-4904-8c74-e8d449c224ea",
+      "reason": "Missing submission or result"
+    }
+  ],
+  "unexpectedFrauds": [],
+  "heartbeatMaxGapMs": 0,
+  "server": {
+    "draft": {
+      "count": 0,
+      "p95": null,
+      "complete": false
+    },
+    "submit": {
+      "count": 0,
+      "p95": null,
+      "complete": false
+    }
+  },
+  "submitStart": 1796914352507,
+  "completedAt": null,
+  "completionUpperBoundMs": null,
+  "gradeEvents": [],
+  "mandatoryFailures": [
+    "Data integrity mismatch",
+    "Incomplete submissions"
+  ],
+  "missing": []
+}

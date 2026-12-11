@@ -1,0 +1,11 @@
+{
+  "caseId": "PT-PERF003-01",
+  "model": "B",
+  "groups": [
+    500
+  ],
+  "repeat": 1,
+  "api": "http://127.0.0.1:3000/api/v1",
+  "startedAt": "2026-12-10T15:56:11.388Z",
+  "assessment": "REVIEW_REQUIRED"
+}

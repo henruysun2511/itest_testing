@@ -1,0 +1,12 @@
+{
+  "caseId": "PT-PERF002-06",
+  "testId": "IT-PERF002-02",
+  "sessionId": "b5f64320-70d5-4d54-8287-2e3e32f31c31",
+  "acknowledged": 94483,
+  "failed": 0,
+  "rows": 94483,
+  "status": "PASSED",
+  "jestExitCode": 0,
+  "report": "D:\\WebProject\\itest_testing\\reports\\performance\\2026-12-10T06-51-33-991Z-PT-PERF002-06\\A-750-1\\integration-evidence.jest.json",
+  "evidence": "D:\\WebProject\\itest_testing\\reports\\performance\\2026-12-10T06-51-33-991Z-PT-PERF002-06\\A-750-1\\draft_ok.jsonl"
+}

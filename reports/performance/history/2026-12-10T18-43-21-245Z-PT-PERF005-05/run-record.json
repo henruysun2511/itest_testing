@@ -1,0 +1,28 @@
+{
+ "runId": "2026-12-10T18-43-21-245Z-PT-PERF005-05",
+ "caseId": "PT-PERF005-05",
+ "startedAt": "2026-12-11T01:43:21+07:00",
+ "exitCode": 2,
+ "durationSec": 225,
+ "role": "final",
+ "status": "FAILED",
+ "supersededBy": null,
+ "artifacts": [
+  "A-1/execution.json",
+  "A-1/lighthouse-summary.json",
+  "A-1/monitor-1/measurement.json",
+  "A-1/monitor-1/page-preflight.json",
+  "A-1/monitor-2/measurement.json",
+  "A-1/monitor-2/page-preflight.json",
+  "A-1/monitor-3/measurement.json",
+  "A-1/monitor-3/page-preflight.json",
+  "lighthouse/PT-PERF005-05-monitor-1.report.html",
+  "lighthouse/PT-PERF005-05-monitor-1.report.json",
+  "lighthouse/PT-PERF005-05-monitor-2.report.html",
+  "lighthouse/PT-PERF005-05-monitor-2.report.json",
+  "lighthouse/PT-PERF005-05-monitor-3.report.html",
+  "lighthouse/PT-PERF005-05-monitor-3.report.json"
+ ],
+ "lostArtifacts": [],
+ "note": "Lượt chính thức dùng cho kết luận. Dựng lại từ bản sao trong evidence/, k6/, lighthouse/ (file < 5 MB). "
+}

@@ -1,0 +1,90 @@
+== 2026-12-11 03:13:56 +0700 pg_stat_activity (backend connections)
+ pid  |        state        | wait_event_type |          xact_start           |    xact_age     |    idle_for     |                                                                       last_query                                                                       
+------+---------------------+-----------------+-------------------------------+-----------------+-----------------+--------------------------------------------------------------------------------------------------------------------------------------------------------
+ 1331 | idle in transaction | Client          | 2026-12-10 20:12:43.741191+00 | 00:01:13.139876 | 00:01:13.12954  | INSERT INTO "public"."student_answers" ("student_answer_id","exam_attempt_id","question_id","answer_text","file_urls") VALUES ($1,$2,$3,$4,$5), ($6,$7
+ 1329 | idle in transaction | Client          | 2026-12-10 20:12:43.940518+00 | 00:01:12.940549 | 00:01:12.926453 | INSERT INTO "public"."student_answers" ("student_answer_id","exam_attempt_id","question_id","answer_text","file_urls") VALUES ($1,$2,$3,$4,$5), ($6,$7
+ 1310 | idle in transaction | Client          | 2026-12-10 20:12:43.959128+00 | 00:01:12.921939 | 00:01:12.909628 | INSERT INTO "public"."student_answers" ("student_answer_id","exam_attempt_id","question_id","answer_text","file_urls") VALUES ($1,$2,$3,$4,$5), ($6,$7
+ 1330 | idle in transaction | Client          | 2026-12-10 20:12:44.048546+00 | 00:01:12.832521 | 00:01:12.799507 | INSERT INTO "public"."student_answers" ("student_answer_id","exam_attempt_id","question_id","answer_text","file_urls") VALUES ($1,$2,$3,$4,$5), ($6,$7
+ 1327 | idle in transaction | Client          | 2026-12-10 20:12:44.048768+00 | 00:01:12.832299 | 00:01:12.801148 | INSERT INTO "public"."student_answers" ("student_answer_id","exam_attempt_id","question_id","answer_text","file_urls") VALUES ($1,$2,$3,$4,$5), ($6,$7
+ 1234 | idle in transaction | Client          | 2026-12-10 20:12:44.077285+00 | 00:01:12.803782 | 00:01:12.789838 | INSERT INTO "public"."student_answers" ("student_answer_id","exam_attempt_id","question_id","answer_text","file_urls") VALUES ($1,$2,$3,$4,$5), ($6,$7
+ 1392 | idle in transaction | Client          | 2026-12-10 20:12:44.147648+00 | 00:01:12.733419 | 00:01:12.727798 | INSERT INTO "public"."student_answers" ("student_answer_id","exam_attempt_id","question_id","answer_text","file_urls") VALUES ($1,$2,$3,$4,$5), ($6,$7
+ 1319 | idle in transaction | Client          | 2026-12-10 20:12:44.164001+00 | 00:01:12.717066 | 00:01:12.711477 | INSERT INTO "public"."student_answers" ("student_answer_id","exam_attempt_id","question_id","answer_text","file_urls") VALUES ($1,$2,$3,$4,$5), ($6,$7
+ 1335 | idle in transaction | Client          | 2026-12-10 20:12:44.352221+00 | 00:01:12.528846 | 00:01:12.522413 | INSERT INTO "public"."student_answers" ("student_answer_id","exam_attempt_id","question_id","answer_text","file_urls") VALUES ($1,$2,$3,$4,$5), ($6,$7
+ 1344 | idle in transaction | Client          | 2026-12-10 20:12:44.367709+00 | 00:01:12.513358 | 00:01:12.508608 | INSERT INTO "public"."student_answers" ("student_answer_id","exam_attempt_id","question_id","answer_text","file_urls") VALUES ($1,$2,$3,$4,$5), ($6,$7
+ 1422 | idle                | Client          |                               |                 | 00:00:02.862272 | SELECT COALESCE(state,'unknown') AS state, COUNT(*) AS count FROM pg_stat_activity WHERE datname=current_database() AND pid<>pg_backend_pid() GROUP BY
+ 1306 | idle                | Client          |                               |                 | 00:22:28.133648 | COMMIT
+(12 rows)
+
+== locks held by idle-in-transaction sessions
+ pid  | locktype |      relname       |       mode       | granted 
+------+----------+--------------------+------------------+---------
+ 1234 | relation | exam_attempts      | RowShareLock     | t
+ 1234 | relation | exam_attempts_pkey | RowShareLock     | t
+ 1234 | relation | questions          | RowShareLock     | t
+ 1234 | relation | student_answers    | RowExclusiveLock | t
+ 1310 | relation | exam_attempts      | RowShareLock     | t
+ 1310 | relation | exam_attempts_pkey | RowShareLock     | t
+ 1310 | relation | questions          | RowShareLock     | t
+ 1310 | relation | student_answers    | RowExclusiveLock | t
+ 1319 | relation | exam_attempts      | RowShareLock     | t
+ 1319 | relation | exam_attempts_pkey | RowShareLock     | t
+ 1319 | relation | questions          | RowShareLock     | t
+ 1319 | relation | student_answers    | RowExclusiveLock | t
+ 1327 | relation | exam_attempts      | RowShareLock     | t
+ 1327 | relation | exam_attempts_pkey | RowShareLock     | t
+ 1327 | relation | questions          | RowShareLock     | t
+ 1327 | relation | student_answers    | RowExclusiveLock | t
+ 1329 | relation | exam_attempts      | RowShareLock     | t
+ 1329 | relation | exam_attempts_pkey | RowShareLock     | t
+ 1329 | relation | questions          | RowShareLock     | t
+ 1329 | relation | student_answers    | RowExclusiveLock | t
+ 1330 | relation | exam_attempts      | RowShareLock     | t
+ 1330 | relation | exam_attempts_pkey | RowShareLock     | t
+ 1330 | relation | questions          | RowShareLock     | t
+ 1330 | relation | student_answers    | RowExclusiveLock | t
+ 1331 | relation | exam_attempts      | RowShareLock     | t
+ 1331 | relation | exam_attempts_pkey | RowShareLock     | t
+ 1331 | relation | questions          | RowShareLock     | t
+ 1331 | relation | student_answers    | RowExclusiveLock | t
+ 1335 | relation | exam_attempts      | RowShareLock     | t
+ 1335 | relation | exam_attempts_pkey | RowShareLock     | t
+ 1335 | relation | questions          | RowShareLock     | t
+ 1335 | relation | student_answers    | RowExclusiveLock | t
+ 1344 | relation | exam_attempts      | RowShareLock     | t
+ 1344 | relation | exam_attempts_pkey | RowShareLock     | t
+ 1344 | relation | questions          | RowShareLock     | t
+ 1344 | relation | student_answers    | RowExclusiveLock | t
+ 1392 | relation | exam_attempts      | RowShareLock     | t
+ 1392 | relation | exam_attempts_pkey | RowShareLock     | t
+ 1392 | relation | questions          | RowShareLock     | t
+ 1392 | relation | student_answers    | RowExclusiveLock | t
+(40 rows)
+
+== login probe
+POST /auth/login -> HTTP 000 after 20.004360s
+== backend log: errors in last 20 min (deduplicated)
+    143 
+    141 POST /api/v1/exam-attempts/:id/submit - 500 - Hệ thống lỗi khi nộp bài. 
+    141 Failed to finalize exam submission: 
+     26 Transaction API error: Transaction not found. Transaction ID is invalid, refers to an old closed transaction Prisma doesn't have information about anymore, or was obtained before disconnecting. - CONTEXT: PrismaService
+     26 Transaction API error: Transaction not found. Transaction ID is invalid, refers to an old closed transaction Prisma doesn't have information about anymore, or was obtained before disconnecting.
+     21 Handle expired presence failed for attempt :id - CONTEXT: PrismaClientKnownRequestError: Transaction API error: Transaction not found. Transaction ID is invalid, refers to an old closed transaction Prisma doesn't have in
+      6 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction. The timeout for this transaction was 5000 ms, however 4880 ms passed since the start of the transaction. Consider i
+      4 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction. The timeout for this transaction was 5000 ms, however 877 ms passed since the start of the transaction. Consider in
+      4 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction. The timeout for this transaction was 5000 ms, however 876 ms passed since the start of the transaction. Consider in
+      4 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction. The timeout for this transaction was 5000 ms, however 838 ms passed since the start of the transaction. Consider in
+      4 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction. The timeout for this transaction was 5000 ms, however 729 ms passed since the start of the transaction. Consider in
+      4 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction. The timeout for this transaction was 5000 ms, however 726 ms passed since the start of the transaction. Consider in
+      4 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction. The timeout for this transaction was 5000 ms, however 4876 ms passed since the start of the transaction. Consider i
+      4 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction. The timeout for this transaction was 5000 ms, however 4833 ms passed since the start of the transaction. Consider i
+      4 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction. The timeout for this transaction was 5000 ms, however 4821 ms passed since the start of the transaction. Consider i
+      4 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction. The timeout for this transaction was 5000 ms, however 4819 ms passed since the start of the transaction. Consider i
+      4 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction. The timeout for this transaction was 5000 ms, however 4795 ms passed since the start of the transaction. Consider i
+      4 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction. The timeout for this transaction was 5000 ms, however 4791 ms passed since the start of the transaction. Consider i
+      4 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction. The timeout for this transaction was 5000 ms, however 1183 ms passed since the start of the transaction. Consider i
+      2 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction. The timeout for this transaction was 5000 ms, however 887 ms passed since the start of the transaction. Consider in
+      2 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction. The timeout for this transaction was 5000 ms, however 885 ms passed since the start of the transaction. Consider in
+      2 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction. The timeout for this transaction was 5000 ms, however 881 ms passed since the start of the transaction. Consider in
+      2 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction. The timeout for this transaction was 5000 ms, however 880 ms passed since the start of the transaction. Consider in
+      2 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction. The timeout for this transaction was 5000 ms, however 872 ms passed since the start of the transaction. Consider in
+      2 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction. The timeout for this transaction was 5000 ms, however 843 ms passed since the start of the transaction. Consider in

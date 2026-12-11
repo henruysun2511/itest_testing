@@ -1,0 +1,81 @@
+{
+  "assessment": "FAILURE_EVIDENCE",
+  "operations": {
+    "close": {
+      "count": 1,
+      "ok": 0,
+      "failed": 1,
+      "first": 1796914690638,
+      "last": 1796914698423
+    }
+  },
+  "checkedAnswers": 0,
+  "checkedSubmissions": 490,
+  "expectedSubmit": 500,
+  "mismatches": [
+    {
+      "attemptId": "742e5351-e20b-49a5-b5a3-e9ac0a9928f2",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "2abc1487-8822-462c-bbbb-5850820f3edd",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "d030379b-d5f1-4b3f-bc79-ce027622fb13",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ad0851c9-8a62-4806-91ee-539a42ba6f92",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "cdac103a-4af2-4502-ade3-516a5aa8c731",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "c285be8c-246d-4cfc-822b-bd811f1ca4f5",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "136f11c2-d8d5-4632-b7bb-8cb570723cae",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "ed01aad5-287f-4b32-b374-d12326669e60",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "56d990b0-9b80-4561-9d97-37184f2407cd",
+      "reason": "Missing submission or result"
+    },
+    {
+      "attemptId": "bddf7e2a-fc95-44b6-a86d-0385cc9cc1c8",
+      "reason": "Missing submission or result"
+    }
+  ],
+  "unexpectedFrauds": [],
+  "heartbeatMaxGapMs": 0,
+  "server": {
+    "draft": {
+      "count": 0,
+      "p95": null,
+      "complete": false
+    },
+    "submit": {
+      "count": 0,
+      "p95": null,
+      "complete": false
+    }
+  },
+  "submitStart": 1796914690638,
+  "completedAt": null,
+  "completionUpperBoundMs": null,
+  "gradeEvents": [],
+  "mandatoryFailures": [
+    "Data integrity mismatch",
+    "Incomplete submissions",
+    "500-result completion not observed within 300s (polling upper bound)"
+  ],
+  "missing": []
+}

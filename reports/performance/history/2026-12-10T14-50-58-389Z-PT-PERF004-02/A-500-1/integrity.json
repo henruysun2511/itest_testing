@@ -1,0 +1,38 @@
+{
+  "assessment": "BLOCKED_EVIDENCE",
+  "operations": {
+    "submit": {
+      "count": 500,
+      "ok": 500,
+      "failed": 0,
+      "first": 1796914270131,
+      "last": 1796914330024
+    }
+  },
+  "checkedAnswers": 0,
+  "checkedSubmissions": 500,
+  "expectedSubmit": 500,
+  "mismatches": [],
+  "unexpectedFrauds": [],
+  "heartbeatMaxGapMs": 0,
+  "server": {
+    "draft": {
+      "count": 0,
+      "p95": null,
+      "complete": false
+    },
+    "submit": {
+      "count": 0,
+      "p95": null,
+      "complete": false
+    }
+  },
+  "submitStart": 1796914270131,
+  "completedAt": 1796914330843,
+  "completionUpperBoundMs": 60712,
+  "gradeEvents": [],
+  "mandatoryFailures": [],
+  "missing": [
+    "Correlated server submit processing metric"
+  ]
+}

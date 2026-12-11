@@ -1,0 +1,89 @@
+{
+  "group": "db-fault",
+  "only": "postgres",
+  "startedAt": "2026-12-10T07:30:19.620Z",
+  "jobs": [
+    {
+      "name": "postgres",
+      "ids": [
+        "IT-ACC001-05",
+        "IT-ACC002-05",
+        "IT-ACC005-05",
+        "IT-ACC006-05",
+        "IT-ACC008-05",
+        "IT-SES002-05",
+        "IT-SES003-05",
+        "IT-QST001-05",
+        "IT-QST002-05",
+        "IT-QST003-05",
+        "IT-EXM001-05",
+        "IT-REG002-03: PostgreSQL"
+      ],
+      "exitCode": 0,
+      "report": "postgres.jest.json",
+      "status": "PASSED",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "missing": [],
+      "tests": [
+        {
+          "name": "ACC001 - Integration: Đăng nhập, phiên JWT & đăng xuất IT-ACC001-05: Xử lý khi cơ sở dữ liệu lỗi trong lúc cấp token không trả accessToken hay cookie",
+          "status": "passed"
+        },
+        {
+          "name": "ACC002 - Integration: Đổi trạng thái, xóa mềm & nhật ký kiểm toán IT-ACC002-05: Xử lý lỗi DB khi đổi trạng thái giữ nguyên status cũ",
+          "status": "passed"
+        },
+        {
+          "name": "REG002 - Integration: Danh sách thí sinh IT-REG002-03: PostgreSQL gián đoạn (cần bổ sung UI)",
+          "status": "passed"
+        },
+        {
+          "name": "SES003 - Integration: Vào thi, khóa ca và cache IT-SES003-05: Lỗi PostgreSQL khi khóa ca không làm đổi trạng thái",
+          "status": "passed"
+        },
+        {
+          "name": "ACC006 - Integration: Đổi mật khẩu, đặt mật khẩu lần đầu & giám thị đặt lại mật khẩu IT-ACC006-05: Lỗi DB lúc lưu mật khẩu giữ nguyên mật khẩu cũ để đăng nhập",
+          "status": "passed"
+        },
+        {
+          "name": "SES002 - Integration: Tra cứu ca thi IT-SES002-05: Lỗi PostgreSQL khi tra cứu",
+          "status": "passed"
+        },
+        {
+          "name": "ACC005 - Integration: Khóa/mở khóa, xóa mềm & xử lý lỗi tài khoản IT-ACC005-05: Lỗi tầng DB khi đổi trạng thái trả về lỗi chung và giữ nguyên trạng thái ACTIVE",
+          "status": "passed"
+        },
+        {
+          "name": "ACC008 - Integration: Quản lý vai trò, phân quyền & token rotation IT-ACC008-05: Lỗi cơ sở dữ liệu khi thêm vai trò trả về lỗi và không lưu bản ghi",
+          "status": "passed"
+        },
+        {
+          "name": "QST001 - Integration: Đọc ngân hàng câu hỏi IT-QST001-05: PostgreSQL lỗi khi đọc chi tiết trả lỗi API",
+          "status": "passed"
+        },
+        {
+          "name": "EXM001 - Integration: Quản lý bộ đề IT-EXM001-05: DB lỗi khi cập nhật bộ đề trả lỗi, dữ liệu giữ nguyên",
+          "status": "passed"
+        },
+        {
+          "name": "QST003 - Integration: Lưu và đọc cấu trúc đề IT-QST003-05: Lỗi PostgreSQL khi lưu nhóm rollback toàn bộ đề",
+          "status": "passed"
+        },
+        {
+          "name": "QST002 - Integration: Tạo và duyệt đề IT-QST002-05: PostgreSQL lỗi giữa giao dịch không để lại exam dở dang",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "hardBlocked": [],
+  "notes": [
+    "Default skipped counts are not additive with targeted runs.",
+    "A passed Jest assertion is not proof of manual/UI coverage.",
+    "SEC007-01 needs both controlled outcomes in separate runs."
+  ],
+  "finishedAt": "2026-12-10T07:30:36.948Z",
+  "status": "PASSED"
+}

@@ -1,0 +1,361 @@
+{
+  "group": "all",
+  "only": null,
+  "startedAt": "2026-12-10T06:43:37.038Z",
+  "jobs": [
+    {
+      "name": "default",
+      "status": "BLOCKED",
+      "reasons": [
+        "Local service not reachable on port 3000"
+      ]
+    },
+    {
+      "name": "postgres",
+      "ids": [
+        "IT-ACC001-05",
+        "IT-ACC002-05",
+        "IT-ACC005-05",
+        "IT-ACC006-05",
+        "IT-ACC008-05",
+        "IT-SES002-05",
+        "IT-SES003-05",
+        "IT-QST001-05",
+        "IT-QST002-05",
+        "IT-QST003-05",
+        "IT-EXM001-05",
+        "IT-REG002-03: PostgreSQL"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Local service not reachable on port 3000"
+      ]
+    },
+    {
+      "name": "redis",
+      "ids": [
+        "IT-ATT003-04",
+        "IT-ATT007-05",
+        "IT-MON002-03"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Local service not reachable on port 3000"
+      ]
+    },
+    {
+      "name": "redis-draft-log",
+      "ids": [
+        "IT-ATT004-04"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Local service not reachable on port 3000"
+      ]
+    },
+    {
+      "name": "redis-room",
+      "ids": [
+        "IT-ROM003-06"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Local service not reachable on port 3000"
+      ]
+    },
+    {
+      "name": "transaction",
+      "ids": [
+        "IT-ROM002-05",
+        "IT-RES001-05",
+        "IT-RES003-04"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Local service not reachable on port 3000"
+      ]
+    },
+    {
+      "name": "face-join",
+      "ids": [
+        "IT-SES003-01"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Missing/unreadable file SES_FACE_OK",
+        "Missing/unreadable file SES_FACE_OTHER",
+        "Missing/invalid 128-value embedding SES_FACE_EMBEDDING"
+      ]
+    },
+    {
+      "name": "face-mismatch",
+      "ids": [
+        "IT-MON002-02"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Missing/unreadable file MON_FACE_OTHER",
+        "Missing/invalid 128-value embedding MON_FACE_EMBEDDING"
+      ]
+    },
+    {
+      "name": "face-retention",
+      "ids": [
+        "IT-SEC007-01"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Missing SEC_FACE_OUTCOME",
+        "Missing/unreadable file SEC_FACE_FILE",
+        "Missing/invalid 128-value embedding SEC_FACE_EMBEDDING",
+        "SEC_FACE_OUTCOME must be completed or failed; run both controlled modes separately."
+      ]
+    },
+    {
+      "name": "face-ai-500",
+      "ids": [
+        "IT-ROM001-04"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Missing/unreadable file ROM_FACE_FILE",
+        "Missing/invalid 128-value embedding ROM_FACE_EMBEDDING",
+        "Requires INTEGRATION_AI_MODE=stub-500 and Backend configured for that controlled AI state.",
+        "Confirm the dedicated AI stub returns HTTP 500; set INTEGRATION_AI_STUB_CONFIRMED=yes."
+      ]
+    },
+    {
+      "name": "storage-pdf",
+      "ids": [
+        "IT-EXM002-02"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Missing/unreadable file EXM_PDF_FIXTURE",
+        "Missing SUPABASE_URL",
+        "Missing SUPABASE_SERVICE_ROLE_KEY",
+        "Backend .env must target EXM_TEST_STORAGE_BUCKET.",
+        "Backend and test Supabase URL must match.",
+        "Backend and test Supabase credentials must match."
+      ]
+    },
+    {
+      "name": "storage-validation",
+      "ids": [
+        "IT-EXM002-03"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Missing SUPABASE_URL",
+        "Missing SUPABASE_SERVICE_ROLE_KEY",
+        "Backend .env must target EXM_TEST_STORAGE_BUCKET.",
+        "Backend and test Supabase URL must match.",
+        "Backend and test Supabase credentials must match."
+      ]
+    },
+    {
+      "name": "storage-expiry",
+      "ids": [
+        "IT-EXM002-04"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Missing/unreadable file EXM_PDF_FIXTURE",
+        "Missing SUPABASE_URL",
+        "Missing SUPABASE_SERVICE_ROLE_KEY",
+        "Backend .env must target EXM_TEST_STORAGE_BUCKET.",
+        "Backend and test Supabase URL must match.",
+        "Backend and test Supabase credentials must match.",
+        "Set signed URL expiry to 60 in both Backend and test environment; restart Backend."
+      ]
+    },
+    {
+      "name": "storage-missing",
+      "ids": [
+        "IT-EXM002-05"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Missing SUPABASE_URL",
+        "Missing SUPABASE_SERVICE_ROLE_KEY",
+        "Backend .env must target EXM_TEST_STORAGE_BUCKET.",
+        "Backend and test Supabase URL must match.",
+        "Backend and test Supabase credentials must match."
+      ]
+    },
+    {
+      "name": "gemini-small",
+      "ids": [
+        "IT-EXM004-01"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Missing/unreadable file EXM_SMALL_PDF"
+      ]
+    },
+    {
+      "name": "gemini-long",
+      "ids": [
+        "IT-EXM004-02"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Missing EXM_LONG_PDF_URL"
+      ]
+    },
+    {
+      "name": "gemini-expired",
+      "ids": [
+        "IT-EXM004-03"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Missing EXM_EXPIRED_PDF_URL"
+      ]
+    },
+    {
+      "name": "gemini-fault",
+      "ids": [
+        "IT-EXM004-04"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Missing EXM_AI_FAULT_URL"
+      ]
+    },
+    {
+      "name": "gemini-save",
+      "ids": [
+        "IT-EXM004-05"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Missing/unreadable file EXM_PARSED_JSON"
+      ]
+    },
+    {
+      "name": "cloudinary",
+      "ids": [
+        "IT-QST004-01",
+        "IT-QST004-03"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Local service not reachable on port 3000"
+      ]
+    },
+    {
+      "name": "cloudinary-fault",
+      "ids": [
+        "IT-QST004-05",
+        "IT-QST004-06"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Local service not reachable on port 3000"
+      ]
+    },
+    {
+      "name": "load-room",
+      "ids": [
+        "IT-ROM003-05"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Local service not reachable on port 3000"
+      ]
+    },
+    {
+      "name": "load-bulk",
+      "ids": [
+        "IT-PERF001-02"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Local service not reachable on port 3000"
+      ]
+    },
+    {
+      "name": "load-close",
+      "ids": [
+        "IT-PERF004-02"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Local service not reachable on port 3000"
+      ]
+    },
+    {
+      "name": "evidence-draft",
+      "ids": [
+        "IT-PERF002-02"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Local service not reachable on port 3000"
+      ]
+    },
+    {
+      "name": "evidence-submit",
+      "ids": [
+        "IT-PERF004-01"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Local service not reachable on port 3000"
+      ]
+    },
+    {
+      "name": "oauth",
+      "ids": [
+        "IT-ACC001-02",
+        "IT-ACC004-01",
+        "IT-ACC004-02",
+        "IT-ACC004-03"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Local service not reachable on port 3000"
+      ]
+    },
+    {
+      "name": "count-failure",
+      "ids": [
+        "IT-RES004-04"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Local service not reachable on port 3000"
+      ]
+    },
+    {
+      "name": "sse-browser",
+      "ids": [
+        "IT-MON001-04",
+        "IT-MON001-05"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Local service not reachable on port 3000"
+      ]
+    },
+    {
+      "name": "registered-only",
+      "ids": [
+        "IT-REG004-02"
+      ],
+      "status": "BLOCKED",
+      "reasons": [
+        "Local service not reachable on port 3000"
+      ]
+    }
+  ],
+  "hardBlocked": [],
+  "notes": [
+    "Default skipped counts are not additive with targeted runs.",
+    "A passed Jest assertion is not proof of manual/UI coverage.",
+    "SEC007-01 needs both controlled outcomes in separate runs."
+  ],
+  "finishedAt": "2026-12-10T06:43:37.454Z",
+  "status": "BLOCKED"
+}

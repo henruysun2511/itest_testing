@@ -1,0 +1,52 @@
+{
+  "assessment": "BLOCKED_EVIDENCE",
+  "operations": {
+    "join": {
+      "count": 750,
+      "ok": 750,
+      "failed": 0,
+      "first": 1796915716899,
+      "last": 1796915790348
+    },
+    "heartbeat": {
+      "count": 94096,
+      "ok": 94096,
+      "failed": 0,
+      "first": 1796915717058,
+      "last": 1796916376918
+    },
+    "draft": {
+      "count": 93690,
+      "ok": 93690,
+      "failed": 0,
+      "first": 1796915717249,
+      "last": 1796916376946
+    }
+  },
+  "checkedAnswers": 29250,
+  "checkedSubmissions": 0,
+  "expectedSubmit": 0,
+  "mismatches": [],
+  "unexpectedFrauds": [],
+  "heartbeatMaxGapMs": 11250,
+  "server": {
+    "draft": {
+      "count": 0,
+      "p95": null,
+      "complete": false
+    },
+    "submit": {
+      "count": 0,
+      "p95": null,
+      "complete": false
+    }
+  },
+  "completedAt": null,
+  "completionUpperBoundMs": null,
+  "gradeEvents": [],
+  "mandatoryFailures": [],
+  "missing": [
+    "Recovered-draft API/browser evidence, not merely Redis comparison",
+    "Service restart/health evidence across overload and rejected response review"
+  ]
+}

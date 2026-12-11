@@ -1,0 +1,15 @@
+{
+ "runId": "2026-12-10T15-08-56-459Z-PT-PERF002-03",
+ "caseId": "PT-PERF002-03",
+ "startedAt": "2026-12-10T22:08:56+07:00",
+ "exitCode": 2,
+ "durationSec": 2,
+ "role": "final",
+ "status": "BLOCKED",
+ "supersededBy": null,
+ "artifacts": [
+  "A-1/execution.json"
+ ],
+ "lostArtifacts": [],
+ "note": "Lượt chính thức dùng cho kết luận. Dựng lại từ bản sao trong evidence/, k6/, lighthouse/ (file < 5 MB). "
+}

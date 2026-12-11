@@ -1,0 +1,11 @@
+{
+  "url": "http://localhost:3001/student",
+  "observedUrl": "http://localhost:3001/student",
+  "markerOk": true,
+  "urlOk": true,
+  "at": "2026-12-10T18:36:56.122Z",
+  "markers": [
+    "Lịch thi của tôi"
+  ],
+  "authenticatedRole": "STUDENT"
+}

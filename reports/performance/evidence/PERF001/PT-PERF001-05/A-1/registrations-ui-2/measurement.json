@@ -1,0 +1,17 @@
+{
+  "kind": "registrations",
+  "method": "ui",
+  "repeat": 2,
+  "start": 1796934694710,
+  "end": 1796934695513,
+  "ms": 803,
+  "parsePreviewMs": 87,
+  "apiMs": 700,
+  "status": 201,
+  "ok": true,
+  "finalVisible": true,
+  "progressObserved": true,
+  "payloadCount": 500,
+  "mismatches": [],
+  "verifiedRows": 500
+}

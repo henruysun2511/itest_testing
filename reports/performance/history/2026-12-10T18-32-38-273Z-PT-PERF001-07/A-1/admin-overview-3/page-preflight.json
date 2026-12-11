@@ -1,0 +1,13 @@
+{
+  "url": "http://localhost:3001/admin/overview",
+  "observedUrl": "http://localhost:3001/admin/overview",
+  "markerOk": false,
+  "urlOk": true,
+  "at": "2026-12-10T18:36:36.231Z",
+  "markers": [
+    "Tổng số",
+    "Ca thi",
+    "Kết quả"
+  ],
+  "authenticatedRole": "ADMIN"
+}

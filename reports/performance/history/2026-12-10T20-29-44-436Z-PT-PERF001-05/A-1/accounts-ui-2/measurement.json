@@ -1,0 +1,17 @@
+{
+  "kind": "accounts",
+  "method": "ui",
+  "repeat": 2,
+  "start": 1796934603309,
+  "end": 1796934612809,
+  "ms": 9500,
+  "parsePreviewMs": 70,
+  "apiMs": 9358,
+  "status": 201,
+  "ok": true,
+  "finalVisible": true,
+  "progressObserved": true,
+  "payloadCount": 500,
+  "mismatches": [],
+  "verifiedRows": 500
+}

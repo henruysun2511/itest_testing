@@ -1,0 +1,11 @@
+{
+  "kind": "accounts",
+  "method": "api",
+  "repeat": 4,
+  "exitCode": 0,
+  "apiMs": 8184,
+  "ok": true,
+  "status": 201,
+  "mismatches": [],
+  "verifiedRows": 500
+}

@@ -1,0 +1,28 @@
+== Backend log (NestJS, itest_backend 238001f) – trích khi kết thúc PT-PERF005-01, 2026-12-11 00:21 (+07:00)
+== Ghi chú: trích từ log backend lúc phân tích (file log gốc đã bị ghi đè khi khởi động lại backend 01:29)
+
+[NEST] - 2026-12-11 00:21:09 - [ERROR] - POST /api/v1/exam-sessions/ea615672-30ce-4169-99f7-3c0d0ef23156/close - 500 - Không thể đóng ca thi: 93 thí sinh chưa được xử lý
+InternalServerErrorException: Không thể đóng ca thi: 93 thí sinh chưa được xử lý
+[NEST] - 2026-12-11 00:21:09 - [ERROR] - Failed to close 97/100 attempt(s)
+[NEST] - 2026-12-11 00:21:09 - [ERROR] - POST /api/v1/exam-sessions/c211a8d0-3673-4da6-b472-a604556636ae/close - 500 - Không thể đóng ca thi: 97 thí sinh chưa được xử lý
+
+Nguyên nhân (các lỗi Prisma đứng trước, đếm trong cùng cửa sổ log):
+    120 Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction
+     43 Transaction API error: Transaction not found
+
+Ví dụ:
+Invalid `tx.examAttempt.updateMany()` invocation in
+D:\WebProject\itest_backend\dist\modules\exam-attempt\services\exam-attempt.service.js:583:54
+Transaction API error: Transaction already closed: A query cannot be executed on an expired transaction.
+The timeout for this transaction was 5000 ms, however 813 ms passed since the start of the transaction.
+
+Invalid `tx.result.upsert()` invocation in
+D:\WebProject\itest_backend\dist\modules\exam-attempt\services\exam-attempt.service.js:604:29
+Transaction API error: Transaction not found. Transaction ID is invalid, refers to an old closed transaction
+Prisma doesn't have information about anymore, or was obtained before disconnecting.
+
+Luồng code liên quan:
+- ExamSessionService.closeExamSession (src/modules/exam-session/services/exam-session.service.ts ~dòng 446):
+  pLimit(10) → examAttemptService.closeOneAttempt(...) cho từng lượt thi; có lượt lỗi thì throw 500, ca không đóng.
+- ExamAttemptService.closeOneAttempt → finalizeExamAttemptSubmission(input) → this.prisma.$transaction(persist)
+  (interactive transaction mặc định timeout 5000 ms / maxWait 2000 ms).
